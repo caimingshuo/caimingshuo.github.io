@@ -1,0 +1,1064 @@
+/* ==========================================================================
+   Diagram — the homepage drawn as a set of editorial diagrams on one sheet
+   of light paper.
+
+   Method taken from the Diagram Design skill: white-smoke paper, jet-black
+   ink, one burnt-tangerine accent per figure, a link blue for everything that
+   leaves the page, three faces (Instrument Serif for titles and italic
+   callouts, Geist for names and prose, Geist Mono for tags, dates and ports).
+   Every part of the page is a figure:
+
+     intro     a high-level overview: the person as the focal node, labelled
+               connectors to the contact links drawn as external nodes inside
+               a dashed zone, the bio as annotation text beside it
+     Fig. 01   News: a timeline with the months to scale (vertical on a phone)
+     Fig. 02   Honors: three medallion rings
+     Fig. 03   Publications: ER-style record cards, a type tag in the header
+               strip, relation lines down to the port nodes
+     Fig. 04   Projects: nested rings labelled by their badge, one node each
+
+   Nodes are boxes with a 1.5px ink stroke and a 6px radius, external nodes
+   and ports are square and link blue, zones are 1px dashed rings. Connectors
+   are pseudo-elements: straight, with clip-path arrowheads and a label.
+   Nothing here loads anything.
+   ========================================================================== */
+
+/* ---- Tokens: the skill's skin -------------------------------------------- */
+[data-theme="diagram"] {
+    --bg: #f5f5f5;
+    --fg: #2d3142;
+    --muted: #4f5d75;
+    --accent: #bf4520;
+    --accent-2: #2e5aa8;
+    --surface: #ffffff;
+    --border: #bfc0c0;
+    --radius: 6px;
+    --font-body: "Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    --font-display: "Instrument Serif", "Songti SC", "Noto Serif SC", Georgia, serif;
+    --font-mono: "Geist Mono", "PingFang SC", "Microsoft YaHei", ui-monospace, Menlo, monospace;
+    --page-width: 1200px;
+
+    --paper: #f5f5f5;
+    --paper-2: #ececec;
+    --ink: #2d3142;
+    --soft: #5a6580;
+    --rule: rgba(45, 49, 66, 0.12);
+    --rule-solid: #bfc0c0;
+    --link: #2e5aa8;
+    --link-ink: #23468a;
+    --accent-tint: rgba(191, 69, 32, 0.08);
+    --ring: rgba(45, 49, 66, 0.42);
+    --leader: rgba(45, 49, 66, 0.5);
+
+    /* Geometry of the contact zone: a branch long enough for its label, an
+       external node, and the zone's padding and border. */
+    --node-w: 128px;
+    --branch: 88px;
+    --zone-pad: 16px;
+    --zone-w: calc(var(--branch) + var(--node-w) + 2 * var(--zone-pad) + 2px);
+
+    --reveal: '.block';
+
+    --switcher-bg: #ffffff;
+    --switcher-border: #bfc0c0;
+    --switcher-hover: rgba(45, 49, 66, 0.08);
+    --switcher-shadow: 0 8px 30px rgba(45, 49, 66, 0.14);
+    color-scheme: light;
+}
+
+/* ---- Sheet ---------------------------------------------------------------- */
+html[data-theme="diagram"] body { font-size: 16px; line-height: 1.6; }
+html[data-theme="diagram"] .page { padding: 56px 40px 40px; gap: 48px; }
+html[data-theme="diagram"] .hero { display: block; }
+html[data-theme="diagram"] .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+}
+html[data-theme="diagram"] .col { display: contents; }
+
+/* ---- Intro: the overview diagram ----------------------------------------- */
+html[data-theme="diagram"] .hero-text {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) var(--zone-w) minmax(0, 1fr);
+    column-gap: 24px;
+    align-items: start;
+}
+
+/* The name is the diagram title, with the Chinese name as its mono sublabel. */
+html[data-theme="diagram"] .name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 24px;
+    margin: 0 0 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--rule-solid);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.75rem, 5.6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+}
+html[data-theme="diagram"] .name-cn {
+    display: inline-block;
+    margin: 0;
+    padding-left: 24px;
+    border-left: 1px solid var(--rule-solid);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.3em;
+    color: var(--soft);
+    white-space: nowrap;
+}
+
+/* The focal node: the person. The study year is its rectangular type tag,
+   the role its name. */
+html[data-theme="diagram"] .role {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    align-self: center;
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 20px;
+    border: 1.5px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent-tint);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: balance;
+}
+html[data-theme="diagram"] .study-year {
+    justify-self: start;
+    padding: 2px 8px;
+    border: 1px solid rgba(191, 69, 32, 0.55);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+/* Connector from the person to the bus of the contact zone: it crosses the
+   dashed boundary on purpose. */
+html[data-theme="diagram"] .role::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    width: 44px;
+    height: 1px;
+    margin-top: -0.5px;
+    background: var(--link);
+    transform-origin: left center;
+}
+
+/* The dashed zone holds only what belongs together: the external nodes. */
+html[data-theme="diagram"] .contact {
+    grid-column: 2;
+    grid-row: 2;
+    position: relative;
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: var(--zone-pad);
+    padding-left: calc(var(--branch) + var(--zone-pad));
+    border: 1px dashed var(--ring);
+    border-radius: 8px;
+}
+html[data-theme="diagram"] .contact::before {
+    content: "";
+    position: absolute;
+    left: var(--zone-pad);
+    top: 38px;
+    bottom: 38px;
+    width: 1px;
+    background: var(--link);
+    transform-origin: center center;
+}
+html[data-theme="diagram"] .contact li { position: relative; display: grid; }
+html[data-theme="diagram"] .contact li::before {
+    content: "";
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    width: var(--branch);
+    height: 1px;
+    margin-top: -0.5px;
+    background: var(--link);
+    transform-origin: left center;
+}
+/* One label per connector, 8px above its branch. */
+html[data-theme="diagram"] .contact li::after {
+    content: "";
+    position: absolute;
+    right: 100%;
+    bottom: calc(50% + 8px);
+    width: var(--branch);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--link);
+}
+html[data-theme="diagram"] .contact li:has(a[href^="mailto:"])::after { content: "Write"; }
+html[data-theme="diagram"] .contact li:has(a[href*="github.com"])::after { content: "Code"; }
+html[data-theme="diagram"] .contact li:has(a[href*="scholar.google"])::after { content: "Citations"; }
+html[data-theme="diagram"] .contact li:has(a[href*="my-blog"])::after { content: "Posts"; }
+html[data-theme="diagram"] .contact li:has(a[href*="WeChat"])::after { content: "Chat"; }
+
+/* External nodes: link blue, square corners, the page's own icons. */
+html[data-theme="diagram"] .contact-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: var(--node-w);
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1.5px solid var(--link);
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--link);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+html[data-theme="diagram"] .contact-link::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    width: 6px;
+    height: 8px;
+    margin-top: -4px;
+    background: var(--link);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transition: background-color 0.15s ease;
+}
+html[data-theme="diagram"] .contact-link .icon { font-size: 16px; }
+html[data-theme="diagram"] .contact-link:hover,
+html[data-theme="diagram"] .contact-link:focus-visible {
+    background: var(--link);
+    color: #ffffff;
+}
+
+/* The bio: annotation text beside the diagram. */
+html[data-theme="diagram"] .bio {
+    grid-column: 3;
+    grid-row: 2;
+    max-width: 62ch;
+    padding-left: 48px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+}
+html[data-theme="diagram"] .bio p + p { margin-top: 16px; }
+html[data-theme="diagram"] .bio strong { font-weight: 600; }
+html[data-theme="diagram"] .bio a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
+}
+html[data-theme="diagram"] .bio a:hover { color: var(--link-ink); }
+html[data-theme="diagram"] .mark {
+    display: inline-block;
+    padding: 0 6px;
+    border: 1px solid rgba(45, 49, 66, 0.32);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+/* ---- Figure index: the section nav as four small nodes ------------------- */
+html[data-theme="diagram"] .section-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule-solid);
+    background: var(--paper);
+    counter-reset: fig-index;
+}
+html[data-theme="diagram"] .section-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    counter-increment: fig-index;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+html[data-theme="diagram"] .section-nav a::before {
+    content: counter(fig-index, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--soft);
+}
+html[data-theme="diagram"] .section-nav a:hover { color: var(--ink); }
+html[data-theme="diagram"] .section-nav a[aria-current] {
+    border-color: var(--ink);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+/* ---- Figures: every block is a numbered figure --------------------------- */
+html[data-theme="diagram"] .block {
+    position: relative;
+    scroll-margin-top: 72px;
+    counter-increment: fig;
+}
+html[data-theme="diagram"] .block-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 32px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+}
+html[data-theme="diagram"] .block-title::before {
+    content: "Fig. " counter(fig, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--soft);
+}
+html[data-theme="diagram"] .block-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    margin-top: 4px;
+    background: var(--rule-solid);
+}
+
+/* ---- Fig. 01 News: a timeline, the months to scale ------------------------ */
+/* The list is newest first; the axis runs oldest to new, so the ticks are
+   2024.11, 2025.07, 2025.09, 2026.08 and the months between them are 8, 2, 11,
+   then 4 on to the present day. Events sit on the axis. Ticks 1 and 3 hang at
+   the first level below it, ticks 2 and 4 at the second, each on a 1px drop
+   from its node, so no two texts share a band. The newest text is set to the
+   end of the axis. */
+html[data-theme="diagram"] .news-list {
+    position: relative;
+    display: grid;
+    grid-template-columns: 8fr 2fr 11fr 4fr;
+    grid-template-rows: 24px 16px auto auto;
+    row-gap: 8px;
+    padding: 0 0 0 8px;
+}
+html[data-theme="diagram"] .news-list::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 39.25px;
+    height: 1.5px;
+    background: var(--muted);
+    transform-origin: left center;
+}
+html[data-theme="diagram"] .news-item {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-template-columns: subgrid;
+    /* A subgrid only lines up with its parent when it takes the parent's gap;
+       the base sheet leaves 0.6rem here. */
+    gap: normal;
+}
+html[data-theme="diagram"] .news-item:nth-child(4) { --c: 1; --e: 3; } /* 2024.11 */
+html[data-theme="diagram"] .news-item:nth-child(3) { --c: 2; --e: 5; } /* 2025.07 */
+html[data-theme="diagram"] .news-item:nth-child(2) { --c: 3; --e: 5; } /* 2025.09 */
+html[data-theme="diagram"] .news-item:nth-child(1) { --c: 4; --e: 5; } /* 2026.08 */
+
+html[data-theme="diagram"] .news-date {
+    grid-column: var(--c);
+    grid-row: 1;
+    align-self: end;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    white-space: nowrap;
+}
+html[data-theme="diagram"] .news-item::before {
+    content: "";
+    grid-column: var(--c);
+    grid-row: 2;
+    z-index: 1;
+    align-self: center;
+    justify-self: start;
+    width: 8px;
+    height: 8px;
+    margin-left: -4.5px;
+    border-radius: 50%;
+    background: var(--ink);
+}
+html[data-theme="diagram"] .news-item::after {
+    content: "";
+    grid-column: var(--c);
+    grid-row: 2;
+    align-self: center;
+    justify-self: start;
+    width: 1px;
+    height: 12px;
+    margin-left: -1px;
+    background: var(--ink);
+}
+html[data-theme="diagram"] .news-text {
+    grid-column: var(--c) / var(--e);
+    grid-row: 3;
+    max-width: 46ch;
+    padding-right: 24px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+}
+html[data-theme="diagram"] .news-text strong { font-weight: 600; }
+/* Second level: the ticks that sit between two first-level texts. */
+html[data-theme="diagram"] .news-item:nth-child(odd) .news-text {
+    grid-row: 4;
+    max-width: 26ch;
+    padding-top: 16px;
+}
+html[data-theme="diagram"] .news-item:nth-child(odd)::after {
+    grid-row: 2 / 4;
+    align-self: stretch;
+    height: auto;
+    margin-bottom: -16px;
+    background: rgba(45, 49, 66, 0.38);
+}
+html[data-theme="diagram"] .news-item:nth-child(3) .news-text { grid-column: 2 / 4; }
+html[data-theme="diagram"] .news-item:nth-child(1) .news-text {
+    grid-column: 3 / 5;
+    justify-self: end;
+    max-width: 40ch;
+}
+/* The milestone: the latest event, an accent node with a paper halo. */
+html[data-theme="diagram"] .news-item:nth-child(1)::before {
+    width: 12px;
+    height: 12px;
+    margin-left: -6.5px;
+    border: 3px solid var(--paper);
+    background: var(--accent);
+}
+html[data-theme="diagram"] .news-item:nth-child(1) .news-text { font-weight: 600; }
+
+/* ---- Fig. 02 Honors: three medallion rings ------------------------------- */
+/* Each honor is a double ring with the text inside; the row runs from the
+   left margin to the right one. */
+html[data-theme="diagram"] .honor-list {
+    display: grid;
+    grid-template-columns: repeat(3, 168px);
+    justify-content: space-between;
+    padding: 0;
+    list-style: none;
+    counter-reset: honor;
+}
+html[data-theme="diagram"] .honor-list li {
+    position: relative;
+    display: grid;
+    place-content: center;
+    aspect-ratio: 1;
+    padding: 16%;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    outline: 1px solid rgba(45, 49, 66, 0.28);
+    outline-offset: -7px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    color: var(--ink);
+    text-wrap: balance;
+    counter-increment: honor;
+}
+/* One focal ring. */
+html[data-theme="diagram"] .honor-list li:first-child {
+    border-color: var(--accent);
+    outline-color: rgba(191, 69, 32, 0.45);
+}
+
+/* ---- Entries: shared anatomy --------------------------------------------- */
+/* An entry is a grid with one row per field; the card or node is drawn by a
+   pseudo-element that spans exactly the rows it wraps. The ports sit below
+   it, outside the box, on relation lines. */
+html[data-theme="diagram"] .entry {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto);
+    gap: 0;
+}
+html[data-theme="diagram"] .entry > * { grid-column: 1; }
+html[data-theme="diagram"] .entry-badge { grid-row: 1; }
+html[data-theme="diagram"] .entry-title { grid-row: 2; }
+html[data-theme="diagram"] .entry-authors { grid-row: 3; }
+html[data-theme="diagram"] .entry-desc { grid-row: 4; }
+html[data-theme="diagram"] .entry-links { grid-row: 5; }
+
+html[data-theme="diagram"] .entry-title {
+    position: relative;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+}
+html[data-theme="diagram"] .entry-authors {
+    margin: 6px 0 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+html[data-theme="diagram"] .entry-authors strong { font-weight: 600; }
+html[data-theme="diagram"] .entry-desc {
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+}
+
+/* Ports: small square nodes in the link colour, one per equal column, each
+   on a straight relation line from the box above. */
+html[data-theme="diagram"] .entry-links {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin: 32px 0 0;
+}
+html[data-theme="diagram"] .entry-links li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+}
+html[data-theme="diagram"] .entry-links li::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -32px;
+    width: 1px;
+    height: 26px;
+    margin-left: -0.5px;
+    background: var(--link);
+    transform-origin: center top;
+}
+html[data-theme="diagram"] .entry-links .link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1.5px solid var(--link);
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--link);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+html[data-theme="diagram"] .entry-links .link::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -6px;
+    width: 8px;
+    height: 5px;
+    margin-left: -4px;
+    background: var(--link);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: background-color 0.15s ease;
+}
+html[data-theme="diagram"] .entry-links .link .icon { font-size: 14px; }
+html[data-theme="diagram"] .entry-links .link:hover,
+html[data-theme="diagram"] .entry-links .link:focus-visible {
+    background: var(--link);
+    color: #ffffff;
+}
+
+/* A port that is not live yet is an optional node: a dashed leader down to
+   an italic note instead of a solid line and an arrowhead. */
+html[data-theme="diagram"] .entry-links li:has(.is-disabled)::before {
+    height: 24px;
+    background: none;
+    border-left: 1px dashed var(--leader);
+}
+html[data-theme="diagram"] .entry-links li:has(.is-disabled)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -34px;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: var(--ink);
+}
+html[data-theme="diagram"] .entry-links .link.is-disabled {
+    padding: 0;
+    border-color: transparent;
+    background: none;
+    color: var(--soft);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.3;
+}
+html[data-theme="diagram"] .entry-links .link.is-disabled::before { content: none; }
+html[data-theme="diagram"] .entry-links .link.is-disabled:hover { background: none; color: var(--soft); }
+
+/* ---- Fig. 03 Publications: entity cards ---------------------------------- */
+html[data-theme="diagram"] .block[data-block="publications"] .entry-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 32px;
+    align-items: start;
+}
+/* The card spans the four field rows; the header strip sits in the first and
+   carries the card's top and side strokes itself, so the box is closed. */
+html[data-theme="diagram"] .block[data-block="publications"] .entry::before {
+    content: "";
+    z-index: -2;
+    grid-column: 1;
+    grid-row: 1 / 5;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    background: var(--surface);
+}
+html[data-theme="diagram"] .block[data-block="publications"] .entry::after {
+    content: "";
+    grid-column: 1;
+    grid-row: 1;
+    z-index: -1;
+    border: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--rule-solid);
+    border-radius: 6px 6px 0 0;
+    background: var(--paper-2);
+}
+html[data-theme="diagram"] .block[data-block="publications"] .entry-badge {
+    justify-self: start;
+    margin: 14px 20px 18px;
+    padding: 2px 8px;
+    border: 1px solid rgba(45, 49, 66, 0.5);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+html[data-theme="diagram"] .block[data-block="publications"] .entry-title { padding: 20px 20px 0; }
+html[data-theme="diagram"] .block[data-block="publications"] .entry-authors { padding: 0 20px; }
+html[data-theme="diagram"] .block[data-block="publications"] .entry-desc { padding: 0 20px 20px; }
+html[data-theme="diagram"] .block[data-block="publications"] .entry:not(:has(.entry-desc)) .entry-authors { padding-bottom: 20px; }
+html[data-theme="diagram"] .block[data-block="publications"] .entry:not(:has(.entry-authors, .entry-desc)) .entry-title { padding-bottom: 20px; }
+html[data-theme="diagram"] .block[data-block="publications"] .entry-links { padding: 0 8px; }
+
+/* The highlighted record: accent stroke and tint, and nothing else. */
+html[data-theme="diagram"] .block[data-block="publications"] .entry:has(.is-highlight)::after {
+    border-bottom-color: rgba(191, 69, 32, 0.4);
+    background: rgba(191, 69, 32, 0.07);
+}
+html[data-theme="diagram"] .block[data-block="publications"] .entry-badge.is-highlight {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* The other record is a callout instead: its badge becomes an italic note in
+   the header strip, with a dashed leader down to a landing dot at the title. */
+html[data-theme="diagram"] .block[data-block="publications"] .entry:not(:has(.is-highlight)) .entry-badge {
+    position: relative;
+    margin-top: 14px;
+    margin-bottom: 18px;
+    padding: 0;
+    border: 0;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+html[data-theme="diagram"] .block[data-block="publications"] .entry:not(:has(.is-highlight)) .entry-badge::after {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 100%;
+    height: 29px;
+    border-left: 1px dashed var(--leader);
+}
+html[data-theme="diagram"] .block[data-block="publications"] .entry:not(:has(.is-highlight)) .entry-title::before {
+    content: "";
+    position: absolute;
+    left: 5.5px;
+    top: 9px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ink);
+}
+
+/* ---- Fig. 04 Projects: nested rings -------------------------------------- */
+html[data-theme="diagram"] .block[data-block="projects"] .entry-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+/* The ring is the entry's own box; its label is the badge, set on the ring's
+   top border in the eyebrow role. */
+html[data-theme="diagram"] .block[data-block="projects"] .entry {
+    padding: 24px 16px 16px;
+    border: 1px solid var(--ring);
+    border-radius: 8px;
+}
+html[data-theme="diagram"] .block[data-block="projects"] .entry-badge {
+    position: absolute;
+    top: 0;
+    left: 16px;
+    translate: 0 -50%;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--soft);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+/* The node: title and description in one white box with an ink stroke. */
+html[data-theme="diagram"] .block[data-block="projects"] .entry-title { grid-row: 1; }
+html[data-theme="diagram"] .block[data-block="projects"] .entry-desc { grid-row: 2; }
+html[data-theme="diagram"] .block[data-block="projects"] .entry-links { grid-row: 3; padding: 0 8px; }
+html[data-theme="diagram"] .block[data-block="projects"] .entry::before {
+    content: "";
+    z-index: -1;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    background: var(--surface);
+}
+html[data-theme="diagram"] .block[data-block="projects"] .entry:not(:has(.entry-desc))::before { grid-row: 1; }
+html[data-theme="diagram"] .block[data-block="projects"] .entry-title {
+    padding: 16px 20px 0;
+    font-size: 16px;
+}
+html[data-theme="diagram"] .block[data-block="projects"] .entry-desc {
+    margin-top: 0;
+    padding: 6px 20px 16px;
+    line-height: 1.5;
+}
+
+/* Two walkthroughs share one ring: the two boxes join side by side and the
+   label is printed once. */
+html[data-theme="diagram"] .block[data-block="projects"] .entry:nth-child(3) {
+    margin-right: -12px;
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+}
+html[data-theme="diagram"] .block[data-block="projects"] .entry:nth-child(4) {
+    margin-left: -12px;
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+}
+html[data-theme="diagram"] .block[data-block="projects"] .entry:nth-child(4) .entry-badge { visibility: hidden; }
+
+/* ---- Colophon ------------------------------------------------------------ */
+html[data-theme="diagram"] .site-footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--rule-solid);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--soft);
+}
+
+/* ---- Stagger index ------------------------------------------------------- */
+html[data-theme="diagram"] :is(.contact li, .entry, .news-item, .honor-list li):nth-child(2) { --i: 1; }
+html[data-theme="diagram"] :is(.contact li, .entry, .news-item, .honor-list li):nth-child(3) { --i: 2; }
+html[data-theme="diagram"] :is(.contact li, .entry, .news-item, .honor-list li):nth-child(4) { --i: 3; }
+html[data-theme="diagram"] :is(.contact li, .entry, .news-item, .honor-list li):nth-child(5) { --i: 4; }
+html[data-theme="diagram"] :is(.contact li, .entry, .news-item, .honor-list li):nth-child(6) { --i: 5; }
+
+/* ---- Drawn in once, when the page first appears -------------------------- */
+html.js.theme-enter[data-theme="diagram"] .role::after {
+    animation: diagram-grow-x 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards;
+}
+html.js.theme-enter[data-theme="diagram"] .contact::before {
+    animation: diagram-grow-y 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s backwards;
+}
+html.js.theme-enter[data-theme="diagram"] .contact li::before {
+    animation: diagram-grow-x 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.6s + var(--i, 0) * 60ms) backwards;
+}
+html.js.theme-enter[data-theme="diagram"] .contact li::after {
+    animation: diagram-fade 0.4s ease calc(0.75s + var(--i, 0) * 60ms) backwards;
+}
+html.js.theme-enter[data-theme="diagram"] .contact-link {
+    animation: diagram-fade 0.45s ease calc(0.55s + var(--i, 0) * 60ms) backwards;
+}
+@keyframes diagram-grow-x { from { scale: 0 1; } }
+@keyframes diagram-grow-y { from { scale: 1 0; } }
+@keyframes diagram-fade { from { opacity: 0; } }
+
+/* ---- Reveal on scroll: nodes fade in, connectors grow -------------------- */
+html.js[data-theme="diagram"] .block :is(.news-item, .honor-list li, .entry) {
+    transition: opacity 0.4s ease;
+    transition-delay: calc(min(var(--i, 0), 3) * 60ms);
+}
+html.js[data-theme="diagram"] .block.will-reveal:not(.is-seen) :is(.news-item, .honor-list li, .entry) { opacity: 0; }
+html.js[data-theme="diagram"] .block .news-list::before { transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+html.js[data-theme="diagram"] .block.will-reveal:not(.is-seen) .news-list::before { scale: 0 1; }
+html.js[data-theme="diagram"] .block .entry-links li::before {
+    transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(160ms + min(var(--i, 0), 3) * 60ms);
+}
+html.js[data-theme="diagram"] .block.will-reveal:not(.is-seen) .entry-links li::before { scale: 1 0; }
+
+/* ---- Tablet: the bio moves under the diagram ----------------------------- */
+@media (max-width: 1179px) {
+    /* A fixed track: the bio spans both columns below, and a spanning item
+       would otherwise feed its own measure into an intrinsic track. */
+    html[data-theme="diagram"] .hero-text { grid-template-columns: minmax(0, 300px) var(--zone-w); }
+    html[data-theme="diagram"] .bio {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        max-width: 66ch;
+        margin-top: 40px;
+        padding-left: 0;
+    }
+}
+
+/* ---- Phone: one column ---------------------------------------------------- */
+@media (max-width: 719px) {
+    html[data-theme="diagram"] .page { padding: 32px 16px 32px; gap: 40px; }
+    html[data-theme="diagram"] .content { gap: 48px; }
+
+    html[data-theme="diagram"] .name {
+        gap: 0 16px;
+        margin-bottom: 32px;
+        padding-bottom: 24px;
+    }
+    html[data-theme="diagram"] .name-cn { padding-left: 16px; }
+
+    html[data-theme="diagram"] .hero-text { grid-template-columns: minmax(0, 1fr); }
+    html[data-theme="diagram"] .role { grid-column: 1; grid-row: 2; }
+    html[data-theme="diagram"] .role::after {
+        left: 17px;
+        top: 100%;
+        width: 1px;
+        height: 25px;
+        margin-top: 0;
+        transform-origin: center top;
+    }
+    html[data-theme="diagram"] .contact { grid-column: 1; grid-row: 3; margin-top: 24px; }
+    html[data-theme="diagram"] .contact::before { top: 0; transform-origin: center top; }
+    html[data-theme="diagram"] .contact-link { width: auto; }
+    html[data-theme="diagram"] .bio { grid-column: 1; grid-row: 4; margin-top: 32px; }
+
+    /* Two rows of index links would eat a ninth of a phone screen. */
+    html[data-theme="diagram"] .section-nav { position: static; padding: 8px 0; }
+    html[data-theme="diagram"] .section-nav a { padding: 5px 10px; }
+
+    html[data-theme="diagram"] .block-title { gap: 12px; margin-bottom: 24px; font-size: 1.5rem; }
+
+    /* Three text-filled rings do not fit a phone: each medallion becomes a
+       small numbered ring with the honor beside it. */
+    html[data-theme="diagram"] .honor-list { grid-template-columns: minmax(0, 1fr); justify-content: normal; gap: 16px; }
+    html[data-theme="diagram"] .honor-list li {
+        display: flex;
+        align-items: center;
+        justify-content: normal;
+        align-content: normal;
+        gap: 16px;
+        aspect-ratio: auto;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        outline: none;
+        font-size: 15px;
+        line-height: 1.4;
+        text-align: left;
+        text-wrap: pretty;
+    }
+    html[data-theme="diagram"] .honor-list li::before {
+        content: counter(honor, decimal-leading-zero);
+        flex: none;
+        display: grid;
+        place-content: center;
+        width: 48px;
+        height: 48px;
+        border: 1.5px solid var(--ink);
+        border-radius: 50%;
+        outline: 1px solid rgba(45, 49, 66, 0.28);
+        outline-offset: -5px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--soft);
+    }
+    html[data-theme="diagram"] .honor-list li:first-child::before {
+        border-color: var(--accent);
+        outline-color: rgba(191, 69, 32, 0.45);
+    }
+
+    html[data-theme="diagram"] .block[data-block="publications"] .entry-list { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    html[data-theme="diagram"] .block[data-block="projects"] .entry-list { grid-template-columns: minmax(0, 1fr); }
+    html[data-theme="diagram"] .block[data-block="projects"] .entry:nth-child(3) {
+        margin-right: 0;
+        margin-bottom: -12px;
+        border-right: 1px solid var(--ring);
+        border-bottom: 0;
+        border-radius: 8px 8px 0 0;
+    }
+    html[data-theme="diagram"] .block[data-block="projects"] .entry:nth-child(4) {
+        margin-left: 0;
+        margin-top: -12px;
+        border-left: 1px solid var(--ring);
+        border-top: 0;
+        border-radius: 0 0 8px 8px;
+    }
+}
+
+/* ---- Narrow screens: the timeline turns vertical ------------------------- */
+/* Below 1100px the two second-level texts of the proportional axis would
+   meet, so the axis stands up instead. */
+@media (max-width: 1099px) {
+    html[data-theme="diagram"] .news-list {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        gap: 24px;
+        padding: 0 0 0 24px;
+    }
+    html[data-theme="diagram"] .news-list::before {
+        left: 8px;
+        right: auto;
+        top: 4px;
+        bottom: 4px;
+        width: 1.5px;
+        height: auto;
+        transform-origin: center top;
+    }
+    html.js[data-theme="diagram"] .block.will-reveal:not(.is-seen) .news-list::before { scale: 1 0; }
+    html[data-theme="diagram"] .news-item {
+        grid-column: 1;
+        grid-row: auto;
+        position: relative;
+        display: grid;
+        grid-template: none;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        row-gap: 4px;
+    }
+    html[data-theme="diagram"] .news-date,
+    html[data-theme="diagram"] .news-text {
+        grid-column: 1;
+        max-width: none;
+        padding: 0;
+    }
+    html[data-theme="diagram"] .news-date { grid-row: 1; }
+    html[data-theme="diagram"] .news-text { grid-row: 2; }
+    html[data-theme="diagram"] .news-item:nth-child(odd) .news-text {
+        grid-column: 1;
+        grid-row: 2;
+        padding-top: 0;
+    }
+    html[data-theme="diagram"] .news-item:nth-child(1) .news-text { justify-self: start; }
+    /* Node on the axis, level with its date, and a short tick beside it. An
+       absolutely positioned child of a grid must not keep a grid placement,
+       or that grid area becomes its containing block. */
+    html[data-theme="diagram"] .news-item::before,
+    html[data-theme="diagram"] .news-item::after,
+    html[data-theme="diagram"] .news-item:nth-child(odd)::after {
+        grid-column: auto;
+        grid-row: auto;
+        position: absolute;
+        margin: 0;
+    }
+    html[data-theme="diagram"] .news-item::before { left: -20px; top: 6px; }
+    html[data-theme="diagram"] .news-item::after,
+    html[data-theme="diagram"] .news-item:nth-child(odd)::after {
+        left: -16px;
+        top: 9.5px;
+        width: 12px;
+        height: 1px;
+        margin-bottom: 0;
+        background: var(--ink);
+    }
+    html[data-theme="diagram"] .news-item:nth-child(1)::before { left: -22px; top: 4px; }
+}
+
+/* ---- Reduced motion ------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme="diagram"] :is(.page, .page *, .page *::before, .page *::after) {
+        transition: none !important;
+        animation: none !important;
+    }
+}

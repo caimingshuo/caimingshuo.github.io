@@ -158,6 +158,11 @@ html.js:not(.theme-settled) *::after { transition: none !important; }
 .content { display: grid; gap: 40px; }
 .col { display: contents; }
 
+/* Links to the four sections. Hidden unless a theme styles it into a rail, a
+   bar or a table of contents; assets/app.js marks the link of the section in
+   view with aria-current="true". */
+.section-nav { display: none; }
+
 .block-title {
     margin-bottom: 1rem;
     font-family: var(--font-display);
@@ -502,5 +507,6 @@ html.theme-fading .backdrop { opacity: 0; transition: opacity 0.16s ease-in; }
 @media print {
     .theme-switcher,
     .backdrop,
-    .skip-link { display: none !important; }
+    .skip-link,
+    .section-nav { display: none !important; }
 }

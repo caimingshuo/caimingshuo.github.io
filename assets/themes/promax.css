@@ -1,0 +1,670 @@
+/* ==========================================================================
+   Dark Academia (promax) — a reading page in a library at night.
+
+   One column, the measure of a book page (62ch). The intro is an arch:
+   an oak panel with a full-round top, a double brass hairline that follows
+   the curve and a soft inner shadow; the name sits in its crown. The four
+   sections follow as chapters I–IV (CSS counters) on oak panels: a brass
+   roundel with the numeral, the title in Cormorant Garamond, and a rule
+   broken by a small diamond (a square turned 45°). Behind everything, deep
+   mahogany with a faint quatrefoil lattice (rose windows drawn with radial
+   gradients) and a heavy vignette: a lamp above the page, darkness around.
+
+   Method (UI/UX Pro Max, style "Academia (Scholarly)"): a named style, a
+   palette of measured pairs, a font pairing, and the UX rules checked one
+   by one — contrast 4.5:1, a visible focus ring, line length, line height,
+   44px targets, reduced motion.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Tokens. The palette is a set of OKLCH ramps: mahogany (the room), oak (the
+   panels), parchment (the text) and brass (the accents); the hex after each
+   is the same colour in sRGB.
+
+   Measured pairs (WCAG):  on mahogany  on oak  on raised oak  on leather
+     parchment text          14.53:1   12.08:1     10.70:1      8.02:1
+     muted parchment          8.89:1    7.39:1      6.55:1      4.91:1
+     brass                    8.94:1    7.44:1      6.59:1      4.94:1
+     deep brass               7.08:1    5.88:1      5.21:1      3.91:1
+     ink on brass             8.29:1    (the filled tag and the hovered pills)
+   Dim brass is for lines only (5.16 / 4.29 / 3.80): never for text.
+   -------------------------------------------------------------------------- */
+[data-theme="promax"] {
+    --mahogany-1000: oklch(0.125 0.014 40);   /* #0b0504 vignette edge */
+    --mahogany-900: oklch(0.175 0.017 42);    /* #170e0b the room */
+    --oak-700: oklch(0.255 0.023 52);         /* #2c2019 panels */
+    --oak-600: oklch(0.295 0.028 58);         /* #37291f raised */
+    --leather-500: oklch(0.37 0.04 58);       /* #503b2a worn leather */
+    --parchment-100: oklch(0.91 0.018 80);    /* #e8e0d4 text */
+    --parchment-300: oklch(0.76 0.028 80);    /* #bbb09e muted text */
+    --brass-400: oklch(0.765 0.098 86);       /* #ceae67 brass */
+    --brass-500: oklch(0.7 0.092 82);         /* #bb9959 deep brass */
+    --brass-600: oklch(0.62 0.075 76);        /* #a08051 dim brass, lines */
+    --ink-900: oklch(0.215 0.03 62);          /* #23160a ink on brass */
+
+    --bg: var(--mahogany-900);
+    --fg: var(--parchment-100);
+    --muted: var(--parchment-300);
+    --accent: var(--brass-400);
+    --accent-2: var(--brass-500);
+    --surface: var(--oak-700);
+    --surface-raised: var(--oak-600);
+    --border: var(--brass-600);
+    --radius: 4px;
+    --line: color-mix(in oklch, var(--brass-400) 24%, transparent);
+    --line-strong: color-mix(in oklch, var(--brass-400) 54%, transparent);
+    --rule: color-mix(in oklch, var(--brass-400) 38%, transparent);
+
+    --cjk: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+    --font-body: "Source Serif 4", var(--cjk);
+    --font-display: "Cormorant Garamond", "Source Serif 4", var(--cjk);
+    --font-mono: var(--font-body); /* nothing here is set in a monospace */
+
+    /* Geometry: the panel = the measure + its margins. The arch's curve ends
+       (the impost) half a panel width below its top. 62ch of this serif is
+       60–68 characters a line of running text. */
+    --measure: 62ch;
+    --pad: clamp(22px, 6vw, 48px);
+    --gutter: clamp(16px, 2.2vw, 24px);
+    --page-width: min(calc(var(--measure) + 2 * var(--pad) + 2 * var(--gutter)), 100vw);
+    --arch-rise: calc((var(--page-width) - 2 * var(--gutter)) / 2);
+
+    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-rise: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    --switcher-bg: var(--oak-700);
+    --switcher-fg: var(--parchment-100);
+    --switcher-muted: var(--parchment-300);
+    --switcher-border: var(--line-strong);
+    --switcher-accent: var(--brass-400);
+    --switcher-hover: color-mix(in oklch, var(--brass-400) 14%, transparent);
+    --switcher-shadow: 0 12px 36px oklch(0.125 0.014 40 / 0.7);
+    color-scheme: dark;
+
+    /* Chapters and entries rise 8px the first time they scroll into view. */
+    --reveal: '.block, .entry';
+}
+
+/* --------------------------------------------------------------------------
+   The room: mahogany, a lamp above the page, a quatrefoil lattice, a vignette.
+   -------------------------------------------------------------------------- */
+html[data-theme="promax"] .backdrop {
+    display: block;
+    background-color: var(--mahogany-900);
+    background-image:
+        /* the lamp */
+        radial-gradient(58% 46% at 50% 0%, oklch(0.765 0.098 86 / 0.09), transparent 72%),
+        /* the vignette */
+        radial-gradient(ellipse 80% 72% at 50% 38%,
+            transparent 30%,
+            oklch(0.125 0.014 40 / 0.66) 80%,
+            oklch(0.125 0.014 40 / 0.95) 100%),
+        /* a rose window: four rings that all pass through the centre */
+        radial-gradient(circle 24px at 50% 30%, transparent 0 21.4px, oklch(0.765 0.098 86 / 0.105) 22px 23px, transparent 23.7px),
+        radial-gradient(circle 24px at 70% 50%, transparent 0 21.4px, oklch(0.765 0.098 86 / 0.105) 22px 23px, transparent 23.7px),
+        radial-gradient(circle 24px at 50% 70%, transparent 0 21.4px, oklch(0.765 0.098 86 / 0.105) 22px 23px, transparent 23.7px),
+        radial-gradient(circle 24px at 30% 50%, transparent 0 21.4px, oklch(0.765 0.098 86 / 0.105) 22px 23px, transparent 23.7px),
+        radial-gradient(circle 3px at 50% 50%, oklch(0.765 0.098 86 / 0.17) 0 80%, transparent),
+        radial-gradient(circle 2.6px at 100% 100%, oklch(0.765 0.098 86 / 0.13) 0 80%, transparent);
+    background-size: auto, auto, 112px 112px, 112px 112px, 112px 112px, 112px 112px, 112px 112px, 112px 112px;
+}
+
+html[data-theme="promax"] body { line-height: 1.68; }
+
+html[data-theme="promax"] ::selection { background: var(--brass-400); color: var(--ink-900); }
+
+/* Every link and button of the page: a brass focus ring, 2px, 2px out. */
+html[data-theme="promax"] .page :is(a, button):focus-visible,
+html[data-theme="promax"] .skip-link:focus-visible {
+    outline: 2px solid var(--brass-400);
+    outline-offset: 2px;
+}
+html[data-theme="promax"] .skip-link {
+    border: 1px solid var(--brass-400);
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   The page: one reading column.
+   -------------------------------------------------------------------------- */
+html[data-theme="promax"] .page {
+    gap: 28px;
+    padding: 52px var(--gutter) 84px;
+    font-size: 17px;
+}
+
+/* Oak panels: a brass hairline, a dark line inside it, a second hairline
+   7px in (a bookplate's frame), the light of the lamp along the top and a
+   fine laid-paper grain. */
+html[data-theme="promax"] .hero,
+html[data-theme="promax"] .block {
+    position: relative;
+    border: 1px solid var(--line-strong);
+    background-color: var(--surface);
+    background-image:
+        linear-gradient(180deg, oklch(0.91 0.018 80 / 0.045), transparent 18%),
+        repeating-linear-gradient(0deg, oklch(0.91 0.018 80 / 0.018) 0 1px, transparent 1px 3px);
+    box-shadow:
+        inset 0 0 0 1px oklch(0.125 0.014 40 / 0.55),
+        inset 0 1px 0 oklch(0.91 0.018 80 / 0.07),
+        inset 0 12px 30px oklch(0.125 0.014 40 / 0.34),
+        0 34px 60px -26px oklch(0.125 0.014 40 / 0.9);
+}
+html[data-theme="promax"] .hero::before,
+html[data-theme="promax"] .block::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+}
+
+/* ---- The arch ------------------------------------------------------------
+   A radius larger than half the width makes a full-round top at any width. */
+html[data-theme="promax"] .hero {
+    display: block;
+    padding: 126px var(--pad) 46px;
+    border-radius: 999px 999px var(--radius) var(--radius);
+    background-image:
+        radial-gradient(70% 52% at 50% 12%, oklch(0.91 0.018 80 / 0.05), transparent 70%),
+        repeating-linear-gradient(0deg, oklch(0.91 0.018 80 / 0.018) 0 1px, transparent 1px 3px);
+    box-shadow:
+        inset 0 0 0 1px oklch(0.125 0.014 40 / 0.55),
+        inset 0 1px 0 oklch(0.91 0.018 80 / 0.08),
+        inset 0 14px 34px oklch(0.125 0.014 40 / 0.36),
+        inset 0 0 110px oklch(0.125 0.014 40 / 0.24),
+        0 40px 70px -28px oklch(0.125 0.014 40 / 0.92);
+}
+html[data-theme="promax"] .hero::before {
+    inset: 9px;
+    border-color: var(--rule);
+    border-radius: 999px 999px 2px 2px;
+}
+/* The impost: a hairline where the curve meets the straight sides. A box
+   twice as wide as tall has its bottom edge exactly there. */
+html[data-theme="promax"] .hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    border-bottom: 1px solid var(--line);
+    pointer-events: none;
+}
+
+html[data-theme="promax"] .hero-text { position: static; }
+
+/* The crown: the name, its Chinese form, the role. The name is large and the
+   Chinese name sits under it as a second line, in brass. The name shrinks with
+   the arch (from 600px wide) so that it always clears the curve. */
+html[data-theme="promax"] .name {
+    margin: 0;
+    color: var(--fg);
+    font-family: var(--font-display);
+    font-size: clamp(56px, 12.2vw, 80px);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: 0.004em;
+    text-align: center;
+}
+html[data-theme="promax"] .name-cn {
+    display: block;
+    margin: 8px 0 0;
+    padding-left: 0.42em; /* balances the tracking of the last letter */
+    color: var(--brass-400);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.42em;
+    text-align: center;
+}
+html[data-theme="promax"] .role {
+    margin: 10px 0 0;
+    padding-left: 0.18em; /* balances the tracking of the last letter */
+    color: var(--brass-400);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.62;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* The body of the arch: the two paragraphs, then the ways to write. The text
+   starts 46px under the impost: 126px of padding and 148px of crown content
+   (the name, its Chinese form, the role) end 228px below the panel's top. */
+html[data-theme="promax"] .bio {
+    margin-top: calc(var(--arch-rise) - 228px);
+    color: var(--fg);
+    font-size: 17px;
+    line-height: 1.68;
+}
+html[data-theme="promax"] .bio p + p { margin-top: 0.9em; }
+html[data-theme="promax"] .bio strong { color: var(--fg); font-weight: 600; }
+html[data-theme="promax"] .mark {
+    color: var(--brass-400);
+    font-weight: 600;
+    font-variant-numeric: oldstyle-nums;
+}
+
+/* Prose links: brass, a dim underline at rest (a link is never colour alone),
+   and a full brass underline that draws in from the left in 200 ms. */
+html[data-theme="promax"] .bio a {
+    color: var(--brass-400);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, var(--brass-400) 42%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    background: linear-gradient(var(--brass-400), var(--brass-400)) no-repeat 0 100% / 0% 1px;
+    transition: background-size 0.2s var(--ease-out), color 0.2s ease;
+}
+html[data-theme="promax"] .bio a:hover,
+html[data-theme="promax"] .bio a:focus-visible {
+    color: oklch(0.86 0.085 86); /* brass catching the light */
+    background-size: 100% 1px;
+    text-decoration-color: transparent;
+}
+
+/* Contact: brass-outlined pills, 44px to hit, 10px apart, one row on a wide
+   page. They change colour on hover and press; never their size. */
+html[data-theme="promax"] .contact {
+    justify-content: center;
+    gap: 10px;
+    margin: 30px -22px 0;
+}
+html[data-theme="promax"] .contact-link {
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--brass-600);
+    border-radius: 999px;
+    color: var(--brass-400);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+html[data-theme="promax"] .contact-link .icon { font-size: 15px; stroke-width: 1.5; }
+html[data-theme="promax"] .contact-link:hover,
+html[data-theme="promax"] .contact-link:focus-visible {
+    color: var(--ink-900);
+    background-color: var(--brass-400);
+    border-color: var(--brass-400);
+}
+html[data-theme="promax"] .contact-link:active { background-color: var(--brass-500); border-color: var(--brass-500); }
+
+/* --------------------------------------------------------------------------
+   The chapters
+   -------------------------------------------------------------------------- */
+html[data-theme="promax"] .content {
+    display: grid;
+    gap: 28px;
+    counter-reset: chapter;
+}
+html[data-theme="promax"] .block {
+    counter-increment: chapter;
+    padding: 34px var(--pad) 36px;
+    border-radius: var(--radius);
+}
+html[data-theme="promax"] .block::before { border-radius: 1px; }
+
+html[data-theme="promax"] .block-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 24px;
+    padding-bottom: 24px;
+}
+/* The roundel with the numeral. */
+html[data-theme="promax"] .block-title::before {
+    content: counter(chapter, upper-roman);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--brass-600);
+    border-radius: 50%;
+    color: var(--brass-400);
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-indent: 0.04em;
+}
+html[data-theme="promax"] .block-title span {
+    color: var(--fg);
+    font-family: var(--font-display);
+    font-size: clamp(30px, 2.6vw + 12px, 38px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.003em;
+}
+/* The rule under the title, open at its centre … */
+html[data-theme="promax"] .block-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background:
+        linear-gradient(var(--rule), var(--rule)) 0 0 / calc(50% - 16px) 1px no-repeat,
+        linear-gradient(var(--rule), var(--rule)) 100% 0 / calc(50% - 16px) 1px no-repeat;
+}
+/* … where the diamond sits: a square turned 45°. */
+html[data-theme="promax"] .block-title span::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -3px; /* half the diamond: its centre sits on the rule */
+    width: 7px;
+    height: 7px;
+    translate: -50% 0;
+    rotate: 45deg;
+    background: var(--brass-400);
+}
+
+/* ---- News: a ledger. The dates in Cormorant, whose figures are old-style. */
+html[data-theme="promax"] .news-list { display: grid; gap: 0; }
+html[data-theme="promax"] .news-item {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 22px;
+    padding: 11px 0;
+}
+html[data-theme="promax"] .news-item + .news-item { border-top: 1px solid var(--line); }
+html[data-theme="promax"] .news-date {
+    color: var(--brass-400);
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+}
+html[data-theme="promax"] .news-text {
+    color: var(--fg);
+    font-size: 17px;
+    line-height: 1.55;
+    overflow-wrap: break-word;
+}
+html[data-theme="promax"] .news-text strong { font-weight: 600; }
+
+/* ---- Honors: a list with small brass diamonds. */
+html[data-theme="promax"] .honor-list { display: grid; gap: 0; padding: 0; list-style: none; }
+html[data-theme="promax"] .honor-list li {
+    position: relative;
+    padding: 11px 0 11px 26px;
+    color: var(--fg);
+    font-size: 17px;
+    line-height: 1.5;
+}
+html[data-theme="promax"] .honor-list li + li { border-top: 1px solid var(--line); }
+html[data-theme="promax"] .honor-list li::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    translate: 0 -50%;
+    rotate: 45deg;
+    border: 1px solid var(--brass-500);
+}
+
+/* ---- Publications and projects. */
+html[data-theme="promax"] .entry-list { display: grid; gap: 0; }
+html[data-theme="promax"] .entry {
+    position: relative;
+    display: grid;
+    gap: 0;
+    padding: 26px 0 30px;
+}
+html[data-theme="promax"] .entry:first-child { padding-top: 0; }
+html[data-theme="promax"] .entry + .entry { border-top: 1px solid var(--line); }
+
+/* The venue: a brass label in letterspaced capitals. */
+html[data-theme="promax"] .entry-badge {
+    justify-self: start;
+    margin-bottom: 12px;
+    padding: 0;
+    border-radius: 3px;
+    background: none;
+    color: var(--brass-400);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-variant-numeric: oldstyle-nums;
+}
+/* The highlighted venue: a filled brass tag with dark ink. */
+html[data-theme="promax"] .entry-badge.is-highlight {
+    margin-bottom: 16px;
+    padding: 5px 10px 5px 12px;
+    background: var(--brass-400);
+    color: var(--ink-900);
+}
+
+html[data-theme="promax"] .entry-title {
+    margin-bottom: 10px;
+    color: var(--fg);
+    font-family: var(--font-display);
+    font-size: clamp(28px, 1.9vw + 16px, 33px);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: 0.002em;
+}
+html[data-theme="promax"] .entry-authors {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.55;
+}
+html[data-theme="promax"] .entry-authors strong { color: var(--fg); font-weight: 600; }
+/* The note under the authors, in italic: a third voice. The italic is the
+   narrower cut, so it gets a slightly shorter measure than the roman. */
+html[data-theme="promax"] .entry-desc {
+    max-width: 60ch;
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.6;
+    font-style: italic;
+    overflow-wrap: break-word;
+}
+
+/* Entry links: brass, with the underline that draws in on the label. */
+html[data-theme="promax"] .entry-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; }
+html[data-theme="promax"] .link {
+    gap: 7px;
+    min-height: 32px;
+    margin: -6px 0;
+    color: var(--brass-400);
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+html[data-theme="promax"] .link .icon { font-size: 15px; stroke-width: 1.75; }
+html[data-theme="promax"] .link > span {
+    background:
+        linear-gradient(var(--rule), var(--rule)) no-repeat 0 100% / 100% 1px,
+        linear-gradient(var(--brass-400), var(--brass-400)) no-repeat 0 100% / 0% 1px;
+    transition: background-size 0.2s var(--ease-out);
+}
+html[data-theme="promax"] .link:not(.is-disabled):hover,
+html[data-theme="promax"] .link:not(.is-disabled):focus-visible { color: oklch(0.86 0.085 86); }
+html[data-theme="promax"] .link:not(.is-disabled):hover > span,
+html[data-theme="promax"] .link:not(.is-disabled):focus-visible > span { background-size: 100% 1px, 100% 1px; }
+/* Not available yet: still readable, clearly not a link. */
+html[data-theme="promax"] .link.is-disabled {
+    color: var(--muted);
+    font-weight: 400;
+    cursor: not-allowed;
+}
+html[data-theme="promax"] .link.is-disabled > span { background: none; text-decoration: underline dashed; text-decoration-color: var(--line-strong); text-underline-offset: 0.22em; }
+
+/* ---- The colophon. */
+html[data-theme="promax"] .site-footer { padding: 2px 0 0; text-align: center; }
+html[data-theme="promax"] .site-footer::before {
+    content: "";
+    display: block;
+    width: 7px;
+    height: 7px;
+    margin: 0 auto 20px;
+    rotate: 45deg;
+    background: var(--brass-600);
+}
+html[data-theme="promax"] .site-footer p {
+    color: var(--muted);
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.7;
+    font-variant-numeric: oldstyle-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Contents: a table of contents in the left margin, where the margin is wide
+   enough to hold it. The link of the chapter in view carries aria-current.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1180px) {
+    html[data-theme="promax"] .section-nav {
+        position: fixed;
+        top: 50%;
+        left: calc(50% - var(--page-width) / 2 - 204px);
+        translate: 0 -50%;
+        display: grid;
+        gap: 2px;
+        width: 164px;
+        margin: 0;
+        counter-reset: toc;
+    }
+    html[data-theme="promax"] .section-nav::before {
+        content: "Contents";
+        display: block;
+        margin: 0 0 14px 15px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+    }
+    html[data-theme="promax"] .section-nav a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 40px;
+        padding: 0 10px 0 15px;
+        border-left: 1px solid var(--line-strong);
+        color: var(--muted);
+        font-size: 15.5px;
+        line-height: 1.2;
+        text-decoration: none;
+        transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    html[data-theme="promax"] .section-nav a::before {
+        content: counter(toc, upper-roman);
+        counter-increment: toc;
+        flex: none;
+        width: 26px;
+        color: var(--brass-600);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        transition: color 0.2s ease;
+    }
+    html[data-theme="promax"] .section-nav a:hover { color: var(--fg); }
+    html[data-theme="promax"] .section-nav a[aria-current] {
+        color: var(--fg);
+        font-weight: 600;
+        border-left-color: var(--brass-400);
+    }
+    html[data-theme="promax"] .section-nav a[aria-current]::before { color: var(--brass-400); }
+}
+
+/* 600–699: the arch is too narrow for the five pills in one row. Three, then
+   two centred, rather than four and a stray one. */
+@media (min-width: 600px) and (max-width: 699px) {
+    html[data-theme="promax"] .contact { max-width: 400px; margin-inline: auto; }
+}
+
+/* --------------------------------------------------------------------------
+   Narrower than 600: no room for the impost and a large name in one arch.
+   The arch keeps its full-round top; the name is smaller and sits lower,
+   where the arch is wide enough for it; the ledger puts the date above its
+   line, and the pills form a keypad.
+   -------------------------------------------------------------------------- */
+@media (max-width: 599px) {
+    html[data-theme="promax"] .page { gap: 18px; padding: 28px var(--gutter) 96px; }
+    html[data-theme="promax"] .hero { padding: clamp(84px, 20vw, 116px) var(--pad) 30px; }
+    html[data-theme="promax"] .hero::after { display: none; }
+    html[data-theme="promax"] .name { font-size: clamp(44px, 10.5vw, 62px); line-height: 1.05; }
+    html[data-theme="promax"] .name-cn {
+        margin-top: 8px;
+        padding-left: 0.3em; /* balances the tracking of the last letter */
+        font-size: 16px;
+        line-height: 1.4;
+        letter-spacing: 0.3em;
+    }
+    html[data-theme="promax"] .role { margin-top: 14px; }
+    html[data-theme="promax"] .bio { margin-top: 26px; }
+    /* The pills as a keypad: two equal columns, the fifth centred under them. */
+    html[data-theme="promax"] .contact {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 22px 0 0;
+    }
+    html[data-theme="promax"] .contact li { display: flex; }
+    html[data-theme="promax"] .contact li:last-child { grid-column: 1 / -1; justify-content: center; }
+    html[data-theme="promax"] .contact-link { flex: 1; justify-content: center; padding: 0 8px; }
+    html[data-theme="promax"] .contact li:last-child .contact-link { flex: 0 1 calc(50% - 5px); }
+    html[data-theme="promax"] .content { gap: 18px; }
+    html[data-theme="promax"] .block { padding: 28px var(--pad) 30px; }
+    html[data-theme="promax"] .block-title { gap: 14px; margin-bottom: 24px; padding-bottom: 22px; }
+    html[data-theme="promax"] .block-title::before { width: 42px; height: 42px; }
+    html[data-theme="promax"] .news-item { grid-template-columns: minmax(0, 1fr); row-gap: 3px; padding: 12px 0; }
+    html[data-theme="promax"] .news-date { font-size: 28px; line-height: 1.1; }
+    html[data-theme="promax"] .entry { padding: 24px 0 26px; }
+    html[data-theme="promax"] .link { min-height: 40px; margin: -8px 0; }
+    html[data-theme="promax"] .site-footer { padding: 10px 12px 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Entrance on scroll: only what waits is hidden; the resting state is the
+   normal rule. Nothing longer than half a second, nothing staggered.
+   -------------------------------------------------------------------------- */
+html[data-theme="promax"] .block,
+html[data-theme="promax"] .entry {
+    transition: opacity 0.5s ease-out, translate 0.5s var(--ease-rise);
+}
+html.js[data-theme="promax"] .block.will-reveal:not(.is-seen),
+html.js[data-theme="promax"] .entry.will-reveal:not(.is-seen) { opacity: 0; translate: 0 8px; }
+
+/* --------------------------------------------------------------------------
+   Reduced motion: no transition, nothing hidden, the final state at once.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme="promax"] .page :is(.block, .entry, .bio a, .contact-link, .link, .link > span, .section-nav a, .section-nav a::before) { transition: none; }
+    html.js[data-theme="promax"] .block.will-reveal:not(.is-seen),
+    html.js[data-theme="promax"] .entry.will-reveal:not(.is-seen) { opacity: 1; translate: none; }
+}
+
+@media print {
+    html[data-theme="promax"] .backdrop,
+    html[data-theme="promax"] .section-nav,
+    html[data-theme="promax"] .hero::after { display: none; }
+}

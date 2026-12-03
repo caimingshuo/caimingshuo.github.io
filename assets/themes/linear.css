@@ -1,0 +1,936 @@
+/* Linear — a dark product launch page in the manner of linear.app: a fixed,
+   blurred bar with a hairline under it, a centred hero over one soft spectrum
+   glow, then the sections as full-width bands separated by hairlines.
+
+   Built from measurements of the reference (December 2026): near-black page
+   (#08090a) with charcoal surfaces (#0f1011 … #232326), a four-step text scale
+   (#f7f8f8, #d0d6e0, #8a8f98, #62666d — only the first three are used as text,
+   the fourth is too faint for 4.5:1), hairlines of 8 % white that brighten to
+   17 % on hover, Inter at weights 400 / 510 / 590, tracking of -0.011em in text
+   and -0.022em at display sizes, pill buttons (a light filled one and a quiet
+   one on 5–6 % white), 0.16 s hover transitions with an ease-out curve, and a
+   72 px bar with blur(20px).
+
+   The name and the contact list exist once in the HTML. The hero keeps them:
+   the name is the headline, Email and GitHub are the pair of buttons. Scholar,
+   Blog and WeChat sit at the right of the bar as quiet links; the wordmark is
+   generated here (silent for assistive technology). */
+
+[data-theme="linear"] {
+    --bg: #08090a;
+    --fg: #f7f8f8;
+    --muted: #8a8f98;
+    --accent: #7170ff;
+    --accent-2: #828fff;
+    --surface: #0f1011;
+    --border: #23252a;
+    --radius: 12px;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --font-display: var(--font-body);
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+    --page-width: 1280px;
+
+    --switcher-bg: #0f1011;
+    --switcher-fg: #f7f8f8;
+    --switcher-muted: #8a8f98;
+    --switcher-border: rgba(255, 255, 255, 0.12);
+    --switcher-accent: #a5a6ff;
+    --switcher-hover: rgba(255, 255, 255, 0.08);
+    --switcher-shadow: 0 7px 32px rgba(0, 0, 0, 0.5);
+
+    /* Layout: one content column, centred, with gutters that grow with the
+       viewport. --l-inset is the distance from the viewport edge to it. */
+    --l-max: 1280px;
+    --l-gutter: clamp(20px, 5.5vw, 80px);
+    --l-inset: max(var(--l-gutter), calc((100% - var(--l-max)) / 2));
+    --l-bar-h: 72px;        /* what anchors clear */
+    --l-bar-row: 72px;      /* height of the bar's first row */
+
+    /* Colour */
+    --l-text-2: #d0d6e0;
+    --l-link: #a5a6ff;
+    --l-hero-muted: #9aa0a9;   /* one step lighter: it sits over the glow */
+    --l-line: rgba(255, 255, 255, 0.08);
+    --l-line-2: rgba(255, 255, 255, 0.17);
+    --l-card: #0f1011;
+    --l-card-2: #15161a;
+    --l-tile: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
+    --l-tile-edge: rgba(255, 255, 255, 0.14);
+
+    /* Motion */
+    --l-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --l-t: 160ms;
+
+    /* Widths of the three quiet links in the bar (they are placed one by one) */
+    --l-q1: 76px;
+    --l-q2: 52px;
+    --l-q3: 76px;
+
+    /* Engine: bands and cards rise the first time they scroll into view;
+       the scroll position drives the bar's shadow, the glow, the hint and the
+       highlight of the section in view (--l-seen: 0 at the top of the page,
+       1 once scrolled in; the fallback keeps the highlight on when the scroll
+       is not tracked). */
+    --reveal: '.block, .entry';
+    --scroll-track: on;
+    --l-seen: clamp(0, var(--scrolled, 400px) / 400px, 1);
+
+    color-scheme: dark;
+    scrollbar-color: #34343a #08090a;
+}
+
+html[data-theme="linear"] body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: -0.011em;
+}
+
+html[data-theme="linear"] a { color: inherit; text-decoration: none; }
+html[data-theme="linear"] a:focus-visible { outline-color: var(--accent-2); }
+
+/* The page is a stack of full-width bands; the inset lives in each band. */
+html[data-theme="linear"] .page {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+html[data-theme="linear"] .content {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* ==========================================================================
+   The bar: fixed, blurred, a hairline under it. The wordmark is generated;
+   the four links are the page's own; the quiet links are fixed in place one
+   by one from where they sit in the hero's contact list.
+   ========================================================================== */
+
+html[data-theme="linear"] .section-nav {
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    height: var(--l-bar-h);
+    margin: 0;
+    padding: 0 calc(var(--l-inset) + 236px) 0 var(--l-inset);
+    border-bottom: 1px solid var(--l-line);
+    background: rgba(8, 9, 10, 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    /* Lifts a little once content passes under it (--scrolled stays unset
+       under reduced motion: the shadow then stays at zero). */
+    box-shadow: 0 12px 32px rgba(0, 0, 0, calc(0.38 * clamp(0, var(--scrolled, 0px) / 32px, 1)));
+}
+
+/* Monogram and wordmark, silent for assistive technology (the name is the
+   page's own heading). Pseudo-elements come last in tree order, so both are
+   ordered to the front. */
+html[data-theme="linear"] .section-nav::before {
+    content: "MC";
+    content: "MC" / "";
+    order: -2;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: linear-gradient(140deg, #5e6ad2, #7170ff 58%, #8a8fff);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(94, 106, 210, 0.32);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 680;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+html[data-theme="linear"] .section-nav::after {
+    content: "Mingshuo Cai";
+    content: "Mingshuo Cai" / "";
+    order: -1;
+    margin: 0 26px 0 10px;
+    color: var(--fg);
+    font-size: 15px;
+    font-weight: 590;
+    line-height: 1;
+    letter-spacing: -0.012em;
+    white-space: nowrap;
+}
+
+html[data-theme="linear"] .section-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    margin-left: 2px;
+    padding: 0 11px;
+    border-radius: 9999px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: color var(--l-t) var(--l-ease), background-color var(--l-t) var(--l-ease);
+}
+html[data-theme="linear"] .section-nav a:hover { color: var(--fg); background: rgba(255, 255, 255, 0.07); }
+/* The section in view: white, and a short indicator lying on the bar's
+   hairline. Both wait until the visitor has scrolled into the sections: over
+   the hero nothing is current, even if the page's script still names the
+   last section it saw. */
+html[data-theme="linear"] .section-nav a[aria-current] {
+    color: var(--fg);
+    color: color-mix(in srgb, var(--muted) calc((1 - var(--l-seen)) * 100%), var(--fg) calc(var(--l-seen) * 100%));
+}
+html[data-theme="linear"] .section-nav a[aria-current]::after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    bottom: calc((32px - var(--l-bar-row)) / 2);
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--accent-2);
+    opacity: var(--l-seen);
+    transform: scaleX(var(--l-seen));
+}
+html[data-theme="linear"] .section-nav a[aria-current]:hover { color: var(--fg); }
+
+/* The contact list lends its items to two places: its first two are the
+   hero's buttons, in a grid of two columns (the keyboard hint takes the row
+   under them); the last three are fixed in the bar, out of this flow. */
+html[data-theme="linear"] .contact {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    align-items: center;
+    column-gap: 12px;
+    margin: 34px 0 0;
+}
+html[data-theme="linear"] .contact li:nth-child(n+3) {
+    position: fixed;
+    z-index: 51;
+    top: calc((var(--l-bar-row) - 32px) / 2);
+}
+html[data-theme="linear"] .contact li:nth-child(3) { right: calc(var(--l-inset) + var(--l-q2) + var(--l-q3)); width: var(--l-q1); }
+html[data-theme="linear"] .contact li:nth-child(4) { right: calc(var(--l-inset) + var(--l-q3)); width: var(--l-q2); }
+html[data-theme="linear"] .contact li:nth-child(5) { right: var(--l-inset); width: var(--l-q3); }
+
+html[data-theme="linear"] .contact li:nth-child(n+3) a.contact-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 32px;
+    border-radius: 9999px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color var(--l-t) var(--l-ease), background-color var(--l-t) var(--l-ease);
+}
+html[data-theme="linear"] .contact li:nth-child(n+3) a.contact-link:hover { color: var(--fg); background: rgba(255, 255, 255, 0.07); }
+html[data-theme="linear"] .contact li:nth-child(n+3) .icon { display: none; }
+
+/* ==========================================================================
+   The hero: centred over the glow, filling the first screen.
+   ========================================================================== */
+
+/* No transform, filter or isolation here: three fixed links (the quiet ones
+   of the bar) are descendants of the hero and must keep the viewport as
+   their containing block and the page as their stacking context. */
+html[data-theme="linear"] .hero {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    min-height: clamp(560px, 100vh, 1040px);
+    min-height: clamp(560px, 100svh, 1040px);
+    padding: calc(var(--l-bar-h) + 48px) var(--l-inset) 72px;
+}
+
+/* The glow: one soft spectrum built from radial gradients. Its core sits on
+   the name (white text), with a short vertical radius so that the muted grey
+   below it stays on near-black (measured at 4.5:1 or better); a wider haze
+   above reaches the bar. It drifts very slowly and lags a little behind the
+   scroll. --l-glow-dy is how far the core sits above the hero's centre. */
+html[data-theme="linear"] .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: calc(50% + var(--l-glow-dy, -160px));
+    left: 50%;
+    width: min(1560px, 190vw);
+    height: min(640px, 96vw);
+    translate: -50% calc(-50% + var(--scrolled, 0px) * 0.16);
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 52% 46% at 50% 4%, rgba(113, 112, 255, 0.14) 0%, rgba(113, 112, 255, 0) 100%),
+        radial-gradient(ellipse 46% 6% at 50% 50%, rgba(170, 162, 255, 0.2) 0%, rgba(170, 162, 255, 0) 100%),
+        radial-gradient(ellipse 36% 44% at 50% 50%, rgba(113, 112, 255, 0.3) 0%, rgba(113, 112, 255, 0) 100%),
+        radial-gradient(ellipse 20% 38% at 30% 50%, rgba(78, 167, 252, 0.15) 0%, rgba(78, 167, 252, 0) 100%),
+        radial-gradient(ellipse 19% 38% at 71% 50%, rgba(252, 120, 64, 0.13) 0%, rgba(252, 120, 64, 0) 100%),
+        radial-gradient(ellipse 12% 32% at 62% 50%, rgba(203, 125, 255, 0.16) 0%, rgba(203, 125, 255, 0) 100%),
+        radial-gradient(ellipse 10% 26% at 38% 50%, rgba(80, 220, 190, 0.09) 0%, rgba(80, 220, 190, 0) 100%);
+    transform-origin: 50% 50%;
+    animation: lnr-drift 36s ease-in-out infinite alternate;
+}
+@keyframes lnr-drift {
+    from { transform: translate3d(-3%, 1.5%, 0) rotate(-1.6deg) scale(1); }
+    to { transform: translate3d(3%, -1.5%, 0) rotate(1.6deg) scale(1.1); }
+}
+
+/* A centred column. */
+html[data-theme="linear"] .hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: var(--l-max);
+    text-align: center;
+}
+
+/* The role line, as a small bordered chip above the name. */
+html[data-theme="linear"] .role {
+    order: -1;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    padding: 5px 13px 5px 11px;
+    border: 1px solid var(--l-line-2);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    color: var(--l-text-2);
+    font-size: 13px;
+    font-weight: 510;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+}
+html[data-theme="linear"] .role::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 0 3px rgba(113, 112, 255, 0.22);
+}
+html[data-theme="linear"] .study-year { color: var(--fg); }
+
+html[data-theme="linear"] .name {
+    margin-top: 22px;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.5rem);
+    font-weight: 510;
+    line-height: 1;
+    letter-spacing: -0.022em;
+    color: var(--fg);
+}
+html[data-theme="linear"] .name-cn {
+    display: block;
+    margin: 14px 0 0 0.5em;
+    font-family: var(--font-body);
+    font-size: max(13px, 0.27em);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.5em;
+    color: var(--l-hero-muted);
+}
+
+html[data-theme="linear"] .bio {
+    max-width: 640px;
+    margin-top: 26px;
+    color: var(--l-hero-muted);
+    font-size: 17px;
+    line-height: 1.65;
+}
+html[data-theme="linear"] .bio p + p { margin-top: 14px; }
+html[data-theme="linear"] .bio strong { color: var(--l-text-2); font-weight: 590; }
+html[data-theme="linear"] .bio a {
+    color: var(--l-link);
+    text-decoration: underline;
+    text-decoration-color: rgba(165, 166, 255, 0.32);
+    text-underline-offset: 3px;
+    transition: color var(--l-t) var(--l-ease), text-decoration-color var(--l-t) var(--l-ease);
+}
+html[data-theme="linear"] .bio a:hover { color: #ffffff; text-decoration-color: currentColor; }
+html[data-theme="linear"] .mark {
+    padding: 1px 6px;
+    border: 1px solid var(--l-line);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--l-text-2);
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    font-weight: 500;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+/* The pair of buttons: a light filled pill, and a quiet one. */
+html[data-theme="linear"] .contact li:nth-child(-n+2) a.contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 21px 0 17px;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 510;
+    line-height: 1;
+    letter-spacing: -0.011em;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: background-color var(--l-t) var(--l-ease), color var(--l-t) var(--l-ease), box-shadow var(--l-t) var(--l-ease);
+}
+html[data-theme="linear"] .contact li:nth-child(-n+2) a.contact-link .icon { font-size: 16px; transition: color var(--l-t) var(--l-ease); }
+html[data-theme="linear"] .contact li:nth-child(1) a.contact-link { background: #e5e5e6; color: #08090a; }
+html[data-theme="linear"] .contact li:nth-child(1) a.contact-link .icon { color: #08090a; }
+html[data-theme="linear"] .contact li:nth-child(1) a.contact-link:hover { background: #ffffff; }
+html[data-theme="linear"] .contact li:nth-child(2) a.contact-link {
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    color: var(--fg);
+}
+html[data-theme="linear"] .contact li:nth-child(2) a.contact-link .icon { color: var(--l-text-2); }
+html[data-theme="linear"] .contact li:nth-child(2) a.contact-link:hover { background: rgba(255, 255, 255, 0.12); }
+html[data-theme="linear"] .contact li:nth-child(2) a.contact-link:hover .icon { color: #ffffff; }
+
+/* The keyboard hint, as text: a key and a line in mono. It fades once the
+   visitor has scrolled, and is not shown where there is no keyboard. */
+html[data-theme="linear"] .contact::before,
+html[data-theme="linear"] .contact::after {
+    grid-row: 2;
+    align-self: center;
+    margin-top: 20px;
+    opacity: calc(1 - clamp(0, var(--scrolled, 0px) / 140px, 1));
+    pointer-events: none;
+}
+html[data-theme="linear"] .contact::before {
+    content: "↓";
+    content: "↓" / "";
+    grid-column: 1;
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--l-text-2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+}
+html[data-theme="linear"] .contact::after {
+    content: "Scroll to explore";
+    content: "Scroll to explore" / "";
+    grid-column: 2;
+    justify-self: start;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   Bands: a hairline across the page, generous space, the content aligned
+   with the bar. Each header is an icon tile, the title, and a mono index.
+   ========================================================================== */
+
+html[data-theme="linear"] .block {
+    position: relative;
+    padding: clamp(72px, 9vw, 120px) max(var(--l-gutter), calc((100% - var(--l-band, var(--l-max))) / 2)) clamp(88px, 11vw, 152px);
+    border-top: 1px solid var(--l-line);
+    scroll-margin-top: var(--l-bar-h);
+}
+
+html[data-theme="linear"] .block-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: clamp(28px, 4vw, 44px);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem);
+    font-weight: 510;
+    line-height: 1.1;
+    letter-spacing: -0.022em;
+    color: var(--fg);
+}
+html[data-theme="linear"] .block-icon {
+    display: block;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+    border: 1px solid var(--l-tile-edge);
+    border-radius: 10px;
+    background: var(--l-tile);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    color: var(--fg);
+    stroke-width: 1.75;
+}
+html[data-theme="linear"] .block-title::after {
+    margin-left: auto;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.08em;
+}
+html[data-theme="linear"] .block[data-block="news"] .block-title::after { content: "01"; }
+html[data-theme="linear"] .block[data-block="honors"] .block-title::after { content: "02"; }
+html[data-theme="linear"] .block[data-block="publications"] .block-title::after { content: "03"; }
+html[data-theme="linear"] .block[data-block="projects"] .block-title::after { content: "04"; }
+
+/* ---- News: a changelog. A mono date column, the text, hairlines between. -- */
+
+html[data-theme="linear"] .block[data-block="news"] { --l-band: 920px; }
+html[data-theme="linear"] .news-list { display: grid; }
+html[data-theme="linear"] .news-item {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr);
+    column-gap: 24px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-top: 1px solid var(--l-line);
+}
+html[data-theme="linear"] .news-date {
+    padding-left: 19px;
+    background: radial-gradient(circle, #45494f 0 3px, rgba(255, 255, 255, 0) 3.5px) 3px 0.55em / 6px 6px no-repeat;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0;
+}
+/* The newest entry carries the accent. */
+html[data-theme="linear"] .news-item:first-child .news-date {
+    background-image:
+        radial-gradient(circle, var(--accent-2) 0 3px, rgba(255, 255, 255, 0) 3.5px),
+        radial-gradient(circle, rgba(113, 112, 255, 0.24) 0 6px, rgba(255, 255, 255, 0) 6.5px);
+    background-size: 6px 6px, 12px 12px;
+    background-position: 3px 0.55em, 0 0.55em;
+}
+html[data-theme="linear"] .news-text { color: var(--l-text-2); font-size: 16px; line-height: 1.6; }
+html[data-theme="linear"] .news-text strong { color: var(--fg); font-weight: 590; }
+
+/* ---- Honors: three equal tiles ------------------------------------------- */
+
+html[data-theme="linear"] .honor-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+    counter-reset: lnr-honor;
+}
+html[data-theme="linear"] .honor-list li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-height: 184px;
+    padding: 24px 28px 28px;
+    border: 1px solid var(--l-line);
+    border-radius: var(--radius);
+    background: var(--l-card);
+    color: var(--fg);
+    font-size: 18px;
+    font-weight: 510;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+    counter-increment: lnr-honor;
+    transition: border-color var(--l-t) var(--l-ease), background-color var(--l-t) var(--l-ease);
+}
+html[data-theme="linear"] .honor-list li:hover { border-color: var(--l-line-2); background: var(--l-card-2); }
+/* An icon tile with a medal (a ring and its centre), then the name at the bottom. */
+html[data-theme="linear"] .honor-list li::before {
+    content: "";
+    flex: none;
+    width: 40px;
+    height: 40px;
+    margin-bottom: auto;
+    border: 1px solid var(--l-tile-edge);
+    border-radius: 10px;
+    background:
+        radial-gradient(circle, rgba(247, 248, 248, 0.92) 0 1.6px, rgba(247, 248, 248, 0) 2.1px) 50% 50% / 16px 16px no-repeat,
+        radial-gradient(circle, rgba(247, 248, 248, 0) 0 5.5px, rgba(247, 248, 248, 0.92) 5.5px 7px, rgba(247, 248, 248, 0) 7.5px) 50% 50% / 16px 16px no-repeat,
+        var(--l-tile);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+html[data-theme="linear"] .honor-list li::after {
+    content: "0" counter(lnr-honor);
+    position: absolute;
+    top: 30px;
+    right: 28px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+}
+
+/* ---- Publications and projects: feature grids ----------------------------- */
+
+html[data-theme="linear"] .entry-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+html[data-theme="linear"] .block[data-block="projects"] .entry-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+html[data-theme="linear"] .entry {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border: 1px solid var(--l-line);
+    border-radius: var(--radius);
+    background: var(--l-card);
+    transition:
+        opacity 600ms ease-out,
+        translate 600ms cubic-bezier(0.19, 1, 0.22, 1),
+        border-color var(--l-t) var(--l-ease),
+        background-color var(--l-t) var(--l-ease);
+}
+html[data-theme="linear"] .entry:hover { border-color: var(--l-line-2); background: var(--l-card-2); }
+
+/* The leading icon tile, and a glyph drawn on it with a border and gradients.
+   .entry::after is the glyph; each rule says which one. */
+html[data-theme="linear"] .entry::before {
+    content: "";
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--l-tile-edge);
+    border-radius: 10px;
+    background: var(--l-tile);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+html[data-theme="linear"] .entry::after {
+    content: "";
+    position: absolute;
+    top: 36px;
+    left: 36px;
+    width: 16px;
+    height: 16px;
+    color: rgba(247, 248, 248, 0.92);
+}
+/* A document: a page outline with two lines. */
+html[data-theme="linear"] .block[data-block="publications"] .entry::after,
+html[data-theme="linear"] .block[data-block="projects"] .entry:nth-child(2)::after,
+html[data-theme="linear"] .block[data-block="projects"] .entry:nth-child(3)::after,
+html[data-theme="linear"] .block[data-block="projects"] .entry:nth-child(4)::after {
+    top: 36.5px;
+    left: 38px;
+    width: 12px;
+    height: 15px;
+    border: 1.5px solid currentColor;
+    border-radius: 2.5px;
+    background:
+        linear-gradient(currentColor, currentColor) 50% 36% / 6px 1.5px no-repeat,
+        linear-gradient(currentColor, currentColor) 50% 66% / 6px 1.5px no-repeat;
+}
+/* A landscape: a square divided in four. */
+html[data-theme="linear"] .block[data-block="projects"] .entry:nth-child(1)::after {
+    top: 36.5px;
+    left: 36.5px;
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid currentColor;
+    border-radius: 3.5px;
+    background:
+        linear-gradient(currentColor, currentColor) 50% 50% / 12px 1.5px no-repeat,
+        linear-gradient(currentColor, currentColor) 50% 50% / 1.5px 12px no-repeat;
+}
+/* A skill: a plus. */
+html[data-theme="linear"] .block[data-block="projects"] .entry:nth-child(5)::after {
+    top: 38px;
+    left: 38px;
+    width: 12px;
+    height: 12px;
+    background:
+        linear-gradient(currentColor, currentColor) 50% 50% / 12px 1.5px no-repeat,
+        linear-gradient(currentColor, currentColor) 50% 50% / 1.5px 12px no-repeat;
+}
+/* A tool: three sliders. */
+html[data-theme="linear"] .block[data-block="projects"] .entry:nth-child(6)::after {
+    background:
+        linear-gradient(currentColor, currentColor) 0 25% / 100% 1.5px no-repeat,
+        linear-gradient(currentColor, currentColor) 0 75% / 100% 1.5px no-repeat,
+        radial-gradient(circle, currentColor 0 2px, rgba(255, 255, 255, 0) 2.4px) 72% 25% / 4px 4px no-repeat,
+        radial-gradient(circle, currentColor 0 2px, rgba(255, 255, 255, 0) 2.4px) 28% 75% / 4px 4px no-repeat;
+}
+
+html[data-theme="linear"] .entry-badge {
+    align-self: flex-end;
+    margin: 0 0 0 54px;
+    padding: 3px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--l-text-2);
+    font-size: 12px;
+    font-weight: 510;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+}
+html[data-theme="linear"] .entry-badge.is-highlight {
+    border-color: rgba(113, 112, 255, 0.4);
+    background: rgba(113, 112, 255, 0.14);
+    color: #c2c3ff;
+}
+html[data-theme="linear"] .entry-title {
+    margin-top: 22px;
+    font-size: 18px;
+    font-weight: 510;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+    color: var(--fg);
+}
+html[data-theme="linear"] .entry-authors { margin-top: 6px; font-size: 14px; line-height: 1.55; }
+html[data-theme="linear"] .entry-authors strong { color: var(--l-text-2); font-weight: 590; }
+html[data-theme="linear"] .entry-desc { margin-top: 10px; font-size: 15px; line-height: 1.6; }
+html[data-theme="linear"] .entry-links {
+    margin-top: auto;
+    padding-top: 22px;
+    gap: 8px;
+}
+html[data-theme="linear"] .link {
+    height: 30px;
+    gap: 6px;
+    padding: 0 11px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--l-text-2);
+    font-size: 13px;
+    font-weight: 510;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: border-color var(--l-t) var(--l-ease), background-color var(--l-t) var(--l-ease), color var(--l-t) var(--l-ease);
+}
+html[data-theme="linear"] .link .icon { font-size: 14px; color: var(--muted); transition: color var(--l-t) var(--l-ease); }
+html[data-theme="linear"] a.link:hover,
+html[data-theme="linear"] a.link:focus-visible {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+html[data-theme="linear"] a.link:hover .icon { color: #ffffff; }
+html[data-theme="linear"] .link.is-disabled {
+    border-style: dashed;
+    background: transparent;
+    color: var(--muted);
+    cursor: not-allowed;
+}
+html[data-theme="linear"] .link.is-disabled .icon { color: var(--muted); }
+
+/* ==========================================================================
+   Footer: minimal, under a hairline.
+   ========================================================================== */
+
+html[data-theme="linear"] .site-footer {
+    padding: 40px var(--l-inset) 48px;
+    border-top: 1px solid var(--l-line);
+}
+html[data-theme="linear"] .site-footer p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Motion: the one-time entrance and the reveal on scroll.
+   ========================================================================== */
+
+/* The hero has fixed descendants, so it does not move as a whole: its parts
+   rise instead. */
+html.js.theme-enter[data-theme="linear"] .hero { animation: none; }
+html.js.theme-enter[data-theme="linear"] .hero-text > .role,
+html.js.theme-enter[data-theme="linear"] .hero-text > .name,
+html.js.theme-enter[data-theme="linear"] .hero-text > .bio,
+html.js.theme-enter[data-theme="linear"] .hero-text > .contact > li:nth-child(-n+2),
+html.js.theme-enter[data-theme="linear"] .contact::before,
+html.js.theme-enter[data-theme="linear"] .contact::after {
+    animation: lnr-rise 0.8s cubic-bezier(0.19, 1, 0.22, 1) backwards;
+}
+html.js.theme-enter[data-theme="linear"] .hero-text > .role { animation-delay: 0.05s; }
+html.js.theme-enter[data-theme="linear"] .hero-text > .name { animation-delay: 0.12s; }
+html.js.theme-enter[data-theme="linear"] .hero-text > .bio { animation-delay: 0.22s; }
+html.js.theme-enter[data-theme="linear"] .hero-text > .contact > li:nth-child(1) { animation-delay: 0.32s; }
+html.js.theme-enter[data-theme="linear"] .hero-text > .contact > li:nth-child(2) { animation-delay: 0.37s; }
+html.js.theme-enter[data-theme="linear"] .contact::before,
+html.js.theme-enter[data-theme="linear"] .contact::after { animation-delay: 0.5s; }
+@keyframes lnr-rise {
+    from { opacity: 0; translate: 0 14px; }
+}
+
+/* Bands fade in as a whole, cards rise inside them. The resting state is the
+   normal rule, so nothing stays hidden without the classes. */
+html.js[data-theme="linear"] .block { transition: opacity 600ms ease-out; }
+html.js[data-theme="linear"] .block.will-reveal:not(.is-seen) { opacity: 0; }
+html.js[data-theme="linear"] .entry.will-reveal:not(.is-seen) { opacity: 0; translate: 0 18px; }
+
+/* ==========================================================================
+   Widths
+   ========================================================================== */
+
+@media (max-width: 1099px) {
+    [data-theme="linear"] {
+        --l-bar-h: 64px;
+        --l-bar-row: 64px;
+    }
+    html[data-theme="linear"] .block[data-block="projects"] .entry-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phone: the bar has two rows (the wordmark and the quiet links, then the
+   four links as tabs), everything is one column. */
+@media (max-width: 767px) {
+    [data-theme="linear"] {
+        --l-bar-h: 97px;
+        --l-bar-row: 56px;
+        --l-q1: 68px;
+        --l-q2: 48px;
+        --l-q3: 68px;
+    }
+    html[data-theme="linear"] .section-nav {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: 56px 40px;
+        height: auto;
+        padding: 0 var(--l-inset);
+    }
+    html[data-theme="linear"] .section-nav::before {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        justify-self: start;
+        align-self: center;
+    }
+    html[data-theme="linear"] .section-nav::after { display: none; }
+    html[data-theme="linear"] .section-nav a {
+        height: 40px;
+        margin: 0;
+        padding: 0;
+        font-size: 13px;
+    }
+    html[data-theme="linear"] .section-nav a:hover { background: none; }
+    html[data-theme="linear"] .section-nav a[aria-current]::after {
+        left: 22%;
+        right: 22%;
+        bottom: 0;
+    }
+
+    html[data-theme="linear"] .hero { --l-glow-dy: -140px; padding-bottom: 56px; }
+    html[data-theme="linear"] .bio { font-size: 16px; }
+
+    html[data-theme="linear"] .news-item {
+        grid-template-columns: 86px minmax(0, 1fr);
+        column-gap: 14px;
+        padding: 16px 0;
+    }
+    html[data-theme="linear"] .news-text { font-size: 15px; }
+
+    html[data-theme="linear"] .honor-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    html[data-theme="linear"] .honor-list li {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr);
+        align-items: center;
+        gap: 16px;
+        min-height: 0;
+        padding: 16px 20px;
+        font-size: 16px;
+    }
+    html[data-theme="linear"] .honor-list li::before { width: 36px; height: 36px; margin: 0; }
+    html[data-theme="linear"] .honor-list li::after { top: auto; right: 20px; }
+
+    html[data-theme="linear"] .entry-list,
+    html[data-theme="linear"] .block[data-block="projects"] .entry-list { grid-template-columns: minmax(0, 1fr); }
+    html[data-theme="linear"] .entry { padding: 20px; }
+    html[data-theme="linear"] .entry::before { top: 20px; left: 20px; }
+    html[data-theme="linear"] .entry::after,
+    html[data-theme="linear"] .block[data-block="projects"] .entry:nth-child(1)::after { top: 32px; left: 32px; }
+    html[data-theme="linear"] .block[data-block="publications"] .entry::after,
+    html[data-theme="linear"] .block[data-block="projects"] .entry:nth-child(2)::after,
+    html[data-theme="linear"] .block[data-block="projects"] .entry:nth-child(3)::after,
+    html[data-theme="linear"] .block[data-block="projects"] .entry:nth-child(4)::after { top: 32.5px; left: 34px; }
+    html[data-theme="linear"] .block[data-block="projects"] .entry:nth-child(1)::after { top: 32.5px; left: 32.5px; }
+    html[data-theme="linear"] .block[data-block="projects"] .entry:nth-child(5)::after { top: 34px; left: 34px; }
+}
+
+/* No keyboard: no keyboard hint. */
+@media (hover: none) {
+    html[data-theme="linear"] .contact::before,
+    html[data-theme="linear"] .contact::after { display: none; }
+}
+
+/* Narrow phone: the chip gives way as one run of text (it would not fit on
+   one line), wrapping like a sentence instead of splitting into flex items. */
+@media (max-width: 400px) {
+    html[data-theme="linear"] .role {
+        display: block;
+        max-width: 100%;
+        padding: 6px 12px;
+        border-radius: 14px;
+        font-size: 12.5px;
+        line-height: 1.45;
+        text-align: left;
+    }
+    html[data-theme="linear"] .role::before {
+        display: inline-block;
+        margin-right: 8px;
+        vertical-align: 0.1em;
+    }
+    html[data-theme="linear"] .study-year { white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme="linear"] .hero::before { animation: none; translate: -50% -50%; }
+    html.js.theme-enter[data-theme="linear"] .hero-text > .role,
+    html.js.theme-enter[data-theme="linear"] .hero-text > .name,
+    html.js.theme-enter[data-theme="linear"] .hero-text > .bio,
+    html.js.theme-enter[data-theme="linear"] .hero-text > .contact > li:nth-child(-n+2),
+    html.js.theme-enter[data-theme="linear"] .contact::before,
+    html.js.theme-enter[data-theme="linear"] .contact::after { animation: none; }
+    html[data-theme="linear"] .entry,
+    html[data-theme="linear"] .block { transition-duration: 0ms; }
+}
+
+@media print {
+    html[data-theme="linear"] .section-nav { position: static; height: auto; padding: 8px 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    html[data-theme="linear"] .section-nav::before,
+    html[data-theme="linear"] .section-nav::after,
+    html[data-theme="linear"] .hero::before { display: none; }
+    html[data-theme="linear"] .contact { display: flex; gap: 8px 16px; }
+    html[data-theme="linear"] .contact li:nth-child(n+3) { position: static; width: auto; }
+}

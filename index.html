@@ -49,7 +49,18 @@
             { id: 'terminal',      name: 'Terminal',     note: 'Command-line session',         fonts: ['IBM Plex Mono', 'IBM Plex Mono 600'] },
             { id: 'retro',         name: 'Retro OS',     note: '90s beveled windows',          fonts: ['Pixelify Sans'] },
             { id: 'brutalism',     name: 'Brutalist',   note: 'Thick borders, hard shadows',  fonts: ['Archivo Black', 'Archivo'] },
-            { id: 'cyberpunk',     name: 'Cyberpunk',    note: 'Neon accents on navy',         fonts: ['Orbitron', 'Rajdhani 500', 'Rajdhani 700'] }
+            { id: 'cyberpunk',     name: 'Cyberpunk',    note: 'Neon accents on navy',         fonts: ['Orbitron', 'Rajdhani 500', 'Rajdhani 700'] },
+            // Made with open-source design skills: one skill, one style
+            { id: 'hallmark',     name: 'Newsprint',      note: 'Newspaper front page',         fonts: ['Zilla Slab 600', 'Zilla Slab 700', 'Zilla Slab i', 'Spectral', 'Spectral 500', 'Spectral 600', 'Spectral i', 'Geist Mono'] },
+            { id: 'promax',       name: 'Dark Academia',  note: 'Mahogany and brass',           fonts: ['Cormorant Garamond', 'Source Serif 4', 'Source Serif 4 i'] },
+            { id: 'taste',        name: 'Taste',          note: 'Product site, a section a screen', fonts: ['Bricolage Grotesque', 'Inter', 'Geist Mono'] },
+            { id: 'scrollworld',  name: 'Scroll World',   note: '3D flight driven by scroll',    fonts: ['Unbounded', 'Hanken Grotesk', 'JetBrains Mono'] },
+            { id: 'polish',       name: 'Polish',         note: 'App window, exact detail',     fonts: ['IBM Plex Sans', 'IBM Plex Sans 500', 'IBM Plex Sans 600', 'IBM Plex Mono'] },
+            { id: 'deck',         name: 'Deck',           note: '16:9 keynote slides',          fonts: ['Syne', 'Space Mono', 'Space Mono 700'] },
+            { id: 'diagram',      name: 'Diagram',        note: 'Page drawn as diagrams',       fonts: ['Instrument Serif', 'Instrument Serif i', 'Geist', 'Geist Mono'] },
+            { id: 'archify',      name: 'Archify',        note: 'Architecture map of the work', fonts: ['Geist', 'JetBrains Mono'] },
+            { id: 'linear',       name: 'Linear',         note: 'Dark product launch page',     fonts: ['Inter', 'JetBrains Mono'] },
+            { id: 'stitch',       name: 'Material',       note: 'Google Material design',       fonts: ['Sora', 'Onest'] }
         ];
 
         // Webfont files in assets/fonts/ (listed in assets/fonts.css). A key is the
@@ -94,7 +105,44 @@
             'Rajdhani 700': 'rajdhani-700.woff2',
             'Roboto': 'roboto-var.woff2',
             'Space Grotesk': 'space-grotesk-var.woff2',
-            'VT323': 'vt323-400.woff2'
+            'VT323': 'vt323-400.woff2',
+            'Bricolage Grotesque': 'bricolage-grotesque-var.woff2',
+            'Bebas Neue': 'bebas-neue-400.woff2',
+            'DM Serif Display': 'dm-serif-display-400.woff2',
+            'DM Serif Display i': 'dm-serif-display-400i.woff2',
+            'Fraunces': 'fraunces-var.woff2',
+            'Fraunces i': 'fraunces-vari.woff2',
+            'Geist': 'geist-var.woff2',
+            'Geist Mono': 'geist-mono-var.woff2',
+            'Gloock': 'gloock-400.woff2',
+            'IBM Plex Sans': 'ibm-plex-sans-400.woff2',
+            'IBM Plex Sans 500': 'ibm-plex-sans-500.woff2',
+            'IBM Plex Sans 600': 'ibm-plex-sans-600.woff2',
+            'IBM Plex Sans i': 'ibm-plex-sans-400i.woff2',
+            'Instrument Sans': 'instrument-sans-var.woff2',
+            'Instrument Sans i': 'instrument-sans-vari.woff2',
+            'Onest': 'onest-var.woff2',
+            'Sora': 'sora-var.woff2',
+            'Source Serif 4': 'source-serif-4-var.woff2',
+            'Source Serif 4 i': 'source-serif-4-vari.woff2',
+            'Space Mono': 'space-mono-400.woff2',
+            'Space Mono 700': 'space-mono-700.woff2',
+            'Space Mono i': 'space-mono-400i.woff2',
+            'Syne': 'syne-var.woff2',
+            'Unbounded': 'unbounded-var.woff2',
+            'Zilla Slab': 'zilla-slab-500.woff2',
+            'Zilla Slab 600': 'zilla-slab-600.woff2',
+            'Zilla Slab 700': 'zilla-slab-700.woff2',
+            'Zilla Slab i': 'zilla-slab-400i.woff2',
+            'Spectral': 'spectral-400.woff2',
+            'Spectral 500': 'spectral-500.woff2',
+            'Spectral 600': 'spectral-600.woff2',
+            'Spectral 700': 'spectral-700.woff2',
+            'Spectral i': 'spectral-400i.woff2',
+            'Cormorant Garamond': 'cormorant-garamond-var.woff2',
+            'Cormorant Garamond i': 'cormorant-garamond-vari.woff2',
+            'Hanken Grotesk': 'hanken-grotesk-var.woff2',
+            'Hanken Grotesk i': 'hanken-grotesk-vari.woff2'
         };
 
         // Pick the theme before the page paints, so it never flashes another one.
@@ -211,9 +259,16 @@
 
         </header>
 
+        <nav class="section-nav" aria-label="Sections">
+            <a href="#news">News</a>
+            <a href="#honors">Honors</a>
+            <a href="#publications">Publications</a>
+            <a href="#projects">Projects</a>
+        </nav>
+
         <main class="content">
             <div class="col col-side">
-                <section class="block" data-block="news" aria-labelledby="news-title">
+                <section class="block" data-block="news" id="news" aria-labelledby="news-title">
                     <h2 class="block-title" id="news-title"><svg class="icon block-icon" aria-hidden="true"><use href="#i-terminal"/></svg><span>News</span></h2>
                     <ol class="news-list">
                         <li class="news-item">
@@ -235,7 +290,7 @@
                     </ol>
                 </section>
 
-                <section class="block" data-block="honors" aria-labelledby="honors-title">
+                <section class="block" data-block="honors" id="honors" aria-labelledby="honors-title">
                     <h2 class="block-title" id="honors-title"><svg class="icon block-icon" aria-hidden="true"><use href="#i-award"/></svg><span>Honors</span></h2>
                     <ul class="honor-list">
                         <li>Xiaomi Scholarship</li>
@@ -246,7 +301,7 @@
             </div>
 
             <div class="col col-main">
-                <section class="block" data-block="publications" aria-labelledby="publications-title">
+                <section class="block" data-block="publications" id="publications" aria-labelledby="publications-title">
                     <h2 class="block-title" id="publications-title"><svg class="icon block-icon" aria-hidden="true"><use href="#i-folder"/></svg><span>Selected Publications</span></h2>
                     <ol class="entry-list">
                         <li class="entry">
@@ -273,7 +328,7 @@
                     </ol>
                 </section>
 
-                <section class="block" data-block="projects" aria-labelledby="projects-title">
+                <section class="block" data-block="projects" id="projects" aria-labelledby="projects-title">
                     <h2 class="block-title" id="projects-title"><svg class="icon block-icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Selected Projects</span></h2>
                     <ol class="entry-list">
                         <li class="entry">

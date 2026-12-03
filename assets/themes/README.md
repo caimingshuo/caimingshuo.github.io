@@ -6,7 +6,15 @@ the page on every visit; visitors switch themes from the button in the
 bottom-right corner, and `#theme=<id>` in the address pins one.
 
 `plain.css` is the smallest example, `night.css` a complete one and
-`sheet.css` the most involved (the page becomes a spreadsheet grid).
+`sheet.css` the most involved (the page becomes a spreadsheet grid). Ten themes
+were made with open-source design skills, one skill per style: `hallmark`
+(Hallmark: a newspaper front page), `promax` (UI/UX Pro Max: dark academia),
+`taste` (Taste Skill: a product site), `scrollworld` (Scroll World: a 3D flight
+driven by scroll), `polish` (Jakub's Skills: an app window built to exact
+values), `deck` (Frontend Slides: 16:9 keynote slides), `diagram` (Diagram
+Design: the page drawn as editorial diagrams), `archify` (Archify: the page as an
+architecture map), `linear` (AI Website Cloner: a launch page in the manner of
+linear.app) and `stitch` (Google Stitch Skills: Material 3).
 
 ## How a theme is put together
 
@@ -41,9 +49,10 @@ body
    │  │  ├─ p.role                 span.study-year + " Master's Student @ Nanjing University"
    │  │  ├─ div.bio                two p (strong, a, span.mark)
    │  │  └─ ul.contact             li > a.contact-link > svg.icon + span
+   ├─ nav.section-nav              hidden; four links to #news #honors #publications #projects
    ├─ main.content
    │  ├─ div.col.col-side
-   │  │  ├─ section.block[data-block="news"]
+   │  │  ├─ section.block[data-block="news"]#news
    │  │  │    h2.block-title + ol.news-list > li.news-item > time.news-date + span.news-text
    │  │  └─ section.block[data-block="honors"]
    │  │       h2.block-title + ul.honor-list > li
@@ -101,20 +110,37 @@ that the name, the bio, the sections and so on become items of one grid on
 ## Fonts
 
 All fonts are self-hosted in `assets/fonts/` (latin subset) and declared in
-`assets/fonts.css`. A weight range belongs to a variable font: one file, any weight.
+`assets/fonts.css`. A weight range belongs to a variable font: one file, any
+weight. A variable file carries every axis Google Fonts serves for that family
+(for Bricolage Grotesque also `opsz` and `wdth`); weights need no
+`font-variation-settings`. The key of a font in
+`window.HOMEPAGE_FONT_FILES` is its family, plus the weight when the file covers
+that weight only, plus ` i` for an italic file; `tools/add_fonts.py` adds a
+family (files, licence, rule and key).
 
 | Family | Weights |
 | --- | --- |
 | Abril Fatface | 400 |
 | Archivo | 100–900 |
 | Archivo Black | 400 |
+| Bebas Neue | 400 |
+| Bricolage Grotesque | 200–800 |
 | Caveat | 400–700 |
 | CMU Sans (Computer Modern) | 400, 700 |
 | CMU Serif (Computer Modern) | 400, 700, italic 400 |
 | CMU Typewriter | 400 |
+| Cormorant Garamond | 300–700, italic 300–700 |
 | DM Sans | 100–1000 |
+| DM Serif Display | 400, italic 400 |
 | EB Garamond | 400–800, italic 400–800 |
+| Fraunces | 100–900, italic 100–900 |
+| Geist | 100–900 |
+| Geist Mono | 100–900 |
+| Gloock | 400 |
+| Hanken Grotesk | 100–900, italic 100–900 |
 | IBM Plex Mono | 400, 600 |
+| IBM Plex Sans | 400, 500, 600, italic 400 |
+| Instrument Sans | 400–700, italic 400–700 |
 | Instrument Serif | 400, italic 400 |
 | Inter | 100–900 |
 | JetBrains Mono | 100–800 |
@@ -122,6 +148,7 @@ All fonts are self-hosted in `assets/fonts/` (latin subset) and declared in
 | Lora | 400–700, italic 400–700 |
 | Manrope | 200–800 |
 | Newsreader | 400–700, italic 400–700 |
+| Onest | 100–900 |
 | Open Sans | 300–800 |
 | Orbitron | 400–900 |
 | Outfit | 100–900 |
@@ -131,8 +158,15 @@ All fonts are self-hosted in `assets/fonts/` (latin subset) and declared in
 | Public Sans | 100–900 |
 | Rajdhani | 500, 700 |
 | Roboto | 100–900 |
+| Sora | 100–800 |
+| Source Serif 4 | 200–900, italic 200–900 |
 | Space Grotesk | 300–700 |
+| Space Mono | 400, 700, italic 400 |
+| Spectral | 400, 500, 600, 700, italic 400 |
+| Syne | 400–800 |
+| Unbounded | 200–900 |
 | VT323 | 400 |
+| Zilla Slab | 500, 600, 700, italic 400 |
 
 Chinese text falls back to the system fonts of each stack.
 
@@ -183,6 +217,24 @@ scrolled stops tilting. Large angles on large panels blur text while they turn;
 
 Add depth only where the theme gains from it (glass, a dark page, tiles, a
 timeline, a slide deck, a HUD) and leave print-like themes flat.
+
+## Features a theme switches on
+
+Besides the tilt, a theme opts into these from its token block. All of them are
+off under reduced motion where that means movement, and nothing may depend on
+them: the page must be complete without them.
+
+| Token | What it does |
+| --- | --- |
+| `--reveal: '.block, .entry'` | Elements of the list that start below the viewport get the class `will-reveal` at once and `is-seen` the first time they scroll into view (and keep it). Hide only what waits: `html.js[data-theme="<id>"] .block.will-reveal:not(.is-seen) { opacity: 0; translate: 0 24px; }`, with the `transition` on the element itself. Elements in view never get `will-reveal`, so switching themes mid-page hides nothing. |
+| `--deck: '.hero, .block, .site-footer'` | Those elements become the slides of a deck: Arrow keys, Page Up and Down, Space (Shift+Space goes back), Home and End scroll from one to the next. Combine with `scroll-snap-type` on `html`. |
+| `--scroll-track: on` | Keeps `--scroll` (0 to 1: how far down the page the viewport is) and `--scrolled` (px from the top) on `<html>`, once per frame, for `calc()`: `translateZ(calc(var(--scrolled, 0px) * 1.6))`. |
+| `.section-nav` | `index.html` holds four links to the sections (`#news`, `#honors`, `#publications`, `#projects`), hidden until a theme styles them into a rail, a row of tabs or a table of contents. The link of the section in view carries `aria-current="true"` while the nav is displayed. |
+| `--os-clock`, `--os-date`, `--os-weekday` | The current time (`9:41 PM`), date (`December 3, 2026`) and weekday (`Thursday`) as quoted text for `content`. |
+
+A theme that pins scenes with `position: sticky` and drives them with
+`--scrolled` is `scrollworld.css`; one that snaps to slides and uses the deck
+keys is `deck.css`.
 
 ## The entrance
 

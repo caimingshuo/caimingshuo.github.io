@@ -1,0 +1,679 @@
+/* Scroll World — a flight through the owner's research world. Every part of
+   the page is a scene pinned over a dusk horizon; scroll moves the camera on:
+   a scene rises from below the horizon, holds while the camera passes, then
+   flies past the viewer as the next one arrives. The ground grid streams
+   towards the viewer and the sky turns from dusk to night along the way.
+   Built the way Scroll World art-directs a fly-through (scene, dive, flow on
+   to the next), with the camera driven by --scrolled (see README). */
+[data-theme="scrollworld"] {
+    --bg: #2a1240;
+    --fg: #2a1633;
+    --muted: #6b5570;
+    --accent: #c9304a;
+    --accent-2: #a8326e;
+    --surface: #fff6ec;
+    --border: rgba(42, 22, 51, 0.18);
+    --radius: 20px;
+    --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-display: "Unbounded", "Hanken Grotesk", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --page-width: 1180px;
+    --switcher-bg: rgba(255, 246, 236, 0.94);
+    --switcher-fg: #2a1633;
+    --switcher-muted: #6b5570;
+    --switcher-border: rgba(255, 255, 255, 0.55);
+    --switcher-accent: #c9304a;
+    --switcher-hover: rgba(201, 48, 74, 0.1);
+    --switcher-shadow: 0 10px 30px rgba(20, 6, 30, 0.45);
+
+    /* The camera: scroll keeps --scrolled (px from the top) on <html>, and the
+       arrow keys jump from scene to scene. */
+    --scroll-track: on;
+    --deck: '.hero, .block, .site-footer';
+
+    /* Scene geometry: every scene is one viewport tall and has the same scroll
+       room, so scene i sits at i × --step from the top of the page. */
+    --scene-h: 100vh;
+    --scene-h: 100dvh;
+    --room: 140vh;
+    --step: calc(var(--scene-h) + var(--room));
+    --cream: #fff1de;
+    --coral: #ff7a6b;
+    color-scheme: dark;
+}
+
+/* ---- World: sky, sun, ground ------------------------------------------------ */
+
+html[data-theme="scrollworld"] .backdrop {
+    display: block;
+    perspective: 900px;
+    perspective-origin: 50% 64%;
+    background:
+        linear-gradient(to bottom, transparent calc(64% - 1px), rgba(255, 196, 160, 0.55) 64%, transparent calc(64% + 1px)),
+        radial-gradient(1.4px 1.4px at 18% 12%, #ffffff 60%, transparent 70%),
+        radial-gradient(1px 1px at 62% 28%, rgba(255, 255, 255, 0.75) 60%, transparent 70%),
+        radial-gradient(1px 1px at 84% 8%, #ffffff 60%, transparent 70%),
+        radial-gradient(1.2px 1.2px at 38% 44%, rgba(255, 255, 255, 0.6) 60%, transparent 70%),
+        linear-gradient(to bottom, #0d0a26 0%, #1c1240 42%, #35194e 62%, #4a2358 64%, #2c1338 64.2%, #170b22 100%);
+    background-size: auto, 260px 210px, 340px 270px, 420px 180px, 300px 330px, auto;
+}
+
+/* Dusk: a low sun over peach and plum. It gives way to the night above as the
+   flight goes on (--scroll runs from 0 to 1 over the page). */
+html[data-theme="scrollworld"] .backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse 58% 30% at 50% 64%, #fff4d2 0 5%, rgba(255, 208, 142, 0.92) 13%, rgba(255, 142, 112, 0.6) 42%, rgba(255, 110, 110, 0) 72%),
+        linear-gradient(to bottom, #2a1240 0%, #55205a 30%, #a3386a 52%, #e8606e 62%, #ffb27a 64%, #ff8a62 64.4%, #7a2b5e 78%, #3a1748 100%);
+    opacity: clamp(0, 1.25 - var(--scroll, 0) * 1.5, 1);
+}
+
+/* The ground: a tilted plane whose grid streams towards the viewer. Its near
+   edge stays inside the perspective distance (640 × sin 70° < 900 px). */
+html[data-theme="scrollworld"] .backdrop::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: -120%;
+    top: 64%;
+    width: 340%;
+    height: 640px;
+    transform-origin: 50% 0;
+    transform: rotateX(70deg);
+    background-color: #2a1238;
+    background-image:
+        linear-gradient(to right, rgba(255, 150, 140, 0.42) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(255, 150, 140, 0.42) 2px, transparent 2px);
+    background-size: 130px 130px;
+    background-position: 0 calc(var(--scrolled, 0px) * 0.45);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 16%);
+}
+
+/* Flight progress along the top edge. */
+html[data-theme="scrollworld"] .page::before {
+    content: "";
+    position: fixed;
+    z-index: 6;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--coral), #ffd08a);
+    transform-origin: left center;
+    transform: scaleX(var(--scroll, 0));
+}
+
+html[data-theme="scrollworld"] .page {
+    gap: 0;
+    max-width: none;
+    padding: 0;
+}
+html[data-theme="scrollworld"] .content { display: block; }
+html[data-theme="scrollworld"] .col { display: contents; }
+/* A sticky scene may not be shifted past its own bottom margin, so the last
+   scene carries none and this spacer holds its scroll room after it. */
+html[data-theme="scrollworld"] .content::after { content: ""; display: block; height: var(--room); }
+
+/* ---- Scenes ----------------------------------------------------------------- */
+
+/* A scene is pinned for its scroll room. --p runs from 0 (just arrived) to 1
+   (about to be covered) while it is alone on screen, and on to 1.7 while the
+   next scene slides over it: the content rises from below, holds at scale 1
+   (crisp), then grows and fades as if flown past. */
+html[data-theme="scrollworld"] .hero,
+html[data-theme="scrollworld"] .block {
+    --p: calc((var(--scrolled, 0px) - var(--step) * var(--i)) / var(--room));
+    position: sticky;
+    top: 0;
+    z-index: calc(1 + var(--i));
+    isolation: isolate;
+    display: grid;
+    width: 100%;
+    height: var(--scene-h);
+    margin-bottom: var(--room);
+    overflow: clip;        /* a scene object may hang over the edge, never widen the page */
+    padding: 6vh 0 12vh;   /* the theme switcher lives in the bottom-right corner */
+    align-content: center;
+    scroll-margin-top: calc(var(--room) * -0.22);   /* anchors and keys land on a visible scene */
+    opacity: calc(clamp(0, var(--p) * 8, 1) * clamp(0, (1.42 - var(--p)) * 2.2, 1));
+    translate: 0 calc(clamp(0px, (0.12 - var(--p)) * 300px, 36px));
+    scale: calc((0.965 + clamp(0, var(--p) * 0.3, 0.035)) * (1 + clamp(0, (var(--p) - 1) * 0.22, 0.11)));
+}
+/* The intro is already there when the page opens: its arrival ran before
+   scroll 0, so it holds from the first screen on. */
+html[data-theme="scrollworld"] .hero { --i: 0; --p: calc((var(--scrolled, 0px) + var(--room) * 0.14) / var(--room)); }
+html[data-theme="scrollworld"] .block[data-block="news"] { --i: 1; }
+html[data-theme="scrollworld"] .block[data-block="honors"] { --i: 2; }
+html[data-theme="scrollworld"] .block[data-block="publications"] { --i: 3; }
+html[data-theme="scrollworld"] .block[data-block="projects"] { --i: 4; margin-bottom: 0; }
+
+/* The base entrance would fight the arrival of the first scene. */
+html.js.theme-enter[data-theme="scrollworld"] .hero,
+html.js.theme-enter[data-theme="scrollworld"] .block { animation: none; }
+
+/* ---- Scene 0: the intro under two orbit rings ------------------------------- */
+
+html[data-theme="scrollworld"] .hero {
+    perspective: 1100px;
+    justify-items: center;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+html[data-theme="scrollworld"] .hero::before,
+html[data-theme="scrollworld"] .hero::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 50%;
+    width: min(88vw, 1140px);
+    aspect-ratio: 1;
+    margin-left: calc(min(88vw, 1140px) / -2);
+    margin-top: calc(min(88vw, 1140px) / -2);
+    border-radius: 50%;
+    border: 2px solid rgba(255, 222, 186, 0.8);
+    box-shadow: 0 0 30px rgba(255, 170, 130, 0.22), inset 0 0 30px rgba(255, 170, 130, 0.12);
+    background: radial-gradient(circle at 50% 1px, #ffe2b8 0 5px, rgba(255, 160, 120, 0) 7px);
+    pointer-events: none;
+    opacity: clamp(0, (var(--p) - 0.02) * 5, 1) * clamp(0, (1.3 - var(--p)) * 2.5, 1);
+    transform: translateZ(calc(clamp(-380px, var(--p) * 1400px, 0px))) rotateX(58deg);
+    animation: sw-orbit 16s linear infinite;
+}
+html[data-theme="scrollworld"] .hero::after {
+    width: min(70vw, 920px);
+    margin-left: calc(min(70vw, 920px) / -2);
+    margin-top: calc(min(70vw, 920px) / -2);
+    border-color: rgba(255, 160, 180, 0.6);
+    transform: translateZ(calc(clamp(-380px, var(--p) * 1400px, 0px))) rotateX(71deg);
+    animation: sw-orbit 11s linear infinite reverse;
+}
+@keyframes sw-orbit {
+    from { rotate: z 0deg; }
+    to { rotate: z 360deg; }
+}
+
+html[data-theme="scrollworld"] .hero-text {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: 0;
+    width: min(100%, 780px);
+    padding: clamp(26px, 3.6vw, 46px) clamp(22px, 3.8vw, 50px);
+    border-radius: 26px;
+    background: var(--surface);
+    color: var(--fg);
+    box-shadow: inset 0 1px 0 #ffffff, 0 44px 90px -34px rgba(24, 6, 36, 0.78);
+}
+
+html[data-theme="scrollworld"] .name {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 4.3vw, 54px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.012em;
+}
+html[data-theme="scrollworld"] .name-cn {
+    display: block;
+    margin: 12px 0 0;
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: max(12px, 0.34em);
+    font-weight: 500;
+    letter-spacing: 0.42em;
+}
+html[data-theme="scrollworld"] .role {
+    margin-top: 16px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+}
+html[data-theme="scrollworld"] .role::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--coral);
+    vertical-align: 1px;
+    box-shadow: 0 0 0 4px rgba(201, 48, 74, 0.16);
+}
+html[data-theme="scrollworld"] .bio { margin-top: 22px; max-width: 62ch; }
+html[data-theme="scrollworld"] .bio p { font-size: 17px; line-height: 1.62; }
+html[data-theme="scrollworld"] .bio strong { font-weight: 700; }
+html[data-theme="scrollworld"] .bio a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(201, 48, 74, 0.35);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+}
+html[data-theme="scrollworld"] .bio a:hover { text-decoration-color: currentColor; }
+html[data-theme="scrollworld"] .mark { padding: 1px 7px; border-radius: 6px; background: rgba(201, 48, 74, 0.1); color: var(--accent); font-weight: 700; white-space: nowrap; }
+
+html[data-theme="scrollworld"] .contact { gap: 10px; margin-top: 26px; }
+html[data-theme="scrollworld"] .contact-link {
+    padding: 9px 15px 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--fg);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, translate 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html[data-theme="scrollworld"] .contact-link .icon { width: 16px; height: 16px; color: var(--accent); }
+html[data-theme="scrollworld"] .contact-link:hover,
+html[data-theme="scrollworld"] .contact-link:focus-visible { border-color: var(--accent); background: rgba(201, 48, 74, 0.07); translate: 0 -2px; }
+
+/* ---- Scenes 1 to 4: a panel on the left, an object from the world on the right */
+
+html[data-theme="scrollworld"] .content { counter-reset: sw-scene; }
+html[data-theme="scrollworld"] .block {
+    --panel-pad: clamp(22px, 2.8vw, 38px);
+    counter-increment: sw-scene;
+    perspective: 1100px;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: clamp(24px, 4vw, 64px);
+    row-gap: 18px;
+    padding-inline: max(24px, calc((100vw - var(--page-width)) / 2));
+    /* Room on the right for the progress rail. */
+    padding-right: calc(max(24px, (100vw - var(--page-width)) / 2) + 150px);
+}
+html[data-theme="scrollworld"] .block::after {
+    content: "";
+    z-index: 0;
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: stretch;   /* an empty item would otherwise collapse to zero height */
+    border-radius: 26px;
+    background: var(--surface);
+    box-shadow: inset 0 1px 0 #ffffff, 0 44px 90px -34px rgba(24, 6, 36, 0.78);
+}
+html[data-theme="scrollworld"] .block::before {
+    content: "";
+    z-index: 0;
+    grid-area: 1 / 2 / 3 / 3;
+    justify-self: center;
+    align-self: center;
+    max-width: 100%;
+    pointer-events: none;
+    opacity: clamp(0, (var(--p) - 0.03) * 4, 1) * clamp(0, (1.3 - var(--p)) * 2.5, 1);
+}
+html[data-theme="scrollworld"] .block-title,
+html[data-theme="scrollworld"] .block > ol,
+html[data-theme="scrollworld"] .block > ul { z-index: 1; }
+html[data-theme="scrollworld"] .block-title { grid-area: 1 / 1; margin: 0; padding: var(--panel-pad) var(--panel-pad) 0; }
+html[data-theme="scrollworld"] .block > ol,
+html[data-theme="scrollworld"] .block > ul { grid-area: 2 / 1; margin: 0; padding: var(--panel-pad); }
+
+html[data-theme="scrollworld"] .block-title {
+    font-family: var(--font-display);
+    font-size: clamp(21px, 2.5vw, 32px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.008em;
+}
+html[data-theme="scrollworld"] .block-title::before {
+    content: counter(sw-scene, decimal-leading-zero) " / 04";
+    display: block;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.16em;
+}
+html[data-theme="scrollworld"] .block-icon { display: none; }
+
+/* Scene 1, News: four frames of a film, a viewfinder floating beside them. */
+html[data-theme="scrollworld"] .block[data-block="news"]::before {
+    width: min(26vw, 320px);
+    aspect-ratio: 4 / 5;
+    border-radius: 18px;
+    border: 1.5px solid rgba(255, 226, 190, 0.6);
+    background:
+        linear-gradient(135deg, var(--coral) 0 18px, transparent 18px) no-repeat 0 0 / 34px 34px,
+        linear-gradient(-45deg, var(--coral) 0 18px, transparent 18px) no-repeat 100% 100% / 34px 34px,
+        repeating-linear-gradient(to bottom, transparent 0 12px, rgba(255, 214, 170, 0.35) 12px 13px, transparent 13px 26px) no-repeat 50% 50% / 58% 62%,
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+    box-shadow: 0 40px 70px -30px rgba(24, 6, 36, 0.7);
+    transform: translateZ(calc(clamp(-520px, var(--p) * 1900px, 0px))) rotateY(-24deg) rotateX(6deg);
+}
+html[data-theme="scrollworld"] .news-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+html[data-theme="scrollworld"] .news-item {
+    display: grid;
+    grid-template-columns: 4.6em minmax(0, 1fr);
+    align-items: baseline;
+    gap: 4px 14px;
+    padding: 12px 16px 12px 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background:
+        repeating-linear-gradient(to bottom, rgba(201, 48, 74, 0.55) 0 5px, transparent 5px 16px) no-repeat 8px 50% / 5px 60%,
+        #ffffff;
+    transition: border-color 0.2s ease, translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html[data-theme="scrollworld"] .news-item:hover { border-color: var(--accent); translate: 0 -2px; }
+html[data-theme="scrollworld"] .news-date { font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; letter-spacing: 0.04em; }
+html[data-theme="scrollworld"] .news-text { font-size: 15.5px; line-height: 1.5; }
+html[data-theme="scrollworld"] .news-text strong { font-weight: 700; }
+
+/* Scene 2, Honors: three lit columns of equal height (the honours are not
+   ranked), with a slowly turning seal beside them. */
+html[data-theme="scrollworld"] .block[data-block="honors"]::before {
+    width: min(28vw, 340px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #ffd9a8 0 3.5%, rgba(255, 160, 120, 0) 4%),
+        radial-gradient(closest-side, transparent 0 55%, rgba(255, 222, 186, 0.7) 55.5% 56.5%, transparent 57%),
+        repeating-conic-gradient(from 0deg, rgba(255, 222, 186, 0.75) 0 2.4deg, transparent 2.4deg 12deg);
+    -webkit-mask-image: radial-gradient(closest-side, #000 0 70%, transparent 72%);
+    mask-image: radial-gradient(closest-side, #000 0 70%, transparent 72%);
+    transform: translateZ(calc(clamp(-420px, var(--p) * 1500px, 0px))) rotateY(-32deg);
+    animation: sw-seal 28s linear infinite;
+}
+@keyframes sw-seal {
+    from { rotate: y -14deg; }
+    to { rotate: y 14deg; }
+}
+html[data-theme="scrollworld"] .honor-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 0;
+    list-style: none;
+    counter-reset: sw-honor;
+}
+html[data-theme="scrollworld"] .honor-list li {
+    position: relative;
+    display: grid;
+    align-content: end;
+    gap: 14px;
+    min-height: 176px;
+    padding: 18px 16px 54px;
+    border: 1px solid var(--border);
+    border-radius: 14px 14px 4px 4px;
+    background: linear-gradient(to top, rgba(201, 48, 74, 0.07), transparent 60%), #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    counter-increment: sw-honor;
+    transition: border-color 0.2s ease, translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html[data-theme="scrollworld"] .honor-list li::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    height: 26px;
+    border-radius: 4px;
+    background: linear-gradient(to bottom, #ffd9c2, #ff9c86);
+    box-shadow: 0 6px 14px rgba(201, 48, 74, 0.25);
+}
+html[data-theme="scrollworld"] .honor-list li::after {
+    content: "0" counter(sw-honor, decimal);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 19px;
+    color: #6a1f2c;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+}
+html[data-theme="scrollworld"] .honor-list li:hover { border-color: var(--accent); translate: 0 -3px; }
+
+/* Scenes 3 and 4: cards. */
+html[data-theme="scrollworld"] .entry-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+html[data-theme="scrollworld"] .entry {
+    gap: 7px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #ffffff;
+    transition: border-color 0.2s ease, translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+}
+html[data-theme="scrollworld"] .entry:hover { border-color: rgba(201, 48, 74, 0.5); translate: 0 -3px; box-shadow: 0 18px 30px -22px rgba(42, 22, 51, 0.5); }
+html[data-theme="scrollworld"] .entry-badge {
+    justify-self: start;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(201, 48, 74, 0.09);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+}
+html[data-theme="scrollworld"] .entry-badge.is-highlight { background: rgba(168, 50, 110, 0.1); color: var(--accent-2); }
+html[data-theme="scrollworld"] .entry-title { font-size: 17.5px; font-weight: 700; line-height: 1.3; letter-spacing: -0.005em; }
+html[data-theme="scrollworld"] .entry-authors,
+html[data-theme="scrollworld"] .entry-desc { font-size: 15px; line-height: 1.5; }
+html[data-theme="scrollworld"] .entry-authors strong { color: var(--fg); font-weight: 700; }
+html[data-theme="scrollworld"] .entry-links { gap: 6px 14px; margin-top: 6px; }
+html[data-theme="scrollworld"] .link {
+    gap: 6px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+html[data-theme="scrollworld"] .link .icon { width: 15px; height: 15px; }
+html[data-theme="scrollworld"] .link:hover { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+html[data-theme="scrollworld"] .link.is-disabled { color: var(--muted); cursor: not-allowed; text-decoration: line-through; text-decoration-color: rgba(107, 85, 112, 0.5); }
+
+/* Scene 3, Publications: sheets hanging at different depths. */
+html[data-theme="scrollworld"] .block[data-block="publications"]::before {
+    width: min(20vw, 230px);
+    aspect-ratio: 3 / 4;
+    border-radius: 6px;
+    background:
+        linear-gradient(to bottom, rgba(201, 48, 74, 0.5) 0 6px, transparent 6px) no-repeat 50% 22% / 56% 2px,
+        repeating-linear-gradient(to bottom, transparent 0 14px, rgba(42, 22, 51, 0.12) 14px 15px, transparent 15px 28px) no-repeat 50% 50% / 64% 52%,
+        #fffaf2;
+    box-shadow:
+        18px 16px 0 -6px #ffe9d2, 18px 16px 0 -5px rgba(255, 214, 170, 0.6),
+        36px 32px 0 -12px rgba(255, 226, 190, 0.35), 36px 32px 0 -11px rgba(255, 214, 170, 0.4),
+        0 40px 70px -30px rgba(24, 6, 36, 0.7);
+    transform: translateZ(calc(clamp(-480px, var(--p) * 1750px, 0px))) rotateY(28deg) rotateX(4deg);
+}
+html[data-theme="scrollworld"] .block[data-block="publications"] .entry-list { grid-template-columns: minmax(0, 1fr); }
+html[data-theme="scrollworld"] .block[data-block="publications"] .entry:nth-child(1) { transform: translateZ(-70px) rotateY(3deg); }
+html[data-theme="scrollworld"] .block[data-block="publications"] .entry:nth-child(2) { transform: translateZ(40px) rotateY(-3deg); }
+html[data-theme="scrollworld"] .block[data-block="publications"] .entry:hover { transform: none; translate: 0 -3px; }
+
+/* Scene 4, Projects: six tiles laid out over a field of cubes. */
+html[data-theme="scrollworld"] .block[data-block="projects"]::before {
+    width: min(32vw, 400px);
+    max-width: none;
+    justify-self: end;
+    margin-right: 12px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        linear-gradient(to right, rgba(255, 150, 140, 0.5) 2px, transparent 2px) 0 0 / 62px 62px,
+        linear-gradient(to bottom, rgba(255, 150, 140, 0.5) 2px, transparent 2px) 0 0 / 62px 62px,
+        radial-gradient(circle at 50% 50%, rgba(255, 140, 110, 0.5), rgba(255, 140, 110, 0) 66%),
+        #2a1238;
+    background-position: 0 calc(var(--scrolled, 0px) * -0.25), 0 calc(var(--scrolled, 0px) * -0.25), 0 0, 0 0;
+    -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 72%);
+    mask-image: radial-gradient(closest-side, #000 30%, transparent 72%);
+    transform: translateZ(calc(clamp(-560px, var(--p) * 2000px, 0px))) rotateX(64deg);
+}
+html[data-theme="scrollworld"] .block[data-block="projects"] { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.5fr); column-gap: clamp(16px, 2.4vw, 40px); padding-block: 2.5vh 9vh; }
+html[data-theme="scrollworld"] .block[data-block="projects"] .entry-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+html[data-theme="scrollworld"] .block[data-block="projects"] .entry { padding: 14px 16px 13px; gap: 5px; }
+html[data-theme="scrollworld"] .block[data-block="projects"] .entry-title { font-size: 16px; }
+html[data-theme="scrollworld"] .block[data-block="projects"] .entry-desc { font-size: 14.5px; line-height: 1.45; }
+html[data-theme="scrollworld"] .block[data-block="projects"] .entry:nth-child(3n + 2) { transform: translateZ(-90px); }
+
+/* ---- Landing strip ---------------------------------------------------------- */
+
+html[data-theme="scrollworld"] .site-footer {
+    position: relative;
+    z-index: 1;
+    padding: 7vh 24px 15vh;
+    border-top: 1px solid rgba(255, 214, 170, 0.35);
+    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    text-align: center;
+}
+html[data-theme="scrollworld"] .site-footer p { opacity: 0.9; }
+
+/* ---- Progress rail (the four section links) -------------------------------- */
+
+html[data-theme="scrollworld"] .section-nav {
+    position: fixed;
+    z-index: 20;
+    right: max(18px, calc((100vw - var(--page-width)) / 2));
+    top: 50%;
+    translate: 0 -50%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+html[data-theme="scrollworld"] .section-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    max-width: 160px;
+    padding: 4px 0;
+    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    opacity: 0.78;
+    transition: opacity 0.2s ease;
+}
+html[data-theme="scrollworld"] .section-nav a::after {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--cream);
+    background: transparent;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+html[data-theme="scrollworld"] .section-nav a:hover { opacity: 1; }
+html[data-theme="scrollworld"] .section-nav a[aria-current] { opacity: 1; color: #ffffff; }
+html[data-theme="scrollworld"] .section-nav a[aria-current]::after { border-color: var(--coral); background: var(--coral); box-shadow: 0 0 0 5px rgba(255, 122, 107, 0.22); }
+html[data-theme="scrollworld"] .section-nav a:focus-visible { outline-color: var(--cream); }
+
+/* ---- Narrow screens: one column, the objects step aside --------------------- */
+
+@media (max-width: 860px) {
+    html[data-theme="scrollworld"] { --room: 110vh; }
+    html[data-theme="scrollworld"] .hero,
+    html[data-theme="scrollworld"] .block { padding: 5vh 44px 14vh 16px; }
+    html[data-theme="scrollworld"] .hero { --ring: min(120vw, 520px); }
+    html[data-theme="scrollworld"] .hero::before {
+        width: var(--ring);
+        margin-left: calc(var(--ring) / -2);
+        margin-top: calc(var(--ring) / -2);
+        opacity: calc(0.55 * clamp(0, (var(--p) - 0.02) * 5, 1) * clamp(0, (1.3 - var(--p)) * 2.5, 1));
+    }
+    html[data-theme="scrollworld"] .hero::after { display: none; }
+    html[data-theme="scrollworld"] .block,
+    html[data-theme="scrollworld"] .block[data-block="projects"] { grid-template-columns: minmax(0, 1fr); padding: 5vh 44px 14vh 16px; }
+    html[data-theme="scrollworld"] .block::after { align-self: stretch; }
+    html[data-theme="scrollworld"] .block::before { display: none; }
+    html[data-theme="scrollworld"] .hero-text { padding: 24px 22px; border-radius: 22px; }
+    html[data-theme="scrollworld"] .name { font-size: clamp(24px, 7.6vw, 34px); }
+    html[data-theme="scrollworld"] .bio { margin-top: 18px; }
+    html[data-theme="scrollworld"] .bio p { font-size: 15.5px; line-height: 1.55; }
+    html[data-theme="scrollworld"] .contact { gap: 8px; margin-top: 20px; }
+    html[data-theme="scrollworld"] .contact-link { padding: 8px 12px 8px 10px; font-size: 13px; }
+    html[data-theme="scrollworld"] .news-list,
+    html[data-theme="scrollworld"] .entry-list { grid-template-columns: minmax(0, 1fr); }
+    html[data-theme="scrollworld"] .news-item { grid-template-columns: minmax(0, 1fr); padding: 12px 14px 12px 20px; }
+    html[data-theme="scrollworld"] .honor-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    html[data-theme="scrollworld"] .honor-list li { min-height: 0; padding: 14px 16px 48px; text-align: left; }
+    html[data-theme="scrollworld"] .entry { padding: 16px; }
+    /* Projects: a row of cards to swipe through, so the scene stays one screen tall. */
+    html[data-theme="scrollworld"] .block[data-block="projects"] .entry-list {
+        display: flex;
+        gap: 12px;
+        margin: 0 calc(var(--panel-pad) * -1);
+        padding: var(--panel-pad);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+    }
+    html[data-theme="scrollworld"] .block[data-block="projects"] .entry { flex: 0 0 min(78%, 300px); scroll-snap-align: center; }
+    html[data-theme="scrollworld"] .block[data-block="projects"] .entry-desc { font-size: 14.5px; }
+    html[data-theme="scrollworld"] .section-nav { right: 8px; gap: 10px; }
+    /* Dots only: the names stay for screen readers, the labels step out of sight. */
+    html[data-theme="scrollworld"] .section-nav a,
+    html[data-theme="scrollworld"] .section-nav a[aria-current] { max-width: 24px; gap: 0; padding: 8px 0 8px 8px; color: transparent; overflow: hidden; }
+    html[data-theme="scrollworld"] .site-footer { padding: 6vh 20px 14vh; font-size: 12px; }
+}
+
+@media (max-width: 420px) {
+    html[data-theme="scrollworld"] .hero,
+    html[data-theme="scrollworld"] .block,
+    html[data-theme="scrollworld"] .block[data-block="projects"] { padding: 3vh 40px 15vh 12px; }
+    html[data-theme="scrollworld"] .bio { margin-top: 14px; }
+    html[data-theme="scrollworld"] .contact-link span { font-size: 12.5px; }
+}
+
+/* ---- Without motion: the world is still, every scene complete --------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme="scrollworld"] .hero,
+    html[data-theme="scrollworld"] .block {
+        position: relative;
+        height: auto;
+        min-height: var(--scene-h);
+        margin-bottom: 0;
+        scroll-margin-top: 0;
+        opacity: 1;
+        translate: none;
+        scale: none;
+    }
+    html[data-theme="scrollworld"] .hero::before,
+    html[data-theme="scrollworld"] .hero::after { animation: none; }
+    html[data-theme="scrollworld"] .hero::before,
+    html[data-theme="scrollworld"] .hero::after,
+    html[data-theme="scrollworld"] .block::before { opacity: 0.85; }
+    html[data-theme="scrollworld"] .backdrop::before { background-position: 0 0; }
+    html[data-theme="scrollworld"] .backdrop::after { opacity: 1; }
+}
+
+@media print {
+    html[data-theme="scrollworld"] .hero,
+    html[data-theme="scrollworld"] .block { position: static; height: auto; min-height: 0; margin: 0 0 16px; padding: 16px; opacity: 1; translate: none; scale: none; break-inside: avoid; }
+    html[data-theme="scrollworld"] .block::before,
+    html[data-theme="scrollworld"] .hero::before,
+    html[data-theme="scrollworld"] .hero::after,
+    html[data-theme="scrollworld"] .page::before { display: none; }
+}

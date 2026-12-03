@@ -121,7 +121,7 @@
         root.setAttribute('data-theme', id);
         updateSwitcher(id);
         syncBackdrop(id);
-        syncTilt();
+        syncFeatures();
     }
 
     function switchTheme(id, origin) {
@@ -196,17 +196,12 @@
             el.removeEventListener('pointerenter', tiltStart);
         });
         tilted = [];
-        var spec = getComputedStyle(root).getPropertyValue('--tilt').trim();
-        if (!spec || spec === 'none' || reduceMotion.matches || !finePointer.matches) return;
-        spec.replace(/^['"]|['"]$/g, '').split(',').forEach(function (part) {
-            try {
-                Array.prototype.forEach.call(document.querySelectorAll(part.trim()), function (el) {
-                    el.classList.add('tilt');
-                    el.x = el.tx = el.y = el.ty = 0.5;
-                    el.addEventListener('pointerenter', tiltStart);
-                    tilted.push(el);
-                });
-            } catch (e) { /* not a selector this browser knows */ }
+        if (reduceMotion.matches || !finePointer.matches) return;
+        listed('--tilt').forEach(function (el) {
+            el.classList.add('tilt');
+            el.x = el.tx = el.y = el.ty = 0.5;
+            el.addEventListener('pointerenter', tiltStart);
+            tilted.push(el);
         });
     }
 
@@ -289,6 +284,142 @@
             el.style.setProperty('--rx', rx.toFixed(2) + 'deg');
             el.style.setProperty('--ry', ry.toFixed(2) + 'deg');
             el.style.transform = 'perspective(' + el.perspective + 'px) rotateX(' + rx.toFixed(3) + 'deg) rotateY(' + ry.toFixed(3) + 'deg)';
+        });
+    }
+
+    /* ---- Features a theme opts into ------------------------------------- */
+
+    // Beside the tilt, a theme may list elements for these, each with a quoted
+    // selector list on its token block (listed() reads it):
+    //   --reveal   They get the class will-reveal at once if they start below
+    //              the viewport, and is-seen the first time they scroll into
+    //              view: a theme brings them in from a resting state then.
+    //   --deck     They are the slides of a deck: the arrow keys, Page Up and
+    //              Page Down, Space, Home and End move from one to the next.
+    // And two switches:
+    //   --scroll-track: on   keeps --scroll (0 to 1: how far down the page the
+    //              viewport is) and --scrolled (px from the top) on <html>.
+    //   .section-nav   index.html holds four links to the sections, hidden
+    //              until a theme styles them; the one in view gets
+    //              aria-current="true".
+    // All of it is off under reduced motion where that means movement.
+
+    function listed(name) {
+        var spec = getComputedStyle(root).getPropertyValue(name).trim().replace(/^['"]|['"]$/g, '');
+        var found = [];
+        if (!spec || spec === 'none') return found;
+        spec.split(',').forEach(function (part) {
+            try { Array.prototype.push.apply(found, document.querySelectorAll(part.trim())); }
+            catch (e) { /* not a selector this browser knows */ }
+        });
+        return found;
+    }
+
+    function syncFeatures() {
+        syncTilt();
+        syncScrollTrack();
+        syncDeck();
+        syncReveal();
+        syncSectionNav();
+    }
+
+    var scrollTracked = false, scrollFrame = 0;
+
+    function syncScrollTrack() {
+        var on = !reduceMotion.matches && getComputedStyle(root).getPropertyValue('--scroll-track').trim() === 'on';
+        if (on === scrollTracked) return;
+        scrollTracked = on;
+        if (on) window.addEventListener('scroll', trackScroll, { passive: true });
+        else {
+            window.removeEventListener('scroll', trackScroll);
+            root.style.removeProperty('--scroll');
+            root.style.removeProperty('--scrolled');
+        }
+        trackScroll();
+    }
+
+    function trackScroll() {
+        if (scrollFrame) return;
+        scrollFrame = requestAnimationFrame(function () {
+            scrollFrame = 0;
+            if (!scrollTracked) return;
+            var top = window.pageYOffset || root.scrollTop;
+            var range = root.scrollHeight - root.clientHeight;
+            root.style.setProperty('--scroll', (range > 0 ? within(0, 1, top / range) : 0).toFixed(4));
+            root.style.setProperty('--scrolled', Math.round(top) + 'px');
+        });
+    }
+
+    var deck = [];
+
+    function syncDeck() { deck = listed('--deck'); }
+
+    function deckKeys(event) {
+        if (!deck.length || event.altKey || event.ctrlKey || event.metaKey || isOpen()) return;
+        var target = event.target instanceof Element ? event.target : null;
+        if (target && target.closest('input, textarea, select, [contenteditable]')) return;
+        // Space presses the control that has the focus.
+        if (event.key === ' ' && target && target.closest('a, button')) return;
+        var step = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ' ': 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[event.key];
+        if (event.key === ' ' && event.shiftKey) step = -1;
+        var index = -1, distance = Infinity;
+        deck.forEach(function (el, i) {
+            var gap = Math.abs(el.getBoundingClientRect().top);
+            if (gap < distance) { distance = gap; index = i; }
+        });
+        if (event.key === 'Home') index = 0;
+        else if (event.key === 'End') index = deck.length - 1;
+        else if (step) index = within(0, deck.length - 1, index + step);
+        else return;
+        event.preventDefault();
+        deck[index].scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    var revealing = [], revealObserver = null;
+
+    function syncReveal() {
+        revealing.forEach(function (el) { el.classList.remove('will-reveal', 'is-seen'); if (revealObserver) revealObserver.unobserve(el); });
+        revealing = [];
+        if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
+        var edge = root.clientHeight;
+        listed('--reveal').forEach(function (el) {
+            // Only what starts out of sight waits; the rest is simply there.
+            if (el.getBoundingClientRect().top >= edge) { el.classList.add('will-reveal'); revealing.push(el); }
+        });
+        if (!revealing.length) return;
+        if (!revealObserver) revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-seen');
+                revealObserver.unobserve(entry.target);
+            });
+        }, { rootMargin: '0px 0px -6% 0px' });
+        revealing.forEach(function (el) { revealObserver.observe(el); });
+    }
+
+    var navObserver = null;
+
+    function syncSectionNav() {
+        var nav = document.querySelector('.section-nav');
+        if (!nav) return;
+        if (navObserver) { navObserver.disconnect(); navObserver = null; }
+        var links = nav.querySelectorAll('a[href^="#"]');
+        Array.prototype.forEach.call(links, function (link) { link.removeAttribute('aria-current'); });
+        if (getComputedStyle(nav).display === 'none' || !('IntersectionObserver' in window)) return;
+        var inView = {};
+        navObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) { inView[entry.target.id] = entry.isIntersecting; });
+            // The section crossing the middle of the viewport is the current one;
+            // above the first section (the intro) none is.
+            var shown = false;
+            Array.prototype.forEach.call(links, function (link) {
+                if (!shown && inView[link.getAttribute('href').slice(1)]) { link.setAttribute('aria-current', 'true'); shown = true; }
+                else link.removeAttribute('aria-current');
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        Array.prototype.forEach.call(links, function (link) {
+            var section = document.getElementById(link.getAttribute('href').slice(1));
+            if (section) navObserver.observe(section);
         });
     }
 
@@ -387,7 +518,7 @@
             if (isOpen() && !switcher.contains(event.target)) close();
         });
         switcher.addEventListener('keydown', onKeydown);
-        reduceMotion.addEventListener('change', function () { syncBackdrop(current()); syncTilt(); });
+        reduceMotion.addEventListener('change', function () { syncBackdrop(current()); syncFeatures(); });
         finePointer.addEventListener('change', syncTilt);
 
         switcher.appendChild(toggle);
@@ -508,8 +639,8 @@
     function afterLoad() {
         // The opening theme's stylesheet can arrive after the theme was applied
         // (a slow network outruns the script): with every sheet surely in now,
-        // set up the 3D tilt of the theme on show once more.
-        syncTilt();
+        // set up the features of the theme on show once more.
+        syncFeatures();
         var idle = window.requestIdleCallback || function (task) { setTimeout(task, 600); };
         idle(prefetchSheets, { timeout: 3000 });
         setTimeout(paintSwatches, 1500);
@@ -521,7 +652,11 @@
     // of Retro OS). CSS alone cannot tell the time.
     function updateClock() {
         var now = new Date(), hour = now.getHours();
-        root.style.setProperty('--os-clock', '"' + ((hour + 11) % 12 + 1) + ':' + ('0' + now.getMinutes()).slice(-2) + ' ' + (hour < 12 ? 'AM' : 'PM') + '"');
+        var clock = ((hour + 11) % 12 + 1) + ':' + ('0' + now.getMinutes()).slice(-2) + ' ' + (hour < 12 ? 'AM' : 'PM');
+        // --os-date and --os-weekday let a theme print today's date, as text.
+        root.style.setProperty('--os-clock', '"' + clock + '"');
+        root.style.setProperty('--os-date', '"' + now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '"');
+        root.style.setProperty('--os-weekday', '"' + now.toLocaleDateString('en-US', { weekday: 'long' }) + '"');
     }
 
     function ordinal(number) {
@@ -560,6 +695,8 @@
         if (document.readyState === 'complete') afterLoad();
         else window.addEventListener('load', afterLoad);
         document.addEventListener('pointermove', tiltTrack);
+        document.addEventListener('keydown', deckKeys);
+        window.addEventListener('resize', trackScroll);
         document.documentElement.addEventListener('pointerleave', tiltStopAll);
         window.addEventListener('scroll', tiltStopAll, { passive: true });
         window.addEventListener('blur', tiltStopAll);
