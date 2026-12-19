@@ -985,6 +985,32 @@ html[data-theme="archify"] .entry-links {
     padding-top: 8px;
 }
 html[data-theme="archify"] .site-footer { padding-bottom: 52px; }
-@media (max-width: 405px) {
+@media (max-width: 425px) {
     html[data-theme="archify"] .role { text-wrap: balance; }
+}
+
+/* The stack is a separate grid ornament. Its grid area spans the text on
+   narrow screens, so shift the pivot to the illustration on the right. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    html[data-theme="archify"] .hero-text::before {
+        /* Background SVGs may not inherit the page motion preference. */
+        background-image: url("mesh-frames.svg#motion");
+        animation: archify-arrival .72s cubic-bezier(.23,.8,.21,1) .1s backwards;
+    }
+    @keyframes archify-arrival {
+        from { opacity: .25; scale: .92; translate: 0 7px; }
+        to { opacity: 1; scale: 1; translate: 0; }
+    }
+    @media (max-width: 1023px) {
+        html[data-theme="archify"] .hero-text::before { transform-origin: 89% 50%; }
+    }
+}
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html[data-theme="archify"] .hero-text::before {
+        transform: perspective(780px)
+            translate(calc(var(--motion-x, 0) * min(1vw, 10px)), calc(var(--motion-y, 0) * min(.8vw, 8px)))
+            rotateY(calc(var(--motion-x, 0) * 14deg))
+            rotateX(calc(var(--motion-y, 0) * -11deg));
+        transition: transform .42s cubic-bezier(.21,.7,.25,1);
+    }
 }

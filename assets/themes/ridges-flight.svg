@@ -1,0 +1,26 @@
+<svg id="flight" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 520" fill="none">
+  <style>
+    /* A short pair of downstrokes, then a long glide. */
+    @media (prefers-reduced-motion: no-preference) {
+      :target .wings { animation: strokes 6.8s ease-in-out infinite; }
+      :target .trail { animation-delay: -1.2s; animation-duration: 7.6s; }
+      :target .lead { animation-delay: -2.8s; animation-duration: 6.1s; }
+      @keyframes strokes {
+        0%, 17%, 33%, 100% { d: path("M-20-10Q-6-9 0 0Q9-12 24-10"); }
+        8%, 25% { d: path("M-19 6Q-12-4 0 0Q12-4 22 5"); }
+        56% { d: path("M-21-6Q-8-8 0 0Q11-9 24-6"); }
+      }
+    }
+  </style>
+  <g stroke="#193f3d" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(281 126) rotate(-8)">
+      <path class="wings" d="M-20-10Q-6-9 0 0Q9-12 24-10"/>
+    </g>
+    <g transform="translate(239 162) rotate(-11) scale(.71)">
+      <path class="wings trail" d="M-20-10Q-6-9 0 0Q9-12 24-10"/>
+    </g>
+    <g transform="translate(328 141) rotate(4) scale(.56)">
+      <path class="wings lead" d="M-20-10Q-6-9 0 0Q9-12 24-10"/>
+    </g>
+  </g>
+</svg>

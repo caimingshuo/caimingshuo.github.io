@@ -23,14 +23,40 @@ html[data-theme="contour"] .hero {
     padding: clamp(48px, 6.5vw, 90px) 0 42px;
     border-top: 2px solid var(--fg);
     isolation: isolate;
+    overflow: clip;
+    --art-left: 42%;
+    --art-size: 100% auto;
+    --art-mask: linear-gradient(to right, transparent 19%, black 43%);
 }
-html[data-theme="contour"] .hero::before {
+/* All four plates share one frame. The text stays in normal flow.
+   From the back: rising sun, distant ridges, foreground, swallows. */
+html[data-theme="contour"] .hero::before,
+html[data-theme="contour"] .hero::after,
+html[data-theme="contour"] .hero-text::before,
+html[data-theme="contour"] .hero-text::after {
     content: "";
     position: absolute;
-    inset: 0 0 0 42%;
-    background: url("ridges.svg") no-repeat right bottom / 100% auto;
+    inset: 0 0 0 var(--art-left);
+    background: no-repeat right bottom / var(--art-size);
+    pointer-events: none;
+    mask-image: var(--art-mask);
+}
+html[data-theme="contour"] .hero::before {
+    z-index: -4;
+    background-image: url("ridges-sun.svg");
+}
+html[data-theme="contour"] .hero-text::before {
+    z-index: -3;
+    background-image: url("ridges-far.svg");
+}
+html[data-theme="contour"] .hero::after {
+    z-index: -2;
+    background-image: url("ridges.svg");
+}
+html[data-theme="contour"] .hero-text::after {
     z-index: -1;
-    mask-image: linear-gradient(to right, transparent 15%, black 41%);
+    background-image: url("ridges-flight.svg");
+    mask-image: none;
 }
 html[data-theme="contour"] .hero-text {max-width: 51%}
 html[data-theme="contour"] .name {
@@ -122,14 +148,32 @@ html[data-theme="contour"] .honor-list {list-style: circle}
 html[data-theme="contour"] .site-footer {font: 400 12px/1.7 var(--font-mono); color: var(--muted); border-top: 1px solid; padding-top: 20px}
 @media (max-width: 920px) {
     html[data-theme="contour"] .hero-text {max-width: 56%}
-    html[data-theme="contour"] .hero::before {left: 50%; background-size: auto 68%; mask-image: linear-gradient(to right, transparent 13%, black 52%)}
+    html[data-theme="contour"] .hero {
+        --art-left: 50%;
+        --art-size: auto 68%;
+        --art-mask: linear-gradient(to right, transparent 16%, black 52%);
+    }
     html[data-theme="contour"] .contact {gap: 1px 14px}
 }
 @media (max-width: 740px) {
     html[data-theme="contour"] .page {padding-top: 22px}
     html[data-theme="contour"] .hero-text {max-width: 100%}
-    html[data-theme="contour"] .hero {padding: 40px 0 0; gap: 0}
-    html[data-theme="contour"] .hero::before {position: static; grid-row: 2; height: auto; aspect-ratio: 750/480; background-size: 100% auto; mask-image: none}
+    html[data-theme="contour"] .hero {
+        padding: 40px 0 0;
+        gap: 0;
+        --art-left: 0px;
+        --art-size: 100% auto;
+        --art-mask: none;
+    }
+    html[data-theme="contour"] .hero::before,
+    html[data-theme="contour"] .hero::after,
+    html[data-theme="contour"] .hero-text::before,
+    html[data-theme="contour"] .hero-text::after {
+        top: auto;
+        aspect-ratio: 750 / 480;
+    }
+    /* Only the back plate reserves the second grid row. */
+    html[data-theme="contour"] .hero::before {position: static; grid-row: 2}
     html[data-theme="contour"] .name {font-size: clamp(38px, 11.8vw, 72px)}
     html[data-theme="contour"] .bio {max-width: none; margin-top: 16px}
     html[data-theme="contour"] .contact {margin-top: 14px; gap: 0 13px}
@@ -142,4 +186,49 @@ html[data-theme="contour"] .site-footer {font: 400 12px/1.7 var(--font-mono); co
 }
 @media (prefers-reduced-motion: reduce) {
     html[data-theme="contour"] a:is(.contact-link, .link):hover {translate: none}
+}
+
+/* A little overscan keeps the right and lower edges inked at both extremes.
+   Translate is independent of the one-shot entrance and the birds' flight. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    html[data-theme="contour"].js.theme-enter .hero {animation: none}
+    html[data-theme="contour"] .hero::before {
+        animation: contour-sunrise 2.1s cubic-bezier(.15,.66,.27,1) both;
+    }
+    html[data-theme="contour"] .hero-text::before {
+        scale: 1.02;
+        translate: calc(-.72% * var(--motion-x, 0)) calc(-.52% * var(--motion-y, 0));
+        transition: translate .65s cubic-bezier(.2,.66,.24,1);
+        animation: contour-mist 1.05s ease-out both;
+    }
+    html[data-theme="contour"] .hero::after {
+        scale: 1.054;
+        translate: calc(-2.25% * var(--motion-x, 0)) calc(-1.55% * var(--motion-y, 0));
+        transition: translate .46s cubic-bezier(.2,.66,.24,1);
+        animation: contour-rise 1.15s cubic-bezier(.2,.68,.17,1) both;
+    }
+    html[data-theme="contour"] .hero-text::after {
+        /* Select wing motion here, since some browsers ignore the system
+           motion preference inside an external SVG. */
+        background-image: url("ridges-flight.svg#flight");
+        animation: contour-appear 1.3s .22s ease-out backwards,
+                   contour-flight 21s linear infinite;
+    }
+    @keyframes contour-sunrise {
+        from {opacity: .12; transform: translateY(24%)}
+        60% {opacity: 1}
+        to {transform: translateY(0)}
+    }
+    @keyframes contour-mist {from {opacity: .42; transform: translateY(4%)}}
+    @keyframes contour-rise {from {transform: translateY(9%)}}
+    @keyframes contour-appear {from {opacity: 0}}
+    @keyframes contour-flight {
+        0% {transform: translate(0, 2%); opacity: 1}
+        30% {transform: translate(8%, -3%); opacity: 1}
+        58% {transform: translate(20%, -1%); opacity: 1}
+        85% {transform: translate(32%, -6%); opacity: 1}
+        94% {transform: translate(36%, -7%); opacity: 0}
+        94.1% {transform: translate(-3%, 3%); opacity: 0}
+        100% {transform: translate(0, 2%); opacity: 1}
+    }
 }

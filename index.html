@@ -23,18 +23,18 @@
         // its own stylesheet; assets/themes/README.md is the contract.
         // Explicit #theme=<id> takes precedence over an opt-in preference, then random.
         window.HOMEPAGE_THEMES = [
-            { id: 'mesh',         group: 'Featured', name: 'Mesh',          note: 'Interactive 3D trefoil in cobalt', fonts: ['Geist', 'Geist Mono'] },
-            { id: 'linear',       group: 'Featured',   name: 'Linear',         note: 'Luminous 3D profile',     fonts: ['Inter', 'JetBrains Mono'] },
-            { id: 'archify',      group: 'Featured',   name: 'Archify',        note: '3D frames and a circuit map', fonts: ['Geist', 'JetBrains Mono'] },
-            { id: 'contour',      group: 'Print',   name: 'Contour',        note: 'Ink ridges and a vermilion sun', fonts: ['Newsreader', 'Geist', 'Geist Mono'] },
-            { id: 'hallmark',     group: 'Print',    name: 'Newsprint',      note: 'Newspaper front page',         fonts: ['Zilla Slab 600', 'Zilla Slab 700', 'Zilla Slab i', 'Spectral', 'Spectral 500', 'Spectral 600', 'Spectral i', 'Geist Mono'] },
-            { id: 'editorial',     group: 'Print',    name: 'Editorial',    note: 'Oversized serif headline',     fonts: ['Instrument Serif', 'Instrument Serif i', 'Inter'] },
-            { id: 'swiss',         group: 'Print',    name: 'Swiss',        note: 'Grid, Helvetica, one red accent', fonts: [] },
-            { id: 'promax',       group: 'Print',    name: 'Dark Academia',  note: 'Mahogany and brass',           fonts: ['Cormorant Garamond', 'Source Serif 4', 'Source Serif 4 i'] },
-            { id: 'chalkboard',    group: 'Play',     name: 'Chalkboard', note: 'Lecture notes in chalk',         fonts: ['Caveat'] },
-            { id: 'terminal',      group: 'Play',     name: 'Terminal',     note: 'Command-line session',         fonts: ['IBM Plex Mono', 'IBM Plex Mono 600'] },
-            { id: 'pixel',         group: 'Play',     name: 'Pixel',        note: '8-bit dialogue boxes',         fonts: ['Press Start 2P', 'VT323'] },
-            { id: 'scrollworld',  group: 'Play',     name: 'Scroll World',   note: '3D flight driven by scroll',    fonts: ['Unbounded', 'Hanken Grotesk', 'JetBrains Mono'] }
+            { id: 'mesh',        group: 'Featured', name: 'Mesh',          note: 'Interactive 3D trefoil in cobalt', fonts: ['Geist', 'Geist Mono'] },
+            { id: 'linear',      group: 'Featured', name: 'Linear',        note: 'Luminous 3D profile',              fonts: ['Inter', 'JetBrains Mono'] },
+            { id: 'archify',     group: 'Featured', name: 'Archify',       note: '3D frames and a circuit map',      fonts: ['Geist', 'JetBrains Mono'] },
+            { id: 'contour',     group: 'Featured', name: 'Contour',       note: 'Ink ridges and a vermilion sun',   fonts: ['Newsreader', 'Geist', 'Geist Mono'] },
+            { id: 'hallmark',    group: 'Featured', name: 'Newsprint',     note: 'Newspaper front page',             fonts: ['Zilla Slab 600', 'Zilla Slab 700', 'Zilla Slab i', 'Spectral', 'Spectral 500', 'Spectral 600', 'Spectral i', 'Geist Mono'] },
+            { id: 'scrollworld', group: 'Featured', name: 'Scroll World',  note: '3D flight driven by scroll',       fonts: ['Unbounded', 'Hanken Grotesk', 'JetBrains Mono'] },
+            { id: 'editorial',   group: 'Print',    name: 'Editorial',     note: 'Oversized serif headline',         fonts: ['Instrument Serif', 'Instrument Serif i', 'Inter'] },
+            { id: 'swiss',       group: 'Print',    name: 'Swiss',         note: 'Grid, Helvetica, one red accent',  fonts: [] },
+            { id: 'promax',      group: 'Print',    name: 'Dark Academia', note: 'Mahogany and brass',               fonts: ['Cormorant Garamond', 'Source Serif 4', 'Source Serif 4 i'] },
+            { id: 'chalkboard',  group: 'Play',     name: 'Chalkboard',    note: 'Lecture notes in chalk',           fonts: ['Caveat'] },
+            { id: 'terminal',    group: 'Play',     name: 'Terminal',      note: 'Command-line session',             fonts: ['IBM Plex Mono', 'IBM Plex Mono 600'] },
+            { id: 'pixel',       group: 'Play',     name: 'Pixel',         note: '8-bit dialogue boxes',             fonts: ['Press Start 2P', 'VT323'] }
         ];
 
         // Webfont files in assets/fonts/ (listed in assets/fonts.css). A key is the
@@ -134,7 +134,23 @@
             }
             if (!theme) {
                 var featured = themes.filter(function (item) { return item.group === 'Featured'; });
-                theme = featured[Math.floor(Math.random() * featured.length)];
+                // Deal each opening once per round in this tab. Links and pinned
+                // choices bypass the deck, and a new round never repeats the last draw.
+                var key = 'homepage.openings';
+                var seen = [];
+                try { seen = (sessionStorage.getItem(key) || '').split(',').filter(Boolean); }
+                catch (e) { /* Stateless visitors still get a random opening. */ }
+                var pool = featured.filter(function (item) { return seen.indexOf(item.id) === -1; });
+                if (!pool.length) {
+                    var last = seen.pop();
+                    seen = [];
+                    pool = featured.filter(function (item) { return item.id !== last; });
+                    if (!pool.length) pool = featured;
+                }
+                theme = pool[Math.floor(Math.random() * pool.length)];
+                seen.push(theme.id);
+                try { sessionStorage.setItem(key, seen.join(',')); }
+                catch (e) { /* Storage is optional. */ }
             }
 
             root.classList.add('js');
@@ -237,7 +253,11 @@
 
                 <figure class="work-sample">
                     <canvas aria-label="Interactive 3D trefoil knot. Drag or use the arrow keys to rotate. Press Home to reset." tabindex="0"></canvas>
-                    <figcaption><span>Trefoil knot</span><button type="button" aria-label="Reset model rotation">Reset ↺</button></figcaption>
+                    <figcaption>
+                        <span>Drag to rotate</span>
+                        <button type="button" class="model-turn" aria-label="Spin model once">Spin ↻</button>
+                        <button type="button" class="model-reset" aria-label="Reset model rotation">Reset ↺</button>
+                    </figcaption>
                 </figure>
 
                 <ul class="contact">

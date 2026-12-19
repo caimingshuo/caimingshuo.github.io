@@ -293,7 +293,47 @@
         return found;
     }
 
+    // Only update the decorative layers while the opening is in view.
+    var motionFrame = 0, motionX = 0, motionY = 0, heroVisible = true;
+    var heroObserver;
+    function followPointer(event) {
+        if (event.pointerType === 'touch' || !heroVisible) return;
+        motionX = within(-1, 1, event.clientX * 2 / innerWidth - 1);
+        motionY = within(-1, 1, event.clientY * 2 / innerHeight - 1);
+        if (motionFrame) return;
+        motionFrame = requestAnimationFrame(function () {
+            motionFrame = 0;
+            root.style.setProperty('--motion-x', motionX.toFixed(3));
+            root.style.setProperty('--motion-y', motionY.toFixed(3));
+        });
+    }
+
+    function clearParallax() {
+        cancelAnimationFrame(motionFrame);
+        motionFrame = 0;
+        root.style.removeProperty('--motion-x');
+        root.style.removeProperty('--motion-y');
+    }
+
+    function syncParallax() {
+        clearParallax();
+        document.removeEventListener('pointermove', followPointer);
+        if (heroObserver) heroObserver.disconnect();
+        if (reduceMotion.matches || !finePointer.matches || savingData()) return;
+        if (['linear', 'archify', 'contour', 'scrollworld', 'swiss', 'chalkboard', 'promax'].indexOf(current()) < 0) return;
+        heroVisible = true;
+        if ('IntersectionObserver' in window) {
+            if (!heroObserver) heroObserver = new IntersectionObserver(function (entries) {
+                heroVisible = entries[entries.length - 1].isIntersecting;
+                if (!heroVisible) clearParallax();
+            });
+            heroObserver.observe(document.querySelector('.name'));
+        }
+        document.addEventListener('pointermove', followPointer, {passive: true});
+    }
+
     function syncFeatures() {
+        syncParallax();
         syncTilt();
         syncScrollTrack();
         syncDeck();
@@ -437,6 +477,9 @@
         switcher.addEventListener('keydown', onKeydown);
         reduceMotion.addEventListener('change', function () { syncFeatures(); });
         finePointer.addEventListener('change', syncTilt);
+        finePointer.addEventListener('change', syncParallax);
+        root.addEventListener('pointerleave', clearParallax);
+        window.addEventListener('blur', clearParallax);
 
         switcher.appendChild(toggle);
         switcher.appendChild(panel);

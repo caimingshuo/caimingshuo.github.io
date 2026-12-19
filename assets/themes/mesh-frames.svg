@@ -1,5 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 242" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<svg id="motion" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 242" stroke-linejoin="round" stroke-linecap="round" fill="none">
 <title>A wireframe in a sequence of video frames</title>
+<style>
+/* Separate the four planes once, passing a pulse from input to output. */
+.pulse { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    svg:target .plane { animation: fan .86s var(--delay) cubic-bezier(.18,.75,.26,1) backwards; }
+    svg:target .plane use { animation: signal .5s calc(.55s + var(--delay)) ease-out; }
+    @keyframes fan {
+        from { transform: translate(var(--dx), var(--dy)); opacity: .12; }
+        to { transform: translate(0,0); opacity: 1; }
+    }
+    @keyframes signal { 40% { color: #edffff; } }
+    svg:target .pulse { animation: packet .32s ease-out; }
+    svg:target .out { animation-delay: 1.2s; }
+    svg:target .in { animation-delay: .42s; }
+    @keyframes packet {
+        0% { opacity: 0; transform: translateX(0); }
+        25%, 75% { opacity: 1; }
+        100% { opacity: 0; transform: translateX(39px); }
+    }
+}
+</style>
 <defs>
 <linearGradient id="plate" x2="1" y2=".6"><stop stop-color="#14425c"/><stop offset="1" stop-color="#081125"/></linearGradient>
 <g id="frame" stroke="currentColor">
@@ -8,9 +29,16 @@
 <path d="M62 0V128 M0 64H125 M0 32H125 M0 96H125 M31 0V128 M94 0V128" opacity=".3" stroke-dasharray="2 4"/>
 </g>
 </defs>
+<g class="plane" style="--dx:-63px;--dy:31px;--delay:0.51s">
 <g transform="matrix(1 .33 0 1 152 15)" color="#576ca7"><use href="#frame"/></g>
+</g>
+<g class="plane" style="--dx:-42px;--dy:21px;--delay:0.36s">
 <g transform="matrix(1 .33 0 1 117 32)" color="#668bcc"><use href="#frame"/></g>
+</g>
+<g class="plane" style="--dx:-21px;--dy:10px;--delay:0.21s">
 <g transform="matrix(1 .33 0 1 82 49)" color="#46b4ee"><use href="#frame"/></g>
+</g>
+<g class="plane" style="--dx:0px;--dy:0px;--delay:0.06s">
 <g transform="matrix(1 .33 0 1 47 66)" color="#6fe4ff"><use href="#frame"/>
 <g stroke="#84f2ff" stroke-width="1.2" transform="translate(62 64) rotate(18)">
 <circle r="42"/>
@@ -21,6 +49,11 @@
 <path d="M0 -42V42M-42 0H42" stroke-width="1.7"/>
 <g fill="#bffaff"><circle cx="-42" r="2.6"/><circle cx="42" r="2.6"/><circle cy="-42" r="2.6"/><circle cy="42" r="2.6"/><circle r="2.6"/></g>
 </g></g>
+</g>
 <path d="M4 146H44M279 111H315" stroke="#81dced" stroke-dasharray="3 3"/>
 <g fill="#71e5fb"><circle cx="4" cy="146" r="3"/><circle cx="47" cy="146" r="3"/><circle cx="277" cy="111" r="3"/><circle cx="315" cy="111" r="3"/></g>
+<g fill="#eaffff" stroke="#4ad4fa" stroke-width="1">
+  <circle class="pulse in" cx="6" cy="146" r="3.5"/>
+  <circle class="pulse out" cx="277" cy="111" r="3.5"/>
+</g>
 </svg>

@@ -581,3 +581,22 @@ html.theme-fading .backdrop { opacity: 0; transition: opacity 0.16s ease-in; }
     .skip-link,
     .section-nav { display: none !important; }
 }
+
+/* Use the existing one-shot observer on layouts without a custom reveal.
+   The static state stays readable if observation is unavailable. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    html:is([data-theme="mesh"],[data-theme="hallmark"],[data-theme="contour"],[data-theme="editorial"],[data-theme="swiss"],[data-theme="chalkboard"],[data-theme="terminal"],[data-theme="pixel"]) {
+        --reveal: '.entry';
+    }
+    html:not([data-theme="linear"]):not([data-theme="promax"]) .entry.will-reveal.is-seen:not(:focus-within) {
+        animation: entry-arrive .48s cubic-bezier(.16,.72,.23,1) backwards;
+    }
+    html:is([data-theme="swiss"],[data-theme="editorial"]) .contact-link::after {
+        display: inline-block;
+        transition: transform .3s cubic-bezier(.16,.72,.23,1);
+    }
+    html:is([data-theme="swiss"],[data-theme="editorial"]) .contact-link:is(:hover,:focus-visible)::after {
+        transform: translate(3px,-3px);
+    }
+}
+@keyframes entry-arrive { from { opacity: .5; translate: 0 10px; } }

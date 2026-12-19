@@ -1,9 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" fill="none">
+<svg id="motion" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" fill="none">
 <title>Afterimage of a speaking profile</title>
 <style>
 @media (max-width: 225px) {
     path {stroke-width: 2.1}
     path:not(:nth-child(4n+1)) {display:none}
+}
+/* One luminous sweep over a copy of the linework, then stop. */
+#reflection { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    svg:target #reflection { display: inline; animation: extinguish 1.64s both; }
+    svg:target #beam { animation: pass 1.25s .38s ease-in-out both; }
+    @keyframes pass {
+        from { transform: translateX(-260px); }
+        to { transform: translateX(590px); }
+    }
+    @keyframes extinguish {
+        0%, 100% { opacity: 0; }
+        25%, 80% { opacity: .9; }
+    }
 }
 </style>
 <defs>
@@ -14,8 +28,19 @@
     <stop stop-color="white"/><stop offset=".76" stop-color="white"/><stop offset="1" stop-color="black"/>
   </linearGradient>
   <mask id="veil"><rect width="560" height="420" fill="url(#fade)"/></mask>
+  <linearGradient id="glint">
+    <stop stop-color="white" stop-opacity="0"/>
+    <stop offset=".45" stop-color="white" stop-opacity=".68"/>
+    <stop offset=".58" stop-color="white"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="scan" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="420">
+    <rect id="beam" width="220" height="420" fill="url(#glint)"/>
+  </mask>
 </defs>
-<g mask="url(#veil)" stroke="url(#light)" stroke-linejoin="round">
+<g mask="url(#veil)" stroke-linejoin="round">
+  <g stroke="url(#light)">
+  <g id="contours">
   <path opacity="0.83" stroke-width="1.6" transform="translate(0.0 0.0) rotate(-0.0 215 205)" d="M41 421 Q69 390 126 358 C143 348 151 322 149 307 C148 299 141 297 131 298 L105 300 Q84 300 85 283 L87 273 Q87 269 82 266 Q73 261 81 254.0 L93 250.0 Q81 251.0 78 248.0 Q70 245 78 235 L84 225 Q86 218 71 217 Q58 213 66 202 Q86 180 91 163 Q94 154 91 146 C88 139 95 107 106 89 C136 29.0 214 10.0 280 37.0 C343 63 360 123.0 343 182 C332 223 294 250 291 274 Q285 334 305 355 L391 421"/>
   <path opacity="0.26" stroke-width="0.94" transform="translate(2.9 1.1) rotate(-0.1 215 205)" d="M41 421 Q69 390 126 358 C143 348 151 322 149 307 C148 299 141 297 131 298 L105 300 Q84 300 85 283 L87 273 Q87 269 82 266 Q73 261 81 254.0 L93 250.0 Q81 251.0 78 248.0 Q70 245 78 235 L84 225 Q86 218 71 217 Q58 213 66 202 Q86 180 91 163 Q94 154 91 146 C88 139 95 107 106 89 C136 30.2 214 11.2 280 38.2 C343 63 360 124.2 343 182 C332 223 294 250 291 274 Q285 334 305 355 L391 421"/>
   <path opacity="0.29" stroke-width="0.94" transform="translate(5.8 2.3) rotate(-0.3 215 205)" d="M41 421 Q69 390 126 358 C143 348 151 322 149 307 C148 299 141 297 131 298 L105 300 Q84 300 85 283 L87 273 Q87 269 82 266 Q73 261 81 254.1 L93 250.1 Q81 251.1 78 248.0 Q70 245 78 235 L84 225 Q86 218 71 217 Q58 213 66 202 Q86 180 91 163 Q94 154 91 146 C88 139 95 107 106 89 C136 31.4 214 12.4 280 39.3 C343 63 360 125.3 343 182 C332 223 294 250 291 274 Q285 334 305 355 L391 421"/>
@@ -77,5 +102,8 @@
   <path opacity="0.29" stroke-width="0.94" transform="translate(168.2 -11.3) rotate(-8.7 215 205)" d="M41 421 Q69 390 126 358 C143 348 151 322 149 307 C148 299 141 297 131 298 L105 300 Q84 300 85 283 L87 273 Q87 269 82 266 Q73 261 81 254.1 L93 250.1 Q81 251.1 78 248.0 Q70 245 78 235 L84 225 Q86 218 71 217 Q58 213 66 202 Q86 180 91 163 Q94 154 91 146 C88 139 95 107 106 89 C136 23.4 214 4.4 280 35.3 C343 63 360 121.3 343 182 C332 223 294 250 291 274 Q285 334 305 355 L391 421"/>
   <path opacity="0.26" stroke-width="0.94" transform="translate(171.1 -12.1) rotate(-8.8 215 205)" d="M41 421 Q69 390 126 358 C143 348 151 322 149 307 C148 299 141 297 131 298 L105 300 Q84 300 85 283 L87 273 Q87 269 82 266 Q73 261 81 254.0 L93 250.0 Q81 251.0 78 248.0 Q70 245 78 235 L84 225 Q86 218 71 217 Q58 213 66 202 Q86 180 91 163 Q94 154 91 146 C88 139 95 107 106 89 C136 24.5 214 5.5 280 34.2 C343 63 360 120.2 343 182 C332 223 294 250 291 274 Q285 334 305 355 L391 421"/>
   <path opacity="0.22" stroke-width="0.94" transform="translate(174.0 -12.9) rotate(-9.0 215 205)" d="M41 421 Q69 390 126 358 C143 348 151 322 149 307 C148 299 141 297 131 298 L105 300 Q84 300 85 283 L87 273 Q87 269 82 266 Q73 261 81 254.0 L93 250.0 Q81 251.0 78 248.0 Q70 245 78 235 L84 225 Q86 218 71 217 Q58 213 66 202 Q86 180 91 163 Q94 154 91 146 C88 139 95 107 106 89 C136 25.6 214 6.6 280 33.2 C343 63 360 119.2 343 182 C332 223 294 250 291 274 Q285 334 305 355 L391 421"/>
+</g>
+  </g>
+  <use id="reflection" href="#contours" stroke="#dffbff" mask="url(#scan)"/>
 </g>
 </svg>

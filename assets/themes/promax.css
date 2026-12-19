@@ -697,3 +697,14 @@ html[data-theme="promax"] .contact li:first-child .contact-link {
     html[data-theme="promax"] .role { letter-spacing: .11em; text-wrap: balance; }
     html[data-theme="promax"] .entry-links { row-gap: 8px; }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    html[data-theme="promax"] .hero-text::before {
+        transform: translateX(-50%) rotate(calc(37deg * var(--motion-x, 0)));
+        transition: transform .8s ease-out;
+        animation: compass-in 1.6s cubic-bezier(.2,.8,.15,1) backwards;
+    }
+}
+@keyframes compass-in {
+    from { opacity: 0; transform: translateX(-50%) rotate(-125deg); }
+}

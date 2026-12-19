@@ -2,9 +2,9 @@
 
 The 12 public themes share the same research, publications, project links and contact details in `index.html`.
 
-- Featured contains Mesh, Linear and Archify. A fresh visit opens one of these at random.
-- Print contains Contour, Newsprint, Editorial, Swiss and Dark Academia.
-- Play contains Chalkboard, Terminal, Pixel and Scroll World.
+- Featured contains Mesh, Linear, Archify, Contour, Newsprint and Scroll World. Unpinned visits draw each style once per round in the current tab, in random order. With session storage disabled each visit is independent.
+- Print contains Editorial, Swiss and Dark Academia.
+- Play contains Chalkboard, Terminal and Pixel.
 
 Use the bottom-right palette to filter, search or shuffle the collection. The “Remember my theme” preference is local to the browser. An explicit link such as [Contour](https://caimingshuo.github.io/#theme=contour) takes priority. With JavaScript disabled the page uses Contour.
 
@@ -15,7 +15,9 @@ Use the bottom-right palette to filter, search or shuffle the collection. The �
 3. The first visit loads the chosen theme. The switcher loads previews the first time it opens. A deliberate hover prepares the next theme’s stylesheet and fonts.
 4. `assets/app.js` handles theme changes with the View Transitions API, a fallback fade or an immediate switch when motion is reduced.
 
-5. `assets/mesh.js` projects a trefoil onto the Mesh canvas when visible. Drag or use the arrow keys to rotate and press Home to reset.
+5. `assets/mesh.js` projects a trefoil onto the Mesh canvas when visible. Drag or use the arrow keys to rotate, choose Spin for a complete turn and press Home to reset. Reduced motion disables the opening turn and hides Spin.
+
+For pointer parallax, use `var(--motion-x, 0)` and `var(--motion-y, 0)` on decorative layers. Both range from -1 to 1 across the viewport. Use CSS transitions to smooth the motion and respect reduced motion. Enable new themes in `syncParallax` in `assets/app.js`.
 
 ## Structure of the content
 

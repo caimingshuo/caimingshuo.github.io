@@ -241,3 +241,17 @@ html[data-theme="editorial"] .link { min-height: 32px; }
     html[data-theme="editorial"] .contact { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0 6px; }
     html[data-theme="editorial"] .contact-link { letter-spacing: .08em; min-height: 40px; }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    html[data-theme="editorial"] .name::after {
+        display: inline-block;
+        animation: editorial-period .85s .3s ease-in-out backwards;
+    }
+    html[data-theme="editorial"] .name-cn { animation: editorial-sign 1.2s .25s ease-out backwards; }
+}
+@keyframes editorial-period {
+    0% { opacity: 0; transform: translateY(-.4em); }
+    48%, 100% { transform: none; opacity: 1; }
+    70% { transform: translateY(-.09em); }
+}
+@keyframes editorial-sign { from { letter-spacing: .84em; opacity: 0; } }

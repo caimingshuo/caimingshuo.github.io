@@ -1,10 +1,10 @@
-// A tube around a (2,3) torus knot. Project only on interaction, with no GPU
+// A tube around a (2,3) torus knot. A brief arrival and on-demand rotation, with no GPU
 // requirement and no animation loop while the visitor reads.
 (() => {
     const root = document.documentElement;
     const frame = document.querySelector('.work-sample');
     const canvas = frame.querySelector('canvas');
-    const label = frame.querySelector('figcaption span');
+    const turnButton = frame.querySelector('.model-turn');
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const {sin,cos,hypot,PI} = Math;
@@ -102,9 +102,47 @@
     function queue() {
         if (!raf && root.dataset.theme==='mesh') raf=requestAnimationFrame(draw);
     }
+    // A short turn on arrival shows the depth of the crossing. The button
+    // traces a complete revolution from the reader's current orientation.
+    let turning = 0, spinning = false;
+    function stopTurn() {
+        cancelAnimationFrame(turning);
+        turning = 0;
+        spinning = false;
+        turnButton.textContent = 'Spin ↻';
+        turnButton.setAttribute('aria-label','Spin model once');
+    }
+    function turn(intro) {
+        if (reduced.matches || root.dataset.theme !== 'mesh') return;
+        stopTurn();
+        motion = null;
+        const startYaw = yaw, startPitch = pitch;
+        const duration = intro ? 2100 : 3600;
+        let start, last = -Infinity;
+        if (!intro) {
+            spinning = true;
+            turnButton.textContent = 'Stop';
+            turnButton.setAttribute('aria-label','Stop spinning');
+        }
+        function step(time) {
+            if (start === undefined) start = time;
+            const t = Math.min(1,(time-start)/duration);
+            if (time-last >= 30 || t === 1) {
+                last = time;
+                const ease = (1-cos(t*PI))/2;
+                yaw = intro ? startYaw - 1.42*(1-ease) : startYaw + 2*PI*ease;
+                pitch = startPitch + .26*sin(t*PI);
+                if (t === 1) { yaw = startYaw; pitch = startPitch; }
+                queue();
+            }
+            if (t < 1) turning = requestAnimationFrame(step);
+            else stopTurn();
+        }
+        turning = requestAnimationFrame(step);
+    }
     function reset() {
+        stopTurn();
         yaw=-.27; pitch=.36; roll=.33; motion=null;
-        label.textContent='Trefoil knot · Drag to rotate';
         queue();
     }
     function spin() {
@@ -116,6 +154,7 @@
     }
     canvas.addEventListener('pointerdown',event=>{
         if (event.button!==0 || !event.isPrimary) return;
+        stopTurn();
         canvas.setPointerCapture(event.pointerId);
         motion=null;
         pointer={x:event.clientX,y:event.clientY,id:event.pointerId,dx:0,dy:0,time:0};
@@ -141,10 +180,31 @@
         if (event.key==='Home') {event.preventDefault();reset();return}
         const step=keys[event.key];
         if (!step) return;
-        event.preventDefault();motion=null;yaw+=step[0];pitch+=step[1];queue();
+        event.preventDefault();stopTurn();motion=null;yaw+=step[0];pitch+=step[1];queue();
     });
-    frame.querySelector('button').addEventListener('click',reset);
+    turnButton.addEventListener('click',()=>{
+        if (spinning) stopTurn();
+        else turn(false);
+    });
+    frame.querySelector('.model-reset').addEventListener('click',reset);
+    let pendingIntro = false;
+    function openModel() {
+        reset();
+        pendingIntro = root.dataset.theme === 'mesh' && !reduced.matches && !navigator.connection?.saveData;
+    }
     new ResizeObserver(queue).observe(canvas);
-    new MutationObserver(reset).observe(root,{attributes:true,attributeFilter:['data-theme']});
-    reset();
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry])=>{
+            if (!entry.isIntersecting) {
+                if (turning) reset();
+                motion = null;
+            } else if (pendingIntro) {
+                pendingIntro = false;
+                turn(true);
+            }
+        },{threshold:.15}).observe(canvas);
+    }
+    reduced.addEventListener('change',()=>{ if (reduced.matches) reset(); });
+    new MutationObserver(openModel).observe(root,{attributes:true,attributeFilter:['data-theme']});
+    openModel();
 })();

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 520" fill="none">
+<defs>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#cf4627"/><stop offset="1" stop-color="#f9b07c"/></linearGradient>
+
+<pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1H4" stroke="#fff" opacity=".2"/></pattern>
+</defs>
+<circle cx="505" cy="185" r="88" fill="url(#sun)"/><circle cx="505" cy="185" r="88" fill="url(#lines)"/>
+</svg>

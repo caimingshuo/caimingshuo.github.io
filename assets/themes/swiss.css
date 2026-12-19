@@ -171,3 +171,12 @@ html[data-theme="swiss"] .link { min-height: 30px; }
 @media (max-width: 960px) {
     html[data-theme="swiss"] .contact li:last-child { grid-column: 1 / -1; }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    html[data-theme="swiss"] .name::after {
+        animation: swiss-align 1.25s cubic-bezier(.18,.83,.21,1) backwards;
+        rotate: calc(25deg * var(--motion-x, 0) - 12deg * var(--motion-y, 0));
+        transition: rotate .55s ease-out;
+    }
+}
+@keyframes swiss-align { from { transform: rotate(-110deg) scale(.68); } }

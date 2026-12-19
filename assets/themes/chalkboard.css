@@ -195,3 +195,16 @@ html[data-theme="chalkboard"] .entry + .entry {padding-top:22px;border-top:1px d
  html[data-theme="chalkboard"] .news-item {grid-template-columns:70px minmax(0,1fr)}
  html[data-theme="chalkboard"] .entry-title {font-size:27px}
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    html[data-theme="chalkboard"] .hero::after {
+        transform: perspective(480px) rotateX(calc(-14deg * var(--motion-y, 0))) rotateY(calc(24deg * var(--motion-x, 0))) rotate(-8deg);
+        transition: transform .45s ease-out;
+        animation: chalk-sketch 1.3s .2s ease-out backwards;
+    }
+}
+@keyframes chalk-sketch {
+    from { clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
+    50% { clip-path: polygon(0 0, 100% 0, 0 100%, 0 100%); }
+    to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}

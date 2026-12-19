@@ -131,3 +131,17 @@ html[data-theme="mesh"] .site-footer {margin-top:36px;border-top:1px solid var(-
     html[data-theme="mesh"] .col {gap:32px}
     html[data-theme="mesh"] .block-title {margin-bottom:16px}
 }
+
+html[data-theme="mesh"] .work-sample button { min-height: 38px; min-width: 44px; }
+html[data-theme="mesh"] .work-sample button:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme="mesh"] .model-turn { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html[data-theme="mesh"] .section-nav::before { animation: fold-open .9s cubic-bezier(.23,.73,.29,1) backwards; }
+    html[data-theme="mesh"] .contact-link .icon { transition: translate .25s ease; }
+    html[data-theme="mesh"] .contact-link:is(:hover,:focus-visible) .icon { translate: 0 -3px; }
+}
+@keyframes fold-open {
+    from { transform: perspective(160px) rotateY(-78deg); opacity: .35; }
+}

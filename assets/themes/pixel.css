@@ -935,3 +935,10 @@ html[data-theme="pixel"] .contact-link:focus-visible { background: var(--px-gold
     html[data-theme="pixel"] .contact-link { padding-block: 10px; }
     html[data-theme="pixel"] .hero { row-gap: 16px; padding-bottom: 26px; }
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    html[data-theme="pixel"] .hero-text::before { animation: px-charge .95s .22s steps(10) backwards; }
+    html[data-theme="pixel"] .hero-text::after { animation: px-life .44s 1.17s steps(3) 2; }
+}
+@keyframes px-charge { from { clip-path: inset(0 100% 0 0); } }
+@keyframes px-life { 48% { scale: 1.18; } }
