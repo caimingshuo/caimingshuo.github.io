@@ -254,3 +254,28 @@ html[data-theme="cyberpunk"] .site-footer::before { content: "// END OF TRANSMIS
     html[data-theme="cyberpunk"] .entry { transition: none; }
     html[data-theme="cyberpunk"] .entry:hover { translate: none; }
 }
+
+/* Wireframe on the unused side of the identity panel. */
+html[data-theme="cyberpunk"] .name-cn { color: #ff72b7; }
+html[data-theme="cyberpunk"] .contact-link { min-height: 38px; font-size: 14px; }
+html[data-theme="cyberpunk"] .entry-title:has(a:hover,a:focus-visible) { color: var(--accent); }
+html[data-theme="cyberpunk"] .link { min-height: 32px; font-size: 14px; }
+html[data-theme="cyberpunk"] .bio { font-size: 18px; line-height: 1.55; }
+@media (min-width: 940px) {
+    html[data-theme="cyberpunk"] .hero { grid-template-columns: minmax(0,1fr) 29%; gap: 6px 18px; }
+    html[data-theme="cyberpunk"] .hero-text::after {
+        content: "";
+        grid-column: 2;
+        grid-row: 1 / 4;
+        height: 100%;
+        background: url("wire-knot.svg") 50% 50% / contain no-repeat;
+        filter: drop-shadow(0 0 9px #00e5ff42);
+    }
+}
+@media (max-width: 760px) {
+    html[data-theme="cyberpunk"] .hero { padding-top: 38px; }
+    html[data-theme="cyberpunk"] .name { font-size: clamp(21px, 6.1vw, 30px); }
+    html[data-theme="cyberpunk"] .contact { display: grid; grid-template-columns: 1fr 1fr; }
+    html[data-theme="cyberpunk"] .contact-link { justify-content: center; width: 100%; padding-inline: 4px; }
+    html[data-theme="cyberpunk"] .contact li:last-child { grid-column: 1 / -1; }
+}

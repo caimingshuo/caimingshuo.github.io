@@ -1,1 +1,5 @@
-This is the source code of my personal website: https://cominclip.github.io/.
+# Mingshuo Cai
+
+[Personal homepage](https://caimingshuo.github.io/) · [Technical blog](https://caimingshuo.github.io/my-blog/)
+
+Serve the repository root with a static HTTP server. The homepage has no build step. See the [theme guide](assets/themes/README.md) for the gallery and visual system.

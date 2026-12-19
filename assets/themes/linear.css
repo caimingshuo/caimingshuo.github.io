@@ -934,3 +934,33 @@ html.js[data-theme="linear"] .entry.will-reveal:not(.is-seen) { opacity: 0; tran
     html[data-theme="linear"] .contact { display: flex; gap: 8px 16px; }
     html[data-theme="linear"] .contact li:nth-child(n+3) { position: static; width: auto; }
 }
+
+/* Keep the spectrum on the title and increase contrast in the reading area. */
+html[data-theme="linear"] .hero::after {
+    content: "";
+    position: absolute;
+    inset: var(--l-bar-h) 0 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, #ccd6ff17 1px, transparent 1px) center / 88px 100%,
+        linear-gradient(#ccd6ff14 1px, transparent 1px) center / 100% 88px;
+    mask-image: radial-gradient(ellipse at 50% 10%, transparent 5%, black 42%, transparent 73%);
+}
+html[data-theme="linear"] .name-cn { color: #c0bcee; }
+html[data-theme="linear"] .bio { color: #c2c4cf; }
+html[data-theme="linear"] .entry-desc,
+html[data-theme="linear"] .entry-authors { color: #b9bdca; }
+html[data-theme="linear"] .entry:focus-within { border-color: #aaa9ff; }
+html[data-theme="linear"] .block[data-block="publications"] .entry {
+    background-image: radial-gradient(ellipse at top left, #6764bd22, transparent 70%);
+}
+html[data-theme="linear"] .block[data-block="publications"] .entry-title {
+    font-size: clamp(19px,1.65vw,23px);
+    line-height: 1.3;
+    letter-spacing: -.025em;
+}
+@media (max-width: 767px) {
+    html[data-theme="linear"] .entry-links .link { min-height: 36px; }
+    html[data-theme="linear"] .hero { min-height: min(90svh,800px); }
+}

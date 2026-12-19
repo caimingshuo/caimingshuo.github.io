@@ -10,32 +10,13 @@
     var root = document.documentElement;
     var THEMES = window.HOMEPAGE_THEMES || [];
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var LOAD_TIMEOUT = 2500; // ms to wait for a theme's files before switching anyway
+    var LOAD_TIMEOUT = 2500; // ms before falling back to system fonts
 
     var switching = false;
-    var particleRequest = null;
     var switcher = null;
     var toggle = null;
     var grid = null;
     var options = {};
-
-    var PARTICLE_OPTIONS = {
-        particles: {
-            number: { value: 56, density: { enable: true, value_area: 900 } },
-            color: { value: '#10b981' },
-            shape: { type: 'circle' },
-            opacity: { value: 0.5, random: true },
-            size: { value: 4, random: true },
-            line_linked: { enable: true, distance: 150, color: '#10b981', opacity: 0.4, width: 1 },
-            move: { enable: true, speed: 1.5, direction: 'none', random: false, straight: false, out_mode: 'out', bounce: false }
-        },
-        interactivity: {
-            detect_on: 'canvas',
-            events: { onhover: { enable: true, mode: 'grab' }, onclick: { enable: true, mode: 'push' }, resize: true },
-            modes: { grab: { distance: 180, line_linked: { opacity: 0.6 } } }
-        },
-        retina_detect: false /* the network sits behind frosted glass: 1x is enough */
-    };
 
     function theme(id) {
         for (var i = 0; i < THEMES.length; i++) {
@@ -62,17 +43,24 @@
 
     /* ---- Loading a theme's files ---------------------------------------- */
 
-    // Resolves once every file the theme needs is in (or LOAD_TIMEOUT passed).
+    // Fonts and effects can arrive late. Never leave the page unstyled if
+    // the essential stylesheet fails or times out.
     function loadTheme(id) {
         var spec = theme(id);
         var files = [loadSheet(id), loadFonts(spec.fonts || [])];
-        if (id === 'glass' && !reduceMotion.matches) files.push(loadParticles());
-        return Promise.race([Promise.all(files), wait(LOAD_TIMEOUT)]);
+        return Promise.race([Promise.all(files), wait(LOAD_TIMEOUT)]).then(function () {
+            var link = themeSheet(id);
+            return link && link.sheet;
+        });
+    }
+
+    function themeSheet(id) {
+        return document.querySelector('link[rel="stylesheet"][data-theme="' + id + '"]');
     }
 
     function loadSheet(id) {
         return new Promise(function (resolve) {
-            var link = document.querySelector('link[rel="stylesheet"][data-theme="' + id + '"]');
+            var link = themeSheet(id);
             if (link) {
                 if (link.sheet) resolve();
                 else { link.addEventListener('load', resolve); link.addEventListener('error', resolve); }
@@ -83,7 +71,7 @@
             link.href = 'assets/themes/' + id + '.css';
             link.setAttribute('data-theme', id);
             link.onload = resolve;
-            link.onerror = resolve;
+            link.onerror = function () { link.remove(); resolve(); };
             document.head.appendChild(link);
         });
     }
@@ -99,20 +87,6 @@
         }));
     }
 
-    function loadParticles() {
-        if (window.particlesJS) return Promise.resolve();
-        if (!particleRequest) {
-            particleRequest = new Promise(function (resolve) {
-                var script = document.createElement('script');
-                script.src = 'assets/vendor/particles.min.js';
-                script.onload = function () { particleRequest = null; resolve(); };
-                script.onerror = function () { particleRequest = null; resolve(); };
-                document.head.appendChild(script);
-            });
-        }
-        return particleRequest;
-    }
-
     /* ---- Switching ------------------------------------------------------ */
 
     function applyTheme(id) {
@@ -120,7 +94,6 @@
         if (!spec) return;
         root.setAttribute('data-theme', id);
         updateSwitcher(id);
-        syncBackdrop(id);
         syncFeatures();
     }
 
@@ -129,12 +102,10 @@
         switching = true;
         switcher.classList.add('is-switching');
         var run = function () {
-            return loadTheme(id).then(function () {
-                // While the rules change from one theme to the next, nothing may animate.
-                root.classList.remove('theme-settled');
-                applyTheme(id);
-                syncUrl(id);
-            });
+            root.classList.remove('theme-settled');
+            applyTheme(id);
+            if (remember && remember.getAttribute('aria-checked') === 'true') saveTheme(id);
+            syncUrl(id);
         };
         var settle = function () {
             switching = false;
@@ -144,19 +115,26 @@
             root.classList.add('theme-settled');
         };
 
-        if (!reduceMotion.matches && document.startViewTransition) {
-            // The new theme sweeps in as a circle growing from the chosen swatch.
-            revealFrom(origin);
-            document.startViewTransition(run).finished.then(settle, settle);
-        } else if (!reduceMotion.matches) {
-            // No View Transitions here: fade out, swap, fade back in.
+        // Wait for the files before taking a snapshot. The old page stays
+        // interactive and visible even when a connection is slow.
+        loadTheme(id).then(function (sheet) {
+            if (!sheet) {
+                var label = switcher.querySelector('.theme-switcher-current');
+                label.textContent = 'Load failed';
+                setTimeout(function () { label.textContent = theme(current()).name; }, 2200);
+                return;
+            }
+            if (!reduceMotion.matches && document.startViewTransition) {
+                revealFrom(origin);
+                return document.startViewTransition(run).finished;
+            }
+            if (reduceMotion.matches) return run();
             root.classList.add('theme-fading');
-            setTimeout(function () {
-                run().then(settle, settle).then(function () { root.classList.remove('theme-fading'); });
-            }, 170);
-        } else {
-            run().then(settle, settle);
-        }
+            return wait(170).then(run);
+        }).finally(function () {
+            settle();
+            root.classList.remove('theme-fading');
+        });
     }
 
     // The address bar only names a theme once the visitor picks one. A random
@@ -355,7 +333,7 @@
     function syncDeck() { deck = listed('--deck'); }
 
     function deckKeys(event) {
-        if (!deck.length || event.altKey || event.ctrlKey || event.metaKey || isOpen()) return;
+        if (root.classList.contains('preview-open') || !deck.length || event.altKey || event.ctrlKey || event.metaKey || isOpen()) return;
         var target = event.target instanceof Element ? event.target : null;
         if (target && target.closest('input, textarea, select, [contenteditable]')) return;
         // Space presses the control that has the focus.
@@ -423,32 +401,12 @@
         });
     }
 
-    /* ---- Particle network behind the Glass theme ------------------------ */
-
-    function syncBackdrop(id) {
-        if (id === 'glass' && !reduceMotion.matches) startParticles();
-        else stopParticles();
-    }
-
-    function startParticles() {
-        if (!window.particlesJS) {
-            loadParticles().then(function () { if (current() === 'glass') startParticles(); });
-            return;
-        }
-        if (window.pJSDom && window.pJSDom.length) return;
-        window.particlesJS('particles-js', PARTICLE_OPTIONS);
-    }
-
-    function stopParticles() {
-        if (window.pJSDom && window.pJSDom.length) {
-            try { window.pJSDom[0].pJS.fn.vendors.destroypJS(); } catch (e) { /* already gone */ }
-        }
-        window.pJSDom = [];
-        var host = document.getElementById('particles-js');
-        if (host) host.textContent = '';
-    }
-
     /* ---- Switcher ------------------------------------------------------- */
+
+    var panel, search, filters, remember;
+    var group = 'All', visible = [];
+    var preference = 'homepage.theme';
+    var peekTimer;
 
     function buildSwitcher() {
         switcher = document.createElement('div');
@@ -460,65 +418,24 @@
         toggle.setAttribute('aria-haspopup', 'dialog');
         toggle.setAttribute('aria-expanded', 'false');
         toggle.setAttribute('aria-controls', 'theme-switcher-panel');
-        toggle.innerHTML = icon('i-palette') + '<span class="theme-switcher-current"></span>';
+        toggle.innerHTML = icon('i-palette') + '<span class="theme-switcher-current" role="status"></span>' + icon('i-theme-up');
         toggle.addEventListener('click', function () { isOpen() ? close() : open(); });
-        // Let the miniatures start loading as soon as the visitor reaches for the button.
-        toggle.addEventListener('pointerenter', loadShots);
-        toggle.addEventListener('focus', loadShots);
 
-        var panel = document.createElement('div');
+        panel = document.createElement('div');
         panel.className = 'theme-switcher-panel';
         panel.id = 'theme-switcher-panel';
         panel.setAttribute('role', 'dialog');
-        panel.setAttribute('aria-label', 'Theme');
-        panel.innerHTML =
-            '<div class="theme-switcher-head">' +
-                '<p class="theme-switcher-title">Theme<small></small></p>' +
-                '<button type="button" class="theme-switcher-shuffle">' + icon('i-shuffle') + '<span>Surprise me</span></button>' +
-            '</div>' +
-            '<div class="theme-switcher-grid" role="listbox" aria-label="Themes"></div>' +
-            '<p class="theme-switcher-hint">A random theme opens every visit.</p>';
-        panel.querySelector('.theme-switcher-title small').textContent = THEMES.length + ' styles';
-        panel.querySelector('.theme-switcher-shuffle').addEventListener('click', shuffle);
-
-        grid = panel.querySelector('.theme-switcher-grid');
-        THEMES.forEach(function (item) {
-            var option = document.createElement('button');
-            option.type = 'button';
-            option.className = 'theme-switcher-option';
-            option.setAttribute('role', 'option');
-            option.setAttribute('aria-selected', 'false');
-            option.dataset.themeId = item.id;
-            option.title = item.name + ' — ' + item.note;
-            option.innerHTML =
-                '<span class="theme-switcher-swatch" aria-hidden="true"><i class="sw-line-1"></i><i class="sw-line-2"></i>' +
-                    '<i class="sw-card-1"></i><i class="sw-card-2"></i>' +
-                    '<img class="theme-switcher-shot" alt="" width="256" height="192" decoding="async"></span>' +
-                '<span class="theme-switcher-name"></span>' +
-                '<span class="theme-switcher-check" aria-hidden="true">' + icon('i-check') + '</span>';
-            option.querySelector('.theme-switcher-name').textContent = item.name;
-            option.addEventListener('click', function (event) {
-                // Sweep in from the point that was clicked (keyboard: the option's centre).
-                var box = option.getBoundingClientRect();
-                var origin = event.clientX || event.clientY ? { x: event.clientX, y: event.clientY }
-                    : { x: box.left + box.width / 2, y: box.top + box.height / 2 };
-                close();
-                switchTheme(item.id, origin);
-            });
-            // Fetch a theme's files as soon as the visitor points at it.
-            var peek = function () { loadSheet(item.id); loadFonts(item.fonts || []); };
-            option.addEventListener('pointerenter', peek);
-            option.addEventListener('focus', peek);
-            grid.appendChild(option);
-            options[item.id] = option;
-            shots[item.id] = option.querySelector('.theme-switcher-shot');
-        });
+        panel.setAttribute('aria-label', 'Themes');
+        panel.setAttribute('inert', '');
 
         document.addEventListener('pointerdown', function (event) {
             if (isOpen() && !switcher.contains(event.target)) close();
         });
+        document.addEventListener('focusin', function (event) {
+            if (isOpen() && !switcher.contains(event.target)) close();
+        });
         switcher.addEventListener('keydown', onKeydown);
-        reduceMotion.addEventListener('change', function () { syncBackdrop(current()); syncFeatures(); });
+        reduceMotion.addEventListener('change', function () { syncFeatures(); });
         finePointer.addEventListener('change', syncTilt);
 
         switcher.appendChild(toggle);
@@ -526,24 +443,143 @@
         document.body.appendChild(switcher);
     }
 
-    /* ---- Miniatures ------------------------------------------------------ */
-
-    // Every tile of the switcher shows a small picture of its theme, a capture
-    // of the top of the page made by tools/thumbs.py. They are asked for when
-    // the visitor reaches for the button or opens the panel, and only as the
-    // tiles scroll into view; until a picture arrives the CSS sketch stands in.
-    var shots = {};
-
-    function loadShots() {
-        if (savingData()) return;
-        THEMES.forEach(function (item) {
-            var img = shots[item.id];
-            if (!img || img.getAttribute('src')) return;
-            img.addEventListener('load', function () { img.classList.add('is-ready'); });
-            img.addEventListener('error', function () { img.remove(); });
-            img.loading = 'lazy';
-            img.src = 'images/themes/' + item.id + '.webp';
+    // Defer gallery markup and thumbnails until the first open.
+    function buildGallery() {
+        panel.innerHTML =
+            '<div class="theme-switcher-head">' +
+                '<p class="theme-switcher-title">Themes <small role="status"></small></p>' +
+                '<button type="button" class="theme-switcher-shuffle">' + icon('i-shuffle') + 'Surprise me</button>' +
+                '<button type="button" class="theme-switcher-close" aria-label="Close themes">' + icon('i-theme-close') + '</button>' +
+            '</div>' +
+            '<label class="theme-switcher-search">' + icon('i-theme-search') +
+                '<input type="search" autocomplete="off" spellcheck="false" aria-label="Search themes" placeholder="Search themes" enterkeyhint="search">' +
+            '</label>' +
+            '<div class="theme-switcher-filters" role="group" aria-label="Filter themes"></div>' +
+            '<div class="theme-switcher-grid" role="listbox" aria-label="Themes"></div>' +
+            '<p class="theme-switcher-empty" hidden>No matching themes. <button type="button">Clear filters</button></p>' +
+            '<button type="button" class="theme-switcher-remember" role="switch" aria-checked="false">' +
+                'Remember my theme<span aria-hidden="true"></span></button>';
+        panel.querySelector('.theme-switcher-shuffle').addEventListener('click', shuffle);
+        panel.querySelector('.theme-switcher-close').addEventListener('click', dismiss);
+        search = panel.querySelector('input');
+        search.addEventListener('input', filterThemes);
+        filters = panel.querySelector('.theme-switcher-filters');
+        var groups = new Set(['All']);
+        THEMES.forEach(function (item) { groups.add(item.group); });
+        groups.forEach(function (name) {
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = name;
+            button.addEventListener('click', function () {
+                group = name;
+                filterThemes();
+            });
+            filters.appendChild(button);
         });
+        panel.querySelector('.theme-switcher-empty button').addEventListener('click', function () {
+            resetFilters();
+            search.focus();
+        });
+        remember = panel.querySelector('.theme-switcher-remember');
+        remember.addEventListener('click', function () {
+            var enable = remember.getAttribute('aria-checked') === 'false';
+            saveTheme(enable ? current() : null);
+            // Return to a clean URL when unpinning a manually chosen theme.
+            if (!enable && location.hash === '#theme=' + current()) {
+                history.replaceState(null, '', location.pathname + location.search);
+            }
+        });
+
+        grid = panel.querySelector('.theme-switcher-grid');
+        THEMES.forEach(function (item) {
+            var option = document.createElement('button');
+            option.type = 'button';
+            option.className = 'theme-switcher-option';
+            option.setAttribute('role', 'option');
+            option.dataset.themeId = item.id;
+            option.title = item.name + ' — ' + item.note;
+            option.innerHTML =
+                '<span class="theme-switcher-swatch" aria-hidden="true"></span>' +
+                '<span class="theme-switcher-name"></span>' +
+                '<span class="theme-switcher-check" aria-hidden="true">' + icon('i-check') + '</span>';
+            var swatch = option.firstChild;
+            swatch.textContent = item.name.charAt(0);
+            if (!savingData()) {
+                var shot = document.createElement('img');
+                shot.className = 'theme-switcher-shot';
+                shot.alt = '';
+                shot.loading = 'lazy';
+                shot.decoding = 'async';
+                shot.addEventListener('error', function () { shot.remove(); });
+                shot.src = 'images/themes/' + item.id + '.webp';
+                swatch.appendChild(shot);
+            }
+            option.querySelector('.theme-switcher-name').textContent = item.name;
+            option.addEventListener('click', function (event) {
+                var box = option.getBoundingClientRect();
+                var origin = event.clientX || event.clientY ? { x: event.clientX, y: event.clientY }
+                    : { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+                dismiss();
+                switchTheme(item.id, origin);
+            });
+            // A deliberate hover warms one theme. Sweeping past rows or typing
+            // a query must not fetch dozens of stylesheets and font families.
+            function peek() {
+                clearTimeout(peekTimer);
+                if (savingData() || !finePointer.matches || item.id === current()) return;
+                peekTimer = setTimeout(function () {
+                    loadSheet(item.id);
+                    loadFonts(item.fonts || []);
+                }, 160);
+            }
+            option.addEventListener('pointerenter', peek);
+            option.addEventListener('pointerleave', function () { clearTimeout(peekTimer); });
+            option.addEventListener('focus', function () { setTabStop(option); });
+            grid.appendChild(option);
+            options[item.id] = option;
+        });
+        updateSwitcher(current());
+    }
+
+    function saveTheme(id) {
+        try {
+            if (id) localStorage.setItem(preference, id);
+            else localStorage.removeItem(preference);
+            remember.setAttribute('aria-checked', String(!!id));
+        } catch (e) { remember.hidden = true; }
+    }
+
+    function resetFilters() {
+        group = 'All';
+        search.value = '';
+        filterThemes();
+    }
+
+    function filterThemes() {
+        clearTimeout(peekTimer);
+        var words = search.value.toLowerCase().trim().split(/\s+/);
+        Array.prototype.forEach.call(filters.children, function (button) {
+            button.setAttribute('aria-pressed', String(button.textContent === group));
+        });
+        visible = [];
+        THEMES.forEach(function (item) {
+            var text = [item.name, item.group, item.note, item.id].join(' ').toLowerCase();
+            var match = (group === 'All' || group === item.group) &&
+                words.every(function (word) { return text.indexOf(word) !== -1; });
+            var option = options[item.id];
+            option.hidden = !match;
+            if (match) visible.push(option);
+        });
+        var count = visible.length;
+        grid.hidden = !count;
+        panel.querySelector('.theme-switcher-empty').hidden = !!count;
+        panel.querySelector('small').textContent = count;
+        setTabStop(visible.includes(options[current()]) ? options[current()] : visible[0]);
+        grid.scrollTop = 0;
+    }
+
+    function setTabStop(option) {
+        visible.forEach(function (item) { item.tabIndex = item === option ? 0 : -1; });
     }
 
     function isOpen() {
@@ -551,110 +587,89 @@
     }
 
     function open() {
+        if (switching) return;
+        if (!grid) buildGallery();
+        try { remember.setAttribute('aria-checked', String(!!theme(localStorage.getItem(preference)))); }
+        catch (e) { remember.hidden = true; }
         switcher.classList.add('is-open');
+        panel.removeAttribute('inert');
         toggle.setAttribute('aria-expanded', 'true');
-        prefetchSheets();
-        paintSwatches();
-        loadShots();
+        resetFilters();
         var selected = options[current()];
-        if (selected) selected.focus();
+        selected.focus({ preventScroll: true });
+        grid.scrollTop = selected.offsetTop - (grid.clientHeight - selected.offsetHeight) / 2;
     }
 
     function close() {
+        clearTimeout(peekTimer);
         switcher.classList.remove('is-open');
+        panel.setAttribute('inert', '');
         toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    function dismiss() {
+        close();
+        toggle.focus({ preventScroll: true });
     }
 
     function shuffle() {
         var others = THEMES.filter(function (item) { return item.id !== current(); });
-        close();
-        toggle.focus();
+        dismiss();
         switchTheme(others[Math.floor(Math.random() * others.length)].id);
     }
 
     function onKeydown(event) {
-        if (event.key === 'Escape') {
-            if (isOpen()) { close(); toggle.focus(); }
+        if (!isOpen() || event.isComposing || event.metaKey || event.altKey || event.ctrlKey) return;
+        var key = event.key;
+        if (key === 'Escape') {
+            event.preventDefault();
+            dismiss();
             return;
         }
-        // Arrow keys walk the grid of themes; Tab works as usual.
-        var steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns(), ArrowDown: columns() };
-        if (!(event.key in steps) && event.key !== 'Home' && event.key !== 'End') return;
-
-        var items = THEMES.map(function (item) { return options[item.id]; });
-        var index = items.indexOf(document.activeElement);
-        if (index === -1) index = Math.max(0, items.indexOf(options[current()]));
-        if (event.key === 'Home') index = 0;
-        else if (event.key === 'End') index = items.length - 1;
-        else index += steps[event.key];
-        items[Math.max(0, Math.min(items.length - 1, index))].focus();
+        if (event.target === search) {
+            if (!visible.length) return;
+            if (key === 'Enter') visible[0].click();
+            else if (key === 'ArrowDown') visible[0].focus();
+            else if (key === 'ArrowUp') visible[visible.length - 1].focus();
+            else return;
+        } else if (key.length === 1 && key !== ' ') {
+            search.focus();
+            search.value = key === '/' ? '' : key;
+            filterThemes();
+        } else {
+            var index = visible.indexOf(event.target);
+            if (index === -1) return;
+            var columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+            var steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns };
+            if (key === 'Home') index = 0;
+            else if (key === 'End') index = visible.length - 1;
+            else if (key === 'ArrowUp' && index < columns) index = -1;
+            else if (key in steps) index = within(0, visible.length - 1, index + steps[key]);
+            else return;
+            (index < 0 ? search : visible[index]).focus();
+        }
         event.preventDefault();
-    }
-
-    function columns() {
-        return getComputedStyle(grid).gridTemplateColumns.split(' ').length || 1;
     }
 
     function updateSwitcher(id) {
         var spec = theme(id);
-        var label = switcher.querySelector('.theme-switcher-current');
-        label.textContent = spec.name;
+        switcher.querySelector('.theme-switcher-current').textContent = spec.name;
         toggle.setAttribute('aria-label', 'Theme: ' + spec.name + '. Change theme.');
         Object.keys(options).forEach(function (key) {
             options[key].setAttribute('aria-selected', String(key === id));
         });
     }
 
-    // Colours every swatch from its theme's own tokens, as soon as that theme's
-    // stylesheet is around; the others keep the neutral placeholder.
-    function paintSwatches() {
-        var probe = document.createElement('span');
-        probe.hidden = true;
-        document.body.appendChild(probe);
-        THEMES.forEach(function (item) {
-            var link = document.querySelector('link[rel="stylesheet"][data-theme="' + item.id + '"]');
-            if (!link || !link.sheet) return;
-            probe.setAttribute('data-theme', item.id);
-            var style = getComputedStyle(probe);
-            ['bg', 'fg', 'accent', 'accent-2', 'surface', 'border'].forEach(function (token) {
-                var value = style.getPropertyValue('--' + token).trim();
-                if (value) options[item.id].style.setProperty('--sw-' + token, value);
-            });
-        });
-        probe.remove();
-    }
-
-    /* ---- Fetching the rest in the background ----------------------------- */
-
-    // Once the page is up, quietly fetch the other stylesheets so that switching
-    // is instant. Every theme has its own fonts, so those are only fetched when
-    // the visitor points at a theme or picks it.
-    function prefetchSheets() {
-        if (savingData()) return;
-        THEMES.forEach(function (item) {
-            if (item.id !== current()) loadSheet(item.id).then(paintSwatches);
-        });
-    }
-
     function afterLoad() {
-        // The opening theme's stylesheet can arrive after the theme was applied
-        // (a slow network outruns the script): with every sheet surely in now,
-        // set up the features of the theme on show once more.
+        // The opening stylesheet may have arrived after the script.
         syncFeatures();
-        var idle = window.requestIdleCallback || function (task) { setTimeout(task, 600); };
-        idle(prefetchSheets, { timeout: 3000 });
-        setTimeout(paintSwatches, 1500);
     }
 
     /* ---- Content that keeps itself current ------------------------------ */
 
-    // The time of day as a quoted text, for a theme that shows a clock (the tray
-    // of Retro OS). CSS alone cannot tell the time.
+    // Newsprint masthead, in the reader's time zone.
     function updateClock() {
-        var now = new Date(), hour = now.getHours();
-        var clock = ((hour + 11) % 12 + 1) + ':' + ('0' + now.getMinutes()).slice(-2) + ' ' + (hour < 12 ? 'AM' : 'PM');
-        // --os-date and --os-weekday let a theme print today's date, as text.
-        root.style.setProperty('--os-clock', '"' + clock + '"');
+        var now = new Date();
         root.style.setProperty('--os-date', '"' + now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '"');
         root.style.setProperty('--os-weekday', '"' + now.toLocaleDateString('en-US', { weekday: 'long' }) + '"');
     }
@@ -687,7 +702,7 @@
         applyTheme(current());
         updateDates();
         updateClock();
-        setInterval(updateClock, 15000);
+        document.addEventListener('visibilitychange', updateClock);
         window.addEventListener('hashchange', function () {
             var asked = (location.hash.match(/(?:^#|&)theme=([a-z0-9-]+)/) || [])[1];
             if (asked) switchTheme(asked);

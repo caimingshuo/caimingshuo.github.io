@@ -1,36 +1,19 @@
-# Themes
+# Homepage themes
 
-The homepage has one body of content (`index.html`) and many looks. A theme is a
-single CSS file in this folder that restyles that content. A random theme opens
-the page on every visit; visitors switch themes from the button in the
-bottom-right corner, and `#theme=<id>` in the address pins one.
+The 12 public themes share the same research, publications, project links and contact details in `index.html`.
 
-`plain.css` is the smallest example, `night.css` a complete one and
-`sheet.css` the most involved (the page becomes a spreadsheet grid). Ten themes
-were made with open-source design skills, one skill per style: `hallmark`
-(Hallmark: a newspaper front page), `promax` (UI/UX Pro Max: dark academia),
-`taste` (Taste Skill: a product site), `scrollworld` (Scroll World: a 3D flight
-driven by scroll), `polish` (Jakub's Skills: an app window built to exact
-values), `deck` (Frontend Slides: 16:9 keynote slides), `diagram` (Diagram
-Design: the page drawn as editorial diagrams), `archify` (Archify: the page as an
-architecture map), `linear` (AI Website Cloner: a launch page in the manner of
-linear.app) and `stitch` (Google Stitch Skills: Material 3).
+- Featured contains Contour, Archify, Newsprint and Linear. A fresh visit opens one of these at random.
+- Print contains Editorial, Swiss, Dark Academia and Chalkboard.
+- Play contains Terminal, Pixel, Scroll World and Cyberpunk.
+
+Use the bottom-right palette to filter, search or shuffle the collection. The “Remember my theme” preference is local to the browser. An explicit link such as [Contour](https://caimingshuo.github.io/#theme=contour) takes priority. With JavaScript disabled the page uses Contour.
 
 ## How a theme is put together
 
-1. `index.html` holds the catalog `window.HOMEPAGE_THEMES`: one line per theme
-   with its `id`, `name`, `note` (shown under the miniature in the switcher) and
-   the font keys it uses. Everything else about a theme lives in its CSS file.
-   There is no portrait in the page.
-2. `assets/styles/base.css` applies to every theme: token fallbacks, a light reset,
-   a readable skeleton, the theme switcher and the switch animation.
-3. `assets/app.js` loads `assets/themes/<id>.css` and that theme's fonts on demand,
-   so a visitor only downloads the theme they are looking at. The other
-   stylesheets are fetched quietly once the page is up, and each theme's fonts
-   when the visitor points at it in the switcher. The switcher shows a small
-   picture of every theme (`images/themes/<id>.webp`, see below).
-4. Switching uses the View Transitions API where available: the new theme sweeps
-   in as a circle from the chosen swatch. Older browsers get a quick fade.
+1. The catalog in `index.html` gives each theme an ID, group, display name, search terms and fonts.
+2. `assets/styles/base.css` provides the common layout and theme switcher. `details.css` and `details.js` handle links and on-demand media previews.
+3. The first visit loads the chosen theme. The switcher loads previews the first time it opens. A deliberate hover prepares the next theme’s stylesheet and fonts.
+4. `assets/app.js` handles theme changes with the View Transitions API, a fallback fade or an immediate switch when motion is reduced.
 
 ## Structure of the content
 
@@ -41,7 +24,7 @@ body
 │                                  #i-terminal #i-award #i-folder #i-grid #i-globe #i-play
 │                                  #i-code #i-file #i-palette #i-shuffle #i-check
 ├─ div.backdrop                    hidden; switch it on for full-screen decoration
-│  └─ #particles-js, i.shape.shape-1 … i.shape.shape-3
+│  └─ i.shape.shape-1 … i.shape.shape-3
 └─ div.page#main
    ├─ header.hero
    │  ├─ div.hero-text
@@ -176,7 +159,7 @@ Some themes let cards turn towards the pointer. A theme opts in from its token
 block:
 
 ```css
-[data-theme="night"] { --tilt: '.hero, .entry'; --tilt-strength: 3.2; --tilt-perspective: 900px; }
+[data-theme="cyberpunk"] { --tilt: '.hero, .entry'; --tilt-strength: 3.2; --tilt-perspective: 900px; }
 ```
 
 `--tilt` is a quoted selector list; `--tilt-strength` is the largest rotation in
@@ -197,12 +180,12 @@ the element for the theme to use:
 The usual companion is a glare or a spotlight behind the text:
 
 ```css
-html[data-theme="glass"] .block::after {
+html[data-theme="cyberpunk"] .block::after {
     content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
     background: radial-gradient(520px circle at var(--px, 50%) var(--py, 30%), rgba(255, 255, 255, 0.9), transparent 64%);
     opacity: 0; pointer-events: none; transition: opacity 0.6s ease;
 }
-html[data-theme="glass"] .block.is-tilting::after { opacity: 1; }
+html[data-theme="cyberpunk"] .block.is-tilting::after { opacity: 1; }
 ```
 
 `z-index: -1` puts the light above the card's background and below its text
@@ -230,11 +213,9 @@ them: the page must be complete without them.
 | `--deck: '.hero, .block, .site-footer'` | Those elements become the slides of a deck: Arrow keys, Page Up and Down, Space (Shift+Space goes back), Home and End scroll from one to the next. Combine with `scroll-snap-type` on `html`. |
 | `--scroll-track: on` | Keeps `--scroll` (0 to 1: how far down the page the viewport is) and `--scrolled` (px from the top) on `<html>`, once per frame, for `calc()`: `translateZ(calc(var(--scrolled, 0px) * 1.6))`. |
 | `.section-nav` | `index.html` holds four links to the sections (`#news`, `#honors`, `#publications`, `#projects`), hidden until a theme styles them into a rail, a row of tabs or a table of contents. The link of the section in view carries `aria-current="true"` while the nav is displayed. |
-| `--os-clock`, `--os-date`, `--os-weekday` | The current time (`9:41 PM`), date (`December 3, 2026`) and weekday (`Thursday`) as quoted text for `content`. |
+| `--os-date`, `--os-weekday` | The current date (`December 3, 2026`) and weekday (`Thursday`) as quoted text for `content`. |
 
-A theme that pins scenes with `position: sticky` and drives them with
-`--scrolled` is `scrollworld.css`; one that snaps to slides and uses the deck
-keys is `deck.css`.
+A theme that pins scenes with `position: sticky` and uses both the scroll position and deck keys is `scrollworld.css`.
 
 ## The entrance
 
@@ -247,32 +228,14 @@ well, within that time. If a theme keeps fixed or sticky elements inside
 `.hero` or `.block`, or needs those containers free of an animation, opt out:
 
 ```css
-html.js.theme-enter[data-theme="retro"] .hero,
-html.js.theme-enter[data-theme="retro"] .block { animation: none; }
+html.js.theme-enter[data-theme="pixel"] .hero,
+html.js.theme-enter[data-theme="pixel"] .block { animation: none; }
 ```
-
-## Miniatures of the switcher
-
-`images/themes/<id>.webp` is a 256 × 192 picture of the top of the page in that
-theme (the top of the page at 1024 × 768, reduced), made by `tools/thumbs.py`
-from the workspace (it needs the local preview server):
-
-```
-python3 tools/thumbs.py            # every theme, or: python3 tools/thumbs.py night glass
-```
-
-The switcher asks for them when the visitor reaches for its button, and a tile
-only loads its picture as it scrolls into view; until then a CSS sketch in the
-theme's own colours stands in. Run the tool again whenever a theme's top changes.
 
 ## Adding a theme
 
 1. Create `assets/themes/<id>.css` following the rules above.
-2. Add a line to `window.HOMEPAGE_THEMES` in `index.html`.
-3. If it needs a font that is not there yet, add the file to `assets/fonts/`, a
-   rule to `assets/fonts.css` and its key to `window.HOMEPAGE_FONT_FILES`.
-4. Make its miniature: `python3 tools/thumbs.py <id>`.
-
-Check it with `index.html#theme=<id>` on a phone-sized window and a desktop one,
-then run the checks of the workspace (`tools/check_css.py`, `tools/audit.mjs`,
-`tools/review.py <id>`, `tools/flow.mjs`).
+2. Add its record to `window.HOMEPAGE_THEMES` in `index.html`. Reserve Featured for themes suited to a first visit.
+3. Include any new fonts and their licenses in `assets/fonts/`, declare the family in `assets/fonts.css` and add its key to `window.HOMEPAGE_FONT_FILES`.
+4. Capture `index.html#theme=<id>` at 1280 × 960 with the switcher hidden and reduced motion enabled. Save a 256 × 192 WebP in `images/themes/<id>.webp`.
+5. Check the opening theme, switching, contact links and all eight project and publication titles at mobile and desktop widths.

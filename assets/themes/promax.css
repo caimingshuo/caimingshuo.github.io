@@ -668,3 +668,32 @@ html.js[data-theme="promax"] .entry.will-reveal:not(.is-seen) { opacity: 0; tran
     html[data-theme="promax"] .section-nav,
     html[data-theme="promax"] .hero::after { display: none; }
 }
+
+/* Brass compass above the title, centred in the arch. */
+html[data-theme="promax"] .hero-text::before {
+    content: "";
+    position: absolute;
+    top: 42px;
+    left: 50%;
+    width: 58px;
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    background:
+        radial-gradient(circle, var(--brass-400) 4%, transparent 5% 30%, var(--brass-400) 31% 32%, transparent 33%),
+        repeating-conic-gradient(from -1deg, var(--brass-400) 0deg 2deg, transparent 2deg 15deg);
+    border-radius: 50%;
+    mask-image: radial-gradient(circle, #000 0 7%, transparent 8% 28%, #000 29% 56%, transparent 57% 61%, #000 62%);
+}
+html[data-theme="promax"] .entry-title { text-wrap: pretty; }
+html[data-theme="promax"] .entry:focus-within .entry-title { color: var(--brass-400); }
+html[data-theme="promax"] .entry-desc { font-size: 1.05rem; line-height: 1.55; }
+html[data-theme="promax"] .bio p { line-height: 1.65; }
+html[data-theme="promax"] .contact li:first-child .contact-link {
+    background: var(--brass-400);
+    color: var(--ink-900);
+}
+@media (max-width: 599px) {
+    html[data-theme="promax"] .hero-text::before { width: 36px; top: 32px; }
+    html[data-theme="promax"] .role { letter-spacing: .11em; text-wrap: balance; }
+    html[data-theme="promax"] .entry-links { row-gap: 8px; }
+}

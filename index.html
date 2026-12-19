@@ -1,66 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="plain">
+<html lang="en" data-theme="contour">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mingshuo Cai | Nanjing University</title>
     <meta name="author" content="Mingshuo Cai">
     <meta name="description" content="Mingshuo Cai (蔡明硕) is a master's student at Nanjing University working on streaming video generation, generative AI and digital avatars.">
+    <link rel="canonical" href="https://caimingshuo.github.io/">
+    <meta property="og:title" content="Mingshuo Cai · 蔡明硕">
+    <meta property="og:description" content="Research in streaming video generation, generative AI and digital avatars at Nanjing University.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://caimingshuo.github.io/">
     <link rel="icon" href="images/favicon.ico">
 
     <script>
         // Theme catalog: one entry per stylesheet in assets/themes/.
         //   fonts  – keys of HOMEPAGE_FONT_FILES below; only the opening theme's
         //            fonts are loaded up front.
-        //   note   – one line shown under the miniature in the theme switcher.
+        //   group  – filter in the theme gallery.
+        //   note   – searchable description on the miniature.
         // The rest of a theme's behaviour (3D tilt, entrance, colours) lives in
         // its own stylesheet; assets/themes/README.md is the contract.
-        // A random theme opens the page on every visit; #theme=<id> pins one.
+        // Explicit #theme=<id> takes precedence over an opt-in preference, then random.
         window.HOMEPAGE_THEMES = [
-            // Styles taken from researchers' homepages
-            { id: 'plain',         name: 'Plain HTML',   note: 'Browser-default page',         fonts: [] },
-            { id: 'nerfies',       name: 'Nerfies',      note: 'Bold titles, red venue tags',     fonts: ['Lato', 'Lato 700', 'JetBrains Mono'] },
-            { id: 'cayman',        name: 'Cayman',      note: 'Gradient banner header',       fonts: ['Open Sans'] },
-            { id: 'al-folio',      name: 'al-folio',    note: 'Icon buttons, news ticker',    fonts: ['Roboto'] },
-            { id: 'academic',      name: 'Academic',    note: 'Hero, interests, news feed',   fonts: ['Inter'] },
-            { id: 'sidebar',       name: 'Sidebar',      note: 'Fixed navigation column',      fonts: ['PT Sans', 'PT Sans 700', 'Abril Fatface'] },
-            // Academic looks
-            { id: 'latex',         name: 'LaTeX',        note: 'Typeset article',              fonts: ['CMU Serif', 'CMU Serif 700', 'CMU Serif i', 'CMU Typewriter'] },
-            { id: 'arxiv',         name: 'arXiv',        note: 'Abstract page',                fonts: [] },
-            { id: 'wiki',          name: 'Wikipedia',    note: 'Encyclopedia article',          fonts: [] },
-            { id: 'paper',         name: 'Paper CV',     note: 'Printed résumé sheet',         fonts: ['Lora', 'Lora i'] },
-            { id: 'book',          name: 'Book',         note: 'Cream paper, old-style serif',  fonts: ['EB Garamond', 'EB Garamond i'] },
-            { id: 'essay',         name: 'Essay',        note: 'Large serif, wide margins',    fonts: ['Newsreader', 'Newsreader i'] },
-            { id: 'beamer',        name: 'Beamer',     note: 'Slide deck with a navigation bar', fonts: ['CMU Sans', 'CMU Sans 700', 'CMU Typewriter'] },
-            { id: 'poster',        name: 'Poster',     note: 'Conference poster in three columns', fonts: ['Archivo', 'Archivo Black'] },
-            { id: 'sheet',         name: 'Sheet',      note: 'Publications as a spreadsheet',   fonts: ['Inter', 'JetBrains Mono'] },
-            { id: 'chalkboard',    name: 'Chalkboard', note: 'Lecture notes in chalk',         fonts: ['Caveat'] },
-            // Clean and modern
-            { id: 'notes',        name: 'Notes',       note: 'Document with a sidebar',      fonts: ['Public Sans'] },
-            { id: 'timeline',      name: 'Timeline',     note: 'Cards along a timeline',      fonts: ['DM Sans'] },
-            { id: 'glass',         name: 'Glass',        note: 'Frosted cards, particles',     fonts: ['Outfit', 'Space Grotesk', 'JetBrains Mono'] },
-            { id: 'dark',          name: 'Night',        note: 'Dark page, orbit rings',      fonts: ['Inter', 'JetBrains Mono'] },
-            { id: 'bento',         name: 'Bento',        note: 'Grid of rounded tiles',        fonts: ['Manrope'] },
-            { id: 'github',        name: 'GitHub',       note: 'Profile with pinned cards',    fonts: [] },
-            // Bolder, still an academic page
-            { id: 'editorial',     name: 'Editorial',    note: 'Oversized serif headline',     fonts: ['Instrument Serif', 'Instrument Serif i', 'Inter'] },
-            { id: 'swiss',         name: 'Swiss',        note: 'Grid, Helvetica, one red accent', fonts: [] },
-            { id: 'pixel',         name: 'Pixel',        note: '8-bit dialogue boxes',         fonts: ['Press Start 2P', 'VT323'] },
-            { id: 'terminal',      name: 'Terminal',     note: 'Command-line session',         fonts: ['IBM Plex Mono', 'IBM Plex Mono 600'] },
-            { id: 'retro',         name: 'Retro OS',     note: '90s beveled windows',          fonts: ['Pixelify Sans'] },
-            { id: 'brutalism',     name: 'Brutalist',   note: 'Thick borders, hard shadows',  fonts: ['Archivo Black', 'Archivo'] },
-            { id: 'cyberpunk',     name: 'Cyberpunk',    note: 'Neon accents on navy',         fonts: ['Orbitron', 'Rajdhani 500', 'Rajdhani 700'] },
-            // Made with open-source design skills: one skill, one style
-            { id: 'hallmark',     name: 'Newsprint',      note: 'Newspaper front page',         fonts: ['Zilla Slab 600', 'Zilla Slab 700', 'Zilla Slab i', 'Spectral', 'Spectral 500', 'Spectral 600', 'Spectral i', 'Geist Mono'] },
-            { id: 'promax',       name: 'Dark Academia',  note: 'Mahogany and brass',           fonts: ['Cormorant Garamond', 'Source Serif 4', 'Source Serif 4 i'] },
-            { id: 'taste',        name: 'Taste',          note: 'Product site, a section a screen', fonts: ['Bricolage Grotesque', 'Inter', 'Geist Mono'] },
-            { id: 'scrollworld',  name: 'Scroll World',   note: '3D flight driven by scroll',    fonts: ['Unbounded', 'Hanken Grotesk', 'JetBrains Mono'] },
-            { id: 'polish',       name: 'Polish',         note: 'App window, exact detail',     fonts: ['IBM Plex Sans', 'IBM Plex Sans 500', 'IBM Plex Sans 600', 'IBM Plex Mono'] },
-            { id: 'deck',         name: 'Deck',           note: '16:9 keynote slides',          fonts: ['Syne', 'Space Mono', 'Space Mono 700'] },
-            { id: 'diagram',      name: 'Diagram',        note: 'Page drawn as diagrams',       fonts: ['Instrument Serif', 'Instrument Serif i', 'Geist', 'Geist Mono'] },
-            { id: 'archify',      name: 'Archify',        note: 'Architecture map of the work', fonts: ['Geist', 'JetBrains Mono'] },
-            { id: 'linear',       name: 'Linear',         note: 'Dark product launch page',     fonts: ['Inter', 'JetBrains Mono'] },
-            { id: 'stitch',       name: 'Material',       note: 'Google Material design',       fonts: ['Sora', 'Onest'] }
+            { id: 'contour',      group: 'Featured',   name: 'Contour',        note: 'Ink ridges and a vermilion sun', fonts: ['Newsreader', 'Geist', 'Geist Mono'] },
+            { id: 'archify',      group: 'Featured',   name: 'Archify',        note: 'Architecture map of the work', fonts: ['Geist', 'JetBrains Mono'] },
+            { id: 'hallmark',     group: 'Featured',    name: 'Newsprint',      note: 'Newspaper front page',         fonts: ['Zilla Slab 600', 'Zilla Slab 700', 'Zilla Slab i', 'Spectral', 'Spectral 500', 'Spectral 600', 'Spectral i', 'Geist Mono'] },
+            { id: 'linear',       group: 'Featured',   name: 'Linear',         note: 'Dark product launch page',     fonts: ['Inter', 'JetBrains Mono'] },
+            { id: 'editorial',     group: 'Print',    name: 'Editorial',    note: 'Oversized serif headline',     fonts: ['Instrument Serif', 'Instrument Serif i', 'Inter'] },
+            { id: 'swiss',         group: 'Print',    name: 'Swiss',        note: 'Grid, Helvetica, one red accent', fonts: [] },
+            { id: 'promax',       group: 'Print',    name: 'Dark Academia',  note: 'Mahogany and brass',           fonts: ['Cormorant Garamond', 'Source Serif 4', 'Source Serif 4 i'] },
+            { id: 'chalkboard',    group: 'Print',     name: 'Chalkboard', note: 'Lecture notes in chalk',         fonts: ['Caveat'] },
+            { id: 'terminal',      group: 'Play',     name: 'Terminal',     note: 'Command-line session',         fonts: ['IBM Plex Mono', 'IBM Plex Mono 600'] },
+            { id: 'pixel',         group: 'Play',     name: 'Pixel',        note: '8-bit dialogue boxes',         fonts: ['Press Start 2P', 'VT323'] },
+            { id: 'scrollworld',  group: 'Play',     name: 'Scroll World',   note: '3D flight driven by scroll',    fonts: ['Unbounded', 'Hanken Grotesk', 'JetBrains Mono'] },
+            { id: 'cyberpunk',     group: 'Play',     name: 'Cyberpunk',    note: 'Neon accents on navy',         fonts: ['Orbitron', 'Rajdhani 500', 'Rajdhani 700'] }
         ];
 
         // Webfont files in assets/fonts/ (listed in assets/fonts.css). A key is the
@@ -150,21 +124,31 @@
             var root = d.documentElement;
             var themes = window.HOMEPAGE_THEMES;
             var asked = (location.hash.match(/(?:^#|&)theme=([a-z0-9-]+)/) || [])[1];
+            if (!asked) {
+                try { asked = localStorage.getItem('homepage.theme'); }
+                catch (e) { /* Storage is optional. */ }
+            }
             var theme = null;
             for (var i = 0; i < themes.length; i++) {
                 if (themes[i].id === asked) { theme = themes[i]; break; }
             }
-            if (!theme) theme = themes[Math.floor(Math.random() * themes.length)];
+            if (!theme) {
+                var featured = themes.filter(function (item) { return item.group === 'Featured'; });
+                theme = featured[Math.floor(Math.random() * featured.length)];
+            }
 
             root.classList.add('js');
             root.setAttribute('data-theme', theme.id);
 
-            // Stay blank until the theme's stylesheet and fonts are in (1.5 s at most).
+            // Fonts may swap after the first paint on a slow connection.
             var fonts = theme.fonts || [];
             var pending = 1 + fonts.length;
-            var timer = setTimeout(reveal, 1500);
+            var timer = setTimeout(reveal, 850);
+            var shown = false;
 
             function reveal() {
+                if (shown) return;
+                shown = true;
                 clearTimeout(timer);
                 root.classList.remove('theme-loading');
                 // Style the page once while transitions are still off, so that nothing
@@ -186,7 +170,7 @@
                 var font = d.createElement('link');
                 font.rel = 'preload';
                 font.as = 'font';
-                font.type = 'font/woff2';
+                font.type = file.endsWith('.woff') ? 'font/woff' : 'font/woff2';
                 font.crossOrigin = 'anonymous';
                 font.href = 'assets/fonts/' + file;
                 font.onload = ready;
@@ -206,7 +190,8 @@
 
     <link rel="stylesheet" href="assets/fonts.css">
     <link rel="stylesheet" href="assets/styles/base.css">
-    <noscript><link rel="stylesheet" href="assets/themes/plain.css"></noscript>
+    <link rel="stylesheet" href="assets/styles/details.css">
+    <noscript><link rel="stylesheet" href="assets/themes/contour.css"></noscript>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -226,12 +211,14 @@
         <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
         <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
         <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+        <symbol id="i-theme-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+        <symbol id="i-theme-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+        <symbol id="i-theme-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
         <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     </svg>
 
     <div class="backdrop" aria-hidden="true">
-        <div id="particles-js"></div>
         <i class="shape shape-1"></i>
         <i class="shape shape-2"></i>
         <i class="shape shape-3"></i>
@@ -244,8 +231,8 @@
                 <p class="role"><span class="study-year" data-since="2025-09">2nd-year</span> Master's Student @ Nanjing University</p>
 
                 <div class="bio">
-                    <p>I am a master's student at <strong>Nanjing University</strong>. Previously, I received my B.Eng. in Artificial Intelligence from <strong>Xidian University</strong> (GPA: 3.9/4.0, <span class="mark">Top 1%</span>).</p>
-                    <p>My research interests lie in <strong>Streaming Video Generation</strong>, <strong>Generative AI</strong>, and <strong>Digital Avatars</strong>. I have previously interned at <strong>Baidu</strong>, and I am currently an intern at <strong>Z.ai</strong>.</p>
+                    <p>I study <strong>streaming video generation</strong> and <strong>digital avatars</strong> at <strong>Nanjing University</strong>. My project <a class="research-link" href="ep.html">Emotional Persona</a> transfers the way a person expresses emotion to a 3D avatar.</p>
+                    <p>I intern at <strong>Z.ai</strong> and previously interned at <strong>Baidu</strong>. I earned my B.Eng. in Artificial Intelligence at <strong>Xidian University</strong> (GPA 3.9/4.0, <span class="mark">Top 1%</span>).</p>
                 </div>
 
                 <ul class="contact">
@@ -277,7 +264,7 @@
                         </li>
                         <li class="news-item">
                             <time class="news-date" datetime="2025-09">2025.09</time>
-                            <span class="news-text">Started Master at Nanjing University</span>
+                            <span class="news-text">Started my master’s at Nanjing University</span>
                         </li>
                         <li class="news-item">
                             <time class="news-date" datetime="2025-07">2025.07</time>
@@ -306,9 +293,9 @@
                     <ol class="entry-list">
                         <li class="entry">
                             <p class="entry-badge">Under Review</p>
-                            <h3 class="entry-title">Emotional Persona: Real-Person Emotion Transfer for 3D Talking Avatars</h3>
+                            <h3 class="entry-title"><a class="entry-main" href="ep.html">Emotional Persona: Real-Person Emotion Transfer for 3D Talking Avatars</a></h3>
                             <p class="entry-authors"><strong>Mingshuo Cai</strong> et al.</p>
-                            <p class="entry-desc">Transfers person-specific emotional dynamics from a real-person persona to unseen one-shot 3D avatars.</p>
+                            <p class="entry-desc">Animates a single portrait from speech, using facial expressions and head movements learned from multi-view performances.</p>
                             <ul class="entry-links">
                                 <li><a class="link" href="ep.html"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>Project</span></a></li>
                                 <li><a class="link" href="videos/show.mp4"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Video</span></a></li>
@@ -317,7 +304,7 @@
                         </li>
                         <li class="entry">
                             <p class="entry-badge is-highlight">IEEE TGRS 2024 / ESI Top 1%</p>
-                            <h3 class="entry-title">Mind the Gap: Multilevel Unsupervised Domain Adaptation</h3>
+                            <h3 class="entry-title"><a class="entry-main" href="https://ieeexplore.ieee.org/document/10543066/">Mind the Gap: Multilevel Unsupervised Domain Adaptation</a></h3>
                             <p class="entry-authors"><strong>Mingshuo Cai</strong>, Bobo Xi, ... Jocelyn Chanussot et al.</p>
                             <ul class="entry-links">
                                 <li><a class="link" href="https://ieeexplore.ieee.org/document/10543066/"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>Paper</span></a></li>
@@ -333,7 +320,7 @@
                     <ol class="entry-list">
                         <li class="entry">
                             <p class="entry-badge">Landscape &amp; Dashboard</p>
-                            <h3 class="entry-title">AI Research Agent Stack</h3>
+                            <h3 class="entry-title"><a class="entry-main" href="https://caimingshuo.github.io/AI-Research-Agent-Stack/">AI Research Agent Stack</a></h3>
                             <p class="entry-desc">A curated landscape of AI research agents and automation tools, tracking 29+ projects with a live dashboard.</p>
                             <ul class="entry-links">
                                 <li><a class="link" href="https://caimingshuo.github.io/AI-Research-Agent-Stack/"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>Page</span></a></li>
@@ -342,7 +329,7 @@
                         </li>
                         <li class="entry">
                             <p class="entry-badge">Research Assistant</p>
-                            <h3 class="entry-title">OpenResearch Copilot</h3>
+                            <h3 class="entry-title"><a class="entry-main" href="https://github.com/caimingshuo/OpenResearch-Copilot">OpenResearch Copilot</a></h3>
                             <p class="entry-desc">A human-in-the-loop assistant for understanding and reproducing papers in computer vision, graphics, and world models.</p>
                             <ul class="entry-links">
                                 <li><a class="link" href="https://github.com/caimingshuo/OpenResearch-Copilot"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>Code</span></a></li>
@@ -350,7 +337,7 @@
                         </li>
                         <li class="entry">
                             <p class="entry-badge">Technical Walkthrough</p>
-                            <h3 class="entry-title">学透 Qwen3.5-VL</h3>
+                            <h3 class="entry-title"><a class="entry-main" href="qwen3.5-vl/">学透 Qwen3.5-VL</a></h3>
                             <p class="entry-desc">A chapter-by-chapter deep dive into the Qwen3.5-VL architecture and capabilities (in Chinese).</p>
                             <ul class="entry-links">
                                 <li><a class="link" href="qwen3.5-vl/"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>Page</span></a></li>
@@ -358,7 +345,7 @@
                         </li>
                         <li class="entry">
                             <p class="entry-badge">Technical Walkthrough</p>
-                            <h3 class="entry-title">学透 MiniMind-O</h3>
+                            <h3 class="entry-title"><a class="entry-main" href="https://caimingshuo.github.io/minimind-o-tutorial/">学透 MiniMind-O</a></h3>
                             <p class="entry-desc">An eight-chapter guided reading of the MiniMind-O technical report, with 30+ figures and 9 interactive widgets (in Chinese).</p>
                             <ul class="entry-links">
                                 <li><a class="link" href="https://caimingshuo.github.io/minimind-o-tutorial/"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>Page</span></a></li>
@@ -366,7 +353,7 @@
                         </li>
                         <li class="entry">
                             <p class="entry-badge">Skill</p>
-                            <h3 class="entry-title">Scholar Style Distiller</h3>
+                            <h3 class="entry-title"><a class="entry-main" href="https://github.com/caimingshuo/scholar-style-distiller">Scholar Style Distiller</a></h3>
                             <p class="entry-desc">Distills a scholar's research style from their papers into an evidence-anchored, verifiable style profile.</p>
                             <ul class="entry-links">
                                 <li><a class="link" href="https://github.com/caimingshuo/scholar-style-distiller"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>Code</span></a></li>
@@ -374,7 +361,7 @@
                         </li>
                         <li class="entry">
                             <p class="entry-badge">Tool</p>
-                            <h3 class="entry-title">PPT PDF Cropper</h3>
+                            <h3 class="entry-title"><a class="entry-main" href="https://github.com/caimingshuo/ppt-pdf-cropper">PPT PDF Cropper</a></h3>
                             <p class="entry-desc">A fully offline macOS tool that converts PowerPoint to PDF and exports vector-cropped pages.</p>
                             <ul class="entry-links">
                                 <li><a class="link" href="https://github.com/caimingshuo/ppt-pdf-cropper"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>Code</span></a></li>
@@ -386,10 +373,11 @@
         </main>
 
         <footer class="site-footer">
-            <p>&copy; <span data-year>2026</span> Mingshuo Cai | Initialized via Generative_AI &amp; Caffeinated_Neurons</p>
+            <p>&copy; <span data-year>2026</span> Mingshuo Cai · <a href="https://caimingshuo.github.io/my-blog/">Technical notes</a></p>
         </footer>
     </div>
 
     <script src="assets/app.js" defer></script>
+    <script src="assets/details.js" defer></script>
 </body>
 </html>

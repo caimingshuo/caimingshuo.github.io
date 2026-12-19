@@ -1,0 +1,78 @@
+/* Shared details for the research links, preview and narrow screens. */
+html .page h3.entry-title a.entry-main {
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+html .page h3.entry-title a.entry-main:is(:hover,:focus-visible) {
+    text-decoration: underline;
+    text-decoration-thickness: .06em;
+    text-underline-offset: .16em;
+}
+html .page :is(.entry-desc, .news-text, .bio p) {text-wrap: pretty}
+html.preview-open {overflow: hidden}
+.media-viewer {
+    width: min(92vw, 980px);
+    max-height: 94dvh;
+    padding: 0;
+    background: #17191e;
+    color: #f8f8fa;
+    font: 500 14px/1.5 system-ui, sans-serif;
+    border: 1px solid #ffffff24;
+    border-radius: 20px;
+    box-shadow: 0 25px 95px #0008;
+    overscroll-behavior: contain;
+}
+.media-viewer[data-kind=qr] {width: min(88vw, 375px)}
+.media-viewer::backdrop {background: #080a10ba; backdrop-filter: blur(9px)}
+.media-header, .media-actions {display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px 10px 20px}
+.media-header h2 {font: 550 17px/1.25 system-ui, sans-serif; letter-spacing: -.02em}
+.media-header button {display: grid; place-items: center; border-radius: 50%; width: 38px; height: 38px; border: 0; background: #ffffff16; color: white; cursor: pointer; font-size: 18px}
+.media-header button:hover {background: #ffffff30}
+.media-body {background: #080a0e}
+.media-body img, .media-body video {display: block; width: 100%; max-height: 66dvh; object-fit: contain}
+.media-body video {aspect-ratio: 16 / 9}
+.media-body img {background: white}
+html body .media-viewer .media-actions a {color: #eceff9; font: 500 14px/1.5 system-ui, sans-serif; text-decoration: none; padding: 8px 0}
+html body .media-viewer .media-actions a:hover {text-decoration: underline}
+.media-viewer :focus-visible {outline: 2px solid white; outline-offset: 2px}
+@media (prefers-reduced-motion: no-preference) {
+    .media-viewer[open] {animation: show-media .22s ease-out}
+    @keyframes show-media {from {opacity: 0; transform: translateY(8px) scale(.98)}}
+}
+@media (max-width: 540px) {
+    .theme-switcher .theme-switcher-toggle[aria-expanded=false] {
+        padding: 0;
+        width: 44px;
+        justify-content: center;
+    }
+    .theme-switcher-toggle[aria-expanded=false] > :not(:first-child) {display: none}
+    .theme-switcher .theme-switcher-toggle .icon:first-child {font-size: 21px}
+}
+@media print {
+    html[data-theme] body, html[data-theme] .page, html[data-theme] .page * {
+        background: white !important;
+        color: #111 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        -webkit-text-fill-color: currentColor !important;
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    .media-viewer, .backdrop, .theme-switcher {display: none !important}
+}
+html .page .bio .research-link {
+    color: inherit;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .17em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: currentColor;
+    text-decoration-color: color-mix(in srgb,currentColor 54%,transparent);
+}
+html .page .bio .research-link:hover {text-decoration-thickness: 2px; text-decoration-color: currentColor}
+html .page .site-footer a {color: inherit; text-decoration: underline; text-underline-offset: .16em}
+.media-viewer .media-header button .icon {display:block}

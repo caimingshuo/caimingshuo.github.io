@@ -208,225 +208,296 @@ html.js:not(.theme-settled) *::after { transition: none !important; }
 }
 
 /* ---- Theme switcher ------------------------------------------------------ */
-/* Built by assets/app.js, so it only exists when JavaScript runs. It sticks to
-   system fonts so that it never costs a webfont download. */
+/* One palette per theme. Keep system fonts, even on the display-heavy pages. */
 .theme-switcher {
+    --edge: 20px;
+    --line: color-mix(in srgb, var(--switcher-fg) 14%, transparent);
+    --wash: color-mix(in srgb, var(--switcher-fg) 6%, transparent);
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    right: var(--edge);
+    bottom: max(var(--edge), env(safe-area-inset-bottom));
     z-index: 1000;
     color: var(--switcher-fg);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-    font-size: 14px;
-    line-height: 1.4;
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: normal;
 }
-
-.theme-switcher-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    max-width: calc(100vw - 40px);
-    padding: 10px 14px;
-    border: 1px solid var(--switcher-border);
-    border-radius: 999px;
-    background: var(--switcher-bg);
-    color: inherit;
+.theme-switcher button {
     font: inherit;
-    font-weight: 600;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
     cursor: pointer;
+    touch-action: manipulation;
+}
+.theme-switcher button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.theme-switcher .theme-switcher-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 44px;
+    padding: 0 13px 0 15px;
+    border: 1px solid var(--switcher-border);
+    border-radius: 24px;
+    background: var(--switcher-bg);
+    font-weight: 600;
     box-shadow: var(--switcher-shadow);
     transition: transform 0.2s ease;
 }
 .theme-switcher-toggle:hover { transform: translateY(-2px); }
-.theme-switcher-toggle .icon { font-size: 16px; color: var(--switcher-accent); }
-/* The palette turns while the next theme's files are still downloading. */
-.theme-switcher.is-switching .theme-switcher-toggle .icon { animation: theme-switcher-spin 0.9s linear infinite; }
-/* A picked theme should not linger as a half-faded panel in the old snapshot. */
-.theme-switcher.is-switching .theme-switcher-panel { transition: none; }
+.theme-switcher-toggle .icon:first-child { font-size: 18px; color: var(--switcher-accent); }
+.theme-switcher-toggle .icon:last-child { opacity: 0.68; transition: transform 0.2s ease; }
+.theme-switcher-toggle[aria-expanded="true"] .icon:last-child { transform: rotate(180deg); }
+.theme-switcher.is-switching .theme-switcher-toggle .icon:first-child { animation: theme-switcher-spin 0.9s linear infinite; }
 @keyframes theme-switcher-spin { to { transform: rotate(360deg); } }
-.theme-switcher-current { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .theme-switcher-panel {
     position: absolute;
     right: 0;
     bottom: calc(100% + 10px);
-    width: 440px; /* room for the miniatures to be legible */
-    max-width: calc(100vw - 40px);
-    padding: 12px;
-    border: 1px solid var(--switcher-border);
-    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    width: min(522px, 100vw - 2 * var(--edge));
+    max-height: calc(100vh - 116px);
+    max-height: calc(100dvh - 116px - env(safe-area-inset-top));
+    border: 1px solid var(--line);
+    border-radius: 21px;
     background: var(--switcher-bg);
-    box-shadow: var(--switcher-shadow);
+    box-shadow: 0 24px 80px -12px rgba(10, 16, 26, 0.28), 0 4px 14px rgba(10, 16, 26, 0.09);
     opacity: 0;
     visibility: hidden;
     transform: translateY(10px) scale(0.97);
     transform-origin: 100% 100%;
     pointer-events: none;
-    /* Closing: it stays visible while it fades out. Opening: visible at once,
-       so that the focused option below can receive the focus immediately. */
-    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.22s;
+    transition: opacity 0.16s ease, transform 0.2s ease, visibility 0s linear 0.2s;
 }
 .theme-switcher.is-open .theme-switcher-panel {
     opacity: 1;
     visibility: visible;
     transform: none;
     pointer-events: auto;
-    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+    transition-delay: 0s;
 }
-
-.theme-switcher-head {
+.theme-switcher.is-switching .theme-switcher-panel { transition: none; }
+.theme-switcher-panel [hidden] { display: none !important; }
+.theme-switcher-head, .theme-switcher-title, .theme-switcher-search,
+.theme-switcher-filters, .theme-switcher-remember, .theme-switcher-shuffle {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 2px 4px 10px;
+    gap: 8px;
+    flex: none;
 }
-.theme-switcher-title { font-weight: 600; }
-.theme-switcher-title small { margin-left: 6px; color: var(--switcher-muted); font-weight: 400; }
-
-.theme-switcher-shuffle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 10px;
-    border: 1px solid var(--switcher-border);
-    border-radius: 999px;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-    transition: background-color 0.15s ease;
+.theme-switcher-head { padding: 13px 12px 11px 20px; }
+.theme-switcher-title { margin-right: auto; font-size: 19px; font-weight: 650; letter-spacing: -0.03em; }
+.theme-switcher-title small {
+    padding: 2px 7px;
+    border-radius: 9px;
+    font: 600 12px/1.35 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    background: var(--wash);
 }
-.theme-switcher-shuffle:hover { background: var(--switcher-hover); }
-.theme-switcher-shuffle .icon { font-size: 14px; }
-
-.theme-switcher-grid {
+.theme-switcher .theme-switcher-shuffle {
+    height: 34px;
+    border-radius: 10px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 550;
+    background: var(--wash);
+}
+.theme-switcher .theme-switcher-close {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-    max-height: min(62vh, 520px);
-    padding: 2px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-}
-
-.theme-switcher-option {
-    position: relative;
-    display: grid;
-    gap: 6px;
-    padding: 6px;
-    border: 2px solid transparent;
-    border-radius: 12px;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-align: center;
-    cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-}
-.theme-switcher-option:hover { background: var(--switcher-hover); transform: translateY(-1px); }
-.theme-switcher-option[aria-selected="true"] { border-color: var(--switcher-accent); }
-
-.theme-switcher-name {
-    overflow: hidden;
-    color: var(--switcher-muted);
-    font-size: 12px;
-    line-height: 1.3;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-.theme-switcher-option[aria-selected="true"] .theme-switcher-name { color: inherit; font-weight: 600; }
-
-.theme-switcher-check {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    display: none;
-    width: 18px;
-    height: 18px;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
     border-radius: 50%;
-    background: var(--switcher-accent);
+}
+.theme-switcher-search {
+    height: 40px;
+    margin: 0 18px;
+    padding: 0 12px;
+    font-size: 17px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+}
+.theme-switcher-search .icon { opacity: 0.7; }
+.theme-switcher-search:focus-within {
+    border-color: var(--switcher-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--switcher-accent) 16%, transparent);
+}
+.theme-switcher-search input {
+    background: transparent;
+    color: inherit;
+    border: 0;
+    outline: none;
+    min-width: 0;
+    width: 100%;
+    font: inherit;
+    font-size: 14px;
+    padding: 0;
+}
+.theme-switcher-search input::placeholder { color: inherit; opacity: 0.65; }
+.theme-switcher-filters {
+    gap: 4px;
+    padding: 12px 18px;
+    justify-content: space-between;
+}
+.theme-switcher-filters button {
+    flex: 1;
+    height: 32px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 550;
+}
+.theme-switcher-shuffle:hover, .theme-switcher-close:hover,
+.theme-switcher-filters button:hover { background: var(--switcher-hover); }
+.theme-switcher-filters button[aria-pressed="true"] {
+    background: var(--switcher-fg);
     color: var(--switcher-bg);
 }
-.theme-switcher-check .icon {
-    width: 12px;
-    height: 12px;
-    margin: 3px;
-    stroke-width: 3;
-}
-.theme-switcher-option[aria-selected="true"] .theme-switcher-check { display: block; }
-
-.theme-switcher-hint {
-    padding: 8px 4px 0;
-    color: var(--switcher-muted);
-    font-size: 12px;
-}
-
-/* A miniature page wireframe, the placeholder under the theme's picture. Its
-   colours are set per option from the theme's own tokens; the fallbacks are the
-   neutral placeholder for themes that are not loaded yet. */
-.theme-switcher-swatch {
+.theme-switcher-grid {
     position: relative;
-    display: block;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-content: start;
+    gap: 8px 5px;
+    padding: 4px 13px 10px;
+    height: 376px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding: 5px;
+    scrollbar-width: thin;
+}
+.theme-switcher .theme-switcher-option {
+    position: relative;
+    display: grid;
+    gap: 7px;
+    padding: 5px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background 0.15s;
+}
+.theme-switcher-option[aria-selected="true"] {
+    font-weight: 650;
+    background: color-mix(in srgb, var(--switcher-accent) 11%, transparent);
+    box-shadow: inset 0 0 0 1.5px var(--switcher-accent);
+}
+.theme-switcher-swatch {
+    display: grid;
+    place-items: center;
+    position: relative;
     aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border: 1px solid var(--sw-border, rgba(0, 0, 0, 0.12));
     border-radius: 8px;
-    background: var(--sw-bg, #e5e7eb);
+    overflow: hidden;
+    background: var(--wash);
+    font-size: 23px;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.theme-switcher-swatch i {
-    position: absolute;
-    display: block;
-    border-radius: 2px;
-    background: var(--sw-fg, #374151);
-}
-.theme-switcher-swatch .sw-line-1 { top: 15%; left: 10%; width: 44%; height: 8%; border-radius: 3px; }
-.theme-switcher-swatch .sw-line-2 { top: 31%; left: 10%; width: 66%; height: 6%; opacity: 0.45; }
-.theme-switcher-swatch .sw-card-1 {
-    top: 56%;
-    left: 10%;
-    width: 38%;
-    height: 30%;
-    border: 1px solid var(--sw-border, rgba(0, 0, 0, 0.12));
-    border-radius: 4px;
-    background: var(--sw-surface, #ffffff);
-}
-.theme-switcher-swatch .sw-card-2 {
-    top: 56%;
-    left: 54%;
-    width: 36%;
-    height: 30%;
-    border-radius: 4px;
-    background: linear-gradient(135deg, var(--sw-accent, #6366f1), var(--sw-accent-2, var(--sw-accent, #6366f1)));
-}
-
-/* The real miniature fades in over the sketch once it has arrived. */
-.theme-switcher-shot {
+.theme-switcher-swatch::after, .theme-switcher-shot {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     border-radius: inherit;
-    object-fit: cover;
-    object-position: top;
-    opacity: 0;
-    transition: opacity 0.35s ease;
 }
-.theme-switcher-shot.is-ready { opacity: 1; }
+.theme-switcher-swatch::after { content: ""; box-shadow: inset 0 0 0 1px var(--line); }
+.theme-switcher-shot { object-fit: cover; object-position: top; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .theme-switcher-option:hover .theme-switcher-swatch {
+        transform: perspective(480px) rotateX(6deg) rotateY(-5deg) translateY(-2px);
+        box-shadow: 2px 5px 12px rgba(0, 0, 0, 0.16);
+    }
+}
+.theme-switcher-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.theme-switcher-check {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: none;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    outline: 2px solid var(--switcher-bg);
+    background: var(--switcher-fg);
+    color: var(--switcher-bg);
+}
+.theme-switcher-check .icon { stroke-width: 3; }
+.theme-switcher-option[aria-selected="true"] .theme-switcher-check { display: grid; }
+.theme-switcher-empty {
+    display: grid;
+    place-content: center;
+    gap: 10px;
+    text-align: center;
+    height: 376px;
+}
+.theme-switcher-empty button { text-decoration: underline; text-underline-offset: 3px; }
+.theme-switcher .theme-switcher-remember {
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding: 14px 20px;
+    font-weight: 500;
+    font-size: 13px;
+    border-radius: 0 0 20px 20px;
+}
+.theme-switcher-remember span {
+    display: block;
+    width: 36px;
+    padding: 3px;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--switcher-fg) 47%, var(--switcher-bg));
+    transition: background 0.18s ease;
+}
+.theme-switcher-remember span::before {
+    display: block;
+    content: "";
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--switcher-bg);
+    transition: transform 0.18s ease;
+}
+.theme-switcher-remember[aria-checked="true"] span { background: var(--switcher-fg); }
+.theme-switcher-remember[aria-checked="true"] span::before { transform: translateX(14px); }
 
-@media (max-width: 480px) {
-    .theme-switcher { right: 12px; bottom: 12px; }
-    .theme-switcher-panel { width: calc(100vw - 24px); max-width: none; }
-    .theme-switcher-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-height: min(66vh, 560px); }
+@media (max-width: 510px) {
+    .theme-switcher { --edge: 10px; }
+    .theme-switcher-head { padding: 9px 7px 9px 14px; gap: 4px; }
+    .theme-switcher-title { font-size: 17px; }
+    .theme-switcher-search { margin: 0 12px; }
+    .theme-switcher-search input { font-size: 16px; }
+    .theme-switcher-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: 7px; gap: 5px 0; }
+    .theme-switcher-filters { padding: 9px 10px; gap: 0; }
+    .theme-switcher-filters button { flex: auto; height: 36px; font-size: 12px; }
+    .theme-switcher .theme-switcher-remember { padding: 11px 15px; }
+}
+@media (max-height: 475px) {
+    .theme-switcher-panel { overflow-y: auto; overscroll-behavior: contain; }
+    .theme-switcher-head { padding-block: 4px; }
+    .theme-switcher-grid, .theme-switcher-empty { min-height: 100px; }
+    .theme-switcher .theme-switcher-remember { padding-block: 8px; }
+    .theme-switcher-swatch { aspect-ratio: 16 / 9; }
+    .theme-switcher-filters { padding-block: 4px; }
 }
 
-/* Every tile leans back in 3D under the pointer. */
-.theme-switcher-swatch { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease; }
-.theme-switcher-option:hover .theme-switcher-swatch,
-.theme-switcher-option:focus-visible .theme-switcher-swatch {
-    transform: perspective(420px) rotateX(14deg) rotateY(-12deg) translateZ(14px);
-    box-shadow: 10px 12px 22px rgba(0, 0, 0, 0.28);
+@media (max-height: 370px) and (min-width: 510px) {
+    .theme-switcher-panel {
+        display: grid;
+        grid-template-columns: 1fr 188px;
+        grid-template-rows: 46px 40px minmax(100px, 1fr);
+    }
+    .theme-switcher-search { margin: 6px 12px 0 0; height: 34px; }
+    .theme-switcher-filters { gap: 0; padding-inline: 8px; }
+    .theme-switcher-filters button { flex: auto; font-size: 12px; }
+    .theme-switcher-grid, .theme-switcher-empty { grid-area: 3 / 1 / 4 / 3; height: auto; }
+    .theme-switcher .theme-switcher-remember {
+        grid-area: 2 / 2;
+        padding: 2px 13px 2px 0;
+        border: 0;
+        font-size: 12px;
+    }
 }
 
 /* ---- Depth --------------------------------------------------------------- */
@@ -490,8 +561,8 @@ html.theme-fading .backdrop { opacity: 0; transition: opacity 0.16s ease-in; }
 @media (prefers-reduced-motion: reduce) {
     .page,
     .backdrop,
-    .theme-switcher * { transition: none !important; }
-    .theme-switcher.is-switching .theme-switcher-toggle .icon { animation: none; }
+    .theme-switcher *, .theme-switcher *::before { transition: none !important; }
+    .theme-switcher.is-switching .theme-switcher-toggle .icon:first-child { animation: none; }
     .theme-switcher-option:hover .theme-switcher-swatch,
     .theme-switcher-option:focus-visible .theme-switcher-swatch { transform: none; }
     html.js .tilt { transform: none; }

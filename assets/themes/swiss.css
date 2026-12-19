@@ -139,3 +139,35 @@ html[data-theme="swiss"] .site-footer { grid-column: 1 / -1; margin-top: 56px; p
     html[data-theme="swiss"] .entry-links { grid-column: 2; grid-row: 5; display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; }
     html[data-theme="swiss"] .entry::before { grid-row: 1; }
 }
+
+/* A red disk cut on the diagonal at the far edge of the grid. */
+html[data-theme="swiss"] .page { row-gap: 0; }
+html[data-theme="swiss"] .name { position: relative; }
+html[data-theme="swiss"] .name::after {
+    content: "";
+    position: absolute;
+    right: .06em;
+    top: 0;
+    width: 1.1em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 49.6%, transparent 50%),
+        repeating-linear-gradient(135deg, var(--accent) 0 5%, transparent 5% 9%);
+}
+html[data-theme="swiss"] :is(.role, .news-date, .entry-badge) { color: #c80920; }
+html[data-theme="swiss"] .contact { padding-top: 0; border-top: none; }
+html[data-theme="swiss"] .contact-link { display: flex; justify-content: space-between; }
+html[data-theme="swiss"] .contact-link::after { content: "↗" / ""; font-size: 1.2em; }
+html[data-theme="swiss"] .block-title::before { content: counter(section, decimal-leading-zero); }
+html[data-theme="swiss"] .entry-title:has(a:hover, a:focus-visible) { color: #c80920; }
+html[data-theme="swiss"] .link { min-height: 30px; }
+@media (max-width: 960px) {
+    html[data-theme="swiss"] .name { font-size: min(12vw, 96px); }
+    html[data-theme="swiss"] .role { font-size: 14px; letter-spacing: .07em; }
+    html[data-theme="swiss"] .contact { margin-top: 20px; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
+    html[data-theme="swiss"] .entry { column-gap: 0; }
+    html[data-theme="swiss"] .bio { font-size: 16px; }
+}
+@media (max-width: 960px) {
+    html[data-theme="swiss"] .contact li:last-child { grid-column: 1 / -1; }
+}

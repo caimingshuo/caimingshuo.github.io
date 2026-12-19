@@ -532,3 +532,32 @@ html[data-theme="terminal"] .site-footer::before {
 @media (prefers-reduced-motion: reduce) {
     html[data-theme="terminal"] .site-footer::before { animation: none; }
 }
+
+/* A compact directory listing. Keep the contact targets legible under
+   the glass reflection and mark article links as executable files. */
+html[data-theme="terminal"] { --muted: #aeb8c4; --t-link: #78d8ef; }
+html[data-theme="terminal"] .backdrop {
+    background: radial-gradient(ellipse at 25% 0%, #224039, transparent 65%),
+                radial-gradient(ellipse at 100% 100%, #253452, transparent 68%), #0c1217;
+}
+html[data-theme="terminal"] .name { color: #9df7ad; }
+html[data-theme="terminal"] .section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2ch;
+    margin: 24px var(--t-pad) 0;
+    padding: 8px 0;
+    border-block: 1px dashed var(--t-rule);
+}
+html[data-theme="terminal"] .section-nav a { color: #a5c7ff; min-height: 32px; line-height: 32px; text-decoration: none; }
+html[data-theme="terminal"] .section-nav a::after { content: "/" / ""; }
+html[data-theme="terminal"] .section-nav a:is(:hover,:focus-visible,[aria-current]) { background: #243a4b; color: white; }
+html[data-theme="terminal"] .block { margin-top: 32px; }
+html[data-theme="terminal"] .entry-title:has(a) { color: #b3ecff; }
+html[data-theme="terminal"] .news-date { color: #c9a5ff; }
+html[data-theme="terminal"] .contact-link:where(:hover,:focus-visible)::after { color: inherit; }
+@media (max-width: 749px) {
+    html[data-theme="terminal"] .name { font-size: clamp(23px, 7vw, 30px); }
+    html[data-theme="terminal"] .contact-link, html[data-theme="terminal"] .link { min-height: 36px; }
+    html[data-theme="terminal"] .section-nav { display: grid; grid-template-columns: 1fr 1fr; }
+}

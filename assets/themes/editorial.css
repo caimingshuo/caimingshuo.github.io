@@ -203,3 +203,41 @@ html[data-theme="editorial"] .site-footer {
     html[data-theme="editorial"] .entry-badge { grid-column: 2; grid-row: 4; margin-top: 2px; }
     html[data-theme="editorial"] .entry-desc { grid-column: 2; grid-row: 5; }
 }
+
+/* Anchor the folio at the opposite end of the rule, keeping the full stop
+   with the name. The contact index spans both columns of the introduction. */
+html[data-theme="editorial"] .page { row-gap: 0; }
+html[data-theme="editorial"] .name-cn {
+    position: absolute;
+    top: 65px;
+    right: 32px;
+    margin: 0;
+    color: var(--accent-ink);
+}
+html[data-theme="editorial"] .bio p:last-child { border-left: 1px solid var(--border); padding-left: 24px; }
+html[data-theme="editorial"] .contact {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 18px;
+    padding-block: 6px;
+    border-bottom: 1px solid var(--border);
+}
+html[data-theme="editorial"] .contact-link { min-height: 36px; }
+html[data-theme="editorial"] .contact-link::after { content: "↗" / ""; font: 17px var(--font-body); color: var(--accent-ink); }
+html[data-theme="editorial"] .entry-title { line-height: 1.12; }
+html[data-theme="editorial"] .entry-title:has(a:hover, a:focus-visible) { color: var(--accent-ink); }
+html[data-theme="editorial"] .link { min-height: 32px; }
+@media (max-width: 960px) {
+    html[data-theme="editorial"] .name-cn { top: 41px; right: 20px; }
+    html[data-theme="editorial"] .role { padding-right: 70px; text-wrap: balance; letter-spacing: .14em; }
+    html[data-theme="editorial"] .name { font-size: min(16vw, 110px); line-height: 1; }
+    html[data-theme="editorial"] .bio p:last-child { padding-left: 0; border: 0; }
+    html[data-theme="editorial"] .contact { justify-content: flex-start; }
+    html[data-theme="editorial"] .entry { column-gap: 4px; }
+}
+@media (max-width: 520px) {
+    html[data-theme="editorial"] .contact { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0 6px; }
+    html[data-theme="editorial"] .contact-link { letter-spacing: .08em; min-height: 40px; }
+}

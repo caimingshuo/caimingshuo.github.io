@@ -168,3 +168,30 @@ html[data-theme="chalkboard"] .site-footer { color: var(--muted); font-size: 22p
     html[data-theme="chalkboard"] .entry-desc { grid-row: 4; }
     html[data-theme="chalkboard"] .entry-links { grid-row: 5; }
 }
+
+/* Reading layout */
+html[data-theme="chalkboard"] .page {isolation:isolate}
+html[data-theme="chalkboard"] .page::before {content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.35;background-image:linear-gradient(#daffe019 1px,transparent 1px),linear-gradient(90deg,#daffe019 1px,transparent 1px);background-size:34px 34px}
+html[data-theme="chalkboard"] .hero {position:relative}
+html[data-theme="chalkboard"] .name {font-size:66px}
+html[data-theme="chalkboard"] .role {margin:10px 0 20px}
+html[data-theme="chalkboard"] .bio {max-width:790px;line-height:1.55}
+html[data-theme="chalkboard"] .contact {justify-content:flex-start;margin-top:20px;padding-top:16px}
+html[data-theme="chalkboard"] .entry-title {color:#fff2b0;line-height:1.35}
+html[data-theme="chalkboard"] .entry-desc {line-height:1.5;color:#e4ede7}
+html[data-theme="chalkboard"] .entry + .entry {padding-top:22px;border-top:1px dashed var(--border)}
+@media(min-width:960px){
+ html[data-theme="chalkboard"] .hero::after {content:"";position:absolute;right:22px;top:0;width:200px;height:108px;transform:rotate(-8deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 108'%3E%3Cg fill='none' stroke='%23f6d860' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M77 13 143 8 145 76 78 79Z M78 14 46 38 46 96 78 79 M46 96 114 95 145 76 M46 38 112 36 143 8 M114 95 112 36'/%3E%3Cpath stroke='%238fd3ff' d='M14 85Q73 25 174 47 L165 36 M174 47 158 52'/%3E%3Cpath stroke='%23fff7e6' stroke-dasharray='3 6' d='M79 79 160 77 M78 79 34 106 M78 79 77 1'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain}
+ html[data-theme="chalkboard"] .name, html[data-theme="chalkboard"] .role {max-width:calc(100% - 230px)}
+ html[data-theme="chalkboard"] .col-side {display:grid;grid-template-columns:1.45fr 1fr;gap:32px}
+ html[data-theme="chalkboard"] .news-date {min-width:78px}
+}
+@media(max-width:640px){
+ html[data-theme="chalkboard"] .page {padding:22px 18px;border-width:7px}
+ html[data-theme="chalkboard"] .name {font-size:clamp(38px,11vw,50px)}
+ html[data-theme="chalkboard"] .name-cn {display:block;margin:4px 0;font-size:24px}
+ html[data-theme="chalkboard"] .role {font-size:24px;margin:8px 0 15px}
+ html[data-theme="chalkboard"] .bio {font-size:22px;line-height:1.45}
+ html[data-theme="chalkboard"] .news-item {grid-template-columns:70px minmax(0,1fr)}
+ html[data-theme="chalkboard"] .entry-title {font-size:27px}
+}

@@ -677,3 +677,32 @@ html[data-theme="scrollworld"] .section-nav a:focus-visible { outline-color: var
     html[data-theme="scrollworld"] .hero::after,
     html[data-theme="scrollworld"] .page::before { display: none; }
 }
+
+/* A striped sun and bands of dusk carry the horizon onto the paper. */
+html[data-theme="scrollworld"] .hero-text {
+    background-image: radial-gradient(ellipse at top right, #ffd49770, transparent 50%);
+    border-top: 3px solid #ffd29a;
+}
+html[data-theme="scrollworld"] .hero-text::before {
+    content: "";
+    position: absolute;
+    right: 6%;
+    top: 9%;
+    width: 13%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(#ffb157, #ed5771 72%, #9e4584);
+    mask-image: linear-gradient(#000 0 38%, transparent 38%), repeating-linear-gradient(#000 0 7%, transparent 7% 10%);
+}
+html[data-theme="scrollworld"] .name-cn { color: #773658; letter-spacing: .32em; }
+html[data-theme="scrollworld"] .entry {
+    border-color: #67457833;
+    box-shadow: 0 4px 0 #68214b12;
+}
+html[data-theme="scrollworld"] .entry:focus-within { border-color: var(--accent); }
+html[data-theme="scrollworld"] .block[data-block="publications"] .entry-title { font-size: clamp(18px, 1.4vw, 21px); }
+@media (max-width: 860px) {
+    html[data-theme="scrollworld"] .hero-text::before { width: 36px; top: 60px; }
+    html[data-theme="scrollworld"] .hero-text .name-cn { margin-top: 16px; }
+    html[data-theme="scrollworld"] .contact-link { min-height: 38px; }
+}

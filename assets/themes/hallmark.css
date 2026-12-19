@@ -540,3 +540,38 @@ html[data-theme="hallmark"] .site-footer {
 @media (prefers-reduced-motion: reduce) {
     html[data-theme="hallmark"] a { transition: none; }
 }
+
+/* A second ink for the initial, imprint and section slugs. */
+html[data-theme="hallmark"] .name-cn,
+html[data-theme="hallmark"] .bio p:first-child::first-letter,
+html[data-theme="hallmark"] .section-nav a[aria-current] { color: var(--vermilion); }
+html[data-theme="hallmark"] .name-cn {
+    display: inline-block;
+    padding: .12em .2em;
+    border: .06em solid currentColor;
+    line-height: 1;
+    vertical-align: .1em;
+}
+html[data-theme="hallmark"] .entry-badge {
+    font: 500 12px/1.45 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .055em;
+    margin-bottom: 7px;
+}
+html[data-theme="hallmark"] .block[data-block="publications"] .entry-list { gap: 0; }
+html[data-theme="hallmark"] .block[data-block="publications"] .entry + .entry {
+    margin-top: 1.6rem;
+    padding-top: 1.6rem;
+    border-top: 3px double var(--rule);
+}
+html[data-theme="hallmark"] .entry-title:focus-within { color: var(--vermilion); }
+@media (max-width: 640px) {
+    html[data-theme="hallmark"] .bio { text-align: start; line-height: 1.52; }
+    html[data-theme="hallmark"] .block[data-block="publications"] .entry-title { font-size: clamp(25px, 7.6vw, 34px); }
+    html[data-theme="hallmark"] .link { min-height: 36px; }
+}
+@media (max-width: 415px) {
+    html[data-theme="hallmark"] .hero::before { display: none; }
+    html[data-theme="hallmark"] .name { font-size: 10vw; }
+    html[data-theme="hallmark"] .section-nav a { padding-inline: 6px; font-size: 14px; }
+}
