@@ -1,5 +1,5 @@
 /* Archify — the page as one architecture map of the owner's work.
-   A dot-grid slate canvas, a slim viewer toolbar, a legend, and subsystem
+   A dot-grid slate canvas, section links and subsystem
    boundaries fed by a bus of labelled edges. Every edge is true to the content;
    nothing that is not stated in the page is drawn. Made from the Archify
    skill's vocabulary (boundaries, nodes, type tags, edge labels, live motion). */
@@ -25,11 +25,10 @@
     --c-signal: #a78bfa;
     --c-external: #94a3b8;
     --c-highlight: #fbbf24;
-    --c-live: #34d399;
     --arrow: #94a3b8;
     --arrow-emphasis: #34d399;
     --packet: #f8fafc;
-    --node-alpha: 34%;        /* fill of a node: its stroke colour over the canvas */
+    --node-alpha: 17%;        /* fill of a node: its stroke colour over the canvas */
 
     --font-body: "Geist", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     --font-display: var(--font-body);
@@ -37,11 +36,11 @@
     --page-width: 1360px;
 
     /* Map geometry: every distance an edge needs is one of these. */
-    --bar-h: 44px;
+    --bar-h: 58px;
     --gutter: 48px;
-    --rail: 136px;            /* bus to the left of every subsystem */
+    --rail: 105px;            /* bus to the left of every subsystem */
     --port-y: 44px;           /* where the bus enters a boundary */
-    --row-gap: 56px;          /* between the hero, the boundaries and the footer */
+    --row-gap: 48px;          /* between the hero, the boundaries and the footer */
     --pad-x: 28px;
     --pad-y: 28px;
     --title-h: 24px;
@@ -103,11 +102,10 @@ html[data-theme="archify"] .content {
     display: grid;
     gap: var(--row-gap);
 }
-html[data-theme="archify"] .site-footer { grid-row: 4; }
+
 
 /* ==========================================================================
-   Viewer toolbar: title, the subsystem links, a zoom readout and "Live".
-   The readouts are labels, not controls.
+   Section links and colour key for the map.
    ========================================================================== */
 html[data-theme="archify"] .section-nav {
     position: fixed;
@@ -133,11 +131,12 @@ html[data-theme="archify"] .section-nav {
 }
 
 html[data-theme="archify"] .section-nav::before {
-    content: "Mingshuo Cai — system map";
-    margin-right: 24px;
-    padding-left: 18px;
-    background: radial-gradient(circle, var(--c-live) 0 3.5px, rgba(52, 211, 153, 0.26) 3.5px 7px, transparent 7.5px) left center / 14px 14px no-repeat;
-    white-space: nowrap;
+    content: "蔡明硕  /  Mingshuo Cai" / "";
+    white-space: pre;
+    margin-right: auto;
+    font: 600 15px/1.2 var(--font-body);
+    letter-spacing: -.01em;
+    color: #dce8f6;
 }
 
 html[data-theme="archify"] .section-nav a {
@@ -178,80 +177,7 @@ html[data-theme="archify"] .section-nav a[href="#news"] { --sw: var(--c-signal);
 html[data-theme="archify"] .section-nav a[href="#honors"] { --sw: var(--c-signal); }
 html[data-theme="archify"] .section-nav a[href="#honors"]::before { box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.32); }
 
-html[data-theme="archify"] .section-nav::after {
-    content: "100%    Live";
-    order: 10;
-    margin-left: auto;
-    padding-right: 17px;
-    color: var(--muted);
-    white-space: pre;
-    background-image:
-        radial-gradient(circle, var(--c-live) 0 4px, transparent 4.6px),
-        radial-gradient(circle, rgba(52, 211, 153, 0.5) 0 3px, transparent 4px);
-    background-size: 9px 9px, 9px 9px;
-    background-position: right 4px center, right 4px center;
-    background-repeat: no-repeat;
-    animation: archify-live 2.6s ease-in-out infinite;
-}
-@keyframes archify-live {
-    0%, 100% { background-size: 9px 9px, 9px 9px; background-position: right 4px center, right 4px center; }
-    50% { background-size: 9px 9px, 22px 22px; background-position: right 4px center, right -2.5px center; }
-}
-
-/* ==========================================================================
-   Legend: stroke colour is the category. It closes the map, in the page
-   itself, so that it never covers a boundary or an edge label.
-   ========================================================================== */
-html[data-theme="archify"] .page::before {
-    content: "Legend";
-    position: static;
-    grid-row: 3;
-    grid-column: 1;
-    justify-self: start;
-    align-self: end;
-    margin: 4px 0 0;
-    width: calc(47ch + 30px);
-    padding: 8px 14px 34px;
-    border: 1px solid var(--panel-border);
-    border-radius: 12px;
-    background: rgba(15, 23, 42, 0.78);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -20px rgba(0, 0, 0, 0.6);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 17px;
-    color: #ffffff;
-    pointer-events: none;
-}
-html[data-theme="archify"] .page::after {
-    content: "  Research    Engineering    Signal    External";
-    position: static;
-    grid-row: 3;
-    grid-column: 1;
-    justify-self: start;
-    align-self: end;
-    margin: 0 0 8px 15px;
-    color: var(--soft);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 19px;
-    white-space: pre;
-    background-image:
-        linear-gradient(var(--c-research), var(--c-research)),
-        linear-gradient(var(--c-engineering), var(--c-engineering)),
-        linear-gradient(var(--c-signal), var(--c-signal)),
-        linear-gradient(var(--c-external), var(--c-external));
-    background-position: calc(1ch - 4px) 50%, calc(12ch - 4px) 50%, calc(27ch - 4px) 50%, calc(38ch - 4px) 50%;
-    background-size: 8px 8px;
-    background-repeat: no-repeat;
-    pointer-events: none;
-}
-
-/* ==========================================================================
-   The hero: the front-end boundary. Name = system title, role = its type tag,
-   contact links = external nodes attached to the right edge by port stubs.
-   ========================================================================== */
+/* Profile with five contact links on the outer edge. */
 html[data-theme="archify"] .hero {
     position: relative;
     padding: 40px 48px 38px;
@@ -261,7 +187,7 @@ html[data-theme="archify"] .hero {
 }
 
 html[data-theme="archify"] .hero::before {
-    content: "frontend";
+    content: "about";
     position: absolute;
     top: -12px;
     left: 24px;
@@ -428,8 +354,7 @@ html[data-theme="archify"] .block {
 html[data-theme="archify"] .block[data-block="publications"] {
     --c: var(--c-research);
     --tag: "research";
-    --edge: "studies";
-    --meta: "02 papers";
+    --edge: "writes";
     --flow-delay: 0s;
     order: 1;
 }
@@ -437,23 +362,20 @@ html[data-theme="archify"] .block[data-block="projects"] {
     --c: var(--c-engineering);
     --tag: "engineering";
     --edge: "builds";
-    --meta: "06 projects";
     --flow-delay: -1.2s;
     order: 2;
 }
 html[data-theme="archify"] .block[data-block="news"] {
     --c: var(--c-signal);
-    --tag: "signal";
-    --edge: "logs";
-    --meta: "04 events";
+    --tag: "updates";
+    --edge: "shares";
     --flow-delay: -2.4s;
     order: 3;
 }
 html[data-theme="archify"] .block[data-block="honors"] {
     --c: var(--c-signal);
-    --tag: "signal · highlight";
+    --tag: "recognition";
     --edge: "earns";
-    --meta: "03 awards";
     --flow-delay: -3.6s;
     order: 4;
 }
@@ -557,19 +479,6 @@ html[data-theme="archify"] .block-title {
     color: #ffffff;
 }
 html[data-theme="archify"] .block-icon { display: block; font-size: 18px; color: var(--c); stroke-width: 1.75; }
-/* What the boundary holds. */
-html[data-theme="archify"] .block-title span::after {
-    content: var(--meta);
-    position: absolute;
-    right: var(--pad-x);
-    top: calc(var(--pad-y) + 4px);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
-    color: var(--muted);
-}
-
 /* ==========================================================================
    Card nodes: a 1 px stroke in the category colour, the same colour at
    0.34 over the canvas as the fill, a soft shadow like the skill's dark cards.
@@ -735,7 +644,7 @@ html[data-theme="archify"] .news-item:nth-child(4)::before { animation-delay: 0.
 
 /* "announced in": from the projects boundary down into the first signal node. */
 html[data-theme="archify"] .news-list::before {
-    content: "announced in";
+    content: "";
     position: absolute;
     left: calc((100% - 3 * var(--news-gap)) / 4 - 28px);
     top: calc(-1 * (var(--title-mb) + var(--title-h) + var(--pad-y) + 1px + var(--row-gap)));
@@ -859,11 +768,6 @@ html.js[data-theme="archify"] .block.will-reveal:not(.is-seen) { opacity: 0; tra
     html[data-theme="archify"] .honor-list li { padding: 13px 16px; }
 }
 
-/* The toolbar's links need room: below this they give way to the readouts. */
-@media (max-width: 979px) {
-    html[data-theme="archify"] .section-nav a { display: none; }
-}
-
 /* A packet running down a vertical connector (its length is --pkt). */
 @keyframes archify-flow-y {
     0% { background-position: -0.75px calc(-1 * var(--pkt, 16px)), 0 0; }
@@ -880,19 +784,12 @@ html.js[data-theme="archify"] .block.will-reveal:not(.is-seen) { opacity: 0; tra
 
     html[data-theme="archify"] .page { padding-top: calc(var(--bar-h) + 24px); padding-bottom: 44px; }
 
-    /* The legend breathes a little more on a narrow page. */
-    html[data-theme="archify"] .page::before {
-        padding: 9px 14px 36px;
-        background: rgba(15, 23, 42, 0.7);
-    }
-    html[data-theme="archify"] .page::after { margin: 0 0 9px 15px; }
-
     html[data-theme="archify"] .block { margin-left: 0; }
     html[data-theme="archify"] .block[data-block="publications"] .entry-list { grid-template-columns: minmax(0, 1fr); }
 
     /* Connector in the gap above a boundary. Between Projects and News the
        bus cannot reach, so that connector carries the adjacent edge instead. */
-    html[data-theme="archify"] .block[data-block="news"] { --edge: "announced in"; --connector: var(--arrow-emphasis); }
+    html[data-theme="archify"] .block[data-block="news"] { --edge: "shares"; --connector: var(--arrow-emphasis); }
     html[data-theme="archify"] .block[data-block="publications"]::before,
     html[data-theme="archify"] .block[data-block="news"]::before {
         left: 62%;
@@ -963,18 +860,10 @@ html.js[data-theme="archify"] .block.will-reveal:not(.is-seen) { opacity: 0; tra
     html[data-theme="archify"] { --row-gap: 40px; --gutter: 16px; --pad-x: 20px; --pad-y: 26px; --bar-h: 42px; }
 
     html[data-theme="archify"] .section-nav { font-size: 12px; padding: 0 12px 0 14px; }
-    html[data-theme="archify"] .section-nav::before { margin-right: 0; padding-left: 16px; }
-    html[data-theme="archify"] .section-nav::after { padding-right: 16px; }
+
+
 
     html[data-theme="archify"] .page { padding-top: calc(var(--bar-h) + 20px); padding-bottom: 32px; }
-    /* Tighter gaps between the entries keep the row inside a 360 px screen. */
-    html[data-theme="archify"] .page::before { width: calc(41ch + 30px); padding: 9px 14px 36px; }
-    html[data-theme="archify"] .page::after {
-        content: "  Research  Engineering  Signal  External";
-        margin-left: 15px;
-        background-position: calc(1ch - 4px) 50%, calc(11ch - 4px) 50%, calc(24ch - 4px) 50%, calc(32ch - 4px) 50%;
-    }
-
     html[data-theme="archify"] .hero { padding: 26px 18px 22px; border-radius: 12px; }
     html[data-theme="archify"] .hero::before { left: 16px; }
     html[data-theme="archify"] .bio { font-size: 16px; }
@@ -985,17 +874,12 @@ html.js[data-theme="archify"] .block.will-reveal:not(.is-seen) { opacity: 0; tra
     html[data-theme="archify"] .block { border-radius: 12px; }
     html[data-theme="archify"] .block-title { font-size: 18px; }
     html[data-theme="archify"] .block-title::before { left: 16px; }
-    html[data-theme="archify"] .block-title span::after { content: none; }
 
     html[data-theme="archify"] .entry { padding: 18px 18px 17px; }
     html[data-theme="archify"] .entry-title { font-size: 18px; }
     html[data-theme="archify"] .block[data-block="projects"] .entry-list { grid-template-columns: minmax(0, 1fr); }
 
     html[data-theme="archify"] .news-item { padding: 14px 16px 15px; }
-}
-
-@media (max-width: 379px) {
-    html[data-theme="archify"] .section-nav::after { content: "Live"; padding-right: 16px; }
 }
 
 /* ==========================================================================
@@ -1007,7 +891,6 @@ html.js[data-theme="archify"] .block.will-reveal:not(.is-seen) { opacity: 0; tra
     html[data-theme="archify"] .block[data-block="publications"]::before,
     html[data-theme="archify"] .block[data-block="news"]::before,
     html[data-theme="archify"] .news-item + .news-item::before,
-    html[data-theme="archify"] .section-nav::after,
     html[data-theme="archify"] .honor-list li::after { animation: none !important; }
     html[data-theme="archify"] .honor-list li::after { opacity: 0.75; }
     html[data-theme="archify"] .block { transition: none; }
@@ -1016,34 +899,11 @@ html.js[data-theme="archify"] .block.will-reveal:not(.is-seen) { opacity: 0; tra
 
 @media print {
     html[data-theme="archify"] .section-nav,
-    html[data-theme="archify"] .page::before,
-    html[data-theme="archify"] .page::after { display: none; }
+    html[data-theme="archify"] .hero-text::before { display: none; }
     html[data-theme="archify"] .block::before,
     html[data-theme="archify"] .block::after { display: none; }
 }
 
-/* Signal paths across the empty space between the profile and its ports. */
-@media (min-width: 1180px) {
-    html[data-theme="archify"] .hero-text {
-        position: relative;
-        background:
-            radial-gradient(circle at 78% 50%, #22d3ee88 0 3px, transparent 4px),
-            radial-gradient(circle at 83% 50%, #22d3ee88 0 3px, transparent 4px),
-            linear-gradient(#22d3ee57 0 0) 81% 50% / 5% 1px no-repeat;
-    }
-    html[data-theme="archify"] .hero-text::after {
-        content: "";
-        position: absolute;
-        left: 83%;
-        top: 15%;
-        width: 3.5%;
-        height: 70%;
-        border: 1px solid #22d3ee5c;
-        border-right: 0;
-        border-radius: 8px 0 0 8px;
-        pointer-events: none;
-    }
-}
 html[data-theme="archify"] .entry {
     background-image: linear-gradient(142deg, transparent, #0206176b);
     box-shadow: inset 3px 0 0 var(--c), 0 10px 20px -10px #0008;
@@ -1058,8 +918,73 @@ html[data-theme="archify"] .block[data-block="publications"] .entry-title { font
     html[data-theme="archify"] .entry-links { column-gap: 14px; }
 }
 @media (max-width: 365px) {
-    html[data-theme="archify"] .page::before,
-    html[data-theme="archify"] .page::after { font-size: 10px; }
     html[data-theme="archify"] .name { font-size: 29px; }
     html[data-theme="archify"] .block-title { font-size: 16px; }
+}
+
+/* A 3D mesh, framed between the biography and its external links. */
+html[data-theme="archify"] .hero {
+    background: radial-gradient(ellipse at 70% 50%, #12426b33, transparent 65%), #0b1425b8;
+    padding-block: 32px;
+    border-color: #7693b355;
+}
+html[data-theme="archify"] .name-cn { color: #a1cde5; }
+html[data-theme="archify"] .role {
+    font-size: 14px;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+html[data-theme="archify"] .bio { max-width: 64ch; color: #c8d2df; margin-top: 17px; }
+html[data-theme="archify"] .contact-link { border-color: #59728c; border-radius: 6px; }
+html[data-theme="archify"] .contact li:first-child a { border-color: #54def9; color: #a6f2ff; }
+html[data-theme="archify"] .hero-text::before {
+    content: "";
+    grid-area: 1 / 2 / 4 / 3;
+    pointer-events: none;
+    background: url("mesh-frames.svg") center / contain no-repeat;
+}
+@media (min-width: 1024px) {
+    html[data-theme="archify"] .hero-text {
+        grid-template-columns: minmax(0, 1fr) 29% auto;
+        column-gap: 4%;
+    }
+    html[data-theme="archify"] .contact { grid-column: 3; }
+    html[data-theme="archify"] .contact-link { width: 110px; }
+}
+@media (max-width: 1023px) {
+    html[data-theme="archify"] .hero-text::before { grid-area: 1 / 1 / 3 / 2; background-position: right; }
+    html[data-theme="archify"] .contact-link { min-height: 38px; }
+}
+@media (max-width: 640px) {
+    html[data-theme="archify"] .section-nav::before { content: none; }
+    html[data-theme="archify"] .section-nav { justify-content: space-between; padding-inline: 10px; gap: 0; }
+    html[data-theme="archify"] .section-nav a { padding: 5px; min-height: 40px; }
+    html[data-theme="archify"] .section-nav a::before { display: none; }
+    html[data-theme="archify"] .role { font-size: 12px; }
+    html[data-theme="archify"] .hero { padding-block: 22px; }
+    html[data-theme="archify"] .hero-text::before {
+        grid-area: 1 / 1;
+        background-size: 23% auto;
+        background-position: 100% 50%;
+    }
+    html[data-theme="archify"] .name { font-size: 8vw; }
+    html[data-theme="archify"] .name-cn { display: block; margin: 7px 0 0; font-size: 15px; }
+    html[data-theme="archify"] .contact { gap: 8px; margin-top: 18px; }
+    html[data-theme="archify"] .contact-link { font-size: 12px; padding-inline: 8px; gap: 6px; }
+}
+
+/* Let the links share a baseline even if one title wraps. */
+html[data-theme="archify"] .entry {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+html[data-theme="archify"] .entry-links {
+    margin-top: auto;
+    padding-top: 8px;
+}
+html[data-theme="archify"] .site-footer { padding-bottom: 52px; }
+@media (max-width: 405px) {
+    html[data-theme="archify"] .role { text-wrap: balance; }
 }

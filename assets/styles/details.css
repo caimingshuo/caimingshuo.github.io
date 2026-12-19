@@ -1,3 +1,4 @@
+.work-sample { display: none; }
 /* Shared details for the research links, preview and narrow screens. */
 html .page h3.entry-title a.entry-main {
     color: inherit;
@@ -64,15 +65,5 @@ html body .media-viewer .media-actions a:hover {text-decoration: underline}
     }
     .media-viewer, .backdrop, .theme-switcher {display: none !important}
 }
-html .page .bio .research-link {
-    color: inherit;
-    font-weight: 650;
-    text-decoration: underline;
-    text-underline-offset: .17em;
-    text-decoration-thickness: 1px;
-    text-decoration-color: currentColor;
-    text-decoration-color: color-mix(in srgb,currentColor 54%,transparent);
-}
-html .page .bio .research-link:hover {text-decoration-thickness: 2px; text-decoration-color: currentColor}
 html .page .site-footer a {color: inherit; text-decoration: underline; text-underline-offset: .16em}
 .media-viewer .media-header button .icon {display:block}

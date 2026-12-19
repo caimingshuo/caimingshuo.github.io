@@ -2,9 +2,9 @@
 
 The 12 public themes share the same research, publications, project links and contact details in `index.html`.
 
-- Featured contains Contour, Archify, Newsprint and Linear. A fresh visit opens one of these at random.
-- Print contains Editorial, Swiss, Dark Academia and Chalkboard.
-- Play contains Terminal, Pixel, Scroll World and Cyberpunk.
+- Featured contains Mesh, Linear and Archify. A fresh visit opens one of these at random.
+- Print contains Contour, Newsprint, Editorial, Swiss and Dark Academia.
+- Play contains Chalkboard, Terminal, Pixel and Scroll World.
 
 Use the bottom-right palette to filter, search or shuffle the collection. The “Remember my theme” preference is local to the browser. An explicit link such as [Contour](https://caimingshuo.github.io/#theme=contour) takes priority. With JavaScript disabled the page uses Contour.
 
@@ -14,6 +14,8 @@ Use the bottom-right palette to filter, search or shuffle the collection. The �
 2. `assets/styles/base.css` provides the common layout and theme switcher. `details.css` and `details.js` handle links and on-demand media previews.
 3. The first visit loads the chosen theme. The switcher loads previews the first time it opens. A deliberate hover prepares the next theme’s stylesheet and fonts.
 4. `assets/app.js` handles theme changes with the View Transitions API, a fallback fade or an immediate switch when motion is reduced.
+
+5. `assets/mesh.js` projects a trefoil onto the Mesh canvas when visible. Drag or use the arrow keys to rotate and press Home to reset.
 
 ## Structure of the content
 
@@ -159,7 +161,7 @@ Some themes let cards turn towards the pointer. A theme opts in from its token
 block:
 
 ```css
-[data-theme="cyberpunk"] { --tilt: '.hero, .entry'; --tilt-strength: 3.2; --tilt-perspective: 900px; }
+[data-theme="example"] { --tilt: '.hero, .entry'; --tilt-strength: 3.2; --tilt-perspective: 900px; }
 ```
 
 `--tilt` is a quoted selector list; `--tilt-strength` is the largest rotation in
@@ -180,12 +182,12 @@ the element for the theme to use:
 The usual companion is a glare or a spotlight behind the text:
 
 ```css
-html[data-theme="cyberpunk"] .block::after {
+html[data-theme="example"] .block::after {
     content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
     background: radial-gradient(520px circle at var(--px, 50%) var(--py, 30%), rgba(255, 255, 255, 0.9), transparent 64%);
     opacity: 0; pointer-events: none; transition: opacity 0.6s ease;
 }
-html[data-theme="cyberpunk"] .block.is-tilting::after { opacity: 1; }
+html[data-theme="example"] .block.is-tilting::after { opacity: 1; }
 ```
 
 `z-index: -1` puts the light above the card's background and below its text

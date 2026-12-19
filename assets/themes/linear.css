@@ -1,25 +1,10 @@
-/* Linear — a dark product launch page in the manner of linear.app: a fixed,
-   blurred bar with a hairline under it, a centred hero over one soft spectrum
-   glow, then the sections as full-width bands separated by hairlines.
-
-   Built from measurements of the reference (December 2026): near-black page
-   (#08090a) with charcoal surfaces (#0f1011 … #232326), a four-step text scale
-   (#f7f8f8, #d0d6e0, #8a8f98, #62666d — only the first three are used as text,
-   the fourth is too faint for 4.5:1), hairlines of 8 % white that brighten to
-   17 % on hover, Inter at weights 400 / 510 / 590, tracking of -0.011em in text
-   and -0.022em at display sizes, pill buttons (a light filled one and a quiet
-   one on 5–6 % white), 0.16 s hover transitions with an ease-out curve, and a
-   72 px bar with blur(20px).
-
-   The name and the contact list exist once in the HTML. The hero keeps them:
-   the name is the headline, Email and GitHub are the pair of buttons. Scholar,
-   Blog and WeChat sit at the right of the bar as quiet links; the wordmark is
-   generated here (silent for assistive technology). */
+/* Linear — an asymmetric profile with a stack of contour lines opposite
+   the biography. The glow and title shift independently of the fixed links. */
 
 [data-theme="linear"] {
     --bg: #08090a;
     --fg: #f7f8f8;
-    --muted: #8a8f98;
+    --muted: #a7aab5;
     --accent: #7170ff;
     --accent-2: #828fff;
     --surface: #0f1011;
@@ -40,11 +25,11 @@
 
     /* Layout: one content column, centred, with gutters that grow with the
        viewport. --l-inset is the distance from the viewport edge to it. */
-    --l-max: 1280px;
+    --l-max: 1150px;
     --l-gutter: clamp(20px, 5.5vw, 80px);
     --l-inset: max(var(--l-gutter), calc((100% - var(--l-max)) / 2));
-    --l-bar-h: 72px;        /* what anchors clear */
-    --l-bar-row: 72px;      /* height of the bar's first row */
+    --l-bar-h: 64px;        /* what anchors clear */
+    --l-bar-row: 64px;      /* height of the bar's first row */
 
     /* Colour */
     --l-text-2: #d0d6e0;
@@ -67,7 +52,7 @@
     --l-q3: 76px;
 
     /* Engine: bands and cards rise the first time they scroll into view;
-       the scroll position drives the bar's shadow, the glow, the hint and the
+       the scroll position drives the bar's shadow, the glow and the
        highlight of the section in view (--l-seen: 0 at the top of the page,
        1 once scrolled in; the fallback keeps the highlight on when the scroll
        is not tracked). */
@@ -206,8 +191,7 @@ html[data-theme="linear"] .section-nav a[aria-current]::after {
 html[data-theme="linear"] .section-nav a[aria-current]:hover { color: var(--fg); }
 
 /* The contact list lends its items to two places: its first two are the
-   hero's buttons, in a grid of two columns (the keyboard hint takes the row
-   under them); the last three are fixed in the bar, out of this flow. */
+   hero's buttons, in a grid of two columns; the last three are fixed in the bar, out of this flow. */
 html[data-theme="linear"] .contact {
     display: grid;
     grid-template-columns: repeat(2, max-content);
@@ -246,7 +230,7 @@ html[data-theme="linear"] .contact li:nth-child(n+3) a.contact-link:hover { colo
 html[data-theme="linear"] .contact li:nth-child(n+3) .icon { display: none; }
 
 /* ==========================================================================
-   The hero: centred over the glow, filling the first screen.
+   The hero: stacked contact links and a light field.
    ========================================================================== */
 
 /* No transform, filter or isolation here: three fixed links (the quiet ones
@@ -257,8 +241,6 @@ html[data-theme="linear"] .hero {
     overflow: hidden;
     display: grid;
     place-items: center;
-    min-height: clamp(560px, 100vh, 1040px);
-    min-height: clamp(560px, 100svh, 1040px);
     padding: calc(var(--l-bar-h) + 48px) var(--l-inset) 72px;
 }
 
@@ -411,50 +393,6 @@ html[data-theme="linear"] .contact li:nth-child(2) a.contact-link .icon { color:
 html[data-theme="linear"] .contact li:nth-child(2) a.contact-link:hover { background: rgba(255, 255, 255, 0.12); }
 html[data-theme="linear"] .contact li:nth-child(2) a.contact-link:hover .icon { color: #ffffff; }
 
-/* The keyboard hint, as text: a key and a line in mono. It fades once the
-   visitor has scrolled, and is not shown where there is no keyboard. */
-html[data-theme="linear"] .contact::before,
-html[data-theme="linear"] .contact::after {
-    grid-row: 2;
-    align-self: center;
-    margin-top: 20px;
-    opacity: calc(1 - clamp(0, var(--scrolled, 0px) / 140px, 1));
-    pointer-events: none;
-}
-html[data-theme="linear"] .contact::before {
-    content: "↓";
-    content: "↓" / "";
-    grid-column: 1;
-    justify-self: end;
-    display: grid;
-    place-items: center;
-    min-width: 22px;
-    height: 22px;
-    padding: 0 5px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-bottom-width: 2px;
-    border-radius: 5px;
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--l-text-2);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1;
-}
-html[data-theme="linear"] .contact::after {
-    content: "Scroll to explore";
-    content: "Scroll to explore" / "";
-    grid-column: 2;
-    justify-self: start;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 22px;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
-}
-
 /* ==========================================================================
    Bands: a hairline across the page, generous space, the content aligned
    with the bar. Each header is an icon tile, the title, and a mono index.
@@ -501,10 +439,10 @@ html[data-theme="linear"] .block-title::after {
     line-height: 1;
     letter-spacing: 0.08em;
 }
-html[data-theme="linear"] .block[data-block="news"] .block-title::after { content: "01"; }
-html[data-theme="linear"] .block[data-block="honors"] .block-title::after { content: "02"; }
-html[data-theme="linear"] .block[data-block="publications"] .block-title::after { content: "03"; }
-html[data-theme="linear"] .block[data-block="projects"] .block-title::after { content: "04"; }
+html[data-theme="linear"] .block[data-block="news"] .block-title::after { content: "03"; }
+html[data-theme="linear"] .block[data-block="honors"] .block-title::after { content: "04"; }
+html[data-theme="linear"] .block[data-block="publications"] .block-title::after { content: "01"; }
+html[data-theme="linear"] .block[data-block="projects"] .block-title::after { content: "02"; }
 
 /* ---- News: a changelog. A mono date column, the text, hairlines between. -- */
 
@@ -760,7 +698,7 @@ html[data-theme="linear"] .link.is-disabled .icon { color: var(--muted); }
    ========================================================================== */
 
 html[data-theme="linear"] .site-footer {
-    padding: 40px var(--l-inset) 48px;
+    padding: 36px var(--l-inset) 88px;
     border-top: 1px solid var(--l-line);
 }
 html[data-theme="linear"] .site-footer p {
@@ -780,9 +718,7 @@ html.js.theme-enter[data-theme="linear"] .hero { animation: none; }
 html.js.theme-enter[data-theme="linear"] .hero-text > .role,
 html.js.theme-enter[data-theme="linear"] .hero-text > .name,
 html.js.theme-enter[data-theme="linear"] .hero-text > .bio,
-html.js.theme-enter[data-theme="linear"] .hero-text > .contact > li:nth-child(-n+2),
-html.js.theme-enter[data-theme="linear"] .contact::before,
-html.js.theme-enter[data-theme="linear"] .contact::after {
+html.js.theme-enter[data-theme="linear"] .hero-text > .contact > li:nth-child(-n+2) {
     animation: lnr-rise 0.8s cubic-bezier(0.19, 1, 0.22, 1) backwards;
 }
 html.js.theme-enter[data-theme="linear"] .hero-text > .role { animation-delay: 0.05s; }
@@ -790,8 +726,6 @@ html.js.theme-enter[data-theme="linear"] .hero-text > .name { animation-delay: 0
 html.js.theme-enter[data-theme="linear"] .hero-text > .bio { animation-delay: 0.22s; }
 html.js.theme-enter[data-theme="linear"] .hero-text > .contact > li:nth-child(1) { animation-delay: 0.32s; }
 html.js.theme-enter[data-theme="linear"] .hero-text > .contact > li:nth-child(2) { animation-delay: 0.37s; }
-html.js.theme-enter[data-theme="linear"] .contact::before,
-html.js.theme-enter[data-theme="linear"] .contact::after { animation-delay: 0.5s; }
 @keyframes lnr-rise {
     from { opacity: 0; translate: 0 14px; }
 }
@@ -888,40 +822,12 @@ html.js[data-theme="linear"] .entry.will-reveal:not(.is-seen) { opacity: 0; tran
     html[data-theme="linear"] .block[data-block="projects"] .entry:nth-child(5)::after { top: 34px; left: 34px; }
 }
 
-/* No keyboard: no keyboard hint. */
-@media (hover: none) {
-    html[data-theme="linear"] .contact::before,
-    html[data-theme="linear"] .contact::after { display: none; }
-}
-
-/* Narrow phone: the chip gives way as one run of text (it would not fit on
-   one line), wrapping like a sentence instead of splitting into flex items. */
-@media (max-width: 400px) {
-    html[data-theme="linear"] .role {
-        display: block;
-        max-width: 100%;
-        padding: 6px 12px;
-        border-radius: 14px;
-        font-size: 12.5px;
-        line-height: 1.45;
-        text-align: left;
-    }
-    html[data-theme="linear"] .role::before {
-        display: inline-block;
-        margin-right: 8px;
-        vertical-align: 0.1em;
-    }
-    html[data-theme="linear"] .study-year { white-space: nowrap; }
-}
-
 @media (prefers-reduced-motion: reduce) {
     html[data-theme="linear"] .hero::before { animation: none; translate: -50% -50%; }
     html.js.theme-enter[data-theme="linear"] .hero-text > .role,
     html.js.theme-enter[data-theme="linear"] .hero-text > .name,
     html.js.theme-enter[data-theme="linear"] .hero-text > .bio,
-    html.js.theme-enter[data-theme="linear"] .hero-text > .contact > li:nth-child(-n+2),
-    html.js.theme-enter[data-theme="linear"] .contact::before,
-    html.js.theme-enter[data-theme="linear"] .contact::after { animation: none; }
+    html.js.theme-enter[data-theme="linear"] .hero-text > .contact > li:nth-child(-n+2) { animation: none; }
     html[data-theme="linear"] .entry,
     html[data-theme="linear"] .block { transition-duration: 0ms; }
 }
@@ -930,23 +836,12 @@ html.js[data-theme="linear"] .entry.will-reveal:not(.is-seen) { opacity: 0; tran
     html[data-theme="linear"] .section-nav { position: static; height: auto; padding: 8px 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
     html[data-theme="linear"] .section-nav::before,
     html[data-theme="linear"] .section-nav::after,
-    html[data-theme="linear"] .hero::before { display: none; }
+    html[data-theme="linear"] .hero::before,
+    html[data-theme="linear"] .hero::after { display: none; }
     html[data-theme="linear"] .contact { display: flex; gap: 8px 16px; }
     html[data-theme="linear"] .contact li:nth-child(n+3) { position: static; width: auto; }
 }
 
-/* Keep the spectrum on the title and increase contrast in the reading area. */
-html[data-theme="linear"] .hero::after {
-    content: "";
-    position: absolute;
-    inset: var(--l-bar-h) 0 0;
-    pointer-events: none;
-    z-index: -1;
-    background:
-        linear-gradient(90deg, #ccd6ff17 1px, transparent 1px) center / 88px 100%,
-        linear-gradient(#ccd6ff14 1px, transparent 1px) center / 100% 88px;
-    mask-image: radial-gradient(ellipse at 50% 10%, transparent 5%, black 42%, transparent 73%);
-}
 html[data-theme="linear"] .name-cn { color: #c0bcee; }
 html[data-theme="linear"] .bio { color: #c2c4cf; }
 html[data-theme="linear"] .entry-desc,
@@ -962,5 +857,92 @@ html[data-theme="linear"] .block[data-block="publications"] .entry-title {
 }
 @media (max-width: 767px) {
     html[data-theme="linear"] .entry-links .link { min-height: 36px; }
-    html[data-theme="linear"] .hero { min-height: min(90svh,800px); }
+
+}
+
+/* The speaking profile is drawn separately from the text. The contact
+   links remain fixed relative to the viewport, so no container transform. */
+html[data-theme="linear"] .hero {
+    min-height: 0;
+    padding-block: calc(var(--l-bar-h) + clamp(46px, 5vw, 74px)) clamp(48px, 5vw, 74px);
+}
+html[data-theme="linear"] .hero::before {
+    left: 72%;
+    top: 45%;
+    opacity: .65;
+}
+html[data-theme="linear"] .hero::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    top: calc(var(--l-bar-h) + 14px);
+    bottom: 0;
+    right: calc(var(--l-inset) - 2%);
+    width: min(44%, 580px);
+    background: url("speaking-profile.svg") center / contain no-repeat;
+}
+html[data-theme="linear"] .hero-text {
+    text-align: left;
+    align-items: flex-start;
+    padding-right: 46%;
+}
+html[data-theme="linear"] .name {
+    margin-top: 0;
+    font-size: clamp(42px, 5.3vw, 72px);
+    letter-spacing: -.055em;
+    font-weight: 530;
+}
+html[data-theme="linear"] .name-cn {
+    display: inline-block;
+    font-size: clamp(14px, 1.35vw, 19px);
+    letter-spacing: .2em;
+    vertical-align: .2em;
+}
+html[data-theme="linear"] .role {
+    order: 0;
+    margin-top: 16px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    display: block;
+    font: 450 14px/1.55 var(--font-mono);
+    color: #bdb5f7;
+    padding: 0;
+}
+html[data-theme="linear"] .role::before { content: none; }
+html[data-theme="linear"] .study-year { color: inherit; }
+html[data-theme="linear"] .bio { margin-top: 22px; }
+html[data-theme="linear"] .bio strong { color: #ebebf4; }
+html[data-theme="linear"] .contact { margin-top: 26px; }
+html[data-theme="linear"] .block { padding-block: clamp(32px, 3.6vw, 53px); }
+html[data-theme="linear"] .block-title { margin-bottom: 24px; }
+html[data-theme="linear"] .block[data-block="publications"] { order: -2; }
+html[data-theme="linear"] .block[data-block="projects"] { order: -1; }
+html[data-theme="linear"] .entry .entry-links { margin-top: auto; padding-top: 18px; }
+html[data-theme="linear"] .entry-list { gap: 16px; }
+html[data-theme="linear"] .block[data-block="news"] { --l-band: var(--l-max); }
+@media (max-width: 900px) {
+    html[data-theme="linear"] .hero-text { padding-right: 0; }
+    html[data-theme="linear"] .hero::after {
+        width: 28%;
+        bottom: auto;
+        aspect-ratio: 4 / 3;
+        max-height: 145px;
+        top: calc(var(--l-bar-h) + 4px);
+    }
+    html[data-theme="linear"] .name { max-width: 73%; }
+    html[data-theme="linear"] .name-cn { display: block; margin: 8px 0; }
+    html[data-theme="linear"] .role { margin-top: 10px; font-size: 13px; }
+    html[data-theme="linear"] .hero { padding-block: calc(var(--l-bar-h) + 30px) 30px; }
+    html[data-theme="linear"] .bio { margin-top: 16px; }
+    html[data-theme="linear"] .contact { margin-top: 20px; }
+}
+@media (max-width: 550px) {
+    html[data-theme="linear"] .name { font-size: 8.2vw; }
+    html[data-theme="linear"] .hero::after { width: 34%; top: calc(var(--l-bar-h) + 10px); }
+}
+@media (max-width: 410px) {
+    html[data-theme="linear"] .role { font-size: 12px; text-wrap: balance; }
+    html[data-theme="linear"] .section-nav { padding-inline: 10px; }
 }
