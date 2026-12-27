@@ -31,7 +31,7 @@
     --node-alpha: 17%;        /* fill of a node: its stroke colour over the canvas */
 
     --font-body: "Geist", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    --font-display: var(--font-body);
+    --font-display: "Space Grotesk", var(--font-body);
     --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
     --page-width: 1360px;
 
@@ -134,7 +134,7 @@ html[data-theme="archify"] .section-nav::before {
     content: "蔡明硕  /  Mingshuo Cai" / "";
     white-space: pre;
     margin-right: auto;
-    font: 600 15px/1.2 var(--font-body);
+    font: 600 15px/1.2 var(--font-display);
     letter-spacing: -.01em;
     color: #dce8f6;
 }
@@ -214,16 +214,16 @@ html[data-theme="archify"] .hero-text {
 html[data-theme="archify"] .name {
     grid-column: 1;
     grid-row: 1;
-    font-size: clamp(2.2rem, 4.4vw, 3.3rem);
-    font-weight: 600;
+    font-size: clamp(2.4rem, 4.52vw, 4rem);
+    font-weight: 630;
     line-height: 1.04;
-    letter-spacing: -0.03em;
+    letter-spacing: -.043em;
     color: #ffffff;
 }
 html[data-theme="archify"] .name-cn {
     margin-left: 0.45em;
     color: var(--muted);
-    font-size: 0.4em;
+    font-size: .35em;
     font-weight: 400;
     letter-spacing: 0.12em;
     vertical-align: 0.25em;
@@ -248,7 +248,7 @@ html[data-theme="archify"] .role {
     color: var(--ink);
 }
 html[data-theme="archify"] .study-year { color: var(--accent); }
-html[data-theme="archify"] .study-year::after { content: " · "; color: var(--muted); white-space: pre; }
+html[data-theme="archify"] .study-year::after { content: " ·" / ""; color: var(--muted); }
 
 html[data-theme="archify"] .bio {
     grid-column: 1;
@@ -472,10 +472,10 @@ html[data-theme="archify"] .block-title {
     gap: 10px;
     height: var(--title-h);
     margin: 0 0 var(--title-mb);
-    font-size: 20px;
-    font-weight: 600;
+    font-size: clamp(20px,1.78vw,25px);
+    font-weight: 630;
     line-height: var(--title-h);
-    letter-spacing: -0.01em;
+    letter-spacing: -.032em;
     color: #ffffff;
 }
 html[data-theme="archify"] .block-icon { display: block; font-size: 18px; color: var(--c); stroke-width: 1.75; }
@@ -496,7 +496,7 @@ html[data-theme="archify"] .entry {
     box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.55);
     transition: translate 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-html[data-theme="archify"] .entry:hover {
+html[data-theme="archify"] .entry:is(:hover,:focus-within) {
     translate: 0 -2px;
     border-color: color-mix(in srgb, var(--c) 72%, #ffffff);
     box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.7);
@@ -524,7 +524,7 @@ html[data-theme="archify"] .entry-badge.is-highlight {
     white-space: normal;
 }
 
-html[data-theme="archify"] .entry-title { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: #ffffff; }
+html[data-theme="archify"] .entry-title { font: 625 19px/1.3 var(--font-display); letter-spacing: -.022em; text-wrap: balance; color: #ffffff; }
 html[data-theme="archify"] .entry-authors { font-size: 14px; line-height: 1.5; color: var(--soft); }
 html[data-theme="archify"] .entry-authors strong { color: #ffffff; font-weight: 600; }
 html[data-theme="archify"] .entry-desc { font-size: 15px; line-height: 1.55; color: var(--soft); }
@@ -893,7 +893,10 @@ html.js[data-theme="archify"] .block.will-reveal:not(.is-seen) { opacity: 0; tra
     html[data-theme="archify"] .news-item + .news-item::before,
     html[data-theme="archify"] .honor-list li::after { animation: none !important; }
     html[data-theme="archify"] .honor-list li::after { opacity: 0.75; }
-    html[data-theme="archify"] .block { transition: none; }
+    html[data-theme="archify"] .block,
+    html[data-theme="archify"] .entry,
+    html[data-theme="archify"] .contact-link { transition: none; }
+    html[data-theme="archify"] :is(.entry, .contact-link):is(:hover,:focus-within) { translate: none; }
     html.js[data-theme="archify"] .block.will-reveal:not(.is-seen) { opacity: 1; translate: none; }
 }
 
@@ -912,7 +915,7 @@ html[data-theme="archify"] .entry {
 html[data-theme="archify"] .entry:focus-within { border-color: white; }
 html[data-theme="archify"] .entry-desc,
 html[data-theme="archify"] .entry-authors { color: #e0e9ef; }
-html[data-theme="archify"] .block[data-block="publications"] .entry-title { font-size: clamp(18px,1.55vw,22px); }
+html[data-theme="archify"] .block[data-block="publications"] .entry-title { font-size: clamp(19px,1.63vw,23px); }
 @media (max-width: 767px) {
     html[data-theme="archify"] .entry-links .link { min-height: 34px; }
     html[data-theme="archify"] .entry-links { column-gap: 14px; }
@@ -928,9 +931,19 @@ html[data-theme="archify"] .hero {
     padding-block: 32px;
     border-color: #7693b355;
 }
-html[data-theme="archify"] .name-cn { color: #a1cde5; }
+html[data-theme="archify"] .name-cn { color: #a6e9f9; }
+html[data-theme="archify"] .surname { color: #7de3f9; }
+html[data-theme="archify"] .name-cn::before,
+html[data-theme="archify"] .name-cn::after {
+    font-family: var(--font-mono);
+    font-weight: 420;
+    color: #7194aa;
+}
+html[data-theme="archify"] .name-cn::before { content: "[ " / ""; }
+html[data-theme="archify"] .name-cn::after { content: " ]" / ""; }
 html[data-theme="archify"] .role {
-    font-size: 14px;
+    display: block;
+    font-size: clamp(12px,1.08vw,14px);
     padding: 0;
     border: 0;
     background: none;
@@ -968,10 +981,25 @@ html[data-theme="archify"] .hero-text::before {
         background-size: 23% auto;
         background-position: 100% 50%;
     }
-    html[data-theme="archify"] .name { font-size: 8vw; }
+    html[data-theme="archify"] .name { font-size: 8.75vw; }
     html[data-theme="archify"] .name-cn { display: block; margin: 7px 0 0; font-size: 15px; }
     html[data-theme="archify"] .contact { gap: 8px; margin-top: 18px; }
     html[data-theme="archify"] .contact-link { font-size: 12px; padding-inline: 8px; gap: 6px; }
+}
+@media (max-width: 535px) {
+    /* Keep a 3 + 2 bank of connectors, with no orphan on a third row. */
+    html[data-theme="archify"] .contact { display: grid; grid-template-columns: repeat(6, 1fr); }
+    html[data-theme="archify"] .contact li { grid-column: span 2; min-width: 0; }
+    html[data-theme="archify"] .contact li:nth-child(n+4) { grid-column: span 3; }
+    html[data-theme="archify"] .contact-link { width: 100%; padding-inline: 3px; justify-content: center; }
+}
+@media (max-width: 359px) {
+    html[data-theme="archify"] .contact-link { gap: 4px; }
+    html[data-theme="archify"] .contact-link .icon { width: 12px; height: 12px; }
+    html[data-theme="archify"] .entry-badge { white-space: normal; }
+}
+@media (min-width: 641px) and (max-width: 1023px) {
+    html[data-theme="archify"] .hero-text::before { background-size: min(24%,175px) auto; }
 }
 
 /* Let the links share a baseline even if one title wraps. */
@@ -984,9 +1012,10 @@ html[data-theme="archify"] .entry-links {
     margin-top: auto;
     padding-top: 8px;
 }
+html[data-theme="archify"] .entry:is(:hover,:focus-within) .entry-title { color: var(--c); }
 html[data-theme="archify"] .site-footer { padding-bottom: 52px; }
-@media (max-width: 425px) {
-    html[data-theme="archify"] .role { text-wrap: balance; }
+@media (max-width: 416px) {
+    html[data-theme="archify"] .role { max-width: 28ch; }
 }
 
 /* The stack is a separate grid ornament. Its grid area spans the text on

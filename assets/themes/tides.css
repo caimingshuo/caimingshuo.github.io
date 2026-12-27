@@ -1,0 +1,223 @@
+/* Tides · moonlight above an open sea */
+[data-theme="tides"] {
+    color-scheme: dark;
+    --bg: #04131f;
+    --fg: #eff9f7;
+    --muted: #a9bdc9;
+    --accent: #78f2da;
+    --accent-2: #f7d99a;
+    --surface: #0c2533;
+    --border: #b6f5f42b;
+    --radius: 7px;
+    --font-body: "DM Sans", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-mono: "Space Mono", ui-monospace, monospace;
+    --page-width: 1180px;
+    --tide-edge: max(6%, (100% - var(--page-width)) / 2);
+    --reveal: '.entry';
+}
+html[data-theme="tides"] ::selection { background: #92f9e0; color: var(--bg); }
+html[data-theme="tides"] .page {
+    max-width: none;
+    gap: 0;
+    padding: 0;
+    grid-template-columns: minmax(0,1fr);
+}
+html[data-theme="tides"] .hero {
+    position: relative;
+    padding: clamp(130px, 11vw, 164px) var(--tide-edge) clamp(68px, 6vw, 96px);
+    isolation: isolate;
+    gap: 0;
+}
+html[data-theme="tides"] .hero-text { width: min(56%, 637px); }
+html[data-theme="tides"] .tides-art {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(68%, calc(50% + 238px));
+    z-index: -1;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent 15%, #0002 28%, black 51%);
+}
+html[data-theme="tides"] .tides-art canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+html[data-theme="tides"] .name {
+    color: #f4fbf7;
+    margin-left: -.035em;
+    font: italic 405 clamp(2rem, 7.65vw, 6.5rem)/1.06 var(--font-display);
+    letter-spacing: -.045em;
+    word-spacing: .055em;
+}
+html[data-theme="tides"] .name-cn,
+html[data-theme="tides"] .section-nav {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    height: 80px;
+    top: 0;
+}
+html[data-theme="tides"] .name-cn {
+    margin: 0;
+    left: var(--tide-edge);
+    gap: 14px;
+    color: var(--fg);
+    font: 600 18px/1 var(--signature), serif;
+    letter-spacing: .22em;
+}
+html[data-theme="tides"] .name-cn::before {
+    content: "";
+    width: 37px;
+    height: 30px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32' fill='none' stroke='%2378f2da' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M2 18q9-9 18-2t18-2M2 24q9-9 18-2t18-2M11 9a10 10 0 0 1 18 3'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+html[data-theme="tides"] .section-nav {
+    right: var(--tide-edge);
+    gap: clamp(20px, 2.6vw, 44px);
+    font: 400 .78rem/1.2 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+}
+html[data-theme="tides"] .section-nav a { text-shadow: 0 0 .3em var(--bg); color: #d0e6ee; padding: 14px 0; }
+html[data-theme="tides"] .page a { text-decoration: none; transition: color .2s; }
+html[data-theme="tides"] .page a:is(:hover, :focus-visible) { color: var(--accent); }
+html[data-theme="tides"] .role {
+    margin-top: 1.3rem;
+    color: var(--accent);
+    font: 490 clamp(.96rem, 1.35vw, 1.125rem)/1.5 var(--font-body);
+    letter-spacing: -.016em;
+}
+html[data-theme="tides"] .bio {
+    margin-top: 1.85rem;
+    color: #c1d3df;
+    max-width: 47ch;
+    font-size: clamp(1rem, 1.35vw, 1.125rem);
+    line-height: 1.65;
+    letter-spacing: -.01em;
+}
+html[data-theme="tides"] .page strong { color: var(--fg); font-weight: 620; }
+html[data-theme="tides"] .mark { color: var(--accent); }
+html[data-theme="tides"] .contact { margin-top: 1.55rem; gap: 0 clamp(14px, 2vw, 30px); }
+html[data-theme="tides"] :is(.contact-link, .link) {
+    color: #daeef4;
+    font: 550 .92rem/1.4 var(--font-body);
+    gap: .5em;
+    min-height: 44px;
+}
+html[data-theme="tides"] :is(.contact-link, .link) .icon {
+    color: var(--accent);
+    font-size: 1.12em;
+    stroke-width: 1.65;
+}
+html[data-theme="tides"] .content {
+    margin-inline: var(--tide-edge);
+    padding: clamp(32px, 3.4vw, 56px) 0 72px;
+    border-top: 1px solid var(--border);
+    grid-template-columns: minmax(0, 1.8fr) minmax(295px, 1fr);
+    gap: clamp(36px, 7vw, 112px);
+}
+html[data-theme="tides"] .col { display: flex; flex-direction: column; gap: 54px; }
+html[data-theme="tides"] .col-main { order: -1; }
+html[data-theme="tides"] .block-title {
+    font: italic 410 clamp(1.95rem, 3.1vw, 2.7rem)/1.12 var(--font-display);
+    letter-spacing: -.034em;
+    margin-bottom: 1.8rem;
+}
+html[data-theme="tides"] .entry-list { gap: 30px; }
+html[data-theme="tides"] .entry { gap: .55rem; }
+html[data-theme="tides"] .entry + .entry { border-top: 1px solid var(--border); padding-top: 30px; }
+html[data-theme="tides"] :is(.news-date, .entry-badge) {
+    color: var(--accent);
+    font: 400 .8rem/1.55 var(--font-mono);
+    letter-spacing: .055em;
+    text-transform: uppercase;
+    padding: 0;
+    background: none;
+}
+html[data-theme="tides"] .entry-badge.is-highlight { color: var(--accent-2); }
+html[data-theme="tides"] .entry-title {
+    font: 540 clamp(1.23rem, 1.8vw, 1.52rem)/1.26 var(--font-body);
+    letter-spacing: -.025em;
+    text-wrap: pretty;
+}
+html[data-theme="tides"] .entry-links { margin: 0; gap: 0 1.5rem; }
+html[data-theme="tides"] .link.is-disabled,
+html[data-theme="tides"] .link.is-disabled .icon { color: #8da8b8; }
+html[data-theme="tides"] .news-list { gap: 1.45rem; }
+html[data-theme="tides"] .news-item {
+    display: grid;
+    gap: .4rem;
+    padding-left: 20px;
+    position: relative;
+    color: #c1d3df;
+}
+html[data-theme="tides"] .news-date::before {
+    content: "";
+    position: absolute;
+    top: .57em;
+    left: 0;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    width: 6px;
+    height: 6px;
+}
+html[data-theme="tides"] .news-item:first-child .news-date::before {
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+}
+html[data-theme="tides"] .honor-list { gap: .7rem; color: #c1d3df; }
+html[data-theme="tides"] .honor-list li::marker { color: var(--accent-2); }
+html[data-theme="tides"] .site-footer {
+    margin-inline: var(--tide-edge);
+    border-top: 1px solid var(--border);
+    padding: 36px 0 84px;
+    font-size: .88rem;
+    color: var(--muted);
+}
+
+@media (max-width: 1000px) {
+    html[data-theme="tides"] .tides-art { mask-image: linear-gradient(90deg, transparent 27%, #0001 39%, black 55%); }
+    html[data-theme="tides"] .contact { column-gap: 14px; }
+    html[data-theme="tides"] .contact-link { font-size: .86rem; }
+    html[data-theme="tides"] .hero-text { width: 60%; }
+    html[data-theme="tides"] .content { gap: 42px; }
+}
+@media (max-width: 850px) {
+    html[data-theme="tides"] .hero {
+        padding: 107px 0 44px;
+        grid-template-rows: auto auto clamp(190px, 48vw, 320px) auto auto;
+        text-align: center;
+    }
+    html[data-theme="tides"] .hero-text { display: contents; }
+    html[data-theme="tides"] .name { font-size: min(13.75vw, 5.6rem); margin: 0; }
+    html[data-theme="tides"] .role { margin: .7rem 5% 0; text-wrap: balance; }
+    html[data-theme="tides"] .tides-art {
+        position: relative;
+        grid-row: 3;
+        width: 100%;
+        height: 100%;
+        mask-image: linear-gradient(transparent, black 12%, black 86%, transparent);
+    }
+    html[data-theme="tides"] .bio { margin: .68rem auto 0; width: 88%; text-align: left; }
+    html[data-theme="tides"] .contact { justify-content: center; margin: 1rem 4% 0; gap: 0 4vw; }
+    html[data-theme="tides"] .content { grid-template-columns: minmax(0,1fr); }
+    html[data-theme="tides"] .col { display: contents; }
+    html[data-theme="tides"] #publications { order: -1; }
+    html[data-theme="tides"] #honors { order: 1; }
+    html[data-theme="tides"] .news-item { grid-template-columns: auto 1fr; column-gap: 1rem; }
+    html[data-theme="tides"] .news-date { margin-top: .2rem; }
+}
+@media (max-width: 620px) {
+    html[data-theme="tides"] .section-nav { display: none; }
+    html[data-theme="tides"] .name-cn { left: 50%; translate: -50%; gap: 9px; height: 68px; font-size: 16px; }
+    html[data-theme="tides"] .name-cn::before { width: 28px; }
+    html[data-theme="tides"] .hero { padding-top: 76px; padding-bottom: 30px; }
+    html[data-theme="tides"] .contact { justify-content: space-between; margin-inline: 6%; gap: 0; }
+    html[data-theme="tides"] .contact-link { flex-direction: column; gap: .35rem; padding: 10px 0; font-size: .8rem; }
+    html[data-theme="tides"] .contact-link .icon { font-size: 1.28rem; }
+    html[data-theme="tides"] .block-title { margin-bottom: 1.3rem; }
+    html[data-theme="tides"] .entry-links { gap: 0 1rem; }
+    html[data-theme="tides"] .news-item { grid-template-columns: 1fr; }
+    html[data-theme="tides"] .news-date { margin-top: 0; }
+}
+@media print {
+    html[data-theme="tides"] .tides-art { display: none; }
+    html[data-theme="tides"] .hero { grid-template-rows: auto; }
+}

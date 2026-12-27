@@ -30,29 +30,34 @@ html[data-theme="mesh"] .section-nav a {
 html[data-theme="mesh"] .section-nav [href="#publications"] {order:-2}
 html[data-theme="mesh"] .section-nav [href="#projects"] {order:-1}
 html[data-theme="mesh"] .section-nav::before {order:-3}
-html[data-theme="mesh"] .hero {padding-block:clamp(38px,4.3vw,64px);border-bottom:1px solid var(--border)}
+html[data-theme="mesh"] .hero {padding-block:clamp(38px,3.5vw,56px);border-bottom:1px solid var(--border)}
 html[data-theme="mesh"] .hero-text {
     display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
-    grid-template-rows: 1fr auto auto auto 1fr;column-gap:4%;align-items:start;
+    grid-template-rows: minmax(auto,1fr) auto auto auto minmax(0,1fr);column-gap:4%;align-items:start;
 }
 html[data-theme="mesh"] .name {
-    grid-area:2/1;letter-spacing:-.071em;font-size:clamp(44px,5.5vw,76px);
-    font-weight:590;line-height:1.08;
+    grid-area:2/1;letter-spacing:-.066em;font-size:clamp(43px,5.64vw,77px);
+    font-weight:640;line-height:1.09;font-kerning:normal;
 }
 html[data-theme="mesh"] .name-cn {
     display:inline-block;margin:0 0 0 .3em;
-    color:#5f6878;font-size:.29em;font-weight:450;letter-spacing:.08em;
+    color:var(--accent);font-size:max(14px,.26em);font-weight:500;letter-spacing:.08em;
+    vertical-align:.2em;border-left:1px solid #a5b9ee;padding-left:.78em;
 }
 html[data-theme="mesh"] .role {
-    grid-area:1/1;align-self:end;
-    font:500 clamp(11px,.97vw,13px)/1.6 var(--font-mono);letter-spacing:.005em;
-    margin:0 0 14px;color:var(--accent);text-wrap:balance;
+    grid-area:1/1;align-self:end;position:relative;padding-left:1.4em;
+    font:500 clamp(12px,.97vw,13px)/1.55 var(--font-mono);letter-spacing:.012em;
+    margin:0 0 15px;color:var(--accent);text-wrap:balance;
+}
+html[data-theme="mesh"] .role::before {
+    content:"";position:absolute;left:0;top:.44em;width:.58em;height:.58em;
+    background:var(--accent);box-shadow:3px 3px 0 #cbd9ff;
 }
 html[data-theme="mesh"] .bio {
     grid-area:3/1;color:#424e62;font-size:clamp(16px,1.29vw,18px);
-    letter-spacing:-.01em;line-height:1.65;margin-top:25px;max-width:53ch;
+    letter-spacing:-.012em;line-height:1.64;margin-top:21px;max-width:53ch;
 }
-html[data-theme="mesh"] .bio strong {color:#182237;font-weight:570}
+html[data-theme="mesh"] .bio strong {color:#182237;font-weight:610}
 html[data-theme="mesh"] .contact {grid-area:4/1;gap:4px clamp(13px,1.6vw,24px);margin-top:26px}
 html[data-theme="mesh"] :is(.contact-link,.link) {
     font-size:14px;font-weight:530;min-height:36px;gap:7px;text-decoration:none;color:var(--fg)
@@ -67,6 +72,17 @@ html[data-theme="mesh"] .work-sample::before {
     content:"";position:absolute;inset:0;z-index:-1;
     background:radial-gradient(circle,#9aaac4 0.65px,transparent .92px) center / 18px 18px;
     mask-image:radial-gradient(ellipse,#000,transparent 77%);
+}
+/* Registration marks frame the drawing, independent of its turning canvas. */
+html[data-theme="mesh"] .work-sample::after {
+    content:"";position:absolute;inset:6% 2% auto;width:96%;aspect-ratio:1.4;
+    pointer-events:none;--line:linear-gradient(#8199d4 0 0);
+    background:
+        var(--line) left 5px top / 1px 11px, var(--line) left top 5px / 11px 1px,
+        var(--line) right 5px top / 1px 11px,var(--line) right top 5px / 11px 1px,
+        var(--line) left 5px bottom / 1px 11px,var(--line) left bottom 5px / 11px 1px,
+        var(--line) right 5px bottom / 1px 11px,var(--line) right bottom 5px / 11px 1px;
+    background-repeat:no-repeat;
 }
 html[data-theme="mesh"] .work-sample canvas {
     cursor:grab;display:block;width:100%;aspect-ratio:1.27;
@@ -83,21 +99,35 @@ html[data-theme="mesh"] .work-sample button {
 }
 html[data-theme="mesh"] .content {
     grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:8%;
-    margin-top:clamp(40px,4.5vw,64px)
+    margin-top:clamp(38px,3.6vw,52px)
 }
 html[data-theme="mesh"] .col {display:flex;flex-direction:column;gap:56px}
 html[data-theme="mesh"] .col-side {order:2}
 html[data-theme="mesh"] .block {scroll-margin:32px}
 html[data-theme="mesh"] .block-title {
-    font-size:clamp(26px,2.3vw,32px);letter-spacing:-.05em;font-weight:560;
-    margin-bottom:24px
+    font-size:clamp(25px,2.4vw,33px);letter-spacing:-.048em;font-weight:595;
+    margin-bottom:22px
+}
+html[data-theme="mesh"] .block-title::before {
+    content:var(--index) / "";display:inline-block;vertical-align:top;
+    margin:.28em .85em 0 0;color:var(--accent);font:550 12px/1.2 var(--font-mono);
+    letter-spacing:0;
+}
+html[data-theme="mesh"] #publications {--index:"01"}
+html[data-theme="mesh"] #projects {--index:"02"}
+html[data-theme="mesh"] #news {--index:"03"}
+html[data-theme="mesh"] #honors {--index:"04"}
+html[data-theme="mesh"] .entry:is(:hover,:focus-within) {
+    border-top-color:var(--accent)
 }
 html[data-theme="mesh"] .entry-list {gap:0}
 html[data-theme="mesh"] .entry {border-top:1px solid var(--border);gap:8px;padding:22px 0 24px}
 html[data-theme="mesh"] .entry-badge, html[data-theme="mesh"] .news-date {
     background:none;padding:0;color:var(--accent);font:500 12px/1.6 var(--font-mono)
 }
-html[data-theme="mesh"] .entry-title {font-size:clamp(19px,1.65vw,24px);font-weight:570;letter-spacing:-.031em;line-height:1.32;text-wrap:pretty}
+html[data-theme="mesh"] .entry-title {font-size:clamp(19px,1.65vw,24px);font-weight:600;letter-spacing:-.027em;line-height:1.32;text-wrap:balance}
+html[data-theme="mesh"] .entry-authors {font-size:15px}
+html[data-theme="mesh"] .entry-desc {line-height:1.55;max-width:68ch}
 html[data-theme="mesh"] .entry-links {gap:18px;margin:0}
 html[data-theme="mesh"] .entry-links a {color:var(--accent)}
 html[data-theme="mesh"] .is-disabled {color:var(--muted);font-weight:400}
@@ -110,6 +140,7 @@ html[data-theme="mesh"] .site-footer {margin-top:36px;border-top:1px solid var(-
 @media(max-width:980px) {
     html[data-theme="mesh"] .page {padding-inline:4vw}
     html[data-theme="mesh"] .contact {gap:3px 16px}
+    html[data-theme="mesh"] .role {letter-spacing:-.018em}
     html[data-theme="mesh"] .contact-link .icon {display:none}
     html[data-theme="mesh"] .news-item {grid-template-columns:1fr;gap:4px}
 }
@@ -119,10 +150,10 @@ html[data-theme="mesh"] .site-footer {margin-top:36px;border-top:1px solid var(-
     html[data-theme="mesh"] .section-nav {gap:clamp(8px,3.3vw,22px);padding:16px 0}
     html[data-theme="mesh"] .section-nav::before {width:29px;height:27px}
     html[data-theme="mesh"] .section-nav a {font-size:clamp(12px,3.3vw,14px)}
-    html[data-theme="mesh"] .name {font-size:clamp(35px,10.4vw,62px)}
-    html[data-theme="mesh"] .role {order:-1;align-self:flex-start;max-width:100%;letter-spacing:-.04em;margin-bottom:12px}
+    html[data-theme="mesh"] .name {font-size:clamp(32px,10.6vw,67px)}
+    html[data-theme="mesh"] .role {order:-1;align-self:flex-start;max-width:100%;letter-spacing:-.018em;margin-bottom:12px}
     html[data-theme="mesh"] .hero {padding:34px 0 20px}
-    html[data-theme="mesh"] .bio {margin-top:18px;font-size:15px}
+    html[data-theme="mesh"] .bio {margin-top:18px;font-size:16px;line-height:1.58}
     html[data-theme="mesh"] .contact {margin-top:14px;width:100%;max-width:390px;gap:3px;justify-content:space-between}
     html[data-theme="mesh"] .contact-link {font-size:13px}
     html[data-theme="mesh"] .work-sample {order:5;width:min(100%,420px);margin-top:10px}
@@ -132,6 +163,15 @@ html[data-theme="mesh"] .site-footer {margin-top:36px;border-top:1px solid var(-
     html[data-theme="mesh"] .block-title {margin-bottom:16px}
 }
 
+@media(max-width:365px) {
+    html[data-theme="mesh"] .section-nav {gap:8px}
+    html[data-theme="mesh"] .section-nav::before {width:23px}
+    html[data-theme="mesh"] .contact-link {font-size:12px}
+    html[data-theme="mesh"] .block-title {font-size:23px}
+}
+@media(min-width:761px) and (max-width:1050px) {
+    html[data-theme="mesh"] .hero-text {grid-template-rows:auto auto auto auto}
+}
 html[data-theme="mesh"] .work-sample button { min-height: 38px; min-width: 44px; }
 html[data-theme="mesh"] .work-sample button:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
@@ -139,6 +179,7 @@ html[data-theme="mesh"] .work-sample button:hover { text-decoration: underline; 
 }
 @media (prefers-reduced-motion: no-preference) {
     html[data-theme="mesh"] .section-nav::before { animation: fold-open .9s cubic-bezier(.23,.73,.29,1) backwards; }
+    html[data-theme="mesh"] .entry {transition:border-color .23s ease}
     html[data-theme="mesh"] .contact-link .icon { transition: translate .25s ease; }
     html[data-theme="mesh"] .contact-link:is(:hover,:focus-visible) .icon { translate: 0 -3px; }
 }

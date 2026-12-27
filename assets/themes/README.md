@@ -1,12 +1,12 @@
 # Homepage themes
 
-The 12 public themes share the same research, publications, project links and contact details in `index.html`.
+The 15 public themes share the same research, publications, project links and contact details in `index.html`.
 
-- Featured contains Mesh, Linear, Archify, Contour, Newsprint and Scroll World. Unpinned visits draw each style once per round in the current tab, in random order. With session storage disabled each visit is independent.
+- Featured contains [Iris](https://caimingshuo.github.io/#theme=iris), [Tides](https://caimingshuo.github.io/#theme=tides), [Riso](https://caimingshuo.github.io/#theme=riso), Mesh, Linear, Archify, Contour, Newsprint and Scroll World. Unpinned visits draw each style once per round in the current tab, in random order. With session storage disabled each visit is independent.
 - Print contains Editorial, Swiss and Dark Academia.
 - Play contains Chalkboard, Terminal and Pixel.
 
-Use the bottom-right palette to filter, search or shuffle the collection. The “Remember my theme” preference is local to the browser. An explicit link such as [Contour](https://caimingshuo.github.io/#theme=contour) takes priority. With JavaScript disabled the page uses Contour.
+Use the bottom-right palette to filter, search by theme or font, or shuffle the collection. “Copy link” shares the current theme without changing the saved preference. The “Remember my theme” preference is local to the browser. An explicit link such as [Contour](https://caimingshuo.github.io/#theme=contour) takes priority. With JavaScript disabled the page uses Contour.
 
 ## How a theme is put together
 
@@ -14,8 +14,16 @@ Use the bottom-right palette to filter, search or shuffle the collection. The �
 2. `assets/styles/base.css` provides the common layout and theme switcher. `details.css` and `details.js` handle links and on-demand media previews.
 3. The first visit loads the chosen theme. The switcher loads previews the first time it opens. A deliberate hover prepares the next theme’s stylesheet and fonts.
 4. `assets/app.js` handles theme changes with the View Transitions API, a fallback fade or an immediate switch when motion is reduced.
-
 5. `assets/mesh.js` projects a trefoil onto the Mesh canvas when visible. Drag or use the arrow keys to rotate, choose Spin for a complete turn and press Home to reset. Reduced motion disables the opening turn and hides Spin.
+6. Themes with an `art` key load `assets/themes/<id>.js` on demand. The named initializer gets an empty, decorative `.<id>-art` element inside `.hero` and returns a cleanup function. The switcher calls it before removing the element.
+
+### Interactive artwork
+
+- Iris uses a WebGL mesh with a twisted elliptical cross-section and procedural studio lighting. Its still image comes from the same renderer and loads if WebGL is unavailable or the browser requests less data. The lighting takes inspiration from [Drei’s transmission material](https://github.com/pmndrs/drei/blob/master/src/core/MeshTransmissionMaterial.tsx).
+- Tides draws a fixed moon and a moving sea on separate canvases. The pointer bends the waves. The animation pauses offscreen and respects reduced motion. The wave studies were inspired by [Vanta](https://github.com/tengbao/vanta).
+- Riso layers a halftone disc and a guilloche made of 186 ellipses. The independently rotating plates take inspiration from [p5.riso](https://github.com/antiboredom/p5.riso) and [vsketch](https://github.com/abey79/vsketch).
+
+All three run with browser APIs and local assets.
 
 For pointer parallax, use `var(--motion-x, 0)` and `var(--motion-y, 0)` on decorative layers. Both range from -1 to 1 across the viewport. Use CSS transitions to smooth the motion and respect reduced motion. Enable new themes in `syncParallax` in `assets/app.js`.
 
@@ -32,10 +40,12 @@ body
 └─ div.page#main
    ├─ header.hero
    │  ├─ div.hero-text
-   │  │  ├─ h1.name                "Mingshuo Cai" + span.name-cn
+   │  │  ├─ h1.name                "Mingshuo" + span.surname + span.name-cn
    │  │  ├─ p.role                 span.study-year + " Master's Student @ Nanjing University"
    │  │  ├─ div.bio                two p (strong, a, span.mark)
+   │  │  ├─ figure.work-sample      interactive trefoil in Mesh
    │  │  └─ ul.contact             li > a.contact-link > svg.icon + span
+   │  └─ div.<id>-art              optional, mounted on demand
    ├─ nav.section-nav              hidden; four links to #news #honors #publications #projects
    ├─ main.content
    │  ├─ div.col.col-side
@@ -96,14 +106,13 @@ that the name, the bio, the sections and so on become items of one grid on
 
 ## Fonts
 
-All fonts are self-hosted in `assets/fonts/` (latin subset) and declared in
+All fonts are self-hosted in `assets/fonts/` and declared in
 `assets/fonts.css`. A weight range belongs to a variable font: one file, any
 weight. A variable file carries every axis Google Fonts serves for that family
 (for Bricolage Grotesque also `opsz` and `wdth`); weights need no
 `font-variation-settings`. The key of a font in
 `window.HOMEPAGE_FONT_FILES` is its family, plus the weight when the file covers
-that weight only, plus ` i` for an italic file; `tools/add_fonts.py` adds a
-family (files, licence, rule and key).
+that weight only, plus ` i` for an italic file.
 
 | Family | Weights |
 | --- | --- |
@@ -155,7 +164,15 @@ family (files, licence, rule and key).
 | VT323 | 400 |
 | Zilla Slab | 500, 600, 700, italic 400 |
 
-Chinese text falls back to the system fonts of each stack.
+The signature 蔡明硕 uses small WOFF2 subsets, each limited to U+660E, U+7855 and U+8521. The page preloads one per theme. Other Chinese text uses the system fallback stack. Family names in CSS distinguish the subsets from the full fonts. The original licenses are in [assets/fonts/licenses](../fonts/licenses/).
+
+| Catalog key | Original face |
+| --- | --- |
+| Name Brush | [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) |
+| Name Serif 600 | [Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc) |
+| Name Sans 500 | [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) |
+| Name Square | [ZCOOL QingKe HuangYou](https://github.com/google/fonts/tree/main/ofl/zcoolqingkehuangyou) |
+| Name Pixel | [Fusion Pixel 12px, Simplified Chinese](https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.11.10) |
 
 ## Depth: the 3D tilt
 

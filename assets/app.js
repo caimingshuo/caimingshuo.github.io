@@ -48,6 +48,7 @@
     function loadTheme(id) {
         var spec = theme(id);
         var files = [loadSheet(id), loadFonts(spec.fonts || [])];
+        if (spec.art) files.push(loadArtwork(spec));
         return Promise.race([Promise.all(files), wait(LOAD_TIMEOUT)]).then(function () {
             var link = themeSheet(id);
             return link && link.sheet;
@@ -83,8 +84,48 @@
         return Promise.all(keys.map(function (key) {
             var parts = key.match(/^(.+?)(?:\s(\d{3}))?(\si)?$/);
             var spec = (parts[3] ? 'italic ' : '') + (parts[2] || '400') + ' 1em "' + parts[1] + '"';
-            return document.fonts.load(spec).catch(function () {});
+            return document.fonts.load(spec, key.startsWith('Name ') ? '蔡明硕' : 'Aa').catch(function () {});
         }));
+    }
+
+    // Only the active theme owns a drawing surface or input listeners.
+    var artworkScripts = {};
+    var removeArtwork;
+
+    function loadArtwork(spec) {
+        if (!artworkScripts[spec.id]) {
+            artworkScripts[spec.id] = new Promise(function (resolve) {
+                var script = document.createElement('script');
+                script.src = 'assets/themes/' + spec.id + '.js';
+                script.onload = function () { resolve(window[spec.art]); };
+                script.onerror = function () {
+                    delete artworkScripts[spec.id];
+                    resolve(null);
+                };
+                document.head.appendChild(script);
+            });
+        }
+        return artworkScripts[spec.id];
+    }
+
+    function showArtwork(spec) {
+        if (removeArtwork) removeArtwork();
+        if (!spec.art) return;
+        var host = document.createElement('div');
+        host.className = spec.id + '-art';
+        host.setAttribute('aria-hidden', 'true');
+        document.querySelector('.hero').appendChild(host);
+        var stop;
+        removeArtwork = function () {
+            if (stop) stop();
+            host.remove();
+            removeArtwork = null;
+        };
+        loadArtwork(spec).then(function (mount) {
+            if (!host.isConnected) return;
+            if (mount) stop = mount(host);
+            else host.classList.add('is-static');
+        });
     }
 
     /* ---- Switching ------------------------------------------------------ */
@@ -93,6 +134,7 @@
         var spec = theme(id);
         if (!spec) return;
         root.setAttribute('data-theme', id);
+        showArtwork(spec);
         updateSwitcher(id);
         syncFeatures();
     }
@@ -100,6 +142,7 @@
     function switchTheme(id, origin) {
         if (!theme(id) || id === current() || switching) return;
         switching = true;
+        root.classList.remove('theme-enter');
         switcher.classList.add('is-switching');
         var run = function () {
             root.classList.remove('theme-settled');
@@ -185,6 +228,7 @@
 
     function rest(el) {
         el.inside = false;
+        cancelAnimationFrame(el.loop);
         el.loop = 0;
         el.x = el.tx = el.y = el.ty = 0.5;
         el.classList.remove('tilt', 'is-tilting');
@@ -320,7 +364,7 @@
         document.removeEventListener('pointermove', followPointer);
         if (heroObserver) heroObserver.disconnect();
         if (reduceMotion.matches || !finePointer.matches || savingData()) return;
-        if (['linear', 'archify', 'contour', 'scrollworld', 'swiss', 'chalkboard', 'promax'].indexOf(current()) < 0) return;
+        if (['riso', 'linear', 'archify', 'contour', 'scrollworld', 'swiss', 'chalkboard', 'promax'].indexOf(current()) < 0) return;
         heroVisible = true;
         if ('IntersectionObserver' in window) {
             if (!heroObserver) heroObserver = new IntersectionObserver(function (entries) {
@@ -443,7 +487,7 @@
 
     /* ---- Switcher ------------------------------------------------------- */
 
-    var panel, search, filters, remember;
+    var panel, search, filters, remember, copy;
     var group = 'All', visible = [];
     var preference = 'homepage.theme';
     var peekTimer;
@@ -495,13 +539,30 @@
                 '<button type="button" class="theme-switcher-close" aria-label="Close themes">' + icon('i-theme-close') + '</button>' +
             '</div>' +
             '<label class="theme-switcher-search">' + icon('i-theme-search') +
-                '<input type="search" autocomplete="off" spellcheck="false" aria-label="Search themes" placeholder="Search themes" enterkeyhint="search">' +
+                '<input type="search" autocomplete="off" spellcheck="false" aria-label="Search themes" placeholder="Search themes or fonts" enterkeyhint="search">' +
             '</label>' +
             '<div class="theme-switcher-filters" role="group" aria-label="Filter themes"></div>' +
             '<div class="theme-switcher-grid" role="listbox" aria-label="Themes"></div>' +
             '<p class="theme-switcher-empty" hidden>No matching themes. <button type="button">Clear filters</button></p>' +
-            '<button type="button" class="theme-switcher-remember" role="switch" aria-checked="false">' +
-                'Remember my theme<span aria-hidden="true"></span></button>';
+            '<div class="theme-switcher-foot">' +
+                '<button type="button" class="theme-switcher-remember" role="switch" aria-checked="false">' +
+                    '<span aria-hidden="true"></span>Remember my theme</button>' +
+                '<button type="button" class="theme-switcher-copy">' + icon('i-theme-link') +
+                    '<span role="status">Copy link</span></button>' +
+            '</div>';
+        copy = panel.querySelector('.theme-switcher-copy');
+        if (!navigator.clipboard || !navigator.clipboard.writeText) copy.hidden = true;
+        var clearMessage;
+        copy.addEventListener('click', function () {
+            var url = document.querySelector('link[rel="canonical"]').href + '#theme=' + current();
+            function report(text) {
+                var label = copy.querySelector('span');
+                label.textContent = text;
+                clearTimeout(clearMessage);
+                clearMessage = setTimeout(function () { label.textContent = 'Copy link'; }, 2000);
+            }
+            navigator.clipboard.writeText(url).then(function () { report('Copied'); }, function () { report('Copy failed'); });
+        });
         panel.querySelector('.theme-switcher-shuffle').addEventListener('click', shuffle);
         panel.querySelector('.theme-switcher-close').addEventListener('click', dismiss);
         search = panel.querySelector('input');
@@ -606,7 +667,7 @@
         });
         visible = [];
         THEMES.forEach(function (item) {
-            var text = [item.name, item.group, item.note, item.id].join(' ').toLowerCase();
+            var text = [item.name, item.group, item.note, item.id, (item.fonts || []).join(' ')].join(' ').toLowerCase();
             var match = (group === 'All' || group === item.group) &&
                 words.every(function (word) { return text.indexOf(word) !== -1; });
             var option = options[item.id];
@@ -698,6 +759,10 @@
         var spec = theme(id);
         switcher.querySelector('.theme-switcher-current').textContent = spec.name;
         toggle.setAttribute('aria-label', 'Theme: ' + spec.name + '. Change theme.');
+        if (copy) {
+            copy.title = 'Copy a link to ' + spec.name;
+            copy.querySelector('span').textContent = 'Copy link';
+        }
         Object.keys(options).forEach(function (key) {
             options[key].setAttribute('aria-selected', String(key === id));
         });

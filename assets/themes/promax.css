@@ -26,7 +26,7 @@
      muted parchment          8.89:1    7.39:1      6.55:1      4.91:1
      brass                    8.94:1    7.44:1      6.59:1      4.94:1
      deep brass               7.08:1    5.88:1      5.21:1      3.91:1
-     ink on brass             8.29:1    (the filled tag and the hovered pills)
+     ink on brass             8.29:1    (the filled tag and the hovered plaques)
    Dim brass is for lines only (5.16 / 4.29 / 3.80): never for text.
    -------------------------------------------------------------------------- */
 [data-theme="promax"] {
@@ -67,7 +67,6 @@
     --pad: clamp(22px, 6vw, 48px);
     --gutter: clamp(16px, 2.2vw, 24px);
     --page-width: min(calc(var(--measure) + 2 * var(--pad) + 2 * var(--gutter)), 100vw);
-    --arch-rise: calc((var(--page-width) - 2 * var(--gutter)) / 2);
 
     --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
     --ease-rise: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -130,7 +129,7 @@ html[data-theme="promax"] .skip-link {
    -------------------------------------------------------------------------- */
 html[data-theme="promax"] .page {
     gap: 28px;
-    padding: 52px var(--gutter) 84px;
+    padding: 36px var(--gutter) 84px;
     font-size: 17px;
 }
 
@@ -164,7 +163,7 @@ html[data-theme="promax"] .block::before {
    A radius larger than half the width makes a full-round top at any width. */
 html[data-theme="promax"] .hero {
     display: block;
-    padding: 126px var(--pad) 46px;
+    padding: 122px var(--pad) 34px;
     border-radius: 999px 999px var(--radius) var(--radius);
     background-image:
         radial-gradient(70% 52% at 50% 12%, oklch(0.91 0.018 80 / 0.05), transparent 70%),
@@ -181,19 +180,6 @@ html[data-theme="promax"] .hero::before {
     border-color: var(--rule);
     border-radius: 999px 999px 2px 2px;
 }
-/* The impost: a hairline where the curve meets the straight sides. A box
-   twice as wide as tall has its bottom edge exactly there. */
-html[data-theme="promax"] .hero::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    aspect-ratio: 2 / 1;
-    border-bottom: 1px solid var(--line);
-    pointer-events: none;
-}
-
 html[data-theme="promax"] .hero-text { position: static; }
 
 /* The crown: the name, its Chinese form, the role. The name is large and the
@@ -203,23 +189,40 @@ html[data-theme="promax"] .name {
     margin: 0;
     color: var(--fg);
     font-family: var(--font-display);
-    font-size: clamp(56px, 12.2vw, 80px);
-    font-weight: 500;
+    font-size: clamp(56px, 12vw, 82px);
+    font-weight: 560;
     line-height: 1.02;
-    letter-spacing: 0.004em;
+    letter-spacing: -.03em;
     text-align: center;
 }
+html[data-theme="promax"] .surname {
+    font-style: italic;
+    color: #eccd8d;
+}
 html[data-theme="promax"] .name-cn {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .8em;
     margin: 8px 0 0;
-    padding-left: 0.42em; /* balances the tracking of the last letter */
+    padding-left: .42em;
     color: var(--brass-400);
-    font-size: 17px;
+    font-size: 21px;
     font-weight: 500;
     line-height: 1.5;
     letter-spacing: 0.42em;
     text-align: center;
 }
+html[data-theme="promax"] .name-cn::before,
+html[data-theme="promax"] .name-cn::after {
+    content: "";
+    width: 2.8em;
+    height: 5px;
+    background:
+        linear-gradient(to right, transparent, var(--rule)) left center / calc(100% - 9px) 1px no-repeat,
+        radial-gradient(circle at calc(100% - 3px) 50%, currentColor 2px, transparent 2.5px);
+}
+html[data-theme="promax"] .name-cn::after { scale: -1 1; }
 html[data-theme="promax"] .role {
     margin: 10px 0 0;
     padding-left: 0.18em; /* balances the tracking of the last letter */
@@ -227,22 +230,24 @@ html[data-theme="promax"] .role {
     font-size: 13px;
     font-weight: 600;
     line-height: 1.62;
-    letter-spacing: 0.18em;
+    letter-spacing: .145em;
     text-transform: uppercase;
     text-align: center;
 }
 
-/* The body of the arch: the two paragraphs, then the ways to write. The text
-   starts 46px under the impost: 126px of padding and 148px of crown content
-   (the name, its Chinese form, the role) end 228px below the panel's top. */
+/* Keep the first line of prose clear of the arch even when the role wraps. */
 html[data-theme="promax"] .bio {
-    margin-top: calc(var(--arch-rise) - 228px);
+    margin-top: 26px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
     color: var(--fg);
     font-size: 17px;
     line-height: 1.68;
 }
 html[data-theme="promax"] .bio p + p { margin-top: 0.9em; }
-html[data-theme="promax"] .bio strong { color: var(--fg); font-weight: 600; }
+html[data-theme="promax"] .bio strong { color: #fff3db; font-weight: 600; }
+html[data-theme="promax"] .bio strong:is(:first-child,:nth-child(3)) { color: #efce8b; }
+html[data-theme="promax"] .bio p:last-child { font-style: italic; color: #d8cdbc; }
 html[data-theme="promax"] .mark {
     color: var(--brass-400);
     font-weight: 600;
@@ -268,23 +273,23 @@ html[data-theme="promax"] .bio a:focus-visible {
     text-decoration-color: transparent;
 }
 
-/* Contact: brass-outlined pills, 44px to hit, 10px apart, one row on a wide
+/* Contact: brass-outlined plaques, 44px to hit, 10px apart, one row on a wide
    page. They change colour on hover and press; never their size. */
 html[data-theme="promax"] .contact {
     justify-content: center;
     gap: 10px;
-    margin: 30px -22px 0;
+    margin: 24px 0 0;
 }
 html[data-theme="promax"] .contact-link {
     gap: 8px;
     min-height: 44px;
-    padding: 0 14px;
-    border: 1px solid var(--brass-600);
-    border-radius: 999px;
+    padding: 0 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
     color: var(--brass-400);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: .055em;
     text-transform: uppercase;
     white-space: nowrap;
     text-decoration: none;
@@ -310,18 +315,26 @@ html[data-theme="promax"] .content {
 }
 html[data-theme="promax"] .block {
     counter-increment: chapter;
-    padding: 34px var(--pad) 36px;
+    padding: 32px var(--pad) 34px;
     border-radius: var(--radius);
 }
-html[data-theme="promax"] .block::before { border-radius: 1px; }
+/* Four inset gilded corners, drawn with the same cut as the centre diamond. */
+html[data-theme="promax"] .block::before {
+    border-radius: 1px;
+    background:
+        linear-gradient(135deg, var(--line-strong) 6px, transparent 6.5px),
+        linear-gradient(225deg, var(--line-strong) 6px, transparent 6.5px),
+        linear-gradient(315deg, var(--line-strong) 6px, transparent 6.5px),
+        linear-gradient(45deg, var(--line-strong) 6px, transparent 6.5px);
+}
 
 html[data-theme="promax"] .block-title {
     position: relative;
     display: flex;
     align-items: center;
     gap: 16px;
-    margin: 0 0 24px;
-    padding-bottom: 24px;
+    margin: 0 0 18px;
+    padding-bottom: 18px;
 }
 /* The roundel with the numeral. */
 html[data-theme="promax"] .block-title::before {
@@ -344,7 +357,8 @@ html[data-theme="promax"] .block-title::before {
 html[data-theme="promax"] .block-title span {
     color: var(--fg);
     font-family: var(--font-display);
-    font-size: clamp(30px, 2.6vw + 12px, 38px);
+    font-size: clamp(30px, 2.6vw + 12px, 40px);
+    font-style: italic;
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: 0.003em;
@@ -595,33 +609,32 @@ html[data-theme="promax"] .site-footer p {
     html[data-theme="promax"] .section-nav a[aria-current]::before { color: var(--brass-400); }
 }
 
-/* 600–699: the arch is too narrow for the five pills in one row. Three, then
+/* 600–699: the arch is too narrow for the five plaques in one row. Three, then
    two centred, rather than four and a stray one. */
 @media (min-width: 600px) and (max-width: 699px) {
     html[data-theme="promax"] .contact { max-width: 400px; margin-inline: auto; }
 }
 
 /* --------------------------------------------------------------------------
-   Narrower than 600: no room for the impost and a large name in one arch.
+   Narrower than 600: keep the large name inside the arch.
    The arch keeps its full-round top; the name is smaller and sits lower,
    where the arch is wide enough for it; the ledger puts the date above its
-   line, and the pills form a keypad.
+   line, and the plaques form a keypad.
    -------------------------------------------------------------------------- */
 @media (max-width: 599px) {
-    html[data-theme="promax"] .page { gap: 18px; padding: 28px var(--gutter) 96px; }
+    html[data-theme="promax"] .page { gap: 18px; padding: 20px var(--gutter) 96px; }
     html[data-theme="promax"] .hero { padding: clamp(84px, 20vw, 116px) var(--pad) 30px; }
-    html[data-theme="promax"] .hero::after { display: none; }
-    html[data-theme="promax"] .name { font-size: clamp(44px, 10.5vw, 62px); line-height: 1.05; }
+    html[data-theme="promax"] .name { font-size: clamp(36px, 11.75vw, 64px); line-height: 1.05; }
     html[data-theme="promax"] .name-cn {
         margin-top: 8px;
         padding-left: 0.3em; /* balances the tracking of the last letter */
-        font-size: 16px;
+        font-size: 19px;
         line-height: 1.4;
         letter-spacing: 0.3em;
     }
     html[data-theme="promax"] .role { margin-top: 14px; }
-    html[data-theme="promax"] .bio { margin-top: 26px; }
-    /* The pills as a keypad: two equal columns, the fifth centred under them. */
+    html[data-theme="promax"] .bio { margin-top: 18px; padding-top: 18px; }
+    /* The plaques as a keypad: two equal columns, the fifth centred under them. */
     html[data-theme="promax"] .contact {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -634,7 +647,7 @@ html[data-theme="promax"] .site-footer p {
     html[data-theme="promax"] .contact li:last-child .contact-link { flex: 0 1 calc(50% - 5px); }
     html[data-theme="promax"] .content { gap: 18px; }
     html[data-theme="promax"] .block { padding: 28px var(--pad) 30px; }
-    html[data-theme="promax"] .block-title { gap: 14px; margin-bottom: 24px; padding-bottom: 22px; }
+    html[data-theme="promax"] .block-title { gap: 12px; margin-bottom: 16px; padding-bottom: 16px; }
     html[data-theme="promax"] .block-title::before { width: 42px; height: 42px; }
     html[data-theme="promax"] .news-item { grid-template-columns: minmax(0, 1fr); row-gap: 3px; padding: 12px 0; }
     html[data-theme="promax"] .news-date { font-size: 28px; line-height: 1.1; }
@@ -666,23 +679,18 @@ html.js[data-theme="promax"] .entry.will-reveal:not(.is-seen) { opacity: 0; tran
 @media print {
     html[data-theme="promax"] .backdrop,
     html[data-theme="promax"] .section-nav,
-    html[data-theme="promax"] .hero::after { display: none; }
 }
 
-/* Brass compass above the title, centred in the arch. */
+/* A compass rose stamped in the arch. */
 html[data-theme="promax"] .hero-text::before {
     content: "";
     position: absolute;
-    top: 42px;
+    top: 29px;
     left: 50%;
-    width: 58px;
+    width: 76px;
     aspect-ratio: 1;
     transform: translateX(-50%);
-    background:
-        radial-gradient(circle, var(--brass-400) 4%, transparent 5% 30%, var(--brass-400) 31% 32%, transparent 33%),
-        repeating-conic-gradient(from -1deg, var(--brass-400) 0deg 2deg, transparent 2deg 15deg);
-    border-radius: 50%;
-    mask-image: radial-gradient(circle, #000 0 7%, transparent 8% 28%, #000 29% 56%, transparent 57% 61%, #000 62%);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-48 -48 96 96'%3E%3Cg stroke='%23d2af66' fill='none'%3E%3Ccircle r='36' stroke-width='.6'/%3E%3Ccircle r='31' stroke-width='3' stroke-dasharray='.8 3.258'/%3E%3Ccircle r='26' stroke-width='.6'/%3E%3Cpath d='M-21-21 0-9 21-21 9 0 21 21 0 9-21 21-9 0Z' fill='%236e4d2a'/%3E%3Cpath d='M0-46 7-7 46 0 7 7 0 46-7 7-46 0-7-7Z' fill='%2337291f'/%3E%3C/g%3E%3Cpath d='M0 0V-46L7-7ZM0 0H46L7 7ZM0 0V46L-7 7ZM0 0H-46L-7-7Z' fill='%23f6d792'/%3E%3Ccircle r='4.5' fill='%2346311d' stroke='%23e7c583'/%3E%3Ccircle r='2' fill='%23f6d792'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 html[data-theme="promax"] .entry-title { text-wrap: pretty; }
 html[data-theme="promax"] .entry:focus-within .entry-title { color: var(--brass-400); }
@@ -693,8 +701,8 @@ html[data-theme="promax"] .contact li:first-child .contact-link {
     color: var(--ink-900);
 }
 @media (max-width: 599px) {
-    html[data-theme="promax"] .hero-text::before { width: 36px; top: 32px; }
-    html[data-theme="promax"] .role { letter-spacing: .11em; text-wrap: balance; }
+    html[data-theme="promax"] .hero-text::before { width: 50px; top: 23px; }
+    html[data-theme="promax"] .role { letter-spacing: .09em; text-wrap: balance; font-size: 12px; }
     html[data-theme="promax"] .entry-links { row-gap: 8px; }
 }
 

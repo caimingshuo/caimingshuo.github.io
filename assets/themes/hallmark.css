@@ -90,16 +90,40 @@ html[data-theme="hallmark"] .name {
     grid-row: 1;
     min-width: 0;
     overflow-wrap: break-word;
-    padding: var(--sp-sm) 0 10px;
-    border-top: 1px solid var(--rule-ink);
+    position: relative;
+    padding: clamp(10px, 1vw, 16px) 0 clamp(12px, 1.3vw, 20px);
+    border-top: 4px double var(--rule-ink);
     border-bottom: 1px solid var(--rule-ink);
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 9.6vw, 8.5rem);
+    font-size: clamp(2.5rem, 10.05vw, 9rem);
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -.039em;
     text-align: center;
     color: var(--ink);
+}
+/* Printer's ornaments flank the masthead on wide sheets. */
+@media (min-width: 760px) {
+    html[data-theme="hallmark"] .name::before,
+    html[data-theme="hallmark"] .name::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 8%;
+        height: .34em;
+        background:
+            radial-gradient(circle at 0 0, var(--paper) 0 34%, transparent 35%) center / .12em .12em no-repeat,
+            radial-gradient(circle at 100% 0, var(--paper) 0 34%, transparent 35%) center / .12em .12em no-repeat,
+            radial-gradient(circle at 0 100%, var(--paper) 0 34%, transparent 35%) center / .12em .12em no-repeat,
+            radial-gradient(circle at 100% 100%, var(--paper) 0 34%, transparent 35%) center / .12em .12em no-repeat,
+            linear-gradient(var(--vermilion) 0 0) center / .12em .12em no-repeat,
+            linear-gradient(var(--rule-ink) 0 0) 0 50% / 36% 1px no-repeat,
+            linear-gradient(var(--rule-ink) 0 0) 100% 50% / 36% 1px no-repeat;
+        border-block: 1px solid var(--rule);
+        translate: 0 -50%;
+    }
+    html[data-theme="hallmark"] .name::before { left: 0; }
+    html[data-theme="hallmark"] .name::after { right: 0; }
 }
 html[data-theme="hallmark"] .name-cn {
     display: inline-block;
@@ -135,7 +159,8 @@ html[data-theme="hallmark"] .hero::before {
     justify-self: center;
     font-family: var(--font-body);
     font-size: 0.9375rem;
-    font-weight: 500;
+    font-style: italic;
+    font-weight: 400;
     color: var(--ink-2);
 }
 html[data-theme="hallmark"] .page::after { content: var(--os-date); justify-self: end; }
@@ -153,15 +178,16 @@ html[data-theme="hallmark"] .section-nav {
     border-bottom: 4px double var(--rule-ink);
 }
 html[data-theme="hallmark"] .section-nav a {
-    padding: var(--sp-xs) 14px;
-    font-family: var(--font-body);
-    font-size: 0.9375rem;
-    font-weight: 500;
+    padding: var(--sp-xs) clamp(12px, 1.45vw, 22px);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .01em;
     line-height: 1.4;
     white-space: nowrap;
 }
 html[data-theme="hallmark"] .section-nav a + a { border-left: 1px solid var(--rule); }
-html[data-theme="hallmark"] .section-nav a[aria-current] { text-decoration-thickness: 3px; }
+html[data-theme="hallmark"] .section-nav a[aria-current] { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
 
 /* The skip link, when it shows, is a small ruled notice like the others. */
 html[data-theme="hallmark"] .skip-link {
@@ -193,7 +219,8 @@ html[data-theme="hallmark"] .role {
     align-self: start;
     margin-top: var(--sp-lg);
     font-family: var(--font-display);
-    font-size: 2rem;
+    font-size: clamp(1.6rem, 2.55vw, 2.3rem);
+    letter-spacing: -.02em;
     font-style: italic;
     font-weight: 400;
     line-height: 1.25;
@@ -208,13 +235,16 @@ html[data-theme="hallmark"] .bio {
     columns: 2;
     column-gap: var(--col-gap);
     column-rule: 1px solid var(--rule);
-    font-size: 1.125rem;
-    line-height: 1.6;
-    text-align: justify;
+    font-size: clamp(1.125rem, 1.42vw, 1.25rem);
+    line-height: 1.52;
+    text-align: start;
     hyphens: auto;
 }
 html[data-theme="hallmark"] .bio p { orphans: 2; widows: 2; }
-html[data-theme="hallmark"] .bio p + p { margin-top: 0; text-indent: 1.6em; }
+html[data-theme="hallmark"] .bio p + p { margin-top: 0; }
+@media (max-width: 810px) {
+    html[data-theme="hallmark"] .bio p + p { margin-top: .25em; text-indent: 1.35em; }
+}
 html[data-theme="hallmark"] .bio strong { font-weight: 600; }
 /* The drop cap opens the article: a slab initial exactly three lines tall,
    its foot on the third baseline (sized from the faces' metrics). */
@@ -222,7 +252,7 @@ html[data-theme="hallmark"] .bio p:first-child::first-letter {
     float: left;
     margin: 0 0.1em 0 0;
     font-family: var(--font-display);
-    font-size: 5.94em;
+    font-size: 5.65em;
     font-weight: 700;
     line-height: 0.768;
     color: var(--ink);
@@ -238,13 +268,14 @@ html[data-theme="hallmark"] .contact {
     align-items: center;
     gap: var(--sp-2xs) var(--sp-md);
     margin-top: var(--sp-lg);
-    padding: var(--sp-lg) var(--sp-lg);
+    padding: var(--sp-sm) var(--sp-md);
     border: 1px solid var(--rule-ink);
     font-size: 1rem;
     line-height: 1.4;
 }
 html[data-theme="hallmark"] .contact-link {
     gap: 0.45em;
+    min-height: 36px;
     font-weight: 500;
     white-space: nowrap;
 }
@@ -270,6 +301,7 @@ html[data-theme="hallmark"] .block[data-block="news"] .block-title {
     color: var(--ink);
 }
 html[data-theme="hallmark"] .news-list { gap: 0; }
+html[data-theme="hallmark"] .news-item:first-child .news-date { color: var(--vermilion); font-weight: 600; }
 html[data-theme="hallmark"] .news-item {
     display: grid;
     grid-template-columns: 3.25rem minmax(0, 1fr);
@@ -439,10 +471,11 @@ html[data-theme="hallmark"] .block[data-block="projects"] .entry-list::before {
 }
 html[data-theme="hallmark"] .block[data-block="projects"] .entry { padding: 10px 0; }
 html[data-theme="hallmark"] .block[data-block="projects"] .entry:nth-child(n + 3) { border-top: 1px solid var(--rule); }
-html[data-theme="hallmark"] .block[data-block="projects"] .entry-badge { margin-bottom: 0; color: var(--muted); }
+html[data-theme="hallmark"] .block[data-block="projects"] .entry-badge { margin-bottom: 5px; color: var(--muted); }
 html[data-theme="hallmark"] .block[data-block="projects"] .entry-title {
     font-family: var(--font-display);
-    font-size: 1.1875rem;
+    font-size: 1.3rem;
+    letter-spacing: -.014em;
     font-weight: 600;
     line-height: 1.2;
     color: var(--ink);
@@ -518,7 +551,13 @@ html[data-theme="hallmark"] .site-footer {
     html[data-theme="hallmark"] .name-cn { letter-spacing: 0.03em; }
     html[data-theme="hallmark"] .role { margin-top: var(--sp-md); font-size: 1.25rem; }
     html[data-theme="hallmark"] .bio { columns: 1; margin-top: var(--sp-xs); }
-    html[data-theme="hallmark"] .contact { margin-top: var(--sp-md); }
+    html[data-theme="hallmark"] .contact {
+        margin-top: var(--sp-md);
+        padding: 4px 10px;
+        gap: 4px;
+        font-size: clamp(14px,3.8vw,16px);
+    }
+    html[data-theme="hallmark"] .contact-link .icon { display: none; }
     html[data-theme="hallmark"] .block[data-block="news"] {
         grid-column: 1 / -1;
         grid-row: 7;
@@ -566,16 +605,22 @@ html[data-theme="hallmark"] .block[data-block="publications"] .entry + .entry {
 }
 html[data-theme="hallmark"] .entry-title:focus-within { color: var(--vermilion); }
 @media (max-width: 640px) {
-    html[data-theme="hallmark"] .bio { text-align: start; line-height: 1.52; }
+    html[data-theme="hallmark"] .bio { hyphens: none; }
     html[data-theme="hallmark"] .block[data-block="publications"] .entry-title { font-size: clamp(25px, 7.6vw, 34px); }
     html[data-theme="hallmark"] .link { min-height: 36px; }
 }
 @media (max-width: 415px) {
     html[data-theme="hallmark"] .hero::before { display: none; }
-    html[data-theme="hallmark"] .name { font-size: 10vw; }
+    html[data-theme="hallmark"] .name { font-size: 10.9vw; }
     html[data-theme="hallmark"] .section-nav a { padding-inline: 6px; font-size: 14px; }
 }
 
+@media (max-width: 360px) {
+    html[data-theme="hallmark"] .contact { padding-inline: 6px; font-size: 13px; }
+}
+@media (min-width: 641px) and (max-width: 810px) {
+    html[data-theme="hallmark"] .bio { columns: auto; hyphens: none; }
+}
 /* The red name stamp lands after the masthead rules have been inked. */
 @media screen and (prefers-reduced-motion: no-preference) {
     html[data-theme="hallmark"] .name-cn {

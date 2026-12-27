@@ -4,11 +4,11 @@
    honors/, tree publications/, tree projects/), their output on one character
    grid in IBM Plex Mono, and a blinking block cursor where the session waits. */
 [data-theme="terminal"] {
-    --bg: #0a0807;
-    --fg: #e6edf3;
-    --muted: #8b949e;
-    --accent: #7ee787;
-    --accent-2: #e3b341;
+    --bg: #10121e;
+    --fg: #d8daed;
+    --muted: #adb4d0;
+    --accent: #8aecbf;
+    --accent-2: #f7cc86;
     --surface: #161b22;
     --border: #30363d;
     --radius: 6px;
@@ -27,10 +27,10 @@
     --tilt-strength: 0.01;
 
     /* The window's own measures. */
-    --t-screen: #0d1117;
+    --t-screen: #151723;
     --t-bright: #f0f6fc;
-    --t-link: #58c4dd;
-    --t-rule: #4a525d;
+    --t-link: #82deed;
+    --t-rule: #51546f;
     --t-pad: 4ch;
     --t-line: 24px; /* one terminal line: 15px x 1.6 */
     /* Box-drawing characters are not in the webfont: a system font draws them. */
@@ -51,8 +51,9 @@ html[data-theme="terminal"] ::selection {
 html[data-theme="terminal"] .backdrop {
     display: block;
     background:
-        radial-gradient(ellipse 80% 55% at 50% -14%, rgba(255, 208, 160, 0.22), rgba(255, 208, 160, 0) 100%),
-        radial-gradient(ellipse 130% 100% at 50% 30%, #1e1814 0%, #120e0c 62%, #0a0808 100%);
+        radial-gradient(ellipse at 10% 5%, #244743, transparent 65%),
+        radial-gradient(ellipse at 100% 90%, #493865, transparent 70%),
+        var(--bg);
 }
 
 /* ---- Window ------------------------------------------------------------- */
@@ -61,7 +62,7 @@ html[data-theme="terminal"] .page {
     margin: 40px max(24px, calc((100% - var(--page-width)) / 2)) 48px;
     padding: 0;
     overflow: hidden;
-    border: 1px solid #454d57;
+    border: 1px solid var(--t-rule);
     border-radius: var(--radius);
     background: var(--t-screen);
     box-shadow:
@@ -77,13 +78,13 @@ html[data-theme="terminal"] .page::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 36px;
+    height: 40px;
     border-bottom: 1px solid var(--t-rule);
     background:
         radial-gradient(circle closest-side, #ff5f57 98%, transparent 100%) 20px 50% / 12px 12px no-repeat,
         radial-gradient(circle closest-side, #febc2e 98%, transparent 100%) 40px 50% / 12px 12px no-repeat,
         radial-gradient(circle closest-side, #28c840 98%, transparent 100%) 60px 50% / 12px 12px no-repeat,
-        linear-gradient(#1a2029, #161b22);
+        linear-gradient(#2a2d41, #222435);
     color: var(--muted);
     font-size: 14px;
     font-weight: 600;
@@ -103,7 +104,6 @@ html[data-theme="terminal"] .page::after {
 
 /* ---- Prompts ------------------------------------------------------------ */
 /* Every command is one generated line: the green "$ " and the typed command. */
-html[data-theme="terminal"] .hero::before,
 html[data-theme="terminal"] .name::before,
 html[data-theme="terminal"] .role::before,
 html[data-theme="terminal"] .contact::before,
@@ -111,17 +111,17 @@ html[data-theme="terminal"] .block::before {
     display: block;
     color: var(--accent);
     font-size: 15px;
-    font-weight: 400;
+    font-weight: 600;
+    letter-spacing: normal;
     line-height: var(--t-line);
     white-space: nowrap;
 }
 @supports (-webkit-background-clip: text) or (background-clip: text) {
-    html[data-theme="terminal"] .hero::before,
     html[data-theme="terminal"] .name::before,
     html[data-theme="terminal"] .role::before,
     html[data-theme="terminal"] .contact::before,
     html[data-theme="terminal"] .block::before {
-        color: var(--fg);
+        color: #c9a9fb;
         background: linear-gradient(90deg, var(--accent) 0 2ch, currentColor 2ch) no-repeat;
         -webkit-background-clip: text;
         background-clip: text;
@@ -165,15 +165,12 @@ html[data-theme="terminal"] .hero {
     display: block;
     padding: var(--t-line) var(--t-pad) 0;
 }
-html[data-theme="terminal"] .hero::before { content: none; }
-html[data-theme="terminal"] .hero-text::before,
-html[data-theme="terminal"] .hero-text::after { content: none; }
 /* Glass: light catching the top of the pane. It rests in the middle and
    drifts after the pointer while that is over the window. */
 html[data-theme="terminal"] .hero::after {
     content: "";
     position: absolute;
-    top: -37px; /* the title bar as well */
+    top: -41px; /* the title bar as well */
     left: 0;
     right: 0;
     height: 1000px;
@@ -186,14 +183,16 @@ html[data-theme="terminal"] .name::before { content: "$ whoami"; }
 html[data-theme="terminal"] .name {
     margin: 0;
     color: var(--t-bright);
-    font-size: 30px; /* two body cells per letter */
+    font-size: 42px;
+    letter-spacing: -.055em;
     font-weight: 600;
-    line-height: 48px; /* two lines */
+    line-height: 62px;
 }
 html[data-theme="terminal"] .name-cn {
-    margin-left: 0.55em;
+    margin-left: .08em;
     color: var(--muted);
-    font-size: 15px;
+    letter-spacing: .1em;
+    font-size: 20px;
     font-weight: 400;
 }
 
@@ -204,6 +203,7 @@ html[data-theme="terminal"] .role {
     font-size: 15px;
     font-weight: 600;
 }
+html[data-theme="terminal"] .study-year { color: var(--accent-2); }
 html[data-theme="terminal"] .bio p { margin: 0; }
 html[data-theme="terminal"] .bio p + p { margin-top: var(--t-line); }
 html[data-theme="terminal"] strong {
@@ -247,7 +247,7 @@ html[data-theme="terminal"] .content {
     gap: 0;
     padding: 0 var(--t-pad);
 }
-html[data-theme="terminal"] .block { margin-top: 48px; }
+html[data-theme="terminal"] .block { margin-top: 32px; }
 html[data-theme="terminal"] .block[data-block="news"]::before { content: "$ tail -n 4 news.log"; }
 html[data-theme="terminal"] .block[data-block="honors"]::before { content: "$ ls honors/"; }
 html[data-theme="terminal"] .block[data-block="publications"]::before { content: "$ tree publications/"; }
@@ -258,9 +258,10 @@ html[data-theme="terminal"] .block-title {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 0;
-    color: var(--t-bright);
-    font-size: 17px;
+    margin: 6px 0 12px;
+    color: var(--accent);
+    font-size: 20px;
+    letter-spacing: -.035em;
     font-weight: 600;
     line-height: var(--t-line);
 }
@@ -273,7 +274,7 @@ html[data-theme="terminal"] .block-title::after {
 }
 
 /* The log: a date column, then the message. */
-html[data-theme="terminal"] .news-list { gap: 0; }
+html[data-theme="terminal"] .news-list { gap: 6px; }
 html[data-theme="terminal"] .news-item {
     display: grid;
     grid-template-columns: 7ch minmax(0, 1fr);
@@ -348,13 +349,15 @@ html[data-theme="terminal"] .entry-badge.is-highlight {
 }
 html[data-theme="terminal"] .entry-title {
     color: var(--t-bright);
-    font-size: 15px;
+    margin-bottom: 4px;
+    font-size: 17px;
+    letter-spacing: -.022em;
     font-weight: 600;
     line-height: var(--t-line);
 }
 html[data-theme="terminal"] .entry-authors { color: var(--muted); }
 html[data-theme="terminal"] .entry-authors strong { color: var(--fg); }
-html[data-theme="terminal"] .entry-desc { order: 4; }
+html[data-theme="terminal"] .entry-desc { order: 4; margin: 4px 0; }
 html[data-theme="terminal"] .entry-links {
     order: 5;
     margin-top: 0;
@@ -424,76 +427,43 @@ html[data-theme="terminal"] .site-footer::before {
     html[data-theme="terminal"] .site-footer::after { content: "$" / ""; }
 }
 
-/* ---- Wide screens: a small terminal, the output of `cat motd` ----------- */
-/* On a window of 78 columns the name and the role leave 22 columns free on
-   the right: a miniature of this very window, drawn in box-drawing characters
-   on the same grid (each of its cells is two columns wide and 0.75 of a line
-   high, so its eight rows fill six lines). */
+/* The output at right is a 32-column ASCII trefoil. Every line fits inside
+   the six terminal rows reserved for the drawing, including the descenders. */
 @media (min-width: 824px) {
-    html[data-theme="terminal"] .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 22ch;
-        gap: 0 4ch;
-    }
-    html[data-theme="terminal"] .hero::before {
-        content: "$ cat motd";
-        grid-column: 2;
-        grid-row: 1;
-        align-self: start;
-        justify-self: start;
-        padding-left: 1ch; /* the "$ " sits over the left stroke of the miniature */
-    }
     html[data-theme="terminal"] .hero-text {
         display: grid;
-        grid-column: 1 / -1;
-        grid-row: 1;
         grid-template-columns: minmax(0, 1fr) 22ch;
         grid-template-rows: repeat(7, var(--t-line));
         column-gap: 4ch;
     }
-    html[data-theme="terminal"] .name { grid-column: 1; grid-row: 1 / span 3; }
+    html[data-theme="terminal"] .name { grid-column: 1; grid-row: 1 / span 4; }
     html[data-theme="terminal"] .role { grid-column: 1; grid-row: 5 / span 2; margin-top: 0; }
     html[data-theme="terminal"] .bio { grid-column: 1 / -1; grid-row: 8; }
     html[data-theme="terminal"] .contact { grid-column: 1 / -1; grid-row: 9; }
-
     html[data-theme="terminal"] .hero-text::before {
-        content: "┌─────────┐\A│         │\A├─────────┤\A│         │\A│         │\A│         │\A│         │\A└─────────┘";
+        content: "$ cat knot.ascii" / "";
         grid-column: 2;
-        grid-row: 2 / span 6;
-        justify-self: end;
-        color: var(--t-rule);
-        font-family: var(--t-tree);
-        font-size: calc(1em * 1.99318);
-        line-height: 1ch;
-        white-space: pre;
-        background:
-            radial-gradient(circle closest-side, #ff5f57 98%, transparent 100%) calc(2.5ch - 0.22ch) calc(1.5ch - 0.22ch) / 0.44ch 0.44ch no-repeat,
-            radial-gradient(circle closest-side, #febc2e 98%, transparent 100%) calc(3.5ch - 0.22ch) calc(1.5ch - 0.22ch) / 0.44ch 0.44ch no-repeat,
-            radial-gradient(circle closest-side, #28c840 98%, transparent 100%) calc(4.5ch - 0.22ch) calc(1.5ch - 0.22ch) / 0.44ch 0.44ch no-repeat;
-        user-select: none;
+        grid-row: 1;
+        text-align: center;
+        font-weight: 600;
+        color: #c9a9fb;
     }
-    /* The prompt of the miniature, on the layer above the frame. */
     html[data-theme="terminal"] .hero-text::after {
-        content: "           \A           \A           \A  >_       \A           \A           ";
+        content: "                                \A            @@@@@@@@#x           \A           @@#%%%#@@@@%          \A          @#%x+.  x#@@#x         \A         #@#%*.    x###x+        \A         @@@%######%%#%x+        \A         @@@##%%%%%%%#%x+        \A      @@@@#%x**+++++#%%*:%%x     \A     @@@#x*:.#*    ##%x+.%##%    \A    @@#x*.#@@@#    #%x*:*%@@@%   \A   ##%x+   #@@@#x##%x*:   @@@#*  \A   %%x+.    #@@@@#*x*:    @@@%*  \A   x**+:+x  @x#@@@@@##  #@@#%x:  \A    *++++*%#@@#x%####@####%x*.   \A      ++++*xx**:.:*xxxxx**+:     \A                                 " / "";
         grid-column: 2;
         grid-row: 2 / span 6;
-        justify-self: end;
-        color: var(--accent);
-        font-family: var(--t-tree);
-        font-size: calc(1em * 1.99318);
-        line-height: 1ch;
+        justify-self: center;
+        align-self: center;
+        font: 600 10px/9px var(--font-mono);
         white-space: pre;
+        color: var(--accent);
         user-select: none;
     }
-}
-@supports (content: "x" / "") {
-    @media (min-width: 824px) {
-        html[data-theme="terminal"] .hero::before { content: "$ cat motd" / ""; }
-        html[data-theme="terminal"] .hero-text::before {
-            content: "┌─────────┐\A│         │\A├─────────┤\A│         │\A│         │\A│         │\A│         │\A└─────────┘";
-        }
+    @supports (background-clip: text) {
         html[data-theme="terminal"] .hero-text::after {
-            content: "           \A           \A           \A  >_       \A           \A           ";
+            background: linear-gradient(155deg, var(--accent) 14%, #8cd9ff 50%, #dca5ff 84%);
+            background-clip: text;
+            color: transparent;
         }
     }
 }
@@ -533,38 +503,51 @@ html[data-theme="terminal"] .site-footer::before {
     html[data-theme="terminal"] .site-footer::before { animation: none; }
 }
 
-/* A compact directory listing. Keep the contact targets legible under
-   the glass reflection and mark article links as executable files. */
-html[data-theme="terminal"] { --muted: #aeb8c4; --t-link: #78d8ef; }
-html[data-theme="terminal"] .backdrop {
-    background: radial-gradient(ellipse at 25% 0%, #224039, transparent 65%),
-                radial-gradient(ellipse at 100% 100%, #253452, transparent 68%), #0c1217;
-}
-html[data-theme="terminal"] .name { color: #9df7ad; }
+/* Pastel prompt output and a directory bar with the current section. */
+html[data-theme="terminal"] .name { color: var(--accent); }
+html[data-theme="terminal"] .surname { color: var(--t-link); }
+html[data-theme="terminal"] .name::before { margin-bottom: 2px; }
 html[data-theme="terminal"] .section-nav {
     display: flex;
     flex-wrap: wrap;
     gap: 0 2ch;
     margin: 24px var(--t-pad) 0;
-    padding: 8px 0;
-    border-block: 1px dashed var(--t-rule);
+    padding: 5px 1.5ch;
+    background: #272a3e;
+    border-left: 3px solid var(--accent);
 }
 html[data-theme="terminal"] .section-nav a { color: #a5c7ff; min-height: 32px; line-height: 32px; text-decoration: none; }
 html[data-theme="terminal"] .section-nav a::after { content: "/" / ""; }
 html[data-theme="terminal"] .section-nav a:is(:hover,:focus-visible,[aria-current]) { background: #243a4b; color: white; }
-html[data-theme="terminal"] .block { margin-top: 32px; }
 html[data-theme="terminal"] .entry-title:has(a) { color: #b3ecff; }
 html[data-theme="terminal"] .news-date { color: #c9a5ff; }
 html[data-theme="terminal"] .contact-link:where(:hover,:focus-visible)::after { color: inherit; }
 @media (max-width: 749px) {
-    html[data-theme="terminal"] .name { font-size: clamp(23px, 7vw, 30px); }
-    html[data-theme="terminal"] .contact-link, html[data-theme="terminal"] .link { min-height: 36px; }
+    html[data-theme="terminal"] .name { font-size: clamp(24px, 7.7vw, 40px); line-height: 1.45; }
+    html[data-theme="terminal"] .name-cn { font-size: 17px; }
+    html[data-theme="terminal"] .block-title { font-size: 18px; }
+    html[data-theme="terminal"] .entry { padding-left: 3.6ch; }
+    html[data-theme="terminal"] .entry-title { font-size: 16px; }
+    html[data-theme="terminal"] .contact-link, html[data-theme="terminal"] .link { min-height: 40px; }
     html[data-theme="terminal"] .section-nav { display: grid; grid-template-columns: 1fr 1fr; }
 }
 
+@media (max-width: 823px) {
+    html[data-theme="terminal"] .role { margin-top: 14px; margin-bottom: 12px; text-wrap: balance; }
+    html[data-theme="terminal"] .bio p + p { margin-top: 14px; }
+}
+@media (max-width: 355px) {
+    html[data-theme="terminal"] .contact { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+    html[data-theme="terminal"] .contact::before { grid-column: 1 / -1; }
+}
+@media (max-width: 380px) {
+    html[data-theme="terminal"] .section-nav { padding-inline: .8ch; gap: 0 1ch; }
+    html[data-theme="terminal"] .block-title { font-size: 17px; gap: 6px; }
+    html[data-theme="terminal"] .contact { gap: 0 1.5ch; }
+    html[data-theme="terminal"] .contact-link { font-size: 14px; }
+    html[data-theme="terminal"] .section-nav a { font-size: 14px; }
+}
 @media screen and (prefers-reduced-motion: no-preference) {
-    html[data-theme="terminal"] .hero-text::before { animation: term-draw .55s .26s steps(8) backwards; }
-    html[data-theme="terminal"] .hero-text::after { animation: term-prompt .9s .84s steps(1) 3 backwards; }
+    html[data-theme="terminal"] .hero-text::after { animation: term-draw .75s .2s steps(16) backwards; }
 }
 @keyframes term-draw { from { clip-path: inset(0 0 100%); } }
-@keyframes term-prompt { from { opacity: 0; } 48% { opacity: 1; } }

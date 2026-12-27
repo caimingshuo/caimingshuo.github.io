@@ -1,0 +1,237 @@
+/* Iris · a glass study, with a soft pool of light beneath the model. */
+[data-theme="iris"] {
+    --bg: #f9f8fe;
+    --fg: #211f39;
+    --muted: #55566c;
+    --accent: #5a44c0;
+    --accent-2: #8d3466;
+    --surface: #fff;
+    --border: #33295b22;
+    --radius: 24px;
+    --font-body: "Manrope", system-ui, sans-serif;
+    --font-display: "Instrument Serif", Georgia, serif;
+    --font-mono: ui-monospace, monospace;
+    --page-width: 1340px;
+    --reveal: '.entry';
+    color-scheme: light;
+}
+html[data-theme="iris"] body {
+    background:
+        linear-gradient(transparent 64%,var(--bg)),
+        radial-gradient(ellipse at 28% 57%, #ffe6ed 3%, transparent 33%),
+        radial-gradient(ellipse at 0% 15%, #e1f4ff, transparent 43%),
+        radial-gradient(ellipse at 30% 42%, #c3c1ff 0, #e1dcff 29%, transparent 60%),
+        linear-gradient(165deg, #f1efff, #fff4f6 75%, var(--bg));
+    background-size: 100% clamp(700px,65vw,970px);
+    background-color: var(--bg);
+    background-repeat: no-repeat;
+    font-weight: 480;
+}
+html[data-theme="iris"] .page { padding: 0 clamp(24px, 6vw, 80px) 80px; gap: 0; }
+html[data-theme="iris"] .section-nav {
+    display: flex;
+    align-items: center;
+    order: -1;
+    gap: clamp(24px,3.2vw,48px);
+    padding-block: 27px;
+    font-weight: 600;
+    font-size: 14px;
+}
+html[data-theme="iris"] .section-nav::before {
+    content: "";
+    margin-right: auto;
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 15deg, #5338a9 0 17deg, transparent 17deg 30deg);
+    mask: radial-gradient(transparent 15%, #000 16%);
+    transform: skew(-15deg);
+}
+html[data-theme="iris"] .page a { color: inherit; text-decoration: none; }
+html[data-theme="iris"] .section-nav a { padding: 7px 0; }
+html[data-theme="iris"] .page a:is(:hover, :focus-visible),
+html[data-theme="iris"] .section-nav a[aria-current] { color: var(--accent); }
+html[data-theme="iris"] .hero {
+    position: relative;
+    grid-template-columns: 43% minmax(0,1fr);
+    gap: 6%;
+    padding: 12px 0 clamp(52px,4.7vw,68px);
+}
+html[data-theme="iris"] .hero-text { grid-column: 2; grid-row: 1; }
+html[data-theme="iris"] .iris-art {
+    position: relative;
+    grid-area: 1 / 1;
+    width: 112%;
+    aspect-ratio: 1;
+    margin-left: -9%;
+    isolation: isolate;
+}
+html[data-theme="iris"] .iris-art canvas { width: 100%; display: block; }
+html[data-theme="iris"] .iris-art.is-static { background: url("iris.webp") center/contain no-repeat; }
+html[data-theme="iris"] .iris-art::before {
+    content: "";
+    position: absolute;
+    bottom: 3%;
+    left: 12%;
+    width: 77%;
+    height: 8%;
+    background: radial-gradient(ellipse, #8b6df477, #b57dd84a 35%, transparent 69%);
+    border-radius: 50%;
+    filter: blur(8px);
+    z-index: -1;
+}
+html[data-theme="iris"] .iris-art::after, html[data-theme="iris"] .hero::after {
+    content: "";
+    position: absolute;
+    top: 12%;
+    right: 10%;
+    width: 8%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 12%, #fff 4%, #ffffff00 19%),
+        radial-gradient(circle at 70% 89%, #ffca9e, #ffceee75 28%, transparent 51%),
+        radial-gradient(circle at 49% 43%, #ede5ff, #c8aeff 43%, #9d9bea 56%, #eceaff 64%, #8573d9 71%);
+    box-shadow: inset 2px 1px 2px white, 0 6px 16px #9180c544;
+}
+html[data-theme="iris"] .hero::after { width: 2.25%; left: 1%; top: 68%; }
+html[data-theme="iris"] .name {
+    font-family: var(--font-body);
+    font-size: clamp(46px,6.38vw,89px);
+    letter-spacing: -.069em;
+    font-weight: 550;
+    line-height: 1.08;
+}
+html[data-theme="iris"] .surname {
+    font: italic 400 1.21em/.8 var(--font-display);
+    letter-spacing: -.045em;
+    color: #5037a1;
+    margin-left: .049em;
+}
+html[data-theme="iris"] .name-cn {
+    display: block;
+    position: absolute;
+    left: 52px;
+    top: -56px;
+    margin: 0;
+    color: #443778;
+    letter-spacing: .18em;
+    font-size: 17px;
+    line-height: 22px;
+}
+html[data-theme="iris"] .role {
+    font-size: clamp(14px,1.33vw,18px);
+    margin: 16px 0 30px;
+    letter-spacing: -.018em;
+    color: #554094;
+}
+html[data-theme="iris"] .bio {
+    font-size: clamp(16px,1.36vw,18px);
+    letter-spacing: -.009em;
+    color: #514c66;
+    line-height: 1.7;
+    max-width: 58ch;
+}
+html[data-theme="iris"] .bio strong { font-weight: 700; color: var(--fg); }
+html[data-theme="iris"] .mark { color: var(--accent); font-weight: 650; white-space: nowrap; }
+html[data-theme="iris"] .contact { gap: 8px clamp(14px,1.6vw,26px); margin-top: 28px; align-items: center; }
+html[data-theme="iris"] :is(.contact-link,.link) {
+    min-height: 38px;
+    font-size: 14px;
+    gap: .52em;
+    font-weight: 650;
+}
+html[data-theme="iris"] .contact .icon { font-size: 16px; stroke-width: 1.6; }
+html[data-theme="iris"] .contact li:first-child .contact-link {
+    padding: 0 18px;
+    min-height: 44px;
+    border-radius: 28px;
+    background: var(--fg);
+    color: white;
+    box-shadow: 0 5px 13px #48376b26;
+}
+html[data-theme="iris"] .contact li:first-child a:hover { background: var(--accent); }
+html[data-theme="iris"] .content { grid-template-columns: 1fr 1fr; gap: 56px 4%; }
+html[data-theme="iris"] .block { min-width: 0; scroll-margin-top: 32px; }
+html[data-theme="iris"] .col-main .block { grid-column: 1/-1; order: -1; }
+html[data-theme="iris"] .block-title {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font: italic 400 clamp(39px,3.85vw,54px)/1.08 var(--font-display);
+    letter-spacing: -.035em;
+    margin-bottom: 26px;
+}
+html[data-theme="iris"] .block-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+html[data-theme="iris"] .entry-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+html[data-theme="iris"] .entry {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: clamp(22px,2.5vw,34px);
+    border-radius: var(--radius);
+    border: 1px solid white;
+    box-shadow: 0 6px 30px #64598a0b, inset 0 0 0 1px #6a48840c;
+    background: linear-gradient(134deg,#ffffffed, #ffffff85);
+}
+html[data-theme="iris"] .entry-title {
+    font-size: clamp(21px,1.75vw,26px);
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -.04em;
+    text-wrap: pretty;
+}
+html[data-theme="iris"] :is(.entry-badge,.news-date) {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: .005em;
+    color: var(--accent);
+    background: none;
+    padding: 0;
+}
+html[data-theme="iris"] .entry-badge.is-highlight { color: var(--accent-2); }
+html[data-theme="iris"] .entry-links { margin-top: auto; gap: 0 22px; }
+html[data-theme="iris"] .entry-links a { color: var(--accent); }
+html[data-theme="iris"] .link.is-disabled { color: var(--muted); font-weight: 500; }
+html[data-theme="iris"] :is(.entry-desc,.entry-authors,.news-item,.honor-list) { font-size: 15px; }
+html[data-theme="iris"] .news-date { padding-top: 2px; }
+html[data-theme="iris"] .news-item { gap: 22px; }
+html[data-theme="iris"] :is(.news-list,.honor-list) { gap: 16px; }
+html[data-theme="iris"] .honor-list li::marker { color: var(--accent); }
+html[data-theme="iris"] .site-footer { margin-top: 55px; padding-block: 26px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+    html[data-theme="iris"] .entry { transition: box-shadow .3s, translate .3s; }
+    html[data-theme="iris"] .entry:hover { translate: 0 -3px; box-shadow: 0 10px 36px #64598a16; }
+    html[data-theme="iris"] .page a { transition: color .2s, background-color .2s; }
+}
+@media (max-width: 1130px) {
+    html[data-theme="iris"] .contact li:not(:first-child) .icon { display: none; }
+}
+@media (max-width: 940px) {
+    html[data-theme="iris"] .hero { grid-template-columns: 39% minmax(0,1fr); padding-top: 36px; }
+    html[data-theme="iris"] .contact { gap: 6px 14px; }
+    html[data-theme="iris"] .contact-link { font-size: 13px; }
+    html[data-theme="iris"] .contact li:first-child .contact-link { padding: 0 14px; }
+}
+@media (max-width: 760px) {
+    html[data-theme="iris"] .page { padding-inline: 6vw; }
+    html[data-theme="iris"] .section-nav { padding-block: 14px; font-size: clamp(12px,3vw,14px); gap: clamp(10px,3.3vw,22px); }
+    html[data-theme="iris"] .section-nav::before { width: 26px; height: 26px; }
+    html[data-theme="iris"] .hero { grid-template-columns: minmax(0,1fr); gap: 0; padding: 24px 0 40px; }
+    html[data-theme="iris"] .hero-text { display: contents; }
+    html[data-theme="iris"] .name { font-size: clamp(35px,11.5vw,72px); text-align: center; }
+    html[data-theme="iris"] .name-cn { position: static; display: inline-block; font-size: .31em; padding-left: .2em; letter-spacing: .06em; }
+    html[data-theme="iris"] .role { font-size: clamp(13px,3.1vw,16px); text-align: center; margin: 11px 0 0; text-wrap: balance; }
+    html[data-theme="iris"] .iris-art { grid-area: 3/1; margin: 0 auto 12px; width: min(76vw,340px); }
+    html[data-theme="iris"] .hero::after { width: 4%; top: 46%; left: 10%; }
+    html[data-theme="iris"] .bio { font-size: 15px; max-width: none; }
+    html[data-theme="iris"] .contact { margin-top: 19px; justify-content: space-between; gap: 4px; }
+    html[data-theme="iris"] .contact li:first-child .contact-link { min-height: 38px; padding-inline: 11px; }
+    html[data-theme="iris"] .contact .icon { display: none; }
+    html[data-theme="iris"] :is(.entry-list,.content) { grid-template-columns: minmax(0,1fr); }
+    html[data-theme="iris"] .content { gap: 36px; }
+    html[data-theme="iris"] .block-title { margin-bottom: 18px; font-size: min(10.1vw,44px); gap: 12px; }
+    html[data-theme="iris"] .entry-list { gap: 14px; }
+    html[data-theme="iris"] .entry { gap: 9px; }
+    html[data-theme="iris"] .news-item { gap: 14px; }
+}

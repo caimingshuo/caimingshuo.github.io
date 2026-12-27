@@ -19,28 +19,37 @@
         //            fonts are loaded up front.
         //   group  – filter in the theme gallery.
         //   note   – searchable description on the miniature.
-        // The rest of a theme's behaviour (3D tilt, entrance, colours) lives in
+        //   art    – optional initializer in the theme’s on-demand script.
+        // The rest of a theme’s behaviour (3D tilt, entrance, colours) lives in
         // its own stylesheet; assets/themes/README.md is the contract.
         // Explicit #theme=<id> takes precedence over an opt-in preference, then random.
         window.HOMEPAGE_THEMES = [
-            { id: 'mesh',        group: 'Featured', name: 'Mesh',          note: 'Interactive 3D trefoil in cobalt', fonts: ['Geist', 'Geist Mono'] },
-            { id: 'linear',      group: 'Featured', name: 'Linear',        note: 'Luminous 3D profile',              fonts: ['Inter', 'JetBrains Mono'] },
-            { id: 'archify',     group: 'Featured', name: 'Archify',       note: '3D frames and a circuit map',      fonts: ['Geist', 'JetBrains Mono'] },
-            { id: 'contour',     group: 'Featured', name: 'Contour',       note: 'Ink ridges and a vermilion sun',   fonts: ['Newsreader', 'Geist', 'Geist Mono'] },
-            { id: 'hallmark',    group: 'Featured', name: 'Newsprint',     note: 'Newspaper front page',             fonts: ['Zilla Slab 600', 'Zilla Slab 700', 'Zilla Slab i', 'Spectral', 'Spectral 500', 'Spectral 600', 'Spectral i', 'Geist Mono'] },
-            { id: 'scrollworld', group: 'Featured', name: 'Scroll World',  note: '3D flight driven by scroll',       fonts: ['Unbounded', 'Hanken Grotesk', 'JetBrains Mono'] },
-            { id: 'editorial',   group: 'Print',    name: 'Editorial',     note: 'Oversized serif headline',         fonts: ['Instrument Serif', 'Instrument Serif i', 'Inter'] },
-            { id: 'swiss',       group: 'Print',    name: 'Swiss',         note: 'Grid, Helvetica, one red accent',  fonts: [] },
-            { id: 'promax',      group: 'Print',    name: 'Dark Academia', note: 'Mahogany and brass',               fonts: ['Cormorant Garamond', 'Source Serif 4', 'Source Serif 4 i'] },
-            { id: 'chalkboard',  group: 'Play',     name: 'Chalkboard',    note: 'Lecture notes in chalk',           fonts: ['Caveat'] },
-            { id: 'terminal',    group: 'Play',     name: 'Terminal',      note: 'Command-line session',             fonts: ['IBM Plex Mono', 'IBM Plex Mono 600'] },
-            { id: 'pixel',       group: 'Play',     name: 'Pixel',         note: '8-bit dialogue boxes',             fonts: ['Press Start 2P', 'VT323'] }
+            { id: 'iris',        group: 'Featured', name: 'Iris',          note: 'A floating sculpture in iridescent glass', fonts: ['Manrope', 'Instrument Serif i', 'Name Sans 500'], art: 'HomepageIris' },
+            { id: 'tides',       group: 'Featured', name: 'Tides',         note: 'A moonlit sea of interactive light waves', fonts: ['Fraunces i', 'DM Sans', 'Space Mono', 'Name Serif 600'], art: 'HomepageTides' },
+            { id: 'riso',        group: 'Featured', name: 'Riso',          note: 'Two ink colours and a kinetic rosette', fonts: ['Bebas Neue', 'Public Sans', 'Space Mono', 'Name Square'], art: 'HomepageRiso' },
+            { id: 'mesh',        group: 'Featured', name: 'Mesh',          note: 'Interactive 3D trefoil in cobalt', fonts: ['Geist', 'Geist Mono', 'Name Sans 500'] },
+            { id: 'linear',      group: 'Featured', name: 'Linear',        note: 'Luminous 3D profile',              fonts: ['Inter', 'JetBrains Mono', 'Sora', 'Name Sans 500'] },
+            { id: 'archify',     group: 'Featured', name: 'Archify',       note: '3D frames and a circuit map',      fonts: ['Geist', 'JetBrains Mono', 'Space Grotesk', 'Name Square'] },
+            { id: 'contour',     group: 'Featured', name: 'Contour',       note: 'Ink ridges and a vermilion sun',   fonts: ['Newsreader', 'Geist', 'Geist Mono', 'Newsreader i', 'Name Brush'] },
+            { id: 'hallmark',    group: 'Featured', name: 'Newsprint',     note: 'Newspaper front page',             fonts: ['Zilla Slab 600', 'Zilla Slab 700', 'Zilla Slab i', 'Spectral', 'Spectral 500', 'Spectral 600', 'Spectral i', 'Geist Mono', 'Name Serif 600'] },
+            { id: 'scrollworld', group: 'Featured', name: 'Scroll World',  note: '3D flight driven by scroll',       fonts: ['Unbounded', 'Hanken Grotesk', 'JetBrains Mono', 'Name Square'] },
+            { id: 'editorial',   group: 'Print',    name: 'Editorial',     note: 'Oversized serif headline',         fonts: ['Instrument Serif', 'Instrument Serif i', 'Inter', 'Name Serif 600'] },
+            { id: 'swiss',       group: 'Print',    name: 'Swiss',         note: 'Modular grid and a kinetic red mark',  fonts: ['Archivo', 'Name Sans 500'] },
+            { id: 'promax',      group: 'Print',    name: 'Dark Academia', note: 'Mahogany and brass',               fonts: ['Cormorant Garamond', 'Source Serif 4', 'Source Serif 4 i', 'Cormorant Garamond i', 'Name Serif 600'] },
+            { id: 'chalkboard',  group: 'Play',     name: 'Chalkboard',    note: 'Lecture notes in chalk',           fonts: ['Caveat', 'Lato', 'Lato 700', 'Name Brush'] },
+            { id: 'terminal',    group: 'Play',     name: 'Terminal',      note: 'Command-line session',             fonts: ['IBM Plex Mono', 'IBM Plex Mono 600', 'Name Square'] },
+            { id: 'pixel',       group: 'Play',     name: 'Pixel',         note: '8-bit dialogue boxes',             fonts: ['Press Start 2P', 'VT323', 'Pixelify Sans', 'Name Pixel'] }
         ];
 
         // Webfont files in assets/fonts/ (listed in assets/fonts.css). A key is the
         // family, plus the weight when the file only covers that weight, plus " i"
         // for an italic file.
         window.HOMEPAGE_FONT_FILES = {
+            'Name Sans 500': 'name-sans.woff2',
+            'Name Serif 600': 'name-serif.woff2',
+            'Name Brush': 'name-brush.woff2',
+            'Name Square': 'name-square.woff2',
+            'Name Pixel': 'name-pixel.woff2',
             'Abril Fatface': 'abril-fatface-400.woff2',
             'Archivo': 'archivo-var.woff2',
             'Archivo Black': 'archivo-black-400.woff2',
@@ -194,6 +203,14 @@
                 d.head.appendChild(font);
             });
 
+            // Fetch the opening artwork alongside its styles without blocking text.
+            if (theme.art) {
+                var art = d.createElement('link');
+                art.rel = 'preload';
+                art.as = 'script';
+                art.href = 'assets/themes/' + theme.id + '.js';
+                d.head.appendChild(art);
+            }
             var sheet = d.createElement('link');
             sheet.rel = 'stylesheet';
             sheet.href = 'assets/themes/' + theme.id + '.css';
@@ -227,6 +244,7 @@
         <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
         <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
         <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+        <symbol id="i-theme-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5L21 10a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5L3 14a5 5 0 0 0 7 7l2-2"/></symbol>
         <symbol id="i-theme-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
         <symbol id="i-theme-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
         <symbol id="i-theme-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -243,7 +261,7 @@
     <div class="page" id="main">
         <header class="hero">
             <div class="hero-text">
-                <h1 class="name">Mingshuo Cai <span class="name-cn" lang="zh-Hans">蔡明硕</span></h1>
+                <h1 class="name">Mingshuo <span class="surname">Cai</span> <span class="name-cn" lang="zh-Hans">蔡明硕</span></h1>
                 <p class="role"><span class="study-year" data-since="2025-09">2nd-year</span> Master's Student @ Nanjing University</p>
 
                 <div class="bio">

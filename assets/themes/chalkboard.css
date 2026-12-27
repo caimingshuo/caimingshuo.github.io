@@ -1,5 +1,5 @@
 /* Chalkboard — a lecture board: dark slate in a wooden frame with a chalk
-   tray, and everything on the page written in chalk. */
+   tray. Chalk strokes mark the lecture headings and short notes. */
 [data-theme="chalkboard"] {
     --bg: #1b2e29;
     --fg: #f3efe4;
@@ -11,6 +11,8 @@
     --radius: 4px;
     --font-body: "Caveat", "Xingkai SC", "Kaiti SC", STKaiti, KaiTi, "PingFang SC", "Microsoft YaHei", cursive;
     --font-display: var(--font-body);
+    --font-notes: "Lato", "PingFang SC", sans-serif;
+    --font-mono: var(--font-notes);
     --page-width: 1080px;
     --switcher-bg: #2a4740;
     --switcher-fg: #f3efe4;
@@ -25,9 +27,10 @@ html[data-theme="chalkboard"] body { font-size: 25px; line-height: 1.4; }
 /* The board: slate inside a wooden frame, with a chalk tray underneath. */
 html[data-theme="chalkboard"] .page {
     position: relative;
-    gap: 38px;
+    isolation: isolate;
+    gap: 32px;
     margin: 32px auto 56px;
-    padding: 46px 52px 54px;
+    padding: 38px 52px 54px;
     border: 16px solid transparent;
     border-radius: 8px;
     background:
@@ -36,6 +39,17 @@ html[data-theme="chalkboard"] .page {
         linear-gradient(#243f37, #1f372f) padding-box,
         linear-gradient(135deg, #a8703a, #7a4e22 50%, #a8703a) border-box;
     box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.45), 0 20px 44px rgba(0, 0, 0, 0.4);
+}
+html[data-theme="chalkboard"] .page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(#daffe00b 1px, transparent 1px),
+        linear-gradient(90deg, #daffe00b 1px, transparent 1px);
+    background-size: 32px 32px;
 }
 html[data-theme="chalkboard"] .page::after {
     content: "";
@@ -53,20 +67,55 @@ html[data-theme="chalkboard"] .page::after {
         linear-gradient(#b57c45, #8a5a2b);
 }
 
-/* The name in yellow chalk, the subline in blue. */
+/* A miniature network sketch, drawn like a margin note. */
 html[data-theme="chalkboard"] .hero {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto;
-    row-gap: 4px;
-    align-items: center;
+    gap: 0;
+}
+html[data-theme="chalkboard"] .hero::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    right: 8px;
+    width: min(26%, 224px);
+    aspect-ratio: 260 / 146;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 146' stroke-linejoin='round' stroke-linecap='round' fill='none'%3E%3Cpath d='M46 32 126 16 45 74 126 52 44 116 125 90 44 31 126 53 45 74 125 92 44 116 124 129 46 74 126 17 44 116M45 32 124 130M124 17 215 54 124 52 214 91 126 90 216 53 124 130 214 91 125 17' stroke='%23d7f3e7' opacity='.55' stroke-width='1.4'/%3E%3Cg fill='%23284139' stroke-width='2.6'%3E%3Cpath d='M47 21C32 18 28 42 44 43 58 45 62 20 44 22ZM47 63C30 60 29 85 45 85 59 84 61 60 42 63ZM46 105C31 103 28 128 44 127 58 126 60 105 43 106Z' stroke='%238fd3ff'/%3E%3Cpath d='M127 5C111 3 111 27 125 27 141 28 142 6 125 5ZM125 41C108 41 113 64 125 63 140 63 142 39 122 42ZM126 79C111 79 109 101 126 102 142 102 141 77 123 79ZM127 117C110 116 108 139 123 140 138 140 141 116 123 118Z' stroke='%23f6d860'/%3E%3Cpath d='M216 41C200 39 197 63 213 65 231 65 230 41 213 42ZM215 79C200 77 198 102 214 103 231 102 231 77 212 79Z' stroke='%23ffb7cc'/%3E%3C/g%3E%3Cpath d='M4 74 26 73 19 66M26 73 19 80M232 54 253 53 246 47M253 53 246 59M233 92 255 90 247 84M255 90 248 98' stroke='%23ffffed' stroke-width='2'/%3E%3Cpath d='M34 101Q-6 111 18 128Q34 137 81 134M186 19Q209 4 231 25Q243 39 234 67' stroke='%23ffffed' stroke-width='2' stroke-dasharray='5 7'/%3E%3C/svg%3E") center / contain no-repeat;
+    transform: rotate(-5deg);
+    pointer-events: none;
 }
 html[data-theme="chalkboard"] .hero-text { display: contents; }
-html[data-theme="chalkboard"] .name { grid-column: 1; grid-row: 1; color: var(--accent); font-size: 60px; font-weight: 700; line-height: 1.1; }
-html[data-theme="chalkboard"] .name-cn { margin-left: 0.3em; color: var(--fg); font-size: 0.65em; }
-html[data-theme="chalkboard"] .role { grid-column: 1; grid-row: 2; margin: 2px 0 10px; color: var(--accent-2); font-size: 28px; font-weight: 600; }
-html[data-theme="chalkboard"] .bio { grid-column: 1; grid-row: 3; }
+html[data-theme="chalkboard"] .name {
+    color: var(--accent);
+    font-size: min(7.6vw, 82px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+}
+html[data-theme="chalkboard"] .surname { position: relative; }
+html[data-theme="chalkboard"] .surname::after {
+    content: "";
+    position: absolute;
+    bottom: .06em;
+    left: -.05em;
+    width: 116%;
+    height: .09em;
+    border-top: 3px solid currentColor;
+    border-radius: 50%;
+    transform: rotate(-4deg);
+}
+html[data-theme="chalkboard"] .name-cn { margin-left: .28em; color: var(--fg); font-size: .5em; }
+html[data-theme="chalkboard"] .role {
+    max-width: 70%;
+    margin: 12px 0 20px;
+    font: 700 18px/1.4 var(--font-notes);
+    color: var(--accent-2);
+    text-wrap: balance;
+}
+html[data-theme="chalkboard"] .bio { max-width: 835px; font-size: 27px; line-height: 1.4; }
 html[data-theme="chalkboard"] .bio strong { color: #ffd0de; font-weight: 700; }
+html[data-theme="chalkboard"] .bio .mark { color: var(--accent); white-space: nowrap; }
 html[data-theme="chalkboard"] .bio a {
     color: var(--accent-2);
     text-decoration: underline wavy rgba(143, 211, 255, 0.55) 1.5px;
@@ -74,19 +123,22 @@ html[data-theme="chalkboard"] .bio a {
 }
 html[data-theme="chalkboard"] .contact {
     grid-column: 1 / -1;
-    grid-row: 4;
     display: flex;
     flex-wrap: wrap;
     gap: 8px 28px;
-    margin-top: 20px;
-    padding-top: 18px;
+    margin-top: 22px;
+    padding-top: 14px;
     border-top: 2px dashed var(--border);
 }
-html[data-theme="chalkboard"] .contact-link { color: var(--fg); font-size: 25px; text-decoration: none; }
+html[data-theme="chalkboard"] .contact-link { min-height: 42px; color: var(--fg); font-size: 26px; font-weight: 600; text-decoration: none; }
 html[data-theme="chalkboard"] .contact-link .icon { color: var(--accent); font-size: 22px; }
 
 /* Section titles underlined with a slightly wavy chalk stroke. */
-html[data-theme="chalkboard"] .content { display: grid; gap: 40px; }
+html[data-theme="chalkboard"] .content { gap: 38px; }
+html[data-theme="chalkboard"] :is(.contact-link, .link):is(:hover, :focus-visible) { color: var(--accent); }
+html[data-theme="chalkboard"] :is(.news-list, .honor-list, .entry-authors, .entry-desc) {
+    font: 400 17px/1.55 var(--font-notes);
+}
 html[data-theme="chalkboard"] .block-title {
     display: inline-block;
     margin-bottom: 16px;
@@ -94,7 +146,7 @@ html[data-theme="chalkboard"] .block-title {
     border-bottom: 3px solid var(--border);
     border-radius: 0 0 70% 40% / 0 0 10px 8px;
     color: var(--accent);
-    font-size: 36px;
+    font-size: 40px;
     font-weight: 700;
     line-height: 1.15;
     transform: rotate(-0.6deg);
@@ -102,30 +154,28 @@ html[data-theme="chalkboard"] .block-title {
 html[data-theme="chalkboard"] .block-icon { display: none; }
 
 html[data-theme="chalkboard"] .news-list { display: grid; gap: 8px; }
-html[data-theme="chalkboard"] .news-item { display: flex; gap: 14px; }
-html[data-theme="chalkboard"] .news-item::before { content: "\2013"; color: var(--fg); }
-html[data-theme="chalkboard"] .news-date { min-width: 96px; padding-top: 3px; color: var(--accent-2); font-size: 22px; }
+html[data-theme="chalkboard"] .news-item { display: grid; grid-template-columns: 74px minmax(0,1fr); column-gap: 12px; align-items: baseline; }
+html[data-theme="chalkboard"] .news-date { color: var(--accent-2); font: 600 23px/1.2 var(--font-body); }
 html[data-theme="chalkboard"] .news-text strong { color: var(--accent); font-weight: 700; }
 html[data-theme="chalkboard"] .honor-list { display: grid; gap: 8px; padding: 0; list-style: none; }
 html[data-theme="chalkboard"] .honor-list li::before { content: "\2605"; margin-right: 12px; color: var(--accent); font-size: 20px; }
 
 /* Circled venues, as a lecturer would mark them. */
 html[data-theme="chalkboard"] .entry-list { display: grid; gap: 26px; }
-html[data-theme="chalkboard"] .entry { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 2px; }
+html[data-theme="chalkboard"] .entry { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+html[data-theme="chalkboard"] .entry + .entry { padding-top: 24px; border-top: 1px dashed var(--border); }
 html[data-theme="chalkboard"] .entry-title {
     grid-column: 1 / -1;
-    font-size: 30px;
+    font-size: 32px;
+    color: #fff2b0;
     font-weight: 700;
-    line-height: 1.15;
-    text-decoration: underline wavy rgba(243, 239, 228, 0.35) 1.5px;
-    text-underline-offset: 7px;
+    line-height: 1.23;
+    text-wrap: pretty;
 }
-html[data-theme="chalkboard"] .entry-authors { grid-column: 1; grid-row: 2; padding-top: 3px; color: var(--muted); font-size: 23px; }
+html[data-theme="chalkboard"] .entry-authors { color: var(--muted); }
 html[data-theme="chalkboard"] .entry-badge {
-    grid-column: 2;
-    grid-row: 2;
     justify-self: start;
-    margin-left: 10px;
+    margin: 4px 0;
     padding: 0 18px;
     border: 2.5px solid var(--accent);
     border-radius: 52% 46% 55% 48% / 64% 56% 48% 52%;
@@ -137,7 +187,7 @@ html[data-theme="chalkboard"] .entry-badge {
     transform: rotate(-2deg);
 }
 html[data-theme="chalkboard"] .entry-badge.is-highlight { border-color: #ff9ec0; background: none; color: #ff9ec0; }
-html[data-theme="chalkboard"] .entry-desc { grid-column: 1 / -1; color: var(--muted); font-size: 23px; }
+html[data-theme="chalkboard"] .entry-desc { color: #e4ede7; max-width: 76ch; }
 html[data-theme="chalkboard"] .entry-links { grid-column: 1 / -1; gap: 22px; margin-top: 4px; }
 html[data-theme="chalkboard"] .link {
     color: var(--accent-2);
@@ -150,55 +200,38 @@ html[data-theme="chalkboard"] .link.is-disabled { color: var(--muted); border-bo
 
 html[data-theme="chalkboard"] .site-footer { color: var(--muted); font-size: 22px; text-align: right; transform: rotate(-0.8deg); }
 
+@media (min-width: 960px) {
+    html[data-theme="chalkboard"] .col-side { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; }
+    html[data-theme="chalkboard"] .entry { grid-template-columns: minmax(0, 1fr) auto; column-gap: 18px; }
+    html[data-theme="chalkboard"] .entry-title { grid-column: 1; grid-row: 1; }
+    html[data-theme="chalkboard"] .entry-badge { grid-column: 2; grid-row: 1; align-self: start; }
+    html[data-theme="chalkboard"] :is(.entry-desc,.entry-authors) { grid-column: 1 / -1; }
+}
+@media (max-width: 959px) {
+    html[data-theme="chalkboard"] .page { padding: 28px 32px 42px; border-width: 11px; }
+    html[data-theme="chalkboard"] .bio { font-size: 25px; }
+}
 @media (max-width: 640px) {
-    html[data-theme="chalkboard"] body { font-size: 23px; }
-    html[data-theme="chalkboard"] .page { gap: 30px; margin: 14px 10px 48px; padding: 28px 22px 36px; border-width: 10px; }
-    html[data-theme="chalkboard"] .hero { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
-    html[data-theme="chalkboard"] .name { grid-column: 1; grid-row: 1; font-size: 50px; }
-    html[data-theme="chalkboard"] .role { grid-column: 1; grid-row: 2; font-size: 28px; }
-    html[data-theme="chalkboard"] .bio { grid-column: 1; grid-row: 3; }
-    html[data-theme="chalkboard"] .contact { grid-row: 4; gap: 6px 20px; }
+    html[data-theme="chalkboard"] .page { gap: 26px; margin: 12px 9px 76px; padding: 22px 18px; border-width: 7px; }
+    html[data-theme="chalkboard"] .hero::after { width: 27%; top: 8px; right: 0; }
+    html[data-theme="chalkboard"] .name { font-size: clamp(38px, 10.6vw, 60px); }
+    html[data-theme="chalkboard"] .name-cn { display: block; margin: 6px 0; font-size: 26px; }
+    html[data-theme="chalkboard"] .role { margin: 8px 0 14px; max-width: none; font-size: 16px; }
+    html[data-theme="chalkboard"] .bio { font-size: 23px; }
+    html[data-theme="chalkboard"] .contact { gap: 2px 18px; }
     html[data-theme="chalkboard"] .contact-link { font-size: 23px; }
-    html[data-theme="chalkboard"] .block-title { font-size: 32px; }
-    html[data-theme="chalkboard"] .news-item { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; }
-    html[data-theme="chalkboard"] .news-item::before { display: none; }
-    html[data-theme="chalkboard"] .news-date { min-width: 0; padding-top: 0; }
-    html[data-theme="chalkboard"] .entry { grid-template-columns: minmax(0, 1fr); }
-    html[data-theme="chalkboard"] .entry-badge { grid-column: 1; grid-row: 3; justify-self: start; margin: 6px 0 0; }
-    html[data-theme="chalkboard"] .entry-desc { grid-row: 4; }
-    html[data-theme="chalkboard"] .entry-links { grid-row: 5; }
-}
-
-/* Reading layout */
-html[data-theme="chalkboard"] .page {isolation:isolate}
-html[data-theme="chalkboard"] .page::before {content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.35;background-image:linear-gradient(#daffe019 1px,transparent 1px),linear-gradient(90deg,#daffe019 1px,transparent 1px);background-size:34px 34px}
-html[data-theme="chalkboard"] .hero {position:relative}
-html[data-theme="chalkboard"] .name {font-size:66px}
-html[data-theme="chalkboard"] .role {margin:10px 0 20px}
-html[data-theme="chalkboard"] .bio {max-width:790px;line-height:1.55}
-html[data-theme="chalkboard"] .contact {justify-content:flex-start;margin-top:20px;padding-top:16px}
-html[data-theme="chalkboard"] .entry-title {color:#fff2b0;line-height:1.35}
-html[data-theme="chalkboard"] .entry-desc {line-height:1.5;color:#e4ede7}
-html[data-theme="chalkboard"] .entry + .entry {padding-top:22px;border-top:1px dashed var(--border)}
-@media(min-width:960px){
- html[data-theme="chalkboard"] .hero::after {content:"";position:absolute;right:22px;top:0;width:200px;height:108px;transform:rotate(-8deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 108'%3E%3Cg fill='none' stroke='%23f6d860' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M77 13 143 8 145 76 78 79Z M78 14 46 38 46 96 78 79 M46 96 114 95 145 76 M46 38 112 36 143 8 M114 95 112 36'/%3E%3Cpath stroke='%238fd3ff' d='M14 85Q73 25 174 47 L165 36 M174 47 158 52'/%3E%3Cpath stroke='%23fff7e6' stroke-dasharray='3 6' d='M79 79 160 77 M78 79 34 106 M78 79 77 1'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain}
- html[data-theme="chalkboard"] .name, html[data-theme="chalkboard"] .role {max-width:calc(100% - 230px)}
- html[data-theme="chalkboard"] .col-side {display:grid;grid-template-columns:1.45fr 1fr;gap:32px}
- html[data-theme="chalkboard"] .news-date {min-width:78px}
-}
-@media(max-width:640px){
- html[data-theme="chalkboard"] .page {padding:22px 18px;border-width:7px}
- html[data-theme="chalkboard"] .name {font-size:clamp(38px,11vw,50px)}
- html[data-theme="chalkboard"] .name-cn {display:block;margin:4px 0;font-size:24px}
- html[data-theme="chalkboard"] .role {font-size:24px;margin:8px 0 15px}
- html[data-theme="chalkboard"] .bio {font-size:22px;line-height:1.45}
- html[data-theme="chalkboard"] .news-item {grid-template-columns:70px minmax(0,1fr)}
- html[data-theme="chalkboard"] .entry-title {font-size:27px}
+    html[data-theme="chalkboard"] .contact-link .icon { font-size: 18px; }
+    html[data-theme="chalkboard"] .block-title { font-size: 34px; }
+    html[data-theme="chalkboard"] .news-item { grid-template-columns: 65px minmax(0, 1fr); gap: 10px; }
+    html[data-theme="chalkboard"] .news-date { font-size: 21px; }
+    html[data-theme="chalkboard"] :is(.news-list, .honor-list, .entry-authors, .entry-desc) { font-size: 16px; }
+    html[data-theme="chalkboard"] .entry-title { font-size: 28px; }
+    html[data-theme="chalkboard"] .entry-badge { padding-inline: 12px; font-size: 20px; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
     html[data-theme="chalkboard"] .hero::after {
-        transform: perspective(480px) rotateX(calc(-14deg * var(--motion-y, 0))) rotateY(calc(24deg * var(--motion-x, 0))) rotate(-8deg);
+        transform: perspective(480px) rotateX(calc(-14deg * var(--motion-y, 0))) rotateY(calc(24deg * var(--motion-x, 0))) rotate(-5deg);
         transition: transform .45s ease-out;
         animation: chalk-sketch 1.3s .2s ease-out backwards;
     }

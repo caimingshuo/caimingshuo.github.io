@@ -8,7 +8,7 @@
 [data-theme="pixel"] {
     --bg: #1b1f3b;
     --fg: #f4f0e0;
-    --muted: #b4b2c6;
+    --muted: #c7c8d9;
     --accent: #f8b800;
     --accent-2: #38b764;
     --surface: #232849;
@@ -17,6 +17,7 @@
     --font-body: "VT323", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", monospace;
     --font-display: "Press Start 2P", "VT323", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", monospace;
     --font-mono: "VT323", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", monospace;
+    --font-title: "Pixelify Sans", "VT323", monospace;
     --page-width: 1160px;
 
     /* Parts only this theme uses. The two sprites are stepped clip-paths in
@@ -30,7 +31,7 @@
     --px-row: #2a3057;
     --px-gold: #f8b800;
     --px-gold-deep: #9c6d00;
-    --px-green: #38b764;
+    --px-green: #75eab3;
     --px-blue: #5ac0ff;
     --px-side: #8f8a7c;
     --px-dim: rgba(244, 240, 224, 0.32);
@@ -72,7 +73,7 @@
    centring. */
 html[data-theme="pixel"] .page {
     gap: 32px;
-    padding: 72px 40px 104px;
+    padding: 144px 40px 104px;
     margin-left: max(0px, round(down, calc((100% - var(--page-width)) / 2), 1px));
     margin-right: auto;
     font-family: var(--font-body);
@@ -90,6 +91,28 @@ html[data-theme="pixel"] .backdrop {
         to bottom,
         var(--px-scan) 0 4px,
         transparent 4px 8px);
+}
+
+/* A pixel skyline in three planes. The sun stays inside the viewport and
+   the silhouetted buildings tile at the edge on wide screens. */
+@media screen {
+    html[data-theme="pixel"] .backdrop {
+        --horizon: 176px;
+        position: absolute;
+        height: var(--horizon);
+        background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44' shape-rendering='crispEdges'%3E%3Cpath fill='%23aa659c' d='M0 34V23H7V21H15V18H22V16H31V18H38V20H46V22H50V24H61V20H72V17H77V15H83V14H92V16H98V18H103V19H111V22H119V23H135V20H142V18H154V15H165V13H170V12H177V15H182V17H192V19H199V22H213V20H224V22H234V23H240V34Z'/%3E%3Cpath fill='%23674f9c' d='M0 35V26H2V20H7V18H9V20H14V27H19V25H23V21H31V20H34V16H36V14H39V16H41V22H47V28H53V23H56V17H59V12H65V17H68V25H71V22H76V28H80V18H91V26H98V23H107V28H116V20H124V24H135V26H148V23H159V29H166V25H174V22H179V19H187V22H192V26H203V20H208V14H212V12H215V14H219V23H228V18H233V25H238V26H240V35Z'/%3E%3Cpath fill='%2338386e' d='M0 44V29H5V24H14V27H24V14H32V13H34V26H40V30H46V27H54V23H64V26H73V25H84V29H90V23H95V19H97V8H98V19H100V23H105V29H110V27H119V32H130V26H134V22H148V31H157V23H161V18H164V15H167V18H170V28H179V25H192V27H202V22H211V28H217V23H222V21H228V25H237V29H240V44Z'/%3E%3Cpath fill='%23212348' d='M0 44V31H3V29H6V26H10V29H15V32H20V27H24V33H31V25H36V24H38V27H42V34H55V30H64V32H70V28H73V15H74V11H75V15H77V28H83V36H91V31H102V35H111V28H115V25H121V28H123V33H132V29H146V33H150V31H164V29H176V30H184V21H191V28H199V31H206V24H212V21H214V23H218V35H223V28H228V30H230V18H237V31H240V44Z'/%3E%3Cpath stroke='%23ffcc8f' d='M6 31h2m1 0h2m15-15h2m1 0h3m-5 2h1m1 0h1m0 3h2M33 28h2m1 0h2M59 26h1m1 0h2M84 22h2M95 26h1m2 0h1M105 27h1M115 30h2M137 24h1m1 0h3m1 0h2M162 22h1m1 0h1M186 23h2m1 0h1M207 26h2m1 0h3M233 20h2M233 23h2M233 26h2'/%3E%3Cpath stroke='%23ff7698' d='M74 10h1M97 7h1M30 18h2M58 30h3M125 28h2M186 26h2M215 26h1M233 22h2'/%3E%3Cpath stroke='%23f9d7a0' d='M0 13h17m-13-2h7M40 14h14m-12-2h7M114 15h23m-16-2h9M187 9h17m-12-2h7M236 13h4'/%3E%3C/svg%3E") 50% bottom / auto 100% repeat-x,
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffe099' d='M0 9H1V7H2V5H3V4H4V3H5V2H7V1H9V0H15V1H17V2H19V3H20V4H21V5H22V7H23V9H24V12H0ZM0 13H24V15H0ZM1 16H23V17H1ZM3 18H21V19H3ZM5 20H19V21H5ZM8 22H16V23H8Z'/%3E%3C/svg%3E") 72% 17% / auto 51% no-repeat,
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 162 56' shape-rendering='crispEdges'%3E%3Cpath stroke='%23f0edff' d='M7 12h5m-3-2v5M23 29h1M41 4h1M63 21h1M65 8h1M90 26h3m-2-1v3M120 11h5m-3-2v5M135 26h1M153 8h1M15 45h1M102 48h1M71 40h1'/%3E%3C/svg%3E") 0 top / auto 75% repeat-x,
+            linear-gradient(#3b3474, #b463ac 25%, #fd9583 48%, #f7ac76 62%, #212348 62%);
+        image-rendering: pixelated;
+    }
+    html[data-theme="pixel"] .backdrop::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(#2511391a 0 1px, transparent 1px 4px);
+    }
 }
 
 /* VT323 and Press Start 2P have one weight: emphasis is colour, never a
@@ -154,9 +177,10 @@ html[data-theme="pixel"] .hero {
     grid-template-rows: auto auto;
     justify-content: space-between;
     column-gap: 40px;
-    row-gap: 32px;
+    row-gap: 20px;
+    align-content: start;
     align-items: start;
-    padding: 56px 24px 40px;
+    padding: 64px 32px 36px;
 }
 
 html[data-theme="pixel"] .hero-text { display: contents; }
@@ -172,24 +196,16 @@ html[data-theme="pixel"] .name {
     background: var(--px-gold);
     box-shadow: 8px 8px 0 var(--px-void);
     color: var(--px-ink);
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 24px;
-    text-transform: uppercase;
+    font: 700 38px/1 var(--font-title);
+    letter-spacing: -.025em;
     white-space: nowrap;
 }
-
-/* The Chinese name is not in the pixel font: it comes from the system at
-   body size, in its own 24 px box so that it leaves the line box alone */
+html[data-theme="pixel"] .surname { color: #6e2c1e; }
 html[data-theme="pixel"] .name-cn {
-    display: inline-block;
-    margin-left: 20px;
+    margin-left: 10px;
     color: var(--px-ink);
-    font-family: var(--font-body);
     font-size: 24px;
-    line-height: 24px;
-    vertical-align: top;
+    vertical-align: .08em;
     white-space: nowrap;
 }
 
@@ -225,8 +241,7 @@ html[data-theme="pixel"] .bio {
     grid-column: 1;
     grid-row: 2;
     color: var(--fg);
-    font-size: 24px;
-    line-height: 36px;
+    font: 450 22px/1.48 var(--font-title);
 }
 
 html[data-theme="pixel"] .bio p + p { margin-top: 16px; }
@@ -254,9 +269,9 @@ html[data-theme="pixel"] .bio a:hover {
 html[data-theme="pixel"] .bio p:last-child::after {
     content: "";
     display: inline-block;
-    width: 12px;
-    height: 22px;
-    margin: 7px 0 0 6px;
+    width: 10px;
+    height: 20px;
+    margin: 6px 0 0 6px;
     background: var(--px-paper);
     vertical-align: top;
     animation: pixel-blink 1.2s step-end infinite;
@@ -286,7 +301,7 @@ html[data-theme="pixel"] .contact-link {
     align-items: center;
     justify-content: center;
     gap: 0;
-    padding: 16px;
+    padding: 12px;
     border: 4px solid var(--px-ink);
     border-radius: 0;
     background: var(--px-paper);
@@ -445,6 +460,7 @@ html[data-theme="pixel"] .honor-list li::before {
    the unused rows of an entry without authors or description cost nothing. */
 html[data-theme="pixel"] .entry-list {
     gap: 0;
+    margin-inline: -24px;
     counter-reset: pixel-item;
 }
 
@@ -455,7 +471,6 @@ html[data-theme="pixel"] .entry {
     grid-template-rows: repeat(6, auto);
     column-gap: 24px;
     row-gap: 0;
-    margin: 0 -24px;
     padding: 24px;
     counter-increment: pixel-item;
 }
@@ -540,9 +555,8 @@ html[data-theme="pixel"] .entry-badge.is-highlight {
 html[data-theme="pixel"] .entry-title {
     margin-bottom: 8px;
     color: var(--px-gold);
-    font-size: 32px;
-    font-weight: 400;
-    line-height: 36px;
+    font: 600 28px/1.2 var(--font-title);
+    text-wrap: pretty;
 }
 
 html[data-theme="pixel"] .block[data-block="projects"] .entry-title { color: var(--px-green); }
@@ -637,7 +651,7 @@ html[data-theme="pixel"] .site-footer {
 /* Below this the trophy names would wrap next to the quest log: every window
    takes the full width and the buttons drop under the text. */
 @media (max-width: 1099px) {
-    html[data-theme="pixel"] .page { padding: 64px 24px 96px; }
+    html[data-theme="pixel"] .page { padding: 144px 24px 96px; }
 
     html[data-theme="pixel"] .content { grid-template-columns: minmax(0, 1fr); }
 
@@ -689,7 +703,7 @@ html[data-theme="pixel"] .site-footer {
 @media (max-width: 759px) {
     html[data-theme="pixel"] .page {
         gap: 24px;
-        padding: 64px 12px 96px;
+        padding: 112px 12px 96px;
     }
 
     html[data-theme="pixel"] .content { gap: 24px; }
@@ -702,10 +716,11 @@ html[data-theme="pixel"] .site-footer {
     html[data-theme="pixel"] .name {
         left: 16px;
         max-width: calc(100% - 28px);
-        padding: 12px 16px;
+        padding: 10px 14px;
+        font-size: clamp(24px, 7.5vw, 34px);
     }
 
-    html[data-theme="pixel"] .name-cn { margin-left: 16px; font-size: 22px; }
+    html[data-theme="pixel"] .name-cn { margin-left: 6px; font-size: 19px; }
 
     /* Level on its own line, then the class */
     html[data-theme="pixel"] .study-year::after {
@@ -764,12 +779,13 @@ html[data-theme="pixel"] .site-footer {
         vertical-align: top;
     }
 
+    html[data-theme="pixel"] .entry-list { margin-inline: -16px; }
+
     /* Slot and type share a header row, name and description get the width */
     html[data-theme="pixel"] .entry {
         grid-template-columns: 48px minmax(0, 1fr);
         grid-template-rows: minmax(48px, auto);
         column-gap: 12px;
-        margin: 0 -16px;
         padding: 24px 16px;
     }
 
@@ -795,20 +811,14 @@ html[data-theme="pixel"] .site-footer {
     html[data-theme="pixel"] .entry-desc { grid-column: 1 / -1; }
 }
 
-/* The plate keeps the 16 px name down to 360 px by tightening around it: the
-   negative margin takes back a quarter of the space that precedes the Chinese
-   name. Below that the name itself shrinks. */
-@media (max-width: 389px) {
-    html[data-theme="pixel"] .name-cn { margin-left: -4px; font-size: 20px; line-height: 20px; }
+@media screen and (max-width: 759px) {
+    html[data-theme="pixel"] .backdrop { --horizon: 132px; }
+    html[data-theme="pixel"] .entry-title { font-size: 25px; }
+    html[data-theme="pixel"] .entry-links { margin-top: 12px; }
 }
-
-@media (max-width: 369px) {
-    html[data-theme="pixel"] .name { padding: 12px; }
-}
-
 @media (max-width: 359px) {
-    html[data-theme="pixel"] .name { padding: 8px 12px; font-size: 12px; }
-    html[data-theme="pixel"] .name-cn { margin-left: 0; font-size: 18px; line-height: 18px; }
+    html[data-theme="pixel"] .name { left: 10px; padding: 10px 8px; }
+    html[data-theme="pixel"] .name-cn { font-size: 16px; }
 }
 
 /* ==========================================================================
@@ -829,6 +839,9 @@ html.js.theme-enter[data-theme="pixel"] .block {
     html[data-theme="pixel"] .contact-link,
     html[data-theme="pixel"] .link,
     html[data-theme="pixel"] .block-title::before { animation: none; transition: none; }
+    html[data-theme="pixel"] .contact-link:hover,
+    html[data-theme="pixel"] .link:hover,
+    html[data-theme="pixel"] .block:is(:hover,:focus-within) .block-title::before { translate: none; transition: none; }
 }
 
 /* ==========================================================================
@@ -905,7 +918,7 @@ html.js.theme-enter[data-theme="pixel"] .block {
 }
 
 /* A 9×8 heart and a health bar on the open edge of the cartridge. */
-@media screen and (min-width: 560px) {
+@media screen and (min-width: 620px) {
     html[data-theme="pixel"] .hero-text::after {
         content: "";
         position: absolute;
@@ -929,11 +942,12 @@ html.js.theme-enter[data-theme="pixel"] .block {
 html[data-theme="pixel"] .entry-title:has(a:hover,a:focus-visible) { color: var(--px-blue); }
 html[data-theme="pixel"] .contact-link:focus-visible { background: var(--px-gold); }
 @media screen and (max-width: 759px) {
-    html[data-theme="pixel"] .bio { font-size: 22px; line-height: 1.36; }
+    html[data-theme="pixel"] .bio { font-size: 18px; line-height: 1.48; }
     html[data-theme="pixel"] .contact li:last-child { grid-column: 1 / -1; }
     html[data-theme="pixel"] .contact { gap: 16px; }
     html[data-theme="pixel"] .contact-link { padding-block: 10px; }
     html[data-theme="pixel"] .hero { row-gap: 16px; padding-bottom: 26px; }
+    html[data-theme="pixel"] .role { text-wrap: balance; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {

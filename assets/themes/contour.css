@@ -60,30 +60,33 @@ html[data-theme="contour"] .hero-text::after {
 }
 html[data-theme="contour"] .hero-text {max-width: 51%}
 html[data-theme="contour"] .name {
-    font: 480 clamp(50px, 6.5vw, 88px)/1.05 var(--font-display);
+    font: 510 clamp(49px, 6.45vw, 88px)/1.05 var(--font-display);
     letter-spacing: -.06em;
 }
 html[data-theme="contour"] .name-cn {
-    font: 600 .23em/1.1 "Songti SC", serif;
+    font: 600 max(13px,.23em)/1.1 "Songti SC", "STSong", "Noto Serif CJK SC", serif;
     letter-spacing: .14em;
-    color: var(--accent);
+    color: #fff7e5;
+    background: var(--accent);
     writing-mode: vertical-rl;
     margin: 0 0 0 .6em;
     padding: .26em .14em .12em;
-    border: 1px solid;
-    border-radius: 3px;
+    border: 1px solid var(--bg);
+    border-radius: 2px;
+    outline: 1px solid var(--accent);
+    rotate: 1.5deg;
     vertical-align: .04em;
 }
 html[data-theme="contour"] .role {
-    font: 500 12px/1.65 var(--font-mono);
-    letter-spacing: .058em;
+    font: italic 485 clamp(20px, 1.88vw, 25px)/1.3 var(--font-display);
+    letter-spacing: -.017em;
     text-wrap: balance;
-    text-transform: uppercase;
+    margin-top: 5px;
 }
 html[data-theme="contour"] .bio {
     max-width: 54ch;
     font-size: clamp(15px, 1.26vw, 17px);
-    margin-top: 26px;
+    margin-top: 22px;
     line-height: 1.65;
     color: #354d4b;
 }
@@ -127,13 +130,19 @@ html[data-theme="contour"] .col {display: flex; flex-direction: column; gap: 48p
 html[data-theme="contour"] .col-side {order: 2}
 html[data-theme="contour"] .block {scroll-margin: 36px}
 html[data-theme="contour"] .block-title {font-size: clamp(30px, 3vw, 40px); letter-spacing: -.04em; font-weight: 500; margin-bottom: 21px}
-html[data-theme="contour"] .block-title::before {content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #ce4c32; margin: 0 13px .18em 0}
+/* Repeat the fine bands of the setting sun at each section. */
+html[data-theme="contour"] .block-title::before {
+    content: ""; display: inline-block; width: .42em; height: .42em;
+    margin: 0 .38em .08em 0; border-radius: 50%;
+    background: linear-gradient(#bb4128, #d5613f 60%, #ec9456);
+    mask-image: linear-gradient(#000 47%, transparent 47%), repeating-linear-gradient(#000 0 2px, transparent 2px 3px);
+}
 html[data-theme="contour"] .entry, html[data-theme="contour"] .news-item {
     border-top: 1px solid var(--border);
     padding: 21px 0 0;
     gap: 8px;
 }
-html[data-theme="contour"] .entry-title {font-size: clamp(20px, 1.8vw, 25px); letter-spacing: -.032em; font-weight: 570; text-wrap: pretty}
+html[data-theme="contour"] .entry-title {font: 545 clamp(23px, 2.1vw, 29px)/1.22 var(--font-display); letter-spacing: -.028em; text-wrap: balance}
 html[data-theme="contour"] .entry-badge, html[data-theme="contour"] .news-date {
     background: none;
     font: 500 12px/1.55 var(--font-mono);
@@ -142,6 +151,8 @@ html[data-theme="contour"] .entry-badge, html[data-theme="contour"] .news-date {
     color: var(--accent);
     text-transform: uppercase;
 }
+html[data-theme="contour"] .entry-authors {font: italic 450 18px/1.35 var(--font-display); color: var(--accent-2)}
+html[data-theme="contour"] .entry-desc {max-width: 60ch}
 html[data-theme="contour"] .news-list {gap: 19px}
 html[data-theme="contour"] .news-item {flex-direction: column}
 html[data-theme="contour"] .honor-list {list-style: circle}
@@ -174,9 +185,10 @@ html[data-theme="contour"] .site-footer {font: 400 12px/1.7 var(--font-mono); co
     }
     /* Only the back plate reserves the second grid row. */
     html[data-theme="contour"] .hero::before {position: static; grid-row: 2}
-    html[data-theme="contour"] .name {font-size: clamp(38px, 11.8vw, 72px)}
-    html[data-theme="contour"] .bio {max-width: none; margin-top: 16px}
-    html[data-theme="contour"] .contact {margin-top: 14px; gap: 0 13px}
+    html[data-theme="contour"] .name {font-size: clamp(37px, 12.35vw, 76px)}
+    html[data-theme="contour"] .role {font-size: clamp(19px, 4.6vw, 23px)}
+    html[data-theme="contour"] .bio {max-width: none; margin-top: 16px; font-size: 16px; line-height: 1.55}
+    html[data-theme="contour"] .contact {margin-top: 14px; width: min(100%,380px); justify-content: space-between; gap: 0 5px}
     html[data-theme="contour"] .contact-link {font-size: 13px}
     html[data-theme="contour"] .contact-link .icon {display: none}
     html[data-theme="contour"] .section-nav {justify-content: space-between; gap: 4px}

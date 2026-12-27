@@ -4,7 +4,7 @@
     --bg: #2a1240;
     --fg: #2a1633;
     --muted: #6b5570;
-    --accent: #c9304a;
+    --accent: #ad2543;
     --accent-2: #a8326e;
     --surface: #fff6ec;
     --border: rgba(42, 22, 51, 0.18);
@@ -57,6 +57,12 @@ html[data-theme="scrollworld"] .backdrop::after {
     inset: 0;
     z-index: 0;
     background:
+        radial-gradient(circle at 12% 21%, #fff3d1 0 1px, #ffbd9b88 2px, transparent 5px),
+        radial-gradient(circle at 80% 13%, #ffd7c9 0 1px, transparent 2px),
+        radial-gradient(circle at 66% 7%, #ffe0b8 0 1px, transparent 1.6px),
+        radial-gradient(circle at 20% 11%, #ffd7c9 0 1px, transparent 1.6px),
+        radial-gradient(circle at 6% 45%, #ffd7c9 0 1px, transparent 1.6px),
+        radial-gradient(circle at 93% 29%, #fff3d1 0 1px, #ffbd9b88 2px, transparent 5px),
         radial-gradient(ellipse 58% 30% at 50% 64%, #fff4d2 0 5%, rgba(255, 208, 142, 0.92) 13%, rgba(255, 142, 112, 0.6) 42%, rgba(255, 110, 110, 0) 72%),
         linear-gradient(to bottom, #2a1240 0%, #55205a 30%, #a3386a 52%, #e8606e 62%, #ffb27a 64%, #ff8a62 64.4%, #7a2b5e 78%, #3a1748 100%);
     opacity: clamp(0, 1.25 - var(--scroll, 0) * 1.5, 1);
@@ -206,27 +212,45 @@ html[data-theme="scrollworld"] .hero-text {
 html[data-theme="scrollworld"] .name {
     font-family: var(--font-display);
     font-size: clamp(26px, 4.3vw, 54px);
-    font-weight: 600;
-    line-height: 1.08;
-    letter-spacing: -0.012em;
+    font-weight: 700;
+    line-height: 1.11;
+    letter-spacing: -.038em;
+    /* A second impression of the ink makes the lettering stand off the card. */
+    text-shadow: .023em .037em var(--surface), .052em .069em #f7a080;
+    transform: skewX(-7deg);
+    transform-origin: 0 40%;
 }
+html[data-theme="scrollworld"] .surname { color: #93234f; }
 html[data-theme="scrollworld"] .name-cn {
     display: block;
-    margin: 12px 0 0;
+    margin: 16px 0 0;
     color: var(--fg);
+    transform: skewX(7deg);
+    text-shadow: none;
     font-family: var(--font-body);
     font-size: max(12px, 0.34em);
     font-weight: 500;
     letter-spacing: 0.42em;
 }
+html[data-theme="scrollworld"] .name-cn::after {
+    content: "";
+    display: inline-block;
+    margin-left: .65em;
+    width: 4em;
+    height: .4em;
+    vertical-align: .18em;
+    background: repeating-linear-gradient(115deg, #dc4068 0 3px, transparent 3px 6px);
+    mask-image: linear-gradient(90deg, #000, transparent);
+}
 html[data-theme="scrollworld"] .role {
-    margin-top: 16px;
+    margin-top: 19px;
     color: var(--accent);
     font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 500;
     line-height: 1.5;
-    letter-spacing: 0.04em;
+    letter-spacing: .012em;
+    text-wrap: balance;
 }
 html[data-theme="scrollworld"] .role::before {
     content: "";
@@ -240,7 +264,7 @@ html[data-theme="scrollworld"] .role::before {
     box-shadow: 0 0 0 4px rgba(201, 48, 74, 0.16);
 }
 html[data-theme="scrollworld"] .bio { margin-top: 22px; max-width: 62ch; }
-html[data-theme="scrollworld"] .bio p { font-size: 17px; line-height: 1.62; }
+html[data-theme="scrollworld"] .bio p { font-size: clamp(17px,1.32vw,18px); line-height: 1.56; }
 html[data-theme="scrollworld"] .bio strong { font-weight: 700; }
 html[data-theme="scrollworld"] .bio a {
     color: var(--accent);
@@ -314,15 +338,16 @@ html[data-theme="scrollworld"] .block > ul { grid-area: 2 / 1; margin: 0; paddin
 html[data-theme="scrollworld"] .block-title {
     font-family: var(--font-display);
     font-size: clamp(21px, 2.5vw, 32px);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.008em;
+    font-weight: 680;
+    line-height: 1.23;
+    letter-spacing: -.029em;
+    text-wrap: balance;
 }
 html[data-theme="scrollworld"] .block-title::before {
     content: counter(sw-scene, decimal-leading-zero) " / 04";
     display: block;
     margin-bottom: 10px;
-    color: var(--muted);
+    color: var(--accent);
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 500;
@@ -458,7 +483,7 @@ html[data-theme="scrollworld"] .entry-badge {
     letter-spacing: 0.02em;
 }
 html[data-theme="scrollworld"] .entry-badge.is-highlight { background: rgba(168, 50, 110, 0.1); color: var(--accent-2); }
-html[data-theme="scrollworld"] .entry-title { font-size: 17.5px; font-weight: 700; line-height: 1.3; letter-spacing: -0.005em; }
+html[data-theme="scrollworld"] .entry-title { font-size: 17.5px; font-weight: 750; line-height: 1.27; letter-spacing: -.014em; text-wrap: balance; }
 html[data-theme="scrollworld"] .entry-authors,
 html[data-theme="scrollworld"] .entry-desc { font-size: 15px; line-height: 1.5; }
 html[data-theme="scrollworld"] .entry-authors strong { color: var(--fg); font-weight: 700; }
@@ -491,9 +516,10 @@ html[data-theme="scrollworld"] .block[data-block="publications"]::before {
     transform: rotateY(28deg) rotateX(4deg);
 }
 html[data-theme="scrollworld"] .block[data-block="publications"] .entry-list { grid-template-columns: minmax(0, 1fr); }
-html[data-theme="scrollworld"] .block[data-block="publications"] .entry:nth-child(1) { transform: translateZ(-70px) rotateY(3deg); }
-html[data-theme="scrollworld"] .block[data-block="publications"] .entry:nth-child(2) { transform: translateZ(40px) rotateY(-3deg); }
-html[data-theme="scrollworld"] .block[data-block="publications"] .entry:hover { transform: none; translate: 0 -3px; }
+/* Leave the links on the panel plane. The paper stack carries the depth. */
+html[data-theme="scrollworld"] .block[data-block="publications"] .entry:is(:hover,:focus-within) {
+    box-shadow: 0 4px 0 #ffd7cb, 0 14px 24px -16px #68214b59;
+}
 
 /* Scene 4, Projects: six tiles laid out over a field of cubes. */
 html[data-theme="scrollworld"] .block[data-block="projects"]::before {
@@ -518,7 +544,6 @@ html[data-theme="scrollworld"] .block[data-block="projects"] .entry-list { grid-
 html[data-theme="scrollworld"] .block[data-block="projects"] .entry { padding: 14px 16px 13px; gap: 5px; }
 html[data-theme="scrollworld"] .block[data-block="projects"] .entry-title { font-size: 16px; }
 html[data-theme="scrollworld"] .block[data-block="projects"] .entry-desc { font-size: 14.5px; line-height: 1.45; }
-html[data-theme="scrollworld"] .block[data-block="projects"] .entry:nth-child(3n + 2) { transform: translateZ(-90px); }
 
 /* ---- Landing strip ---------------------------------------------------------- */
 
@@ -563,7 +588,8 @@ html[data-theme="scrollworld"] .section-nav a {
     text-transform: uppercase;
     text-decoration: none;
     white-space: nowrap;
-    opacity: 0.78;
+    opacity: .94;
+    text-shadow: 0 1px 3px #421837;
     transition: opacity 0.2s ease;
 }
 html[data-theme="scrollworld"] .section-nav a::after {
@@ -583,6 +609,15 @@ html[data-theme="scrollworld"] .section-nav a:focus-visible { outline-color: var
 
 /* ---- Narrow screens: one column, the objects step aside --------------------- */
 
+/* Leave the labels clear of the intro at laptop and tablet widths. */
+@media (min-width: 861px) and (max-width: 1100px) {
+    html[data-theme="scrollworld"] .hero { padding-inline: 24px 164px; }
+    html[data-theme="scrollworld"] .block[data-block="projects"] .entry-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    html[data-theme="scrollworld"] .honor-list { grid-template-columns: minmax(0, 1fr); }
+    html[data-theme="scrollworld"] .honor-list li { min-height: 0; padding: 14px 16px 48px; }
+}
 @media (max-width: 860px) {
 
     html[data-theme="scrollworld"] .hero,
@@ -600,7 +635,7 @@ html[data-theme="scrollworld"] .section-nav a:focus-visible { outline-color: var
     html[data-theme="scrollworld"] .block::after { align-self: stretch; }
     html[data-theme="scrollworld"] .block::before { display: none; }
     html[data-theme="scrollworld"] .hero-text { padding: 24px 22px; border-radius: 22px; }
-    html[data-theme="scrollworld"] .name { font-size: clamp(24px, 7.6vw, 34px); }
+    html[data-theme="scrollworld"] .name { font-size: clamp(24px, 7.6vw, 40px); }
     html[data-theme="scrollworld"] .bio { margin-top: 18px; }
     html[data-theme="scrollworld"] .bio p { font-size: 15.5px; line-height: 1.55; }
     html[data-theme="scrollworld"] .contact { gap: 8px; margin-top: 20px; }
@@ -626,7 +661,7 @@ html[data-theme="scrollworld"] .section-nav a:focus-visible { outline-color: var
     html[data-theme="scrollworld"] .section-nav { right: 8px; gap: 10px; }
     /* Dots only: the names stay for screen readers, the labels step out of sight. */
     html[data-theme="scrollworld"] .section-nav a,
-    html[data-theme="scrollworld"] .section-nav a[aria-current] { max-width: 24px; gap: 0; padding: 8px 0 8px 8px; color: transparent; overflow: hidden; }
+    html[data-theme="scrollworld"] .section-nav a[aria-current] { max-width: 24px; gap: 0; padding: 8px 0 8px 8px; color: transparent; text-shadow: none; overflow: hidden; }
     html[data-theme="scrollworld"] .site-footer { padding: 6vh 20px 14vh; font-size: 12px; }
 }
 
@@ -651,6 +686,10 @@ html[data-theme="scrollworld"] .section-nav a:focus-visible { outline-color: var
         opacity: 1;
         translate: none;
         scale: none;
+    }
+    html[data-theme="scrollworld"] .page :is(.entry, .contact-link, .honor-list li, .news-item) {
+        transition: none;
+        translate: none;
     }
     html[data-theme="scrollworld"] .hero::before,
     html[data-theme="scrollworld"] .block[data-block="honors"]::before,
@@ -695,7 +734,26 @@ html[data-theme="scrollworld"] .entry {
 html[data-theme="scrollworld"] .entry:focus-within { border-color: var(--accent); }
 html[data-theme="scrollworld"] .block[data-block="publications"] .entry-title { font-size: clamp(18px, 1.4vw, 21px); }
 @media (max-width: 860px) {
-    html[data-theme="scrollworld"] .hero-text::before { width: 36px; top: 60px; }
-    html[data-theme="scrollworld"] .hero-text .name-cn { margin-top: 16px; }
+    html[data-theme="scrollworld"] .hero-text::before { width: clamp(32px, 9vw, 50px); top: 57px; }
+    html[data-theme="scrollworld"] .contact-link:is(:hover,:focus-visible) { translate: none; }
+    html[data-theme="scrollworld"] .hero-text .name-cn { margin-top: 16px; font-size: 15px; }
+    html[data-theme="scrollworld"] .role { letter-spacing: 0; }
+    html[data-theme="scrollworld"] .block-title { font-size: clamp(19px,4.95vw,27px); }
+    html[data-theme="scrollworld"] .link { min-height: 34px; }
     html[data-theme="scrollworld"] .contact-link { min-height: 38px; }
+}
+
+@media (max-width: 570px) {
+    html[data-theme="scrollworld"] .contact {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        width: 100%;
+    }
+    html[data-theme="scrollworld"] .contact li { grid-column: span 2; }
+    html[data-theme="scrollworld"] .contact li:nth-child(n+4) { grid-column: span 3; }
+    html[data-theme="scrollworld"] .contact-link { justify-content: center; width: 100%; padding-inline: 0; }
+}
+@media (max-width: 362px) {
+    html[data-theme="scrollworld"] .hero-text { padding-inline: 17px; }
+    html[data-theme="scrollworld"] .contact-link .icon { width: 13px; height: 13px; }
 }

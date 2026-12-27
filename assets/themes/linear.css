@@ -11,7 +11,7 @@
     --border: #23252a;
     --radius: 12px;
     --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-    --font-display: var(--font-body);
+    --font-display: "Sora", var(--font-body);
     --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
     --page-width: 1280px;
 
@@ -833,12 +833,28 @@ html.js[data-theme="linear"] .entry.will-reveal:not(.is-seen) { opacity: 0; tran
 }
 
 html[data-theme="linear"] .name-cn { color: #c0bcee; }
-html[data-theme="linear"] .bio { color: #c2c4cf; }
+html[data-theme="linear"] .bio { color: #cbd0de; }
 html[data-theme="linear"] .entry-desc,
 html[data-theme="linear"] .entry-authors { color: #b9bdca; }
 html[data-theme="linear"] .entry:focus-within { border-color: #aaa9ff; }
 html[data-theme="linear"] .block[data-block="publications"] .entry {
-    background-image: radial-gradient(ellipse at top left, #6764bd22, transparent 70%);
+    background-image: radial-gradient(ellipse at top left, #6764bd2e, transparent 75%);
+    box-shadow: inset 0 1px 0 #ffffff0d;
+}
+html[data-theme="linear"] .block[data-block="publications"] .entry:nth-child(even) {
+    background-image: radial-gradient(ellipse at top right, #ab7ea022, transparent 75%);
+}
+html[data-theme="linear"] .entry-title {
+    font-weight: 570;
+    text-wrap: balance;
+}
+html[data-theme="linear"] .entry-desc { line-height: 1.58; }
+html[data-theme="linear"] :is(.entry-badge,.news-date,.mark) {
+    font-variant-numeric: tabular-nums;
+}
+html[data-theme="linear"] .entry:hover .entry-title,
+html[data-theme="linear"] .entry:focus-within .entry-title {
+    color: #dcdeff;
 }
 html[data-theme="linear"] .block[data-block="publications"] .entry-title {
     font-size: clamp(19px,1.65vw,23px);
@@ -878,13 +894,28 @@ html[data-theme="linear"] .hero-text {
 }
 html[data-theme="linear"] .name {
     margin-top: 0;
-    font-size: clamp(42px, 5.3vw, 72px);
-    letter-spacing: -.055em;
-    font-weight: 530;
+    font-size: clamp(42px, 5.34vw, 73px);
+    letter-spacing: -.063em;
+    font-weight: 520;
+    line-height: 1.12;
+}
+/* The surname picks up the violet and copper light from the profile. */
+@media screen and (forced-colors: none) {
+    @supports (background-clip: text) {
+        html[data-theme="linear"] .surname {
+            background: linear-gradient(116deg, #edefff, #b3b6ff 44%, #ffd9cf 96%);
+            background-clip: text;
+            color: transparent;
+        }
+        html[data-theme="linear"] .surname::selection {
+            color: #10101a;
+            background: #d8d9ff;
+        }
+    }
 }
 html[data-theme="linear"] .name-cn {
     display: inline-block;
-    font-size: clamp(14px, 1.35vw, 19px);
+    font-size: clamp(14px, 1.28vw, 18px);
     letter-spacing: .2em;
     vertical-align: .2em;
 }
@@ -906,7 +937,23 @@ html[data-theme="linear"] .bio { margin-top: 22px; }
 html[data-theme="linear"] .bio strong { color: #ebebf4; }
 html[data-theme="linear"] .contact { margin-top: 26px; }
 html[data-theme="linear"] .block { padding-block: clamp(32px, 3.6vw, 53px); }
-html[data-theme="linear"] .block-title { margin-bottom: 24px; }
+html[data-theme="linear"] .block-title {
+    margin-bottom: 24px;
+    font-size: clamp(21px, 2.55vw, 33px);
+    line-height: 1.24;
+    letter-spacing: -.043em;
+    font-weight: 500;
+}
+html[data-theme="linear"] .block-title::after {
+    color: #bbbdf6;
+    padding-left: 30px;
+    background: linear-gradient(90deg, transparent, #989df4) left center / 22px 1px no-repeat;
+}
+html[data-theme="linear"] .block-icon {
+    background: linear-gradient(155deg, #8883d942, #53579d12);
+    border-color: #a4a0ff4a;
+    color: #cbcaff;
+}
 html[data-theme="linear"] .block[data-block="publications"] { order: -2; }
 html[data-theme="linear"] .block[data-block="projects"] { order: -1; }
 html[data-theme="linear"] .entry .entry-links { margin-top: auto; padding-top: 18px; }
@@ -921,7 +968,7 @@ html[data-theme="linear"] .block[data-block="news"] { --l-band: var(--l-max); }
         max-height: 145px;
         top: calc(var(--l-bar-h) + 4px);
     }
-    html[data-theme="linear"] .name { max-width: 73%; }
+    html[data-theme="linear"] .name { max-width: 73%; font-size: min(8.8vw, 56px); }
     html[data-theme="linear"] .name-cn { display: block; margin: 8px 0; }
     html[data-theme="linear"] .role { margin-top: 10px; font-size: 13px; }
     html[data-theme="linear"] .hero { padding-block: calc(var(--l-bar-h) + 30px) 30px; }
@@ -929,12 +976,21 @@ html[data-theme="linear"] .block[data-block="news"] { --l-band: var(--l-max); }
     html[data-theme="linear"] .contact { margin-top: 20px; }
 }
 @media (max-width: 550px) {
-    html[data-theme="linear"] .name { font-size: 8.2vw; }
+    html[data-theme="linear"] .name { font-size: 9vw; }
     html[data-theme="linear"] .hero::after { width: min(33%, 126px); top: calc(var(--l-bar-h) + 10px); }
 }
 @media (max-width: 410px) {
     html[data-theme="linear"] .role { font-size: 12px; text-wrap: balance; }
     html[data-theme="linear"] .section-nav { padding-inline: 10px; }
+    html[data-theme="linear"] .block-title { gap: 10px; font-size: clamp(18px,5.4vw,22px); }
+    html[data-theme="linear"] .block-icon { width: 34px; height: 34px; padding: 8px; }
+    html[data-theme="linear"] .block-title::after { padding: 0; background: none; }
+    html[data-theme="linear"] .honor-list li { padding-right: 48px; }
+}
+@media (min-width: 768px) and (max-width: 870px) {
+    html[data-theme="linear"] .section-nav::after { margin-right: 12px; }
+    html[data-theme="linear"] .section-nav a { padding-inline: 8px; }
+    html[data-theme="linear"] .section-nav { padding-right: calc(var(--l-inset) + 208px); }
 }
 
 /* Keep motion on the isolated illustration and the light behind it. The

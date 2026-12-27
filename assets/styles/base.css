@@ -1,11 +1,11 @@
 /* ==========================================================================
    Base — shared by every theme.
 
-   The page content lives once in index.html. A theme is a single CSS file in
+   The page content lives once in index.html. Each theme has a CSS file in
    assets/themes/ that restyles it; all of its rules are scoped with
-   html[data-theme="<id>"]. What lives here is only what every theme builds on:
-   tokens, a light reset, a readable skeleton, the theme switcher and the switch
-   animation. See assets/themes/README.md.
+   html[data-theme="<id>"]. Optional scripts draw the interactive illustrations.
+   Shared tokens, a light reset, a readable skeleton, the theme switcher and its
+   animation live here. See assets/themes/README.md.
    ========================================================================== */
 
 /* Token fallbacks, kept at zero specificity so that the [data-theme="<id>"]
@@ -88,7 +88,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .skip-link:focus { transform: none; }
 
 /* The opening theme's stylesheet and fonts arrive just after the HTML. Stay
-   blank until they are in (1.5 s at most) instead of flashing an unstyled page. */
+   blank until they are in (850 ms at most) instead of flashing an unstyled page. */
 html.theme-loading body { visibility: hidden; }
 
 /* No transitions until the page has settled (and during a theme switch): a rule
@@ -139,6 +139,16 @@ html.js:not(.theme-settled) *::after { transition: none !important; }
     font-weight: 400;
     white-space: nowrap;
 }
+
+/* Small CJK subsets keep the signature consistent across operating systems. */
+html[data-theme] .page .name .name-cn {
+    font-family: var(--signature, "Name Sans"), "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-synthesis: none;
+}
+html:is([data-theme="hallmark"], [data-theme="editorial"], [data-theme="tides"], [data-theme="promax"]) { --signature: "Name Serif"; }
+html:is([data-theme="chalkboard"], [data-theme="contour"]) { --signature: "Name Brush"; }
+html:is([data-theme="archify"], [data-theme="scrollworld"], [data-theme="terminal"], [data-theme="riso"]) { --signature: "Name Square"; }
+html[data-theme="pixel"] { --signature: "Name Pixel"; }
 
 .role {
     margin-top: 0.35rem;
@@ -257,7 +267,7 @@ html.js:not(.theme-settled) *::after { transition: none !important; }
     bottom: calc(100% + 10px);
     display: flex;
     flex-direction: column;
-    width: min(522px, 100vw - 2 * var(--edge));
+    width: min(632px, 100vw - 2 * var(--edge));
     max-height: calc(100vh - 116px);
     max-height: calc(100dvh - 116px - env(safe-area-inset-top));
     border: 1px solid var(--line);
@@ -358,7 +368,7 @@ html.js:not(.theme-settled) *::after { transition: none !important; }
 .theme-switcher-grid {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     align-content: start;
     gap: 8px 5px;
     padding: 4px 13px 10px;
@@ -375,7 +385,7 @@ html.js:not(.theme-settled) *::after { transition: none !important; }
     padding: 5px;
     border-radius: 12px;
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 550;
     transition: background 0.15s;
 }
 .theme-switcher-option[aria-selected="true"] {
@@ -434,14 +444,25 @@ html.js:not(.theme-settled) *::after { transition: none !important; }
     height: 376px;
 }
 .theme-switcher-empty button { text-decoration: underline; text-underline-offset: 3px; }
-.theme-switcher .theme-switcher-remember {
+.theme-switcher-foot {
+    display: flex;
+    flex: none;
     justify-content: space-between;
+    align-items: center;
     border-top: 1px solid var(--line);
-    padding: 14px 20px;
-    font-weight: 500;
-    font-size: 13px;
-    border-radius: 0 0 20px 20px;
+    padding: 6px 12px 6px 18px;
 }
+.theme-switcher-foot button {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 13px;
+    font-weight: 550;
+    border-radius: 10px;
+}
+.theme-switcher-foot .theme-switcher-copy { gap: 6px; padding: 0 10px; }
+.theme-switcher-copy:hover { background: var(--switcher-hover); }
+.theme-switcher-copy .icon { font-size: 16px; }
 .theme-switcher-remember span {
     display: block;
     width: 36px;
@@ -462,6 +483,9 @@ html.js:not(.theme-settled) *::after { transition: none !important; }
 .theme-switcher-remember[aria-checked="true"] span { background: var(--switcher-fg); }
 .theme-switcher-remember[aria-checked="true"] span::before { transform: translateX(14px); }
 
+@media (max-width: 610px) {
+    .theme-switcher-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 @media (max-width: 510px) {
     .theme-switcher { --edge: 10px; }
     .theme-switcher-head { padding: 9px 7px 9px 14px; gap: 4px; }
@@ -471,13 +495,20 @@ html.js:not(.theme-settled) *::after { transition: none !important; }
     .theme-switcher-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: 7px; gap: 5px 0; }
     .theme-switcher-filters { padding: 9px 10px; gap: 0; }
     .theme-switcher-filters button { flex: auto; height: 36px; font-size: 12px; }
-    .theme-switcher .theme-switcher-remember { padding: 11px 15px; }
+    .theme-switcher-foot { padding: 4px 8px 4px 13px; }
+    .theme-switcher-foot button { font-size: 12px; }
+    .theme-switcher-foot .theme-switcher-copy { padding-inline: 6px; }
+    .theme-switcher-grid { height: clamp(376px, 136vw, 572px); }
+}
+@media (max-width: 365px) {
+    .theme-switcher-copy .icon { display: none; }
+    .theme-switcher .theme-switcher-option { padding: 3px; }
 }
 @media (max-height: 475px) {
     .theme-switcher-panel { overflow-y: auto; overscroll-behavior: contain; }
     .theme-switcher-head { padding-block: 4px; }
     .theme-switcher-grid, .theme-switcher-empty { min-height: 100px; }
-    .theme-switcher .theme-switcher-remember { padding-block: 8px; }
+    .theme-switcher-foot { padding-block: 2px; }
     .theme-switcher-swatch { aspect-ratio: 16 / 9; }
     .theme-switcher-filters { padding-block: 4px; }
 }
@@ -491,8 +522,10 @@ html.js:not(.theme-settled) *::after { transition: none !important; }
     .theme-switcher-search { margin: 6px 12px 0 0; height: 34px; }
     .theme-switcher-filters { gap: 0; padding-inline: 8px; }
     .theme-switcher-filters button { flex: auto; font-size: 12px; }
+    .theme-switcher-foot .theme-switcher-remember { font-size: 12px; }
     .theme-switcher-grid, .theme-switcher-empty { grid-area: 3 / 1 / 4 / 3; height: auto; }
-    .theme-switcher .theme-switcher-remember {
+    .theme-switcher-foot .theme-switcher-copy { display: none; }
+    .theme-switcher-foot {
         grid-area: 2 / 2;
         padding: 2px 13px 2px 0;
         border: 0;
