@@ -177,25 +177,34 @@
             for (var i = 0; i < themes.length; i++) {
                 if (themes[i].id === asked) { theme = themes[i]; break; }
             }
-            if (!theme) {
-                var featured = themes.filter(function (item) { return item.group === 'Featured'; });
-                // Deal each opening once per round in this tab. Links and pinned
-                // choices bypass the deck, and a new round never repeats the last draw.
-                var key = 'homepage.openings';
-                var seen = [];
-                try { seen = (sessionStorage.getItem(key) || '').split(',').filter(Boolean); }
-                catch (e) { /* Stateless visitors still get a random opening. */ }
-                var pool = featured.filter(function (item) { return seen.indexOf(item.id) === -1; });
-                if (!pool.length) {
-                    var last = seen.pop();
-                    seen = [];
-                    pool = featured.filter(function (item) { return item.id !== last; });
-                    if (!pool.length) pool = featured;
+            // A tab shares one full round between reloads and “Surprise me”.
+            // Only record a switch once its stylesheet has loaded successfully.
+            var key = 'homepage.shuffle';
+            var seen = [];
+            try { seen = (sessionStorage.getItem(key) || '').split(',').filter(Boolean); }
+            catch (e) { /* Keep the round in memory when storage is unavailable. */ }
+            window.homepageShuffle = {
+                pick: function (current) {
+                    var pool = themes.filter(function (item) {
+                        return item.id !== current && seen.indexOf(item.id) === -1;
+                    });
+                    if (!pool.length) {
+                        var last = current || seen[seen.length - 1];
+                        seen = [];
+                        pool = themes.filter(function (item) { return item.id !== last; });
+                        if (!pool.length) pool = themes;
+                    }
+                    return pool[Math.floor(Math.random() * pool.length)];
+                },
+                record: function (id) {
+                    seen.push(id);
+                    try { sessionStorage.setItem(key, seen.join(',')); }
+                    catch (e) { /* Storage is optional. */ }
                 }
-                theme = pool[Math.floor(Math.random() * pool.length)];
-                seen.push(theme.id);
-                try { sessionStorage.setItem(key, seen.join(',')); }
-                catch (e) { /* Storage is optional. */ }
+            };
+            if (!theme) {
+                theme = window.homepageShuffle.pick();
+                window.homepageShuffle.record(theme.id);
             }
 
             root.classList.add('js');
@@ -472,7 +481,7 @@
         </footer>
     </div>
 
-    <script src="assets/app.js?v=104" defer></script>
+    <script src="assets/app.js?v=105" defer></script>
     <script src="assets/details.js" defer></script>
     <script src="assets/mesh.js?v=104" defer></script>
 </body>

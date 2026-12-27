@@ -166,7 +166,7 @@
         syncFeatures();
     }
 
-    function switchTheme(id, origin) {
+    function switchTheme(id, origin, randomDraw) {
         if (!theme(id) || id === current() || switching) return;
         switching = true;
         root.classList.remove('theme-enter');
@@ -180,7 +180,8 @@
                 try { if (theme(localStorage.getItem(preference))) localStorage.setItem(preference, id); }
                 catch (e) { /* Storage is optional. */ }
             }
-            syncUrl(id);
+            if (randomDraw) window.homepageShuffle.record(id);
+            syncUrl(randomDraw ? null : id);
         };
         var settle = function () {
             switching = false;
@@ -212,11 +213,10 @@
         });
     }
 
-    // The address bar only names a theme once the visitor picks one. A random
-    // opening theme keeps the link clean, so it stays random when shared.
+    // Keep random visits reloadable. “Copy link” always names the active theme.
     function syncUrl(id) {
         if (!window.history || !history.replaceState) return;
-        history.replaceState(null, '', location.pathname + location.search + '#theme=' + id);
+        history.replaceState(null, '', location.pathname + location.search + (id ? '#theme=' + id : ''));
     }
 
     // Centre and radius of the circle the next theme sweeps in from: where the
@@ -846,12 +846,18 @@
     }
 
     function shuffle() {
-        var candidates = visible.length > 1 ? visible.map(function (option) {
-            return theme(option.dataset.themeId);
-        }) : THEMES;
-        var others = candidates.filter(function (item) { return item.id !== current(); });
+        if (switching) return;
+        var filtered = visible.length > 1 && visible.length < THEMES.length;
+        var id;
+        if (filtered) {
+            // A category or series is a separate, explicitly limited search.
+            var others = visible.filter(function (option) { return option.dataset.themeId !== current(); });
+            id = others[Math.floor(Math.random() * others.length)].dataset.themeId;
+        } else {
+            id = window.homepageShuffle.pick(current()).id;
+        }
         dismiss();
-        switchTheme(others[Math.floor(Math.random() * others.length)].id);
+        switchTheme(id, null, !filtered);
     }
 
     function onKeydown(event) {

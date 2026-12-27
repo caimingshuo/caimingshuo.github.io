@@ -14,7 +14,7 @@ The [gallery](https://caimingshuo.github.io/#themes) has 100 themes. All use the
 
 Open the [interaction guide](https://caimingshuo.github.io/#themes=guide) for larger previews and a gesture or control to try in every scene. Up to 510px wide the guide shows a portrait preview of the mobile layout. Use the view button next to “Surprise me” to return to the compact grid.
 
-Unpinned visits draw each Featured theme once per round in the current tab. With session storage disabled each visit is independent. The gallery link opens at the first design. The bottom-right arrows and the `[` and `]` keys step through all 100. The palette opens a searchable grid with group filters and keyboard navigation. Search by theme, number, typeface or keyword. “Copy link” shares the active style. “Remember my theme” stores the preference in this browser. An explicit link such as [Contour](https://caimingshuo.github.io/#theme=contour) takes priority. With JavaScript disabled the page uses Contour.
+Unpinned homepage visits and unfiltered “Surprise me” picks share one shuffled round of all 100 themes per tab. Each theme appears once per round, and a new round avoids repeating the previous draw. With session storage disabled, the round lasts until the page reloads. A filter with multiple matches limits “Surprise me” to those matches without using up the full round. The gallery link opens at the first design. The bottom-right arrows and the `[` and `]` keys step through all 100. The palette opens a searchable grid with group filters and keyboard navigation. Search by theme, number, typeface or keyword. “Copy link” shares the active style. “Remember my theme” stores the preference in this browser. An explicit link such as [Contour](https://caimingshuo.github.io/#theme=contour) takes priority. With JavaScript disabled the page uses Contour.
 
 [Series 1](https://caimingshuo.github.io/#themes=series-1) and [Series 2](https://caimingshuo.github.io/#themes=series-2) preserve the two earlier selections of 20 themes each. When the search field contains just `series-1` or `series-2`, the step buttons and bracket keys cycle within the active series. Clear the search field to restore the full collection.
 
@@ -375,7 +375,7 @@ html.js.theme-enter[data-theme="pixel"] .block { animation: none; }
 ## Adding a theme
 
 1. Create `assets/themes/<id>.css` following the rules above.
-2. Add its record to `window.HOMEPAGE_THEMES` in `index.html`. Reserve Featured for themes suited to a first visit.
+2. Add its record to `window.HOMEPAGE_THEMES` in `index.html`. All groups participate in the opening shuffle. Featured is a gallery filter.
 3. Include any new fonts and their licenses in `assets/fonts/`, declare the family in `assets/fonts.css` and add its key to `window.HOMEPAGE_FONT_FILES`.
 4. Capture `index.html#theme=<id>` at 1280 × 960 with the switcher hidden and reduced motion enabled. Save a 368 × 276 WebP in `images/themes/<id>.webp`.
 5. Check the opening theme, switching, contact links and all eight project and publication titles at mobile and desktop widths.
