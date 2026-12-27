@@ -28,9 +28,9 @@
             { id: 'orrery',      group: 'Featured', name: 'Orrery',        note: 'Rotate a ringed planet beneath the stars', fonts: ['Orbitron', 'Outfit', 'Space Mono', 'Name Square'], art: 'HomepageOrrery', label: 'Interactive ringed planet' },
             { id: 'bloom',       group: 'Featured', name: 'Bloom',         note: 'A sculpted peony you can turn and unfold', fonts: ['Gloock', 'Lora i', 'Instrument Sans', 'Name Serif 600'], art: 'HomepageBloom', label: 'Interactive peony' },
             { id: 'assembly',    group: 'Featured', name: 'Assembly',      note: 'A 3D pocket camera you can rotate and take apart', fonts: ['Bricolage Grotesque', 'Outfit', 'IBM Plex Mono', 'Name Sans 500'], art: 'HomepageAssembly', label: 'Interactive camera assembly' },
-            { id: 'iris',        group: 'Featured', name: 'Iris',          note: 'Twist and reshape a ring of iridescent glass', fonts: ['Manrope', 'Instrument Serif i', 'Name Sans 500'], art: 'HomepageIris', label: 'Interactive glass sculpture' },
+            { id: 'iris',        group: 'Featured', name: 'Iris',          note: 'Merge liquid glass lenses and switch the optical finish', fonts: ['Manrope', 'Instrument Serif i', 'Name Sans 500'], art: 'HomepageIris', label: 'Liquid glass lens studio' },
             { id: 'tides',       group: 'Featured', name: 'Tides',         note: 'Raise the tide beneath a full moon', fonts: ['Fraunces i', 'DM Sans', 'Space Mono', 'Name Serif 600'], art: 'HomepageTides', label: 'Interactive lunar tide' },
-            { id: 'riso',        group: 'Featured', name: 'Riso',          note: 'Separate the ink plates of a kinetic rosette', fonts: ['Bebas Neue', 'Public Sans', 'Space Mono', 'Name Square'], art: 'HomepageRiso', label: 'Separate the printing plates' },
+            { id: 'riso',        group: 'Featured', name: 'Riso',          note: 'Roll a second ink across three hand-drawn prints', fonts: ['Bebas Neue', 'Public Sans', 'Space Mono', 'Name Square'], art: 'HomepageRiso', label: 'Three-print ink roller' },
             { id: 'mesh',        group: 'Featured', name: 'Mesh',          note: 'Slice a torus knot on a live drafting table', fonts: ['Geist', 'Geist Mono', 'Name Sans 500'] },
             { id: 'linear',      group: 'Featured', name: 'Linear',        note: 'Unwind a luminous portrait into filaments',              fonts: ['Inter', 'JetBrains Mono', 'Sora', 'Name Sans 500'], art: 'HomepageLinear', label: 'Interactive profile' },
             { id: 'archify',     group: 'Featured', name: 'Archify',       note: 'Explore the layers of an image in 3D', fonts: ['Space Grotesk', 'Instrument Sans', 'IBM Plex Mono', 'Name Square'], art: 'HomepageArchify', label: 'Interactive image processing pipeline' },
@@ -133,14 +133,14 @@
         };
 
     </script>
-    <script src="assets/catalog.js?v=102"></script>
+    <script src="assets/catalog.js?v=103"></script>
     <script>
         // Standalone designs and collections use the same asset and font loader.
         window.homepageThemePath = function (spec) {
             return spec.collection ? spec.collection + '/index' : spec.id;
         };
         window.homepageThemeSheet = function (spec) {
-            return 'assets/themes/' + window.homepageThemePath(spec) + '.css?v=102';
+            return 'assets/themes/' + window.homepageThemePath(spec) + '.css?v=103';
         };
         window.setHomepageStyle = function (spec) {
             var root = document.documentElement;
@@ -159,7 +159,11 @@
             var root = d.documentElement;
             var themes = window.HOMEPAGE_THEMES;
             var asked = (location.hash.match(/(?:^#|&)theme=([a-z0-9-]+)/) || [])[1];
-            if (!asked && location.hash === '#themes') asked = themes[0].id;
+            var gallery = location.hash.match(/^#themes(?:=(series-\d+))?$/);
+            if (gallery) {
+                var first = gallery[1] && themes.find(function (t) { return t.series === gallery[1]; });
+                asked = (first || themes[0]).id;
+            }
             if (!asked) {
                 try { asked = localStorage.getItem('homepage.theme'); }
                 catch (e) { /* Storage is optional. */ }
@@ -235,7 +239,7 @@
                 var art = d.createElement('link');
                 art.rel = 'preload';
                 art.as = 'script';
-                art.href = 'assets/themes/' + window.homepageThemePath(theme) + '.js?v=102';
+                art.href = 'assets/themes/' + window.homepageThemePath(theme) + '.js?v=103';
                 d.head.appendChild(art);
             }
             var sheet = d.createElement('link');
@@ -249,7 +253,7 @@
     </script>
 
     <link rel="stylesheet" href="assets/fonts.css">
-    <link rel="stylesheet" href="assets/styles/base.css?v=102">
+    <link rel="stylesheet" href="assets/styles/base.css?v=103">
     <link rel="stylesheet" href="assets/styles/details.css">
     <noscript><link rel="stylesheet" href="assets/themes/contour.css"></noscript>
 </head>
@@ -448,8 +452,8 @@
         </footer>
     </div>
 
-    <script src="assets/app.js?v=102" defer></script>
+    <script src="assets/app.js?v=103" defer></script>
     <script src="assets/details.js" defer></script>
-    <script src="assets/mesh.js?v=102" defer></script>
+    <script src="assets/mesh.js?v=103" defer></script>
 </body>
 </html>

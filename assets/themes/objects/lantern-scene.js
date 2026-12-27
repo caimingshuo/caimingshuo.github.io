@@ -1,4 +1,4 @@
-import {orbit} from './stage.js?v=102';
+import {orbit} from './stage.js?v=103';
 
 export const markup=`
     <canvas class="river-view" aria-hidden="true"></canvas>

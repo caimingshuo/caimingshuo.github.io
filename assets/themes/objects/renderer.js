@@ -140,9 +140,24 @@ function geometry(build) {
         ctx.fillText(text,0,0);ctx.restore();
         surface(pos,color,{...opt,m:5},1,1,(i,j)=>[(j-.5)*w,(.5-i)*h,0,0,0,1,(x+4+j*(cell-8))/1024,(y+2+i*76)/1024]);
     }
-    build({group,box,disc,ball,ring,rod,label,lathe,plate});
+    // Printed jackets, ceramic cups and TV glass use an independent 3×3
+    // texture atlas. Only changed images are repainted and uploaded.
+    const pieces=[];
+    function print(pos,w,h,paint,opt={}) {
+        const cell=340,index=pieces.length;
+        const x=index%3*cell+6,y=Math.floor(index/3)*cell+6;
+        if(row||index>=9)throw new Error('Independent image atlas required');
+        const render=()=>{
+            ctx.save();ctx.translate(x,y);ctx.scale(328/320,328/320);
+            ctx.clearRect(-2,-2,324,324);
+            ctx.beginPath();ctx.rect(0,0,320,320);ctx.clip();paint(ctx);ctx.restore();
+        };
+        pieces.push(render);render();
+        surface(pos,'#ffffff',{...opt,m:6},1,1,(i,j)=>[(j-.5)*w,(.5-i)*h,0,0,0,1,(x+1+j*326)/1024,(y+1+i*326)/1024]);
+    }
+    build({group,box,disc,ball,ring,rod,label,lathe,plate,print});
     finish();
-    return {parts,atlas,vertices:new Float32Array(vertices),indices:new Uint32Array(indices)};
+    return {parts,atlas,pieces,vertices:new Float32Array(vertices),indices:new Uint32Array(indices)};
 }
 
 const vertex=`#version 300 es
@@ -224,6 +239,11 @@ void main(){
         c*=1.-smoothstep(.88,1.,d)*.65;
     }
     if(m==4.) c=base+.14*window+.035*rail;
+    if(m==6.){
+        vec4 artwork=texture(decal,tex);
+        if(artwork.a<.5)discard;
+        c=artwork.rgb*(.93+.07*ndl)+.055*window+.025*rail;
+    }
     // A soft grain keeps matte finishes and dark gradients from banding.
     c+=(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5)*.012;
     result=vec4(c,1.);
@@ -275,7 +295,15 @@ function renderer(gl,model) {
     gl.useProgram(lit.p);gl.uniform1i(lit.shadow,1);
     const parts=data.parts;
     return {
-        draw(view,zoom,step) {
+        draw(view,zoom,step,repaint=false) {
+            if(repaint && data.pieces.length) {
+                data.pieces.forEach(paint=>paint());
+                gl.activeTexture(gl.TEXTURE0);
+                gl.bindTexture(tex,decal);
+                gl.texSubImage2D(tex,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,data.atlas);
+                gl.generateMipmap(tex);
+                gl.activeTexture(gl.TEXTURE1);
+            }
             for(const part of parts) part.transform=matrix(part.pose(step),part.pivot);
             let maxX=0,maxY=0;
             for(const {points,transform:t} of parts){

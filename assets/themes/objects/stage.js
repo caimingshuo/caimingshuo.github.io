@@ -1,4 +1,4 @@
-// Lifecycle shared by the five installations. Each scene supplies its own
+// Lifecycle shared by the installations. Each scene supplies its own
 // camera, interaction surface and foreground/background illustration.
 export function mount(host,scene,studio,model,poster) {
     const events=new AbortController();
@@ -64,7 +64,7 @@ export function mount(host,scene,studio,model,poster) {
             const [x,y]=state.offset||model.offset||[0,0];
             const view=studio.matrix([x,y,0,pitch,yaw,roll]);
             const scale=Math.min(canvas.width/width,canvas.height/height);
-            const zoom=engine.draw(view,scale,state.t||0);
+            const zoom=engine.draw(view,scale,state.t||0,state.repaint);
             if(app.project){
                 app.project((a,b,c)=>{
                     const depth=1-.041*(view[2]*a+view[6]*b+view[10]*c);

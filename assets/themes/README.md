@@ -14,6 +14,8 @@ The [gallery](https://caimingshuo.github.io/#themes) has 100 themes. All use the
 
 Unpinned visits draw each Featured theme once per round in the current tab. With session storage disabled each visit is independent. The gallery link opens at the first design. The bottom-right arrows and the `[` and `]` keys step through all 100. The palette opens a searchable grid with group filters and keyboard navigation. Search by theme, number, typeface or keyword. “Copy link” shares the active style. “Remember my theme” stores the preference in this browser. An explicit link such as [Contour](https://caimingshuo.github.io/#theme=contour) takes priority. With JavaScript disabled the page uses Contour.
 
+[Series 1](https://caimingshuo.github.io/#themes=series-1) and [Series 2](https://caimingshuo.github.io/#themes=series-2) each open a selection of 20 redesigns. When the search field contains just `series-1` or `series-2`, the step buttons and bracket keys cycle within the active series. Clear the search field to restore the full collection.
+
 ## How a theme is put together
 
 1. The catalog in `index.html` and `assets/catalog.js` gives each theme an ID, group, display name, search terms and fonts.
@@ -26,23 +28,23 @@ Unpinned visits draw each Featured theme once per round in the current tab. With
 
 ### Interactive artwork
 
-- Iris uses a WebGL mesh with a twisted elliptical cross-section and procedural studio lighting. Drag or use arrow keys to rotate the glass, then choose Reshape to change the tube and ring profile. Its still image comes from the same renderer and loads if WebGL is unavailable or the browser requests less data. The lighting takes inspiration from [Drei’s transmission material](https://github.com/pmndrs/drei/blob/master/src/core/MeshTransmissionMaterial.tsx).
+- Iris shades the normals of merging drops against a folded spectrum in WebGL. Drag the lens or use arrow keys, switch between three finishes and press Home to reset. Devices without WebGL and browsers requesting reduced data load a portrait or landscape still of the same scene.
 - Tides draws the sky and sea on separate canvases. The pointer bends the waves. Switching lunar phase changes both the moon and the swell. The animation pauses offscreen and respects reduced motion. The wave studies were inspired by [Vanta](https://github.com/tengbao/vanta).
-- Riso layers a halftone disc and a guilloche made of 186 ellipses. A registration slider separates the plates in perspective. The independently rotating plates take inspiration from [p5.riso](https://github.com/antiboredom/p5.riso) and [vsketch](https://github.com/abey79/vsketch).
+- Riso prints a triptych with a draggable ink roller. The paper curves around the cylinder between colour passes. The plates and their three palettes are drawn in the browser.
 
 - Archify computes luminance, Sobel edges, a halftone pattern and a colour print from a local illustration. Select or enlarge each layer to inspect the transformation. The five-stage example is an interactive illustration independent of the published research.
 - Scatter samples 36,000 points across a triangle mesh. A pointer brush displaces them in depth. The [Three.js dynamic points example](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_points_dynamic.html) informed the particle interaction. The Stanford Bunny data comes from the [Stanford University Computer Graphics Laboratory](https://graphics.stanford.edu/data/3Dscanrep/#bunny) via [mikolalysenko/bunny](https://github.com/mikolalysenko/bunny). The local mesh has been centred and quantized. The [Stanford repository terms](https://graphics.stanford.edu/data/3Dscanrep/) cover free redistribution with attribution and require permission for commercial use.
 - Orrery draws the sky, the planet and occluded rings on canvas. Its visual references include [Cosmos](https://github.com/Eluvade/cosmos) and [Solar System](https://github.com/alexnixon1228-dev/solar-system).
-- Assembly opens the camera body and separates the optics. [Exploded Lens](https://github.com/wonjyou/exploded-lens) inspired the exploded view. Objects loads the shared WebGL 2 renderer and one family of mechanical models as needed. The keyboard, mixer, reading lamp, lantern and house load individual scene modules. The mixer visualizes waveforms silently.
+- Assembly opens the camera body and separates the optics. [Exploded Lens](https://github.com/wonjyou/exploded-lens) inspired the exploded view. Objects loads the shared WebGL 2 renderer and one family of mechanical models as needed. The keyboard, mixer, reading lamp, lantern, house, cassette, record sleeves, racetrack, television wall and coffee bar load individual scene modules. The mixer visualizes waveforms silently.
 - Bloom uses a golden-angle spiral of petal surfaces. [Digital Peony](https://github.com/LewisOrton/digital-peony) inspired its interaction. The Nature specimens have individual gestures such as opening wings and unfolding leaves.
-- Forms uses a local WebGL mesh renderer. Drag to rotate or use the arrow keys, then play the motion or adjust its phase. Worlds projects each scene in camera space and draws it on a canvas. Drag or use the arrow keys to look around. Tap or press Enter to trigger each scene’s action, such as an eclipse or an eruption. Home resets both the camera and action.
+- Five Forms workshops project the pinwheels, loom, walkway, ceramics and gold particles into a 2D canvas. Other forms use the local WebGL mesh renderer with a draggable view and playback controls. Worlds projects each scene in camera space and draws it on a canvas. Drag or use the arrow keys to look around. Tap or press Enter to trigger each scene’s action, such as an eclipse or an eruption. Home resets both the camera and action.
 - Linear reconstructs a face from 115 contour lines. Contour draws five mountain ranges in perspective and offers a moonlit version of the entire page.
 - Newsprint uses a local orthographic globe. Its engraved dots use land boundaries from [Natural Earth, 1:110m](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson) in the public domain. Scroll World combines a steerable highway with the existing scroll navigation.
 - Editorial derives the covers and links from the actual publication and project entries. Swiss projects a 19 × 11 relief with three patterns. Dark Academia adds a brass armillary sphere with movable rings.
 - Pixel has a small flight through a layered city skyline. Collect the five stars to launch fireworks.
 - Terminal renders a knot, a planet and a shell in a 42 × 22 character grid. Chalkboard evaluates small sketches in the browser. Drawings stay on the device.
 
-The artwork uses browser APIs and local assets. When a GPU context is unavailable, the six multi-view form studies have separate portrait and landscape stills. The new Nature scenes composite a still subject with a live environment, except for Crane, which projects its folds in 2D canvas.
+The artwork uses browser APIs and local assets. When a GPU context is unavailable, the six multi-view form studies have separate portrait and landscape stills. Nature composites live environments with local specimen renders when the GPU is unavailable. Crane projects its folds into a 2D canvas.
 
 For pointer parallax, use `var(--motion-x, 0)` and `var(--motion-y, 0)` on decorative layers. Both range from -1 to 1 across the viewport. Use CSS transitions to smooth the motion and respect reduced motion. Enable new themes in `syncParallax` in `assets/app.js`.
 
@@ -72,6 +74,26 @@ The implementations run locally. These GitHub projects informed the visual desig
 | [Crane](https://caimingshuo.github.io/#theme=nat-crane) | Scrub through four stages of a paper crane | [amandaghassaei/OrigamiSimulator](https://github.com/amandaghassaei/OrigamiSimulator) |
 | [Manta](https://caimingshuo.github.io/#theme=nat-reef) | Guide two manta rays through a coral lagoon | [MalikAhed/water-studio](https://github.com/MalikAhed/water-studio) |
 | [Bonsai](https://caimingshuo.github.io/#theme=nat-bonsai) | Turn a bonsai through four seasons on a painted lake | [azidancorp/VoxelTreeMorph](https://github.com/azidancorp/VoxelTreeMorph) |
+| [Iris](https://caimingshuo.github.io/#theme=iris) | Merge liquid glass lenses and switch the optical finish | [bkmashiro/liquid-glass-playground](https://github.com/bkmashiro/liquid-glass-playground) |
+| [Riso](https://caimingshuo.github.io/#theme=riso) | Roll a second ink across three hand-drawn prints | [javocsoft/grabfold](https://github.com/javocsoft/grabfold) |
+| [Pinwheel](https://caimingshuo.github.io/#theme=form-pinwheel) | Send a gust across a hill of pinwheels | [AtaGowani/wind-turbine-simulation](https://github.com/AtaGowani/wind-turbine-simulation) |
+| [Loom](https://caimingshuo.github.io/#theme=form-loom) | Pick a yarn and pass a shuttle through a loom | [wixette/jacquard-loom-simulator](https://github.com/wixette/jacquard-loom-simulator) |
+| [Möbius](https://caimingshuo.github.io/#theme=form-mobius) | Walk both laps of a continuous Möbius ribbon | [SaolGhra/Mobius-Strip](https://github.com/SaolGhra/Mobius-Strip) |
+| [Porcelain](https://caimingshuo.github.io/#theme=form-porcelain) | Shape a porcelain vessel and change its painted glaze | [victimofleisure/PotterDraw](https://github.com/victimofleisure/PotterDraw) |
+| [Sunburst](https://caimingshuo.github.io/#theme=form-halo) | Merge two orbiting clouds of golden beads | [lemmingapex/n-body-gravity](https://github.com/lemmingapex/n-body-gravity) |
+| [Tape Deck](https://caimingshuo.github.io/#theme=obj-tape) | Wind a cassette between two reels with analogue meters | [iverene/the-cassette-player](https://github.com/iverene/the-cassette-player) |
+| [Vinyl](https://caimingshuo.github.io/#theme=obj-vinyl) | Browse five original sleeves and slide out a vinyl record | [mintdotgg/bookshelf](https://github.com/mintdotgg/bookshelf) |
+| [Grand Prix](https://caimingshuo.github.io/#theme=obj-circuit) | Steer a race car along the waterfront and brake into bends | [AgentiLoop/F1](https://github.com/AgentiLoop/F1) |
+| [Teletext](https://caimingshuo.github.io/#theme=obj-monitor) | Tune a wall of CRTs to five original pixel channels | [SawyerHood/html-in-canvas-room](https://github.com/SawyerHood/html-in-canvas-room) |
+| [Espresso](https://caimingshuo.github.io/#theme=obj-espresso) | Choose a latte pattern or draw your own in the foam | [p-sun/typescript-fluid-simulator](https://github.com/p-sun/typescript-fluid-simulator) |
+| [Atelier](https://caimingshuo.github.io/#theme=world-atelier) | Release a marble onto a three-tier switchback track | [dvdjrnx/marble-race](https://github.com/dvdjrnx/marble-race) |
+| [Balloon Day](https://caimingshuo.github.io/#theme=world-parade) | Fire the burner to rise above a patchwork valley | [joaquimorg/lowpoly-fly](https://github.com/joaquimorg/lowpoly-fly) |
+| [Lagoon](https://caimingshuo.github.io/#theme=world-delta) | Plot a course between three island moorings | [markldn/sail-simulator](https://github.com/markldn/sail-simulator) |
+| [Fern](https://caimingshuo.github.io/#theme=nat-fern) | Turn the pages of a fern album and inspect its prints | [JunyaUkyou/3D-book](https://github.com/JunyaUkyou/3D-book) |
+| [Hummingbird](https://caimingshuo.github.io/#theme=nat-hummer) | Guide a hummingbird to three tropical flowers | [RajKandane/fleur-3d](https://github.com/RajKandane/fleur-3d) |
+| [Plume](https://caimingshuo.github.io/#theme=nat-feather) | Open a peacock’s iridescent train in a gilded theatre | [merrypranxter/structural_color](https://github.com/merrypranxter/structural_color) |
+| [Agave](https://caimingshuo.github.io/#theme=nat-agave) | Plant a miniature glasshouse one agave at a time | [ramnosan/little-worlds](https://github.com/ramnosan/little-worlds) |
+| [Radiolaria](https://caimingshuo.github.io/#theme=nat-urchin) | Pan across a rotating golden lattice under three objectives | [iamtechartist/human-cell-visualizer](https://github.com/iamtechartist/human-cell-visualizer) |
 
 ## Structure of the content
 

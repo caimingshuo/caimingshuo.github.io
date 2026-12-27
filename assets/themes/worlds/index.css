@@ -1242,15 +1242,6 @@ html[data-collection="worlds"][data-layout] .page .hero .name-cn {font-size:17px
         .page .hero .contact {grid-area:3/1/4/-1}
         .page .hero .bio {grid-area:4/1/5/-1;margin-top:20px}
     }
-    html[data-theme="world-atelier"][data-layout] {
-        .page .hero {grid-template-columns:51% 43%;gap:0 6%;grid-template-rows:1fr auto auto 1fr}
-        .page .hero-text {display:contents}
-        .page .worlds-art {grid-area:1/1/5}
-        .page .name {grid-area:1/2;align-self:end}
-        .page .role {grid-area:2/2}
-        .page .bio {grid-area:3/2}
-        .page .contact {grid-area:4/2;align-self:start;gap:1.8vw}
-    }
     html[data-theme="world-dunes"][data-layout] {
         .page .hero {grid-template-columns:minmax(0,1fr);gap:18px;margin-top:42px}
         .page .hero .name {grid-row:1}
@@ -1307,12 +1298,6 @@ html[data-collection="worlds"][data-layout] .page .hero .name-cn {font-size:17px
         .page .hero .role {max-width:30ch;border-left:3px solid var(--accent);padding-left:14px}
         .page .hero .contact {display:grid;grid-template-columns:repeat(3,1fr)}
     }
-    html[data-theme="world-parade"][data-layout] {
-        .page .hero {grid-template-columns:42% 54%}
-        .page .hero .name-cn {display:inline-block;margin-left:5px}
-        .page .hero .worlds-art {border-bottom-left-radius:100% 58%}
-        .page .hero .role {color:#663b88}
-    }
     html[data-theme="world-redwood"][data-layout] {
         .page .hero {grid-template-columns:55% 39%;grid-template-rows:auto auto auto auto;gap:0 6%;margin:0 var(--inset) 46px}
         .page .hero .worlds-art {grid-area:1/1/5;align-self:stretch;height:auto;min-height:510px;border-radius:0 0 46% 46%/0 0 24% 24%}
@@ -1322,17 +1307,6 @@ html[data-collection="worlds"][data-layout] .page .hero .name-cn {font-size:17px
         .page .hero .bio {grid-area:3/2;display:block;margin:20px 0 0}
         .page .hero .bio p+p {margin-top:12px}
         .page .hero .contact {grid-area:4/2;margin:22px 0;gap:0 1.5vw;align-self:start}
-    }
-    html[data-theme="world-delta"][data-layout] {
-        .page .hero {margin:44px var(--inset);grid-template-columns:37% 59%;grid-template-rows:1fr auto auto auto 1fr;gap:0 4%}
-        .page .hero .worlds-art {grid-area:1/2/6;height:clamp(375px,36vw,540px);border-radius:4px;outline:1px solid #8c6538;outline-offset:6px}
-        .page .hero .name {grid-area:2/1;align-self:end;text-align:left;margin:0 0 14px}
-        .page .hero .name-cn {display:block;width:fit-content;margin:14px 0 0}
-        .page .hero .role {grid-area:3/1;text-align:left;margin:14px 0 0}
-        .page .hero .bio {grid-area:4/1;display:block;margin:22px 0 0}
-        .page .hero .bio p+p {margin-top:14px}
-        .page .hero .contact {grid-area:5/1;gap:4px 1.5vw;margin:18px 0 0;align-self:start}
-        .page .hero .contact-link .icon {display:none}
     }
     html[data-theme="world-circuit"][data-layout] {
         .page .hero .name {text-shadow:0 4px #d23abb,0 0 22px #ee1894}
@@ -1378,12 +1352,6 @@ html[data-collection="worlds"][data-layout] .page .hero .name-cn {font-size:17px
         .contact {margin-top:28px;grid-row:4}
         .contact-link {font-size:16px;min-height:35px}
         .bio {grid-row:5;margin-top:8px}
-    }
-    html[data-theme="world-atelier"][data-layout] .page .hero {
-        .name,.role {text-align:left;margin-inline:6%}
-        .name .name-cn {display:inline-block;margin:0 0 0 4px}
-        .contact {gap:8px}
-        .contact-link {min-height:32px}
     }
     html[data-theme="world-dunes"][data-layout] .page .hero {
         .name .name-cn {writing-mode:vertical-rl;margin:0 0 0 3px;vertical-align:middle;display:inline-block;font-size:12px}
@@ -1441,21 +1409,9 @@ html[data-collection="worlds"][data-layout] .page .hero .name-cn {font-size:17px
         .name .name-cn {display:inline-block;margin:0 0 0 6px}
         .role {grid-row:3}
     }
-    html[data-theme="world-parade"][data-layout] .page .hero {
-        .name,.role {text-align:left;margin-inline:6%}
-        .name .name-cn {display:inline-block;margin:0 0 0 12px;font-size:13px}
-        .worlds-art {margin-left:5%;width:95%;border-radius:48% 0 0 48%/55% 0 0 45%}
-    }
     html[data-theme="world-redwood"][data-layout] .page .hero {
         .name .name-cn {border:0;padding:0;margin:0 0 0 8px}
         .role {font-size:16px}
-    }
-    html[data-theme="world-delta"][data-layout] .page .hero:not([hidden]) {
-        grid-template-rows:auto auto auto auto auto;
-        .worlds-art {grid-area:1/1;margin:0;height:clamp(245px,71vw,390px)}
-        .name {grid-row:2}
-        .role {grid-row:3}
-        .name .name-cn {display:inline-block;margin:0 0 0 .6em}
     }
     html[data-theme="world-circuit"][data-layout] .page .hero {
         .name .name-cn {display:inline-block;margin:0 0 0 .45em;font-size:13px;vertical-align:middle}
@@ -1634,6 +1590,108 @@ html[data-theme="world-abyss"][data-layout="dive"] {
             .contact {grid-area:4/1;justify-self:stretch;gap:2px;margin:14px 6% 0}
             .contact-link {font-size:clamp(16px,4.6vw,20px);min-height:42px;padding:5px 0}
             .bio {grid-area:5/1;padding-top:18px;margin-top:8px}
+        }
+    }
+}
+
+/* Workshop drawing, with the directory on the binding. */
+html[data-theme="world-atelier"][data-layout] .page .hero:not([hidden]) {
+    display:grid; grid-template-columns: 88px minmax(0,1fr) minmax(0,.74fr); margin-block:36px;
+    border:2px solid var(--fg);
+    .hero-text {display:contents}
+    .name {grid-area:1/2; margin:0; padding:22px 0 22px 4%; align-self:center}
+    .name-cn {display:inline-block;margin-left:6px}
+    .role {grid-area:1/3; align-self:center; justify-self:end; margin:12px 24px 12px 12px; max-width:25ch;text-align:right}
+    .worlds-art {grid-area:2/2/3/-1; margin:0; width:100%; height:clamp(376px,39vw,540px); border-block:2px solid}
+    .worlds-art::before {content:"FIG. 04  /  GRAVITY"; font:600 11px/1 var(--font-mono); position:absolute; top:18px; left:22px; padding:5px; background:var(--bg); z-index:1; pointer-events:none}
+    .worlds-art button {background:var(--fg);border-radius:0}
+    .worlds-art .world-action {background:#1543bb; border-radius:0; font:700 12px var(--font-mono)}
+    .worlds-art .world-action::before {content:"↓";font-size:17px}
+    .bio {grid-area:3/2/4/-1;display:grid;grid-template-columns:1.53fr 1fr; gap:5%;padding:22px 3%; margin:0}
+    .bio p+p {margin:0}
+    .contact {grid-area:1/1/4; flex-direction:column; align-items:center; justify-content:space-around; margin:0; gap:12px; padding:24px 0; border-right:2px solid}
+    .contact::before {content:"";width:44px;height:44px;background:conic-gradient(#ffc300 25%,#ed3317 0 50%,#1543bb 0 75%,#111 0);border-radius:50%}
+    .contact-link {writing-mode:vertical-rl;rotate:180deg;min-width:36px; border:0;border-right:4px solid; font-weight:730; font-size:16px}
+    @media(max-width:800px){
+        margin:18px 4%;grid-template-columns:minmax(0,1fr);
+        .name {grid-area:1/1; padding:18px 0 4px}
+        .name-cn {margin:0}
+        .role {grid-area:2/1;max-width:none;justify-self:center;text-align:center;font-size:14px;margin:8px 9px 14px}
+        .worlds-art {grid-area:3/1;height:clamp(260px,78vw,412px)}
+        .worlds-art::before {left:6px;top:7px}
+        .contact {grid-area:4/1;flex-direction:row;gap:4px;flex-wrap:wrap;border:0;border-bottom:2px solid;padding:3px 0}
+        .contact-link {writing-mode:horizontal-tb;rotate:none;border:0;font-size:13px;min-width:0}
+        .contact::before {display:none}
+        .bio {grid-area:5/1;grid-template-columns:1fr;gap:12px; padding:16px 5%}
+    }
+}
+
+/* A view from the gondola, with the byline in the scalloped clouds below. */
+html[data-theme="world-parade"][data-layout] .page .hero:not([hidden]) {
+    grid-template-columns:minmax(0,1fr); margin:0 0 40px;
+    .hero-text {display:contents}
+    .worlds-art {grid-area:1/1; margin:0;width:100%;height:clamp(354px,43vw,670px)}
+    .worlds-art::after {content:""; pointer-events:none;position:absolute;bottom:-1px;left:0;width:100%;height:12%;
+        background:radial-gradient(ellipse 10% 95% at 8% 117%,var(--bg) 99%,transparent),
+            radial-gradient(ellipse 14% 94% at 27% 139%,var(--bg) 99%,transparent),
+            radial-gradient(ellipse 24% 100% at 50% 100%,var(--bg) 99%,transparent),
+            radial-gradient(ellipse 16% 95% at 73% 140%,var(--bg) 99%,transparent),
+            radial-gradient(ellipse 14% 99% at 95% 120%,var(--bg) 99%,transparent)}
+    .worlds-art button {bottom:16%;right:5%;background:#391530}
+    .worlds-art .world-action {right:calc(5% + 46px);background:#aa1935;border:2px solid #fff4bc;color:white;box-shadow:0 4px #551036}
+    .worlds-art button[hidden]+.world-action {right:6%}
+    .worlds-art .world-action::before {content:"↕";font-size:18px}
+    .name {grid-area:2/1;text-align:center;margin:0 4%;position:relative;z-index:2;}
+    .name .name-cn {display:inline-block;vertical-align:middle;margin:0 0 0 .54em;rotate:6deg}
+    .role {grid-area:3/1;text-align:center;margin:12px 5% 0}
+    .bio {grid-area:5/1;text-align:center;max-width:792px; margin:16px auto 0;padding-inline:5%;text-wrap:pretty}
+    .contact {grid-area:4/1;justify-content:center;margin:12px 5% 0}
+    @media(max-width:800px) {
+        .name {margin:9px 2% 0}
+        .name .name-cn {font-size:13px}
+        .contact {justify-content:space-around;gap:3px}
+        .worlds-art {height:clamp(296px,83vw,408px)}
+        .bio {text-align:left}
+    }
+}
+
+/* A chart book with a ruled key, compass rose and cut-away index tab. */
+html[data-theme="world-delta"][data-layout] {
+    --bg:#fff9e8;
+    .page .hero:not([hidden]) {
+        grid-template-columns:minmax(0,1.05fr) minmax(0,1.75fr);margin:0 0 50px;
+        .hero-text {display:contents}
+        .worlds-art {grid-area:1/1/2/-1;width:100%;height:clamp(434px,41vw,588px);margin:0;border-bottom:5px double #205252}
+        .worlds-art::before,.worlds-art::after {content:"";position:absolute;pointer-events:none;z-index:1}
+        .worlds-art::before {inset:10px;border:1px solid #fffbde99}
+        .worlds-art::after {
+            width:78px;aspect-ratio:1;top:28px;right:4%;filter:drop-shadow(0 2px 1px #125e6d66);
+            background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg stroke='%23fffbde' fill='none'%3E%3Ccircle r='38'/%3E%3Ccircle r='33' stroke-width='5' stroke-dasharray='1 3.32'/%3E%3Ccircle r='23'/%3E%3C/g%3E%3Cpath fill='%23ffe4ab' d='M-25-25L0-8 25-25 8 0 25 25 0 8-25 25-8 0Z'/%3E%3Cpath fill='%23fffbdf' d='M0-49L8-8 49 0 8 8 0 49-8 8-49 0-8-8Z'/%3E%3Cpath fill='%230c5671' d='M0 0L8-8 49 0ZM0 0L8 8 0 49ZM0 0L-8 8-49 0Z'/%3E%3Cpath fill='%23f64921' d='M0 0L-8-8 0-49Z'/%3E%3Ccircle r='4' fill='%23ffc633'/%3E%3C/svg%3E");
+        }
+        .worlds-art button {bottom:23px;right:4%;background:#114545}
+        .worlds-art .world-action {right:calc(4% + 49px);background:#fff5cc;color:#134139;font:400 17px var(--font-display);box-shadow:0 4px 0 #195055}
+        .worlds-art button[hidden]+.world-action {right:4%}
+        .name {grid-area:1/1/2/-1;align-self:start;justify-self:start;position:relative;z-index:2;transform:none; margin:0; padding:18px 24px 16px 4%;background:var(--bg);border-radius:0 0 72px 0;box-shadow:0 6px #06556046}
+        .name .name-cn {display:inline-block; margin:0 0 0 12px}
+        .role {grid-area:2/1;align-self:end; margin:34px 3vw 14px max(10%,(100vw - 1180px)/2);text-align:left;color:var(--fg);line-height:1.25;font:400 clamp(20px,2.1vw,27px)/1.22 var(--font-display)}
+        .contact {grid-area:3/1;gap:0 15px;justify-content:flex-start;margin:0 3vw 16px max(10%,(100vw - 1180px)/2)}
+        .contact-link {font-weight:700}
+        @media(min-width:801px) {
+            .contact {gap:0 1.35vw}
+            .contact-link .icon {display:none}
+            .contact-link {font-size:clamp(12px,1.1vw,17px);border-bottom:1px dashed var(--accent); min-height:31px}
+        }
+        .bio {grid-area:2/2/4; margin:36px max(9.6%,(100vw - 1180px)/2) 16px 0;border-left:3px double #808f71;padding-left:4vw}
+        @media(max-width:800px){
+            grid-template-columns:minmax(0,1fr);
+            .name {padding:16px 20px 15px 4%;border-radius:0 0 39px}
+            .name .name-cn {margin-left:3px}
+            .worlds-art {height:clamp(328px,89vw,450px)}
+            .worlds-art::after {width:36px;top:23%}
+            .worlds-art .world-action {font-size:15px}
+            .role {margin:22px 6% 0}
+            .contact {margin:6px 6% 0;gap:0;justify-content:space-between}
+            .bio {grid-area:4/1;padding:16px 0 0;border:0;border-top:3px double #808f71;margin:12px 6% 0}
         }
     }
 }

@@ -8,8 +8,9 @@ window.HomepageObjects = function(host, spec) {
         places:['lantern','ramen','habitat','espresso','wind']
     };
     const family=Object.keys(paths).find(k=>paths[k].includes(key));
-    const poster='assets/themes/objects/'+key+'.webp';
-    const installation=['keys','synth','lamp','lantern','habitat'].includes(key);
+    const encore=['tape','vinyl','circuit','monitor','espresso'].includes(key);
+    const poster='assets/themes/objects/'+key+'.webp'+(encore?'?v=103':'');
+    const installation=encore||['keys','synth','lamp','lantern','habitat'].includes(key);
     // Directly manipulate mechanisms with an intermediate position worth
     // examining. Other models use a discrete switch or a one-shot gesture.
     const travel={
@@ -20,10 +21,10 @@ window.HomepageObjects = function(host, spec) {
     };
     let remove,done=false;
     Promise.all([
-        import('./renderer.js?v=102'),
-        import('./'+family+'.js?v=102'),
-        installation && import('./stage.js?v=102'),
-        installation && import('./'+key+'-scene.js?v=102')
+        import('./renderer.js?v=103'),
+        import('./'+family+'.js?v=103'),
+        installation && import('./stage.js?v=103'),
+        installation && import('./'+key+'-scene.js?v=103')
     ]).then(([studio,models,stage,scene])=>{
         if(done)return;
         if (installation) remove=stage.mount(host,scene,studio,models[key],poster);
@@ -31,6 +32,7 @@ window.HomepageObjects = function(host, spec) {
     }).catch(error=>{
         if(done)return;
         console.warn(error);
+        if(encore)host.classList.remove('recast','still');
         const img=document.createElement('img');
         img.src=poster;img.alt=spec.name;host.replaceChildren(img);
     });

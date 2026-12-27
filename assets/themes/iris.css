@@ -1,4 +1,4 @@
-/* Iris · a glass study, with a soft pool of light beneath the model. */
+/* Iris · glass lenses in a silk light box. */
 [data-theme="iris"] {
     --bg: #f9f8fe;
     --fg: #211f39;
@@ -51,49 +51,6 @@ html[data-theme="iris"] .page a { color: inherit; text-decoration: none; }
 html[data-theme="iris"] .section-nav a { padding: 7px 0; }
 html[data-theme="iris"] .page a:is(:hover, :focus-visible),
 html[data-theme="iris"] .section-nav a[aria-current] { color: var(--accent); }
-html[data-theme="iris"] .hero {
-    position: relative;
-    grid-template-columns: 43% minmax(0,1fr);
-    gap: 6%;
-    padding: 12px 0 clamp(52px,4.7vw,68px);
-}
-html[data-theme="iris"] .hero-text { grid-column: 2; grid-row: 1; }
-html[data-theme="iris"] .iris-art {
-    position: relative;
-    grid-area: 1 / 1;
-    width: 112%;
-    aspect-ratio: 1;
-    margin-left: -9%;
-    isolation: isolate;
-}
-html[data-theme="iris"] .iris-art canvas { width: 100%; display: block; }
-html[data-theme="iris"] .iris-art.is-static { background: url("iris.webp") center/contain no-repeat; }
-html[data-theme="iris"] .iris-art::before {
-    content: "";
-    position: absolute;
-    bottom: 3%;
-    left: 12%;
-    width: 77%;
-    height: 8%;
-    background: radial-gradient(ellipse, #8b6df477, #b57dd84a 35%, transparent 69%);
-    border-radius: 50%;
-    filter: blur(8px);
-    z-index: -1;
-}
-html[data-theme="iris"] .iris-art::after, html[data-theme="iris"] .hero::after {
-    content: "";
-    position: absolute;
-    top: 12%;
-    right: 10%;
-    width: 8%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 12%, #fff 4%, #ffffff00 19%),
-        radial-gradient(circle at 70% 89%, #ffca9e, #ffceee75 28%, transparent 51%),
-        radial-gradient(circle at 49% 43%, #ede5ff, #c8aeff 43%, #9d9bea 56%, #eceaff 64%, #8573d9 71%);
-    box-shadow: inset 2px 1px 2px white, 0 6px 16px #9180c544;
-}
-html[data-theme="iris"] .hero::after { width: 2.25%; left: 1%; top: 68%; }
 html[data-theme="iris"] .name {
     font-family: var(--font-body);
     font-size: clamp(46px,6.38vw,89px);
@@ -106,17 +63,6 @@ html[data-theme="iris"] .surname {
     letter-spacing: -.045em;
     color: #5037a1;
     margin-left: .049em;
-}
-html[data-theme="iris"] .name-cn {
-    display: block;
-    position: absolute;
-    left: 52px;
-    top: -56px;
-    margin: 0;
-    color: #443778;
-    letter-spacing: .18em;
-    font-size: 17px;
-    line-height: 22px;
 }
 html[data-theme="iris"] .role {
     font-size: clamp(14px,1.33vw,18px);
@@ -208,7 +154,6 @@ html[data-theme="iris"] .site-footer { margin-top: 55px; padding-block: 26px; bo
     html[data-theme="iris"] .contact li:not(:first-child) .icon { display: none; }
 }
 @media (max-width: 940px) {
-    html[data-theme="iris"] .hero { grid-template-columns: 39% minmax(0,1fr); padding-top: 36px; }
     html[data-theme="iris"] .contact { gap: 6px 14px; }
     html[data-theme="iris"] .contact-link { font-size: 13px; }
     html[data-theme="iris"] .contact li:first-child .contact-link { padding: 0 14px; }
@@ -217,13 +162,6 @@ html[data-theme="iris"] .site-footer { margin-top: 55px; padding-block: 26px; bo
     html[data-theme="iris"] .page { padding-inline: 6vw; }
     html[data-theme="iris"] .section-nav { padding-block: 14px; font-size: clamp(12px,3vw,14px); gap: clamp(10px,3.3vw,22px); }
     html[data-theme="iris"] .section-nav::before { width: 26px; height: 26px; }
-    html[data-theme="iris"] .hero { grid-template-columns: minmax(0,1fr); gap: 0; padding: 24px 0 40px; }
-    html[data-theme="iris"] .hero-text { display: contents; }
-    html[data-theme="iris"] .name { font-size: clamp(35px,11.5vw,72px); text-align: center; }
-    html[data-theme="iris"] .name-cn { position: static; display: inline-block; font-size: .31em; padding-left: .2em; letter-spacing: .06em; }
-    html[data-theme="iris"] .role { font-size: clamp(13px,3.1vw,16px); text-align: center; margin: 11px 0 0; text-wrap: balance; }
-    html[data-theme="iris"] .iris-art { grid-area: 3/1; margin: 0 auto 12px; width: min(76vw,340px); }
-    html[data-theme="iris"] .hero::after { width: 4%; top: 46%; left: 10%; }
     html[data-theme="iris"] .bio { font-size: 15px; max-width: none; }
     html[data-theme="iris"] .contact { margin-top: 19px; justify-content: space-between; gap: 4px; }
     html[data-theme="iris"] .contact li:first-child .contact-link { min-height: 38px; padding-inline: 11px; }
@@ -245,17 +183,51 @@ html[data-theme="iris"] .page .hero .name .name-cn {font-size:16px}
 }
 html[data-theme="iris"] .page .hero .name .surname {font-size:1.17em}
 
-html[data-theme="iris"] .iris-art {
-    & canvas { cursor:grab;touch-action:pan-y; }
-    & canvas:active { cursor:grabbing; }
-    &::after {pointer-events:none}
-    & button {
-        position:absolute; bottom:0; left:50%; transform:translate(-50%,25%);
-        font:600 13px/1.2 var(--font-body); white-space:pre; padding:10px 15px;
-        border:1px solid #ffffffc9; border-radius:40px; color:#48339b;
-        background:linear-gradient(140deg,#ffffffeb,#f2efffdd); cursor:pointer;
-        box-shadow:0 3px 12px #51399c24,inset 0 -2px 3px #9b8ae526
-    }
-    & button:hover { color:#13035a; background:white }
-}
 @media(max-width:760px){html[data-theme="iris"] .page .hero .name .surname {font-size:min(1.12em,36px)}}
+
+html[data-theme="iris"] .page .hero {
+    gap:0; isolation:isolate; margin-bottom:56px;
+    grid-template-columns:minmax(0,1fr);
+    .hero-text {display:contents}
+    .iris-art,.name,.role {grid-area:1/1}
+    .iris-art {
+        position:relative; height:clamp(400px,41vw,560px); width:100%; border-radius:clamp(32px,7vw,105px);
+        overflow:hidden; box-shadow:0 14px 40px #58389724;
+        background:linear-gradient(140deg,#e0adf4,#befae9,#c6a5f7);
+    }
+    .iris-art.is-static {background:url(iris.webp?v=103) center/cover}
+    .iris-art canvas {width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+    .iris-art canvas:active {cursor:grabbing}
+    .iris-art:has(canvas:focus-visible) {outline:3px solid var(--accent);outline-offset:5px}
+    .iris-art::after {
+        content:"";position:absolute;inset:0;pointer-events:none;
+        background:radial-gradient(ellipse 38% 48% at 50% 48%,#fffefeef 5%,#fff8fca6 50%,#fff0 96%);
+        box-shadow:inset 0 0 0 1px #ffffffae, inset 0 2px 15px #ffffff62;border-radius:inherit
+    }
+    .iris-art div {position:absolute;bottom:6%;left:50%;transform:translateX(-50%);display:flex;gap:2px;z-index:1;
+        border:1px solid #fffe; border-radius:35px;padding:4px;background:#fff9;backdrop-filter:blur(14px);box-shadow:0 5px 14px #28155020}
+    .iris-art button {font:650 13px var(--font-body);border:0;background:none;padding:0 18px;color:#302351;min-height:38px;border-radius:32px;cursor:pointer}
+    .iris-art button:hover {background:#fffb}
+    .iris-art button[aria-pressed=true] {background:#2a1c4e;color:#fff}
+    .name,.role {z-index:1;pointer-events:none;text-align:center;text-wrap:balance}
+    .name {margin:0 4% 52px}
+    .name .name-cn {display:block;letter-spacing:.3em;color:#402e64;margin:0 auto 15px;position:absolute;
+        left:50%;transform:translateX(-50%);bottom:100%;padding-left:.3em}
+    .name {position:relative}
+    .role {margin:62px auto 0;font-weight:620;color:#302351;max-width:38ch}
+    .bio {margin:36px auto 0;max-width:810px;text-align:center;text-wrap:balance}
+    .bio p+p {margin-top:10px}
+    .contact {margin:20px auto 0;justify-content:center;gap:6px 26px}
+    @media(max-width:760px){
+        margin-bottom:32px;
+        .iris-art {height:clamp(392px,112vw,490px)}
+        .iris-art::after {background:radial-gradient(ellipse 76% 33%,#fffffff5 12%,#fff8fcc9 50%,#fff0 96%)}
+        .iris-art button {font-size:12px;padding:0 clamp(9px,3vw,15px)}
+        .name {margin:0 0 26px}
+        .name .name-cn {margin-bottom:9px}
+        .role {font-size:14px;margin:62px auto 0;max-width:25ch}
+        .contact {margin:16px 0 0;gap:2px;justify-content:space-between}
+        .bio {margin-top:24px;text-align:left}
+    }
+}
+@media(max-width:760px){html[data-theme="iris"] .page .hero .iris-art.is-static {background-image:url(iris-mobile.webp?v=103)}}

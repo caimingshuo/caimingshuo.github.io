@@ -630,6 +630,7 @@
                 pigment=ink;
                 ${scene.repaint || ''}
                 gl_Position=sun?vec4(l*.9,1.):vec4(p.xy,-p.z*.7,1.-.095*p.z);
+                ${scene.lens ? 'if(!sun)gl_Position.xy=gl_Position.xy*palette.x+palette.yz*gl_Position.w;' : ''}
             }`;
         const fs=`
             precision highp float;
@@ -769,9 +770,10 @@
 
     window.HomepageNature=function(host,spec) {
         const key=spec.id.slice(4);
-        if(['morpho','jelly','crane','reef','bonsai'].includes(key)) {
+        const exhibit=['fern','hummer','feather','agave','urchin'].includes(key);
+        if(exhibit||['morpho','jelly','crane','reef','bonsai'].includes(key)) {
             let dispose, alive=true;
-            import('./landscapes.js?v=102').then(({mount})=>{
+            (exhibit?import('./instruments.js?v=103'):import('./landscapes.js?v=103')).then(({mount})=>{
                 if(alive) dispose=mount(host,key,sculpt,render);
             }).catch(()=>{ if(alive) fallback(); });
             return ()=>{alive=false; dispose?.();};

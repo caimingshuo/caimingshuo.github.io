@@ -654,7 +654,19 @@ function plate(id) {
     return '<svg class="form-plate" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">'+ink+'</svg>';
 }
 
-window.HomepageForms=function(host,spec) {
+// Load the interactive workshops only for their five themes. The original
+// sculpture and poster still work if the optional module is unavailable.
+window.HomepageForms=function(host,spec){
+    if(!['form-pinwheel','form-loom','form-mobius','form-porcelain','form-halo'].includes(spec.id)){
+        return sculpture(host,spec);
+    }
+    let closed=false,dispose;
+    import('./workshops.js?v=103').then(({mount})=>{
+        if(!closed)dispose=mount(host,spec.id.slice(5))??sculpture(host,spec);
+    },()=>{if(!closed)dispose=sculpture(host,spec)});
+    return ()=>{closed=true;dispose?.()};
+};
+function sculpture(host,spec) {
     const id=spec.id.slice(5);
     const [azimuth,altitude,zoom,rest,label,model]=studies[id];
     const [action,mode,period,measure,steps]=motions[id];
@@ -702,12 +714,12 @@ window.HomepageForms=function(host,spec) {
         canvas.remove();
         host.classList.add('is-static');
         const img=new Image();
-        img.src='assets/themes/forms/stills/'+id+'.webp?v=102';
+        img.src='assets/themes/forms/stills/'+id+'.webp?v=103';
         img.alt=spec.note;
         if(gallery){
             const picture=document.createElement('picture'),portrait=document.createElement('source');
             portrait.media='(max-width:800px)';
-            portrait.srcset='assets/themes/forms/stills/'+id+'-mobile.webp?v=102';
+            portrait.srcset='assets/themes/forms/stills/'+id+'-mobile.webp?v=103';
             picture.append(portrait,img);
             host.firstElementChild.appendChild(picture);
         }else host.firstElementChild.appendChild(img);

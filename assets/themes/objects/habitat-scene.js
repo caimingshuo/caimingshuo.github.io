@@ -1,4 +1,4 @@
-import {orbit} from './stage.js?v=102';
+import {orbit} from './stage.js?v=103';
 
 export const stillLabel='Architectural model of a three-storey house';
 export const markup=`

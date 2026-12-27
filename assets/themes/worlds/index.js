@@ -15,13 +15,13 @@ window.HomepageWorlds = function (host, spec) {
     // different physical parameter in each world. The return trip is reversible.
     const actions = {
         alpine: ['Ride down','Ascend'], marina: ['Night watch','Sunset'],
-        tokyo: ['Neon rain','Clear sky'], atelier: ['Unbuild','Reassemble'],
+        tokyo: ['Neon rain','Clear sky'], atelier: ['Drop marble','Rewind'],
         dunes: ['Eclipse','Sunlight'], boreal: ['Solar flare','Quiet sky'],
         sakura: ['Petal shower','Gentle breeze'], orbit: ['Warp','Cruise'],
         volcano: ['Erupt','Cool down'], fjord: ['Dive','Surface'],
         windmill: ['Tailwind','Breeze'], vault: ['Walk in','Walk back'],
-        galaxy: ['Unwind','Rewind'], parade: ['Take flight','Descend'],
-        redwood: ['Fireflies','Daylight'], delta: ['High tide','Low tide'],
+        galaxy: ['Unwind','Rewind'], parade: ['Fire burner','Descend'],
+        redwood: ['Fireflies','Daylight'], delta: ['Set sail','Next port'],
         circuit: ['Turbo','Coast'], fort: ['Lift towers','Lower towers'],
         abyss: ['Dive','Surface'], tundra: ['Next signal','Next signal']
     };
@@ -42,14 +42,15 @@ window.HomepageWorlds = function (host, spec) {
     let progress=0, active=false, phase=0;
     function setEffect(on) {
         active=on;
+        if(name==='delta'&&!on){port=2;origin=vessel=ports[2];}
         if(name==='tundra')tune(on ? channel+1 : 0);
         if(name==='abyss'&&meter)meter.value=on?100:0;
-        effect.textContent=actions[name][+active];
+        effect.textContent=name==='delta'?'Sail to '+portNames[(port+1)%3]:actions[name][+active];
         canvas.setAttribute('aria-label',spec.note+'. Drag to look around, press Enter to '+effect.textContent.toLowerCase()+', or Home to reset.');
         if (reduce.matches) {progress=+active; draw();}
         else if (!frame && visible && !document.hidden) frame=requestAnimationFrame(animate);
     }
-    const trigger=()=>setEffect(name==='tundra'||!active);
+    const trigger=()=>name==='delta'?sail((port+1)%3):setEffect(name==='tundra'||!active);
     effect.onclick=trigger;
     effect.textContent=actions[name][0];
     canvas.setAttribute('role','button');
@@ -504,28 +505,84 @@ window.HomepageWorlds = function (host, spec) {
             }
         }
     }
+    // Flight seen from the gondola. Each ridge and field parallax shifts
+    // by depth as the burner lifts the basket above the cloud layer.
     function parade() {
-        sky('#5fb6f6','#d9effe','#ffdfc5');
-        haze(17,.18,.64,h*.15,'#fffaf2ad');
-        peaks(h*.99,h*.25,'#b4aacb');
-        peaks(1.07*h,h*.24,'#786698');
-        view(12,11,.06,.04+.68*phase,.55,.55);
-        for(const [x,y,z,s,col] of [[3.3,3.6,-3,.58,'#f89b0c'],[-3.44,-1.7,-1,.6,'#139993'],[2.75,-2,2,.52,'#873dce'],[-.92,1.24,0,1.33,'#ed3745']]) {
-            const bob=.29*sin(x+t*.78)+phase*(y<0?3.3:.82);
-            const P=(j,k)=>{
-                const a=k*tau/18+.12*t, r=[.12,.96,1.42,1.52,1.26,.73,.39][j]*s;
-                return [x+cos(a)*r,y+bob+(2.02-.57*j)*s,z+sin(a)*r];
-            };
-            for(let j=0;j<6;j++) for(let k=0;k<18;k++) {
-                const light=.87+.17*sin(.12*t+k*tau/18+.9)+.026*(4-j);
-                face([P(j,k),P(j+1,k),P(j+1,k+1),P(j,k+1)],tint(k%2?col:'#fff5d8',light));
-            }
-            for(const k of [-1,1]) wire([[x+.39*s*k,y+bob-1.41*s,z],[x+.2*s*k,y+bob-2.06*s,z]],'#673b3a',1.26);
-            box(x,y+bob-2.42*s,z,.56*s,.45*s,.52*s,'#8d4c2e');
-            sphere(x,y+bob-1.67*s,z,.11*s,'#ff9a15',true);
+        const S=min(h,w*.8),horizon=h*(.54-.29*phase+.07*lift);
+        const drift=pan*w*.23;
+        sky(shade('#7678bf','#2f5aa9'),'#ffa88c','#ffde92','#b54858');
+        const sunX=w*.58-drift*.25;
+        sun(sunX,horizon-.13*S,S*.102,'#fff8c9','#ffc365df');
+        for(let j=0;j<42;j++){
+            const x=rand()*w,y=rand()*horizon;
+            oval(x,y,rand()*.108*w,.002*S+rand()*.003*S,'#ffe4ca40');
         }
-        paint();
-        haze(8,.86,.16,h*.19,'#fff5eddd');
+        for(let j=0;j<6;j++){
+            const layer=[];
+            for(let i=-20;i<=80;i++)layer.push([w*i/60-drift*(j+1)/8,horizon+S*(.06*j-.11+.056*cos(i*.48+j)+.064*sin(i*.29+j*4)+rand()*.043)]);
+            poly([...layer,[2*w,h],[-w,h]],['#ffbe89','#ef8f76','#d16662','#af4e61','#82365c','#562852'][j]);
+        }
+        // A winding river between terraced, sunlit vineyard slopes.
+        const row=(v,l)=>{
+            const x=w*.52+.166*w*sin(7.6*v+pan*.43)*v-drift*v;
+            return [x+l*v*(.05+abs(l)*.029)*w,horizon+(h-horizon)*v*v+.075*S-.088*S*v*abs(l)+.032*S*cos(v*21+l)];
+        };
+        for(let i=0;i<26;i++) for(let j=-6;j<6;j++){
+            const a=i/24,b=(i+1)/24;
+            const col=abs(j+.5)<1?tint('#ffc788',1-.28*a):['#f97a45','#feaf54','#ee6154','#bd4b50','#973456','#6b295e'][floor(rand()*6)];
+            poly([row(a,j),row(a,j+1),row(b,j+1),row(b,j)],col,col);
+            if(abs(j+.5)>1)for(let k=0;k<5;k++){
+                const p=j+k/5;
+                stroke([row(a,p),row(b,p)],'#41194852',.5+1.4*a);
+            }
+        }
+        haze(9,horizon/h+.07,.2,S*.2,'#ffe5b66a');
+        // Bulb-shaped envelopes shaded by the angle of each fabric gore.
+        for(const [a,b,d,col,second] of [[.35,-.27,.042,'#e05745','#ffe193'],[.62,-.02,.029,'#a92f48','#ffd06c'],[.12,-.14,.058,'#714283','#ffc785'],[.8,-.26,.092,'#407c94','#ffdc92'],[.28,-.114,.151,'#d32549','#ffac32']]){
+            const r=S*d,x=w*a-(d+.035)*drift*5+.042*S*cos(t*.21+a*25);
+            const y=h*.5+b*S+S*(.03*sin(t*.73+a*14)+phase*(.34-d*1.65)+lift*.13);
+            for(const sign of [-1,1])stroke([[x+sign*r*.24,y+r*1.16],[x+sign*r*.14,y+r*1.72]],'#572235',r*.02);
+            poly([[x-r*.18,y+1.63*r],[x+.18*r,y+1.63*r],[x+.14*r,y+1.88*r],[x-.14*r,y+1.88*r]],'#492038');
+            sun(x,y+1.44*r,.052*r,'#fffcc1','#ffad21');
+            c.save();c.beginPath();
+            c.moveTo(x,y-r);
+            for(const k of [1,-1]){
+                if(k<0)c.lineTo(x-.245*r,y+1.32*r);
+                c.bezierCurveTo(...(k>0?[x+r*1.36,y-r,x+1.17*r,y+.36*r,x+.245*r,y+1.32*r]:
+                    [x-1.17*r,y+.36*r,x-r*1.36,y-r,x,y-r]));
+            }
+            c.closePath();c.clip();
+            for(let j=0;j<=12;j++){
+                const m=cos(j*PI/12),k=x+m*r*1.4;
+                c.beginPath();c.moveTo(x,y-r);
+                c.bezierCurveTo(k,y-r,k,y+r*.45,x+m*r*.32,y+1.36*r);
+                c.lineTo(x-r*1.5,y+r*1.36);c.lineTo(x-r*1.5,y-r);c.closePath();
+                c.fillStyle=j%2?second:col;c.fill();
+            }
+            c.fillStyle=gradient(x-r,y,x+r,y,...(a<.6?['#3f1241bd','#460d369a','#c21e1722','#fff399a1']:['#ffe690cc','#b94c421c','#4c1541cb']));
+            c.fillRect(x-r,y-r,r*2,r*2.38);c.restore();
+        }
+        haze(8,.95-.48*phase,.16,S*.28,'#ffdec49b');
+        // Braided rigging and altitude dial.
+        for(const k of [-1,1]){
+            const x=w*(.5+k*.39)+pan*S*.026;
+            const cable=[[x+k*S*.13,0],[x,h]];
+            stroke(cable,'#3e1b36',S*.022);
+            c.setLineDash([S*.004,S*.008]);stroke(cable,'#985644',S*.014);c.setLineDash([]);
+            stroke([[x-k*.13*S,0],[x,.78*h]],'#401932',.008*S);
+        }
+        const x=.135*w,y=h*.77,r=min(w*.084,.136*h);
+        c.save();c.translate(x,y);
+        for(const [d,col] of [[1,'#491f39'],[.91,'#f6af60'],[.86,'#341f3b']])oval(0,0,r*d,r*d,col);
+        for(let i=-10;i<=10;i++){
+            const a=i*.21;
+            stroke([[r*.68*sin(a),-r*.68*cos(a)],[r*.8*sin(a),-r*.8*cos(a)]],'#ffe8b8',r*.027);
+        }
+        c.save();c.rotate(-1.39+phase*2.66+.05*cos(t));poly([[-.065*r,0],[0,-r*.71],[.065*r,0]],'#ff714b');c.restore();
+        oval(0,0,r*.068,r*.068,'#fed88b');
+        c.fillStyle='#fff0db';c.textAlign='center';c.font='bold '+max(10,r*.25)+'px monospace';
+        c.fillText(round(380+phase*990+3*cos(t))+' m',0,r*.46);
+        c.restore();
     }
     // Revolve elliptical sections around a flexible spine. A delayed vertical
     // wave runs from the dorsal fin towards the flukes as the whale swims.
@@ -902,57 +959,168 @@ window.HomepageWorlds = function (host, spec) {
             glow(x,y,7*size,'#fff6988c'); oval(x,y,1.21*size,1.21*size,'#fcfc89');
         }
     }
+    const ports=[[-5.1,-1.5],[5.5,-.74],[.1,3.0]];
+    const portNames=['Palm Key','Beacon','Coral Bay'];
+    let port=2, origin=ports[2], vessel=origin;
+    function sail(next){
+        origin=vessel;port=next;
+        progress=0;
+        setEffect(true);
+    }
     function delta() {
-        sky('#a2e8e9','#ffedb9','#ffbc83');
-        haze(16,.41,.19,h*.19,'#fff7dfae');
-        sun(.72*w,.48*h,.125*h,'#fff7a8','#fff68681');
-        water(h*.57,'#39d0c0','#107788','#d9ffeab9');
-        view(12,17,.13,.14+.35*phase,.79,.14);
-        cone(.5,-1,0,6.6-phase*2.3,5.69-phase*2.2,.75,'#f6b16f',23);
-        cone(.5,-.25,0,5.8-phase*2.2,4.21-phase*1.3,.54,'#fff2b8',24);
-        paint();
-        for(const [x,z,s,k] of [[3,-.5,1.04,1],[1,.6,.68,-1],[-3,.32,.91,-1],[-3.3,-1,.78,1]]) {
-            const P=a=>[x+k*s*a*a*.82,a*s*3.46,z];
-            for(let i=0;i<14;i++) wire([P(i/14),P((i+1)/14)],i%2?'#b06639':'#85402d',unit*s*(.32-.01*i));
-            const p=P(1);
-            for(let j=0;j<11;j++) {
-                const a=tau*j/11;
-                const leaf=(d,v)=>[p[0]+s*(cos(a)*d-sin(a)*v),p[1]+s*(1.25*d-.8*d*d+.16*sin(t+j)*d),p[2]+s*(sin(a)*d+cos(a)*v)];
-                for(let i=0;i<7;i++) {
-                    const d=i/4;
-                    face([leaf(d,0),leaf(d+.26,.34),leaf(d+.31,0),leaf(d+.26,-.34)],j%2?'#176844':'#369057');
+        sky('#1b8dae','#0bb4ba','#51dac7');
+        view(10.7,18,.67,.09,.57,.4);
+        const U=unit;
+        for(let j=-18;j<=18;j++){
+            stroke([project([j*2,0,-32]),project([j*2,0,12])],'#fffedd24');
+            if(j<5)stroke([project([-28,0,j*2]),project([28,0,j*2])],'#fffedd24');
+        }
+        for(let i=0;i<640;i++){
+            const x=w*rand(),y=h*rand()+2*cos(i+t);
+            oval(x,y,U*(.018+rand()*.12),.34+rand()*.74,'#d6ffec70');
+        }
+        const island=(x,z,r,type)=>{
+            const ring=(scale,i)=>{
+                const a=i*tau/72,k=r*scale*(1+.09*cos(5*a+x)+.05*sin(8*a));
+                return project([x+k*cos(a)*1.09,0,z+k*sin(a)]);
+            };
+            for(const [s,col] of [[1.6,'#5dfee334'],[1.33,'#87ffdb66'],[1.14,'#8aeddc'],[1.05,'#fff9cb'],[1,'#f2c078'],[.88,'#ffebad'],[.64,'#95be46'],[.51,'#3caa53']])
+                poly(Array.from({length:72},(_,i)=>ring(s,i)),col);
+            for(let j=0;j<4;j++){
+                const p=(t*.26+.27*j)%1;
+                stroke(Array.from({length:73},(_,i)=>ring(1.04+p*.51,i)),'rgba(245,255,234,'+(.65*(1-p))+')',1.4);
+            }
+            for(let i=0;i<13;i++){
+                const a=i*2.4,k=r*(.24+rand()*.58);
+                sphere(x+cos(a)*k,.1,z+sin(a)*k,.1+r*.11*rand(),i%4===0?'#bda276':'#308e40');
+            }
+            if(type===1){
+                for(let i=0;i<5;i++)cone(x,i*.46,z,.5-i*.063,.45-i*.063,.46,i%2?'#e83d29':'#fff9eb');
+                cone(x,2.3,z,.44,.44,.14,'#114568');cone(x,2.44,z,.26,.26,.48,'#fff9a0');
+                cone(x,2.92,z,.44,0,.55,'#c52e24');sphere(x,2.67,z,.15,'#fff1a3',true);
+            }else{
+                if(type===0)cottage(x+.67,.18,z+.5,.68,'#fffcdd','#d94b21');
+                for(let i=0;i<3;i++){
+                    const a=i*2.5, H=r*(.74+rand()*.75)*(x< -5?.78:1);
+                    const X=x+.54*r*cos(a),Z=z-.43*r*sin(a),b=.4*cos(a+.54);
+                    wire([[X,0,Z],[X,H*.6,Z],[X+b,H,Z]],'#8a552b',max(2,U*.11));
+                    for(let k=0;k<8;k++){
+                        const v=k*tau/8+.06*cos(1.3*t+i),p=(l,d)=>[X+b+r*l*cos(v+d),H+r*(.21*sin(l*6)-l*l*.7),Z+r*l*sin(v+d)];
+                        face([p(0,0),p(.3,.38),p(.6,0),p(.29,-.34)],['#16653c','#57bf47','#96dc48'][k%3]);
+                    }
                 }
             }
+            paint();
+        };
+        island(-5.93,-3.51,1.7,0);island(5.2,-3.58,1.75,1);
+        island(1.04,-6.5,.88,2);island(-3.8,4.71,1.54,2);
+        island(6.45,4.85,1.5,0);
+        // Arced ferry lanes. Any buoy can be selected, including mid-crossing.
+        const lane=(a,b,p)=>[mix(a[0],b[0],p),mix(a[1],b[1],p)+.1*abs(a[0]-b[0])*sin(p*PI)];
+        const target=ports[port];
+        vessel=lane(origin,target,phase);
+        c.setLineDash([.14*U,.14*U]);
+        for(let i=0;i<3;i++)stroke(Array.from({length:33},(_,j)=>{
+            const [x,z]=lane(ports[i],ports[(i+1)%3],j/32);
+            return project([x,0,z]);
+        }),'#f3ffd4c4',max(1,U*.042));
+        c.setLineDash([]);
+        for(let i=0;i<3;i++){
+            const [x,z]=ports[i],[X,Y]=project([x,0,z]);
+            oval(X,Y,.46*U,.26*U,'#f8ffc471');
+            if(i===port)continue;
+            cone(x,0,z,.23,.13,.46,'#eb352c');sphere(x,.53,z,.11,'#ffffdc');
         }
         paint();
-        for(let j=0;j<4;j++) {
-            const y=.84+.065*j+.02*cos(t+j)-phase*.082;
-            stroke(Array.from({length:111},(_,i)=>[w*i/110,h*(y+.009*sin(i*.73+t))]),'#f0ffde95',1.6);
+        const [x,z]=vessel,dir=target[0]===origin[0]?1:Math.sign(target[0]-origin[0]);
+        const bob=.058*sin(2.8*t);
+        const P=(a,b,d=0)=>[x+dir*(a+.06*b*sin(t*1.9)),b+bob,z+d];
+        for(const k of [-1,1]){
+            stroke([project(P(-1,0,.2*k)),project(P(-1.64,0,.52*k)),project(P(-2.48-.18*sin(t*3),0,k*.69))],'#efffe38c',U*.062);
+            face([P(-1,.4,.38*k),P(1.37,.49),P(.85,.04),P(-.82,.04,.27*k)],k>0?'#b32926':'#793019');
+            wire([P(-1,.45,.38*k),P(1.37,.54)],'#fff7ca',max(1,U*.087));
         }
+        wire([P(0,.25),P(0,3.8)],'#533b2c',max(1,U*.063));
+        for(let j=0;j<14;j++){
+            const cloth=(a,k)=>P(k*(1-a)*(k>0?1.16:1.04),.72+a*(k>0?2.24:2.88),.38*sin(a*PI));
+            for(const k of [-1,1]){
+                const a=j/14,b=(j+1)/14;
+                face([cloth(a,k),cloth(b,k),P(0,cloth(b,k)[1]-bob),P(0,cloth(a,k)[1]-bob)],tint(k>0?'#ffdd99':'#fffcf7',.94+.11*cos(4*a)));
+            }
+        }
+        face([P(0,3.78),P(-.76,3.53+.07*sin(t*4)),P(0,3.39)],'#ee3225');
     }
-    /* Miniatures and built environments */
+    // A switchback run. Connect straight sloping rails with banked
+    // semicircles. The ball and its contact shadow use the same centreline.
     function atelier() {
-        view(12.1,12.1,.51,.69+.04*sin(t*.39),.58,.81);
-        oval(w*.51,h*.81,w*.41,h*.092,'#d7cbbd');
-        box(0,-2.23,0,7.75,.22,7.75,'#151719');
-        for(let j=0;j<8;j++) for(let k=0;k<8;k++)
-            box((j-3.5)*.94,-2,(k-3.5)*.94,.925,.15,.925,(k+j)%2?'#eae3cf':'#f7f4ed');
+        view(10.75,18.1,.36,-.26,.475,.53);
+        const ink='#19191c',red='#f23c19',blue='#184bdc',yellow='#ffb406';
+        const U=unit;
+        oval(cx,cy+U*3.68,U*7.6,U*1.2,'#43290922',-.08);
+        box(0,-3.85,0,14,.44,6,ink);
         paint();
-        box(-2.5,-1.9,-2.4,2.3,4.78,2.38,'#f1321c');
-        box(-2.5,2.9+1.32*phase,-2.4,2.45,.18,2.6,'#151719');
-        box(-1.45,-1.8,.29,4.4,2.53,1.47,'#ffbd07');
-        for(let i=0;i<11;i++) box(-3.46+i*.398,-1.74,1.04,.092,2.38,.066,'#20252c');
-        box(-.32,.76+1.2*phase,.22,5.56,.17,1.89,'#17171b');
-        for(let i=0;i<11;i++) box(.86+.22*i,-1.85+(10-i)*.2*phase,2+.44*phase, .22,.2*(11-i),1.3,'#eee9d8');
-        cone(2.4,-1.85,-2.2,1.2,1.2,3.5,'#174be3',30);
-        cone(2.4,1.65+phase,-2.2,.94,.94,.16,'#111329',30);
-        sphere(2.4,2.9+1.6*phase+.23*sin(t*1.8),-2.2,.88,'#ff331e');
-        sphere(-2.62,-.95,2.77,.84,'#1f5fe1');
-        for(let i=0;i<16;i++) {
-            const a=t*.46+i*tau/16;
-            wire([[.46,1.25,.24],[.46+1.15*cos(a),3.1,.24+1.15*sin(a)]],'#191b23',1.25);
+        for(let i=0;i<14;i++) for(let k=0;k<6;k++)
+            face([[i-7,-3.39,k-3],[i-6,-3.39,k-3],[i-6,-3.39,k-2],[i-7,-3.39,k-2]],(i+k)%2?'#fffbee':'#e9dec8');
+        paint();
+        // Flywheel with inset spokes and toothed rim
+        function wheel(x,y,z,r,angle,color){
+            const pt=(k,a,b)=>[x+r*k*cos(angle+a),y+r*k*sin(angle+a),z+b];
+            for(let i=0;i<80;i++){
+                const a=i*tau/80,b=(i+1)*tau/80;
+                const p=(j,f)=>pt(j%4<2?1:.875,j*tau/80,f);
+                face([p(i,0),p(i+1,0),p(i+1,.42),p(i,.42)],tint(color,.67+.21*sin(a)));
+                face([p(i,.42),p(i+1,.42),pt(.64,b,.42),pt(.64,a,.42)],color);
+                face([pt(.64,b,0),pt(.64,a,0),pt(.64,a,.42),pt(.64,b,.42)],tint(color,.72));
+                if(i%10===0)face([pt(.2,a-.32,.42),pt(.7,a-.102,.42),pt(.7,a+.102,.42),pt(.2,a+.32,.42)],color);
+            }
+            sphere(x,y,z+.32,.25*r,ink); sphere(x,y,z+.54,.12*r,'#ffe8cd',false,1);
         }
-        sphere(.46,3.2,.24,.39,'#fda111');
+        box(3.44,-3.4,-2.21,1,4.8,1,blue);
+        box(-5.5,-3.4,-2.38,1.88,7.3,1.04,red);
+        box(-2.8,-3.4,-2.2,2,5.78,.9,yellow);
+        for(let i=0;i<6;i++) box(-5.5,-2+i*.83,-1.84,1.3,.21,.1,ink);
+        paint();
+        wheel(3.65,1.17,-2.45,3,.08*t+progress*3.6,yellow);
+        wheel(-.24,1.35,-2.3,1.29,-.15*t-progress*6,red);
+        paint();
+        const run=s=>{
+            const q=clamp(s,0,3+Math.PI/5);
+            const length=10*q, u=length%(10+PI), j=floor(length/(10+PI)),dir=j===1?-1:1;
+            const a=clamp(u-10,0,PI);
+            return [dir*(min(u,10)-5+sin(a)),3.14-length*.151,-2+j*2+1-cos(a),dir*cos(a),sin(a)];
+        };
+        const travel=(3+PI/5)*progress*(.32+.68*progress);
+        for(let i=0;i<3;i++){
+            const start=i*(1+PI/10);
+            for(const u of [.04,.36,.72,.96]){
+                const [x,y,z]=run(start+u);
+                cone(x,-3.4,z,.135,.135,y+3.3,i===0?ink:blue,8);
+            }
+            paint();
+            const len=i===2?1:1+PI/10;
+            for(let j=0;j<60;j++){
+                const A=run(start+len*j/60),B=run(start+len*(j+1)/60);
+                const side=([x,y,z,dx,dz],v,k)=>[x-dz*v,y+k,z+dx*v];
+                const panel=(l,r,k,n,col)=>face([side(A,l,k),side(B,l,k),side(B,r,n),side(A,r,n)],col);
+                panel(-.49,.49,0,0,['#6fa5ff','#ff6031','#ffd038'][i]);
+                for(const k of [-.49,.49]){
+                    panel(k,k,0,-.27,[blue,red,'#f79205'][i]);
+                    wire([side(A,k,.17),side(B,k,.17)],ink,max(1,U*.047));
+                    if(j%5===1)wire([side(A,k,.17),side(A,k,-.05)],ink,max(1,U*.038));
+                }
+            }
+            paint();
+            if(travel>=start&&travel<start+len+.00001){
+                const [x,y,z]=run(travel),[sx,sy,,scale]=project([x,y,z]);
+                oval(sx,sy,.45*scale,.13*scale,'#1606237d');
+                sphere(x,y+.43,z,.46,i===1?yellow:red);paint();
+                const p=project([x,y+.43,z]);
+                oval(p[0]-.16*scale,p[1]-.21*scale,.09*scale,.056*scale,'#fffacf',-.51);
+            }
+        }
+        for(let j=0;j<4;j++)for(let k=0;k<3;k++)
+            box(5.15+.24*j,-2.35+.24*k,2.58,.24,.24,.09,(k+j)%2?ink:'#fff6d8');
+        box(5,-3.39,2.58,.08,1.78,.08,ink);
     }
     function fort() {
         view(13+3*phase,13+2*phase,.29,.54+.14*cos(t*.35)+phase*.62,.52+.065*phase,.8);
@@ -1199,7 +1367,8 @@ window.HomepageWorlds = function (host, spec) {
                 const boost={circuit:3,orbit:3.5,windmill:3.1,sakura:2,volcano:.75,tokyo:.5};
                 t+=dt*(1+phase*(boost[name]||0));
             }
-            progress+=clamp(destination-progress,-dt*1.1,dt*1.1);
+            const step=dt*({atelier:.24,delta:.42,parade:.41}[name]||1.1);
+            progress+=clamp(destination-progress,-step,step);
             receiver=mix(receiver,signal,.13);
             pan=mix(pan,tx,.26); lift=mix(lift,ty,.26);
             last=now;
@@ -1242,6 +1411,15 @@ window.HomepageWorlds = function (host, spec) {
             if(name==='tundra'){
                 const r=canvas.getBoundingClientRect();
                 channel=clamp(floor(3*(e.clientX-r.left)/r.width),0,2)-1;
+            }
+            if(name==='delta'){
+                const bounds=canvas.getBoundingClientRect();
+                const d=ports.map(([x,z])=>{
+                    const [u,v]=project([x,0,z]);
+                    return hypot(u+bounds.left-e.clientX,v+bounds.top-e.clientY);
+                });
+                const nearest=d.indexOf(min(...d));
+                if(nearest!==port){sail(nearest);return;}
             }
             trigger();
         }

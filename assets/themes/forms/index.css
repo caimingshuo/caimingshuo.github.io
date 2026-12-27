@@ -1669,3 +1669,279 @@ html[data-collection="forms"][data-theme="form-kite"] {
         .form-console .form-variants button {padding-inline:24px}
     }
 }
+
+/* Each workshop paints its own scene, including the off-WebGL case. Keep the
+   heading's type scale and existing query container intact. */
+html[data-collection="forms"][data-layout] .page .hero:has(.workshop-stage) {
+    isolation:isolate;
+    gap:0;
+    padding:0;
+    .forms-art {
+        width:100%;max-width:none;min-width:0;position:relative;display:block;
+        padding:0;margin:0;align-self:stretch;justify-self:center;background:none;
+        border:0;outline:none;isolation:isolate;
+    }
+    .forms-art::before,.forms-art::after {display:none}
+    .workshop-stage {position:relative;height:var(--studio-size,500px);width:100%}
+    .workshop-stage canvas {
+        display:block;position:absolute;inset:0;width:100%;height:100%;
+        cursor:grab;touch-action:pan-y;
+    }
+    .workshop-stage canvas:active {cursor:grabbing}
+    .workshop-controls {display:flex;gap:10px;align-items:center;justify-content:center;position:absolute;z-index:2}
+    .workshop-controls button {
+        display:grid;place-items:center;font:inherit;color:inherit;letter-spacing:inherit;
+        border:0;background:none;padding:0 15px;margin:0;min-width:39px;min-height:42px;cursor:pointer;
+    }
+    .workshop-controls .form-reset {padding-inline:8px;font:400 20px/1 system-ui}
+    .forms-art :focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+    .workshop-stage canvas:focus-visible {outline-offset:-5px}
+    .name,.role,.bio,.contact {margin:0;padding:0;position:relative;z-index:1}
+    .name {line-height:1.13}
+    .name .name-cn {writing-mode:horizontal-tb;position:static;vertical-align:middle}
+    .bio {align-self:start}
+    .contact {gap:6px 2vw;align-self:center}
+}
+@media (prefers-reduced-motion:no-preference) {
+    html[data-collection="forms"] .workshop-controls button {transition:background-color .24s,color .24s,translate .28s}
+    html[data-collection="forms"] .workshop-controls button:active {translate:0 2px}
+}
+
+/* Pinwheel — a perforated fair ticket in the sky above the hillside. */
+html[data-theme="form-pinwheel"]:has(.workshop-stage) {
+    --bg:#fffae7;--fg:#132f4d;--muted:#33505f;--accent:#b8272a;
+    .page .section-nav {order:0;border-top:1px solid var(--border);margin-top:18px}
+    .page .hero:has(.workshop-stage) {
+        grid-template-columns:max-content 318px minmax(0,1fr);
+        grid-template-rows:clamp(18px,2vw,31px) auto 1fr auto auto;
+        .forms-art {grid-area:1/1/4/-1;width:100vw;--studio-size:clamp(455px,42vw,624px)}
+        &::before {
+            content:"";grid-area:2/1/3/3;z-index:1;pointer-events:none;align-self:stretch;
+            background:
+                linear-gradient(90deg,#db4f27 0 25%,#ffa809 25% 50%,#008d80 50% 75%,#224982 75%) 0 top/100% 6px no-repeat,
+                repeating-linear-gradient(90deg,#172549 0 2px,transparent 2px 4px,#172549 4px 5px,transparent 5px 7px,#172549 7px 10px,transparent 10px 12px) right 25px center/35px 58% no-repeat,
+                #fff5ca;
+            mask:radial-gradient(circle at 0 50%,transparent 4px,#000 4.5px) left/51% 14px repeat-y,
+                radial-gradient(circle at 100% 50%,transparent 4px,#000 4.5px) right/51% 14px repeat-y;
+        }
+        .name {grid-area:2/1;justify-self:start;align-self:center;text-align:left;color:#103850;padding:15px 25px 11px 29px}
+        .name .name-cn {display:inline-block;margin:0 0 0 .55em}
+        .role {grid-area:2/2;justify-self:stretch;align-self:stretch;max-width:none;color:#14455c;text-align:left;margin:6px 0 0;
+            align-content:center;line-height:1.3;font-weight:700;padding:0 72px 0 20px;border-left:2px dashed #b35637}
+        .workshop-controls {bottom:24px;right:max(5vw,(100vw - 1190px)/2);gap:0;padding:3px 5px;border-radius:40px;background:#fffbe8;box-shadow:0 4px #18374c;font:730 16px/1 var(--font-display)}
+        .workshop-controls button {font-size:22px;padding:0 9px}
+        .workshop-controls button[data-key="gust"] {font-size:16px;padding-inline:11px}
+        .workshop-controls button:hover {color:var(--accent)}
+        .bio {grid-area:4/1/5/-1;display:grid;grid-template-columns:1.44fr 1fr;gap:7%;max-width:none;text-align:left;padding-top:32px}
+        .bio p+p {margin:0}
+        .contact {grid-area:5/1/6/-1;justify-content:center;gap:4vw;margin-top:18px}
+    }
+    .page .content {border-top:0}
+}
+
+/* Loom — a brass shuttle, bobbins and a stitched selvage label. */
+html[data-theme="form-loom"]:has(.workshop-stage) {
+    --bg:#fff1e2;--fg:#481a26;--muted:#673541;--accent:#a52142;
+    .page .section-nav {border-bottom:0;justify-content:space-between}
+    .page .section-nav::before {order:1;margin:0}
+    .page .section-nav a:nth-child(n+3) {order:2}
+    .page .hero:has(.workshop-stage) {
+        grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr auto auto 44px auto;
+        .forms-art {grid-area:1/1/5/-1;--studio-size:clamp(457px,43vw,600px);border-radius:4px;overflow:clip;box-shadow:0 6px 17px #59231031}
+        .name,.role {width:92%;text-align:center;background:#fff2dc;border-inline:6px solid var(--bg);justify-self:start}
+        .name {grid-area:2/2;align-self:end;padding:28px 14px 2px;border-top:6px solid var(--bg);box-shadow:0 -4px 14px #39170d47}
+        .name .name-cn {display:inline-block;margin:0 0 0 .52em}
+        .role {grid-area:3/2;align-self:start;padding:10px 14px 22px;border-bottom:6px solid var(--bg);box-shadow:0 8px 10px #33150e45;font-weight:600}
+        .name::before,.role::after {content:"";position:absolute;inset:3px 2px 0;border:1px dashed var(--accent);border-bottom:0}
+        .role::after {inset:0 2px 3px;border-bottom:1px dashed var(--accent);border-top:0}
+        .workshop-controls {
+            left:4%;bottom:9%;display:grid;grid-template-columns:repeat(5,1fr);
+            background:#572718;color:#fff3dc;padding:12px 15px 9px;gap:6px;
+            border:3px solid #945934;border-radius:5px;box-shadow:0 6px 0 #311820,0 9px 15px #33100b77;
+            font:700 17px var(--font-display);
+        }
+        .workshop-controls [data-mode] {height:52px;width:42px;min-width:0;padding:0;position:relative;font-size:0}
+        .workshop-controls [data-mode]::before {content:"";background:linear-gradient(90deg,#14092350,transparent,#ffe6a74f,transparent,#210f3554),repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 3px),var(--thread);width:28px;height:36px;box-shadow:0 -4px #ffdca3,0 4px #ffdca3;border-radius:4px}
+        .workshop-controls [data-mode="0"] {--thread:#ce2348}
+        .workshop-controls [data-mode="1"] {--thread:#298599}
+        .workshop-controls [data-mode="2"] {--thread:#eb7322}
+        .workshop-controls [data-mode="3"] {--thread:#e9b420}
+        .workshop-controls [data-mode="4"] {--thread:#aa7ab0}
+        .workshop-controls [aria-pressed="true"] {outline:1px solid #ffdc80;border-radius:3px;translate:0 -5px;background:#fff1dc19}
+        .workshop-controls [data-key="pass"] {grid-column:1/5;border-radius:2px;background:#ffe2ad;color:#411925}
+        .workshop-controls :focus-visible {outline-color:white}
+        .bio {grid-area:5/1;max-width:none;padding:35px 6% 32px 0}
+        .contact {grid-area:5/2;justify-content:center;border-block:1px dashed;padding:16px 0;gap:4px 1.5vw;color:var(--accent)}
+    }
+}
+
+/* Möbius — the track occupies the spine of an open sketchbook. */
+html[data-theme="form-mobius"]:has(.workshop-stage) {
+    --bg:#fcf0df;--accent:#a3122a;
+    body {background-image:radial-gradient(#931d3211 .7px,transparent .9px);background-size:5px 5px}
+    .page .section-nav {margin-top:6px;border-top:2px solid var(--accent)}
+    .page .hero:has(.workshop-stage) {
+        grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto;
+        padding:38px 0 23px;
+        .name {grid-area:1/1;text-align:left}
+        .name .name-cn {display:inline-block;letter-spacing:.23em;padding-left:1.1em;margin:0 0 0 .6em;border-left:1px solid}
+        .role {grid-area:1/2;font:italic 400 clamp(19px,2vw,26px)/1.3 var(--font-display);text-align:right;align-self:center;margin:0;letter-spacing:.015em;border:0}
+        .forms-art {grid-area:2/1/3/-1;--studio-size:clamp(417px,40vw,600px);margin:6px auto 0;padding-bottom:50px}
+        .form-mark {pointer-events:none}
+        .workshop-controls {bottom:0;left:50%;translate:-50% 0;white-space:nowrap;gap:0;font:italic 400 22px/1 var(--font-display);color:var(--accent)}
+        .workshop-controls button {padding-inline:20px}
+        .workshop-controls button:hover {text-decoration:underline;text-underline-offset:.21em}
+        .workshop-controls .form-play {background:var(--accent);color:var(--bg);min-width:146px;border-radius:3em}
+        .workshop-controls output {border-inline:1px solid var(--border);padding:5px 19px;font:var(--fine);letter-spacing:.09em}
+        .contact {grid-area:3/1/4/-1;justify-content:center;gap:4.6vw;margin:17px 0 0}
+        .bio {grid-area:4/1/5/-1;display:grid;grid-template-columns:1.38fr 1fr;gap:6%;max-width:none;padding-block:21px;border-top:1px solid var(--border);margin-top:19px}
+        .bio p+p {margin:0}
+    }
+}
+
+/* Porcelain — a violet-blue painting room around a moon window. */
+html[data-theme="form-porcelain"]:has(.workshop-stage) {
+    --bg:#f2f5f2;--fg:#123970;--accent:#1a5091;
+    .page .hero:has(.workshop-stage) {
+        grid-template-columns:27% 46% 27%;
+        grid-template-rows:auto 1fr auto 1fr auto;
+        padding:32px 0;
+        .forms-art {grid-area:2/1/5/-1;width:100%;--studio-size:clamp(432px,44vw,610px)}
+        .workshop-stage {overflow:hidden;border-radius:48% 48% 1px 1px/10% 10% 1px 1px}
+        .name {grid-area:1/1/2/3;text-align:left;margin-bottom:23px;width:fit-content}
+        .name .name-cn {display:inline-block;margin:0 0 0 .46em;padding:.29em .4em;letter-spacing:.28em}
+        .role {grid-area:1/2/2/-1;text-align:right;justify-self:end;max-width:37ch;border:0;margin-bottom:23px}
+        .bio {grid-area:5/1/6/-1;display:grid;grid-template-columns:1.42fr 1fr;gap:7%;max-width:none;padding-top:32px}
+        .bio p+p {margin:0}
+        .contact {grid-area:3/1;display:grid;justify-content:start;gap:3px;justify-self:center}
+        .contact-link {font:400 20px var(--font-display);color:white;text-shadow:0 1px 4px #174477;background:#19406b72;padding:.2em .65em}
+        .contact-link:hover {color:#ffe3a1}
+        .workshop-controls {inset:12% 6% 11% auto;flex-direction:column;gap:26px;color:#fff;font:400 16px var(--font-display)}
+        .glaze-tray {display:grid;justify-items:center;gap:16px}
+        .glaze-tray button {display:flex;gap:12px;background:#163a677d;border-radius:40px 3px 3px 40px;padding:5px 13px 5px 5px;width:117px;min-height:52px}
+        .glaze-tray button::before {content:"";display:block;width:44px;height:44px;border-radius:50%;background:repeating-conic-gradient(from 20deg,#21558f 0deg 11deg,#f0f7f7 12deg 23deg);border:4px solid white;box-shadow:0 2px 4px #0a275e6b}
+        .glaze-tray button[data-mode="1"]::before {background:repeating-linear-gradient(-48deg,#154480 0 4px,#e2f3ff 4px 8px)}
+        .glaze-tray button[data-mode="2"]::before {background:repeating-radial-gradient(ellipse,#244783 0 3px,#f7f9fb 3px 6px)}
+        .glaze-tray button[aria-pressed="true"] {background:#ffe0a8;color:#14375b}
+        .wheel-actions {display:flex;align-items:center;gap:0;background:#163862;border-radius:4px}
+        .wheel-actions button {padding:0 7px}
+        .workshop-controls :focus-visible {outline-color:white}
+    }
+}
+
+/* Halo — large golden binary clusters share a stage with a centred folio. */
+html[data-theme="form-halo"]:has(.workshop-stage) {
+    --bg:#170c21;--fg:#ffe4bc;--accent:#ffd27e;--muted:#debfd0;
+    .page .section-nav {order:0;border-bottom:1px solid var(--border);padding-block:20px}
+    .page .hero:has(.workshop-stage) {
+        grid-template-columns:100%;grid-template-rows:36px auto auto 1fr auto auto;
+        .forms-art {grid-area:1/1/6;width:100vw;--studio-size:clamp(531px,49vw,718px)}
+        .name {grid-area:2/1;text-align:center;justify-self:center;text-shadow:0 3px 12px #240e21}
+        .name .name-cn {display:inline-block;margin:0 0 0 .51em;letter-spacing:.29em}
+        .role {grid-area:3/1;text-align:center;justify-self:center;margin-top:10px;max-width:none;color:#fff3d5;text-shadow:0 1px 9px #260a1b}
+        .workshop-controls {left:50%;bottom:92px;translate:-50% 0;color:var(--accent);border-block:1px solid #ffca8d7d;padding-block:4px;font:400 17px var(--font-display)}
+        .workshop-controls button {text-shadow:0 2px 4px #2e0b24}
+        .workshop-controls button[aria-pressed="true"] {color:#4a0822;border-radius:28px;background:var(--accent);text-shadow:none}
+        .contact {grid-area:5/1;justify-content:center;gap:4vw;margin:10px auto 20px}
+        .contact-link {text-shadow:0 1px 6px #210d24}
+        .bio {grid-area:6/1;display:grid;grid-template-columns:1.4fr 1fr;gap:7%;max-width:none;padding:32px 0 16px}
+        .bio p+p {margin:0}
+    }
+}
+@media (min-width:801px) and (max-width:1000px) {
+    html[data-theme="form-loom"]:has(.workshop-stage) .page .hero:has(.workshop-stage) {
+        .name .name-cn {display:block;margin:10px auto 0}
+        .role {font-size:15px}
+        .workshop-controls {left:3%;gap:4px;padding-inline:10px}
+        .workshop-controls [data-mode] {width:38px}
+    }
+}
+@media (max-width:800px) {
+    html[data-collection="forms"][data-layout] .page .hero:has(.workshop-stage) {
+        grid-template-columns:minmax(0,1fr);
+        .bio {display:block;max-width:585px;padding:21px 0 10px;text-align:left;justify-self:center}
+        .bio p+p {margin-top:12px}
+        .contact {display:flex;border:0;padding:0;gap:3px 8px;justify-content:space-between;width:100%;margin:10px 0 15px}
+        .name {max-width:100%;text-align:center}
+        .role {font-size:14px;line-height:1.45;text-align:center;justify-self:center;max-width:37ch}
+        .workshop-controls button {padding-inline:10px}
+        .workshop-controls .form-reset {min-width:35px;padding-inline:6px}
+    }
+    html[data-theme="form-pinwheel"]:has(.workshop-stage) .page .hero:has(.workshop-stage) {
+        grid-template-columns: minmax(0,min(100%,391px)) minmax(0,1fr);
+        grid-template-rows:23px auto auto 1fr auto auto;
+        &::before {grid-area:2/1/4/2;background-size:100% 5px,24px 37%,auto;background-position:0 top,right 20px top 14px,center}
+        .name {grid-area:2/1;text-align:left;justify-self:start;padding:14px 0 9px 17px}
+        .role {grid-area:3/1;margin:0 16px;text-align:left;font-size:12px;line-height:1.35;max-width:none;
+            padding:6px 0 9px;border-top:1px dashed #b35637;border-left:0}
+        .forms-art {grid-area:1/1/5/-1;--studio-size:clamp(402px,109vw,500px)}
+        .bio {grid-area:5/1/6/-1}
+        .contact {grid-area:6/1/7/-1;margin-top:2px}
+        .workshop-controls {right:5%;bottom:16px}
+    }
+    html[data-theme="form-loom"]:has(.workshop-stage) .page .hero:has(.workshop-stage) {
+        grid-template-rows:auto auto auto auto auto;
+        .forms-art {grid-area:1/1;width:100vw;--studio-size:clamp(316px,82vw,427px);box-shadow:none;border-radius:0}
+        .workshop-controls {left:50%;translate:-50% 0;bottom:12px;gap:5px;padding:6px 12px}
+        .workshop-controls [data-mode] {height:41px;width:38px;min-height:40px}
+        .workshop-controls [data-mode]::before {width:25px;height:27px}
+        .workshop-controls [aria-pressed="true"] {translate:0}
+        .workshop-controls button[data-key] {min-height:36px}
+        .name,.role {width:100%;max-width:none;background:none;box-shadow:none;border:none}
+        .name {grid-area:2/1;margin:20px 0 0;padding:18px 0 0}
+        .role {grid-area:3/1;padding:9px 9px 14px}
+        .name .name-cn {display:inline-block;margin:0 0 0 .36em}
+        .contact {grid-area:5/1;margin-top:4px}
+        .bio {grid-area:4/1}
+    }
+    html[data-theme="form-mobius"]:has(.workshop-stage) .page .hero:has(.workshop-stage) {
+        grid-template-rows:auto auto auto auto auto;
+        padding:30px 0 10px;
+        .name {grid-area:1/1;text-align:left}
+        .role {grid-area:2/1;font-size:20px;margin-top:10px;text-align:left;justify-self:start}
+        .forms-art {grid-area:3/1;width:100vw;--studio-size:clamp(202px,63vw,390px);margin:8px 0 0;padding-bottom:41px}
+        .contact {grid-area:4/1;margin:17px 0 10px}
+        .bio {grid-area:5/1;margin-top:0}
+        .workshop-controls {font-size:19px}
+        .workshop-controls .form-play {min-width:109px}
+        .workshop-controls output {border-inline:0;letter-spacing:0;padding-inline:6px;font-size:11px}
+    }
+    html[data-theme="form-porcelain"]:has(.workshop-stage) .page .hero:has(.workshop-stage) {
+        grid-template-rows:auto auto auto auto auto;
+        padding:21px 0 12px;
+        .name {grid-area:1/1;margin:0;justify-self:center}
+        .name .name-cn {display:inline-block;margin:0 0 0 .32em;letter-spacing:.14em}
+        .role {grid-area:2/1;font-size:13px;letter-spacing:.01em;margin:12px auto 18px}
+        .forms-art {grid-area:3/1;--studio-size:clamp(301px,81vw,425px);padding-bottom:76px}
+        .workshop-controls {inset:auto 0 0;flex-direction:row;gap:10px;color:#143960;font-size:14px}
+        .glaze-tray {display:flex;gap:3px}
+        .glaze-tray button {flex-direction:column;background:transparent;width:49px;padding:0 2px 4px;gap:2px;min-height:55px;border-radius:5px}
+        .glaze-tray button::before {width:30px;height:30px;border-width:3px}
+        .wheel-actions {color:white}
+        .wheel-actions button {padding:0 6px;min-width:31px}
+        .contact {grid-area:5/1}
+        .contact-link {color:var(--accent);font:400 16px var(--font-display);padding:0;text-shadow:none;background:none}
+        .contact-link:hover {color:var(--fg)}
+        .bio {grid-area:4/1}
+    }
+    html[data-theme="form-halo"]:has(.workshop-stage) .page .hero:has(.workshop-stage) {
+        grid-template-rows:24px auto auto 1fr auto auto;
+        .forms-art {--studio-size:clamp(465px,117vw,602px)}
+        .name .name-cn {margin:0 0 0 .33em}
+        .role {margin-top:10px}
+        .workshop-controls {bottom:70px;white-space:nowrap;gap:7px}
+        .contact {margin:0 0 11px}
+        .bio {padding-bottom:22px}
+    }
+}
+@media (max-width:360px) {
+    html[data-theme="form-mobius"]:has(.workshop-stage) .page .hero:has(.workshop-stage) {
+        .workshop-controls button {padding-inline:6px}
+        .workshop-controls {font-size:18px}
+    }
+    html[data-theme="form-porcelain"]:has(.workshop-stage) .page .hero:has(.workshop-stage) {
+        .workshop-controls {gap:5px;font-size:13px}
+        .glaze-tray button {width:46px}
+        .contact-link {font-size:14px}
+    }
+}

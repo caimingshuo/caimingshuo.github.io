@@ -96,7 +96,7 @@
         if (!artworkScripts[spec.art]) {
             artworkScripts[spec.art] = new Promise(function (resolve) {
                 var script = document.createElement('script');
-                script.src = 'assets/themes/' + window.homepageThemePath(spec) + '.js?v=102';
+                script.src = 'assets/themes/' + window.homepageThemePath(spec) + '.js?v=103';
                 script.onload = function () { resolve(window[spec.art]); };
                 script.onerror = function () {
                     delete artworkScripts[spec.art];
@@ -372,7 +372,7 @@
         document.removeEventListener('pointermove', followPointer);
         if (heroObserver) heroObserver.disconnect();
         if (reduceMotion.matches || !finePointer.matches || savingData()) return;
-        if (['riso', 'scrollworld', 'swiss', 'chalkboard', 'promax'].indexOf(current()) < 0) return;
+        if (['scrollworld', 'swiss', 'chalkboard', 'promax'].indexOf(current()) < 0) return;
         heroVisible = true;
         if ('IntersectionObserver' in window) {
             if (!heroObserver) heroObserver = new IntersectionObserver(function (entries) {
@@ -501,10 +501,12 @@
     var peekTimer;
 
     function stepTheme(direction) {
-        var index = THEMES.indexOf(theme(current()));
-        var next = (index + direction + THEMES.length) % THEMES.length;
+        var active = theme(current());
+        var list = active.series && search && search.value === active.series
+            ? THEMES.filter(function (item) { return item.series === active.series; }) : THEMES;
+        var next = (list.indexOf(active) + direction + list.length) % list.length;
         if (isOpen()) close();
-        switchTheme(THEMES[next].id);
+        switchTheme(list[next].id);
     }
 
     function stepButton(direction) {
@@ -664,7 +666,7 @@
                 shot.loading = 'lazy';
                 shot.decoding = 'async';
                 shot.addEventListener('error', function () { shot.remove(); });
-                shot.dataset.src = 'images/themes/' + item.id + '.webp?v=102';
+                shot.dataset.src = 'images/themes/' + item.id + '.webp?v=103';
                 swatch.appendChild(shot);
                 if (previews) previews.observe(shot);
                 else shot.src = shot.dataset.src;
@@ -708,9 +710,13 @@
         } catch (e) { remember.hidden = true; }
     }
 
-    function resetFilters() {
+    function galleryLink() {
+        return location.hash.match(/^#themes(?:=(series-\d+))?$/);
+    }
+
+    function resetFilters(query) {
         group = 'All';
-        search.value = '';
+        search.value = query || '';
         filterThemes();
     }
 
@@ -726,7 +732,7 @@
             var match = (group === 'All' || group === item.group) &&
                 words.every(function (word) {
                     if (/^#?\d{1,3}$/.test(word)) return index + 1 === Number(word.replace('#', ''));
-                    return text.indexOf(word) !== -1;
+                    return item.series === word || text.indexOf(word) !== -1;
                 });
             var option = options[item.id];
             option.hidden = !match;
@@ -756,14 +762,18 @@
         switcher.classList.add('is-open');
         panel.removeAttribute('inert');
         toggle.setAttribute('aria-expanded', 'true');
-        resetFilters();
-        var selected = options[current()];
+        // Keep the series on reopening, until the search field is cleared.
+        var link = galleryLink();
+        var query = link ? link[1] : search.value === theme(current()).series && search.value;
+        resetFilters(query);
+        if (!visible.length) resetFilters();
+        var selected = options[current()].hidden ? visible[0] : options[current()];
         selected.focus({ preventScroll: true });
         grid.scrollTop = selected.offsetTop - (grid.clientHeight - selected.offsetHeight) / 2;
     }
 
     function close() {
-        if (location.hash === '#themes') syncUrl(current());
+        if (galleryLink()) syncUrl(current());
         clearTimeout(peekTimer);
         switcher.classList.remove('is-open');
         panel.setAttribute('inert', '');
@@ -871,13 +881,13 @@
         if (!THEMES.length) return;
         buildSwitcher();
         applyTheme(current());
-        if (location.hash === '#themes') open();
+        if (galleryLink()) open();
         updateDates();
         updateClock();
         document.addEventListener('visibilitychange', updateClock);
         window.addEventListener('hashchange', function () {
             var asked = (location.hash.match(/(?:^#|&)theme=([a-z0-9-]+)/) || [])[1];
-            if (location.hash === '#themes') open();
+            if (galleryLink()) open();
             else if (asked) switchTheme(asked);
         });
         if (document.readyState === 'complete') afterLoad();

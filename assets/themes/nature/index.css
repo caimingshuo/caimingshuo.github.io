@@ -1922,3 +1922,199 @@ html[data-collection="nature"][data-theme="nat-bonsai"][data-layout] {
     }
 }
 }
+
+/* Five hands-on studies. Keep the established name, signature and surname
+   scales while letting the instruments span the width of their own stage. */
+@media screen {
+html[data-collection="nature"][data-layout]:is([data-theme="nat-fern"],[data-theme="nat-hummer"],[data-theme="nat-feather"],[data-theme="nat-agave"],[data-theme="nat-urchin"]) {
+    --margin:max(5vw,50vw - 560px);
+    & .page {grid-template-columns:minmax(0,1fr);padding-inline:0;max-width:none}
+    & .page :is(.content,.site-footer) {grid-area:auto;width:min(calc(100% - 2 * var(--edge)),1120px);justify-self:center}
+    & .page .hero {width:100%;max-width:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:0;align-items:center;padding:0}
+    & .page .hero-text {display:contents}
+    & .page .hero .nature-art {
+        min-height:var(--study);grid-area:1/1;align-self:stretch;justify-self:stretch;
+        rotate:none;position:relative;inset:auto;padding:0;margin:0;width:100%;
+        display:block;border:none;outline:none;background:none;box-shadow:none;overflow:hidden
+    }
+    & .page .hero .nature-art:empty {background:var(--still) no-repeat center/contain}
+    & .page .hero .nature-art::before,& .page .hero .nature-art::after {display:none}
+    & .page .hero .nature-art canvas {position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;filter:none;cursor:grab}
+    & .page .hero .nature-art canvas:active {cursor:grabbing}
+    & .page .hero .nature-art img {position:absolute;inset:0;margin:auto;max-width:min(66%,580px);filter:none}
+    & .page .hero :is(.name,.role,.contact,.bio) {z-index:1;max-width:100%;margin:0;border:0;padding:0;text-align:left}
+    & .page .hero :is(.name,.role) {pointer-events:none}
+    & .page .hero .name-cn {position:static;inset:auto;float:none;vertical-align:middle;writing-mode:horizontal-tb}
+    & .hero .landscape-controls {position:absolute;display:flex;align-items:center;justify-content:center;max-width:100%}
+    & .hero .landscape-controls button {display:flex;align-items:center;justify-content:center;min-height:42px;padding:0;color:inherit;border:0;cursor:pointer;background:none;font:600 14px/1.1 var(--font-body)}
+    & .hero .landscape-controls button:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+    & .hero .landscape-controls button:hover {text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:960px){
+        --edge:clamp(18px,5vw,44px);--margin:var(--edge);
+        & .page .hero :is(.bio,.contact,.name,.role) {justify-self:center;width:min(100% - 2 * var(--edge),554px)}
+        & .page .hero .contact {max-width:440px}
+        & .page .hero :is(.name,.role,.bio,.contact) {align-self:center}
+    }
+}
+
+/* Herbarium. The album's lower edge forms a row of cloth page tabs. */
+html[data-collection="nature"][data-theme="nat-fern"][data-layout] {
+    --study:clamp(462px,44vw,636px);
+    & .page .hero {background:#123f33;grid-template-columns:1fr minmax(0,1fr)}
+    & .page .hero .nature-art {grid-area:3/1/4/-1}
+    & .page .hero .name {grid-area:1/1;margin:32px 0 0 var(--margin);color:#f9edbf;white-space:nowrap}
+    & .hero .surname {color:#e1c184}
+    & .page .hero .name-cn {margin:0 0 0 .6em;color:#ebce86;border:1px solid #dfcf938c}
+    & .page .hero .role {grid-area:2/1;margin:15px 0 25px var(--margin);color:#f2e7c5;font-size:16px;font-weight:480}
+    & .page .hero .contact {grid-area:1/2/3/3;justify-self:end;margin-right:var(--margin);color:#f3eec5;gap:0 14px;border-block:1px solid #dec37a70;padding-block:6px}
+    & .page .hero .contact .icon {color:#e4c76e}
+    & .page .hero .contact a:is(:hover,:focus-visible) {color:white;text-decoration:underline}
+    & .hero .landscape-controls {inset:auto 0 13px;gap:5px}
+    & .hero .landscape-controls button {background:#706343;color:#ffffec;border:1px solid #c9a85f;min-width:94px;padding-inline:15px;border-radius:0 0 6px 6px;font-size:14px}
+    & .hero .landscape-controls button[aria-pressed="true"] {background:#f8e8b4;color:#174537;box-shadow:0 3px 0 #ac8651}
+    & .page .hero .bio {grid-area:4/1/5/-1;display:grid;grid-template-columns:1.47fr 1fr;gap:5%;background:var(--bg);padding:32px var(--margin) 37px;color:var(--fg)}
+    & .page .hero .bio p+p {margin:0;padding-left:11%;border-left:1px solid #a6a47b}
+    & .page .hero .nature-art canvas {cursor:zoom-in}
+    @media(max-width:960px){
+        --study:clamp(396px,110vw,534px);
+        & .page .hero {grid-template-columns:minmax(0,1fr)}
+        & .page .hero .name {display:flex;align-items:center;gap:.18em;margin:22px 0 0}
+        & .page .hero .name-cn {margin-left:auto}
+        & .page .hero .role {margin:10px 0 15px;font-size:14px}
+        & .page .hero .contact {grid-area:4/1;margin:0;padding:5px 0 9px;border:none;justify-self:center;gap:0 2px}
+        & .page .hero .bio {grid-area:5/1;display:block;width:100%;padding:20px max(var(--edge),50vw - 277px) 25px}
+        & .page .hero .bio p+p {margin-top:.75em;padding:0;border:none}
+        & .hero .landscape-controls button {min-width:78px;padding-inline:12px;font-size:13px}
+    }
+}
+
+/* Nectar garden. Three position-aware buttons sit on the blossoms. */
+html[data-collection="nature"][data-theme="nat-hummer"][data-layout] {
+    --study:clamp(520px,44vw,728px);
+    & body {background:var(--bg)}
+    & .page .hero .name {grid-area:1/1;align-self:start;justify-self:center;margin-top:44px;text-align:center;color:#6c1d32}
+    & .page .hero .name-cn {margin:0 0 0 .8em;rotate:6deg}
+    & .page .hero .role {grid-area:1/1;align-self:start;justify-self:center;margin-top:122px;color:#7b2e33;text-align:center;font-size:16px}
+    & .page .hero .nature-art canvas {cursor:pointer}
+    & .hero .landscape-controls {inset:0;pointer-events:none}
+    & .hero .landscape-controls button {position:absolute;transform:translate(-50%,-50%);border-radius:50%;color:#fff9dd;pointer-events:auto;min-width:44px;min-height:44px;font-size:0;border:1px solid #fff49cc9;background:#56170942}
+    & .hero .landscape-controls button::before {content:"+" / "";font:400 24px var(--font-body);text-shadow:0 1px 4px #5a1518}
+    & .hero .landscape-controls button.nectar {background:#fff3bd;color:#983047}
+    & .hero .landscape-controls button.nectar::before {content:"✓" / "";text-shadow:none}
+    & .hero .landscape-controls output {position:absolute;bottom:5%;border:1px solid #f3c993;border-radius:48% 52% 50% 50% / 50%;padding:9px 26px;background:#831e44;color:#fff7c4;font:500 16px/1.5 var(--font-display);box-shadow:0 0 0 3px #871944}
+    & .page .hero .contact {grid-area:2/1;justify-self:center;display:flex;justify-content:space-around;gap:6px 26px;margin-top:21px}
+    & .page .hero .bio {grid-area:3/1;max-width:77ch;text-align:center;justify-self:center;margin:10px auto 35px}
+    @media(max-width:960px) {
+        & .page .hero .name {margin-top:31px}
+        & .page .hero .role {margin-top:85px;font-size:14px}
+        & .page .hero .contact {gap:2px;justify-content:space-between}
+        & .page .hero .bio {text-align:left;margin-block:7px 26px}
+    }
+    @media(max-width:760px){
+        --study:clamp(410px,106vw,528px);
+        & .page .hero .name {margin-top:29px}
+        & .page .hero .role {margin-top:80px;max-width:290px;text-wrap:balance}
+        & .hero .landscape-controls output {bottom:4%;font-size:14px;padding:5px 17px}
+    }
+}
+
+/* Peacock theatre. A pair of brass rails meets below the open train. */
+html[data-collection="nature"][data-theme="nat-feather"][data-layout] {
+    --study:clamp(504px,45vw,800px);--bg:#051e1c;
+    & body {background:var(--bg)}
+    & .page .hero {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    & .page .hero .nature-art {grid-area:1/1/2/-1}
+    & .hero .landscape-controls {bottom:2%;left:50%;transform:translateX(-50%);gap:15px;background:#041b1de9;color:#f1d39b;padding:2px 19px;box-shadow:0 0 0 4px #142728;border:1px solid #956f43}
+    & .hero .landscape-controls button {white-space:nowrap;font:400 15px var(--font-display);letter-spacing:.025em}
+    & .hero .landscape-controls input {width:137px;margin:0;cursor:ew-resize;accent-color:#d4b364}
+    & .page .hero .name {grid-area:2/1;margin:36px 0 0 var(--margin);color:#fff7d4}
+    & .page .hero .surname {color:#edbf72}
+    & .page .hero .name-cn {border-radius:0;margin:0 0 0 10px;border-color:#cda060;letter-spacing:.16em}
+    & .page .hero .role {grid-area:3/1;margin:15px 0 0 var(--margin);font-size:16px;font-weight:470;color:#dcb882}
+    & .page .hero .bio {grid-area:2/2/5/3;margin:35px var(--margin) 36px 0;color:#f1ecd7}
+    & .page .hero .contact {grid-area:4/1;margin:19px 16px 35px var(--margin)}
+    & .hero .contact-link .icon {color:#e9c785}
+    & .page .content {border-top:3px double #9d793d}
+    @media(min-width:961px){
+        & .page .content {grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:5%}
+    }
+    @media(max-width:960px){
+        & .page .hero {grid-template-columns:minmax(0,1fr)}
+        & .page .hero .name {margin:25px 0 0;text-align:center}
+        & .page .hero .role {margin:10px 0;text-align:center;font-size:14px}
+        & .page .hero .bio {grid-area:4/1;margin:5px 0}
+        & .page .hero .contact {grid-area:5/1;margin:5px 0 20px}
+    }
+    @media(max-width:760px){
+        --study:clamp(338px,86vw,488px);
+        & .hero .landscape-controls {bottom:5%}
+        & .hero .landscape-controls input {width:104px}
+    }
+}
+
+/* Agave. A glasshouse sits across the gridded planting plan. */
+html[data-collection="nature"][data-theme="nat-agave"][data-layout] {
+    --study:clamp(581px,47vw,744px);--bg:#f4f6db;
+    & .page .hero .name {grid-area:1/1;justify-self:start;align-self:start;width:fit-content;margin:3.5vw 0 0 4%;text-transform:uppercase;color:#123e2b}
+    & .page .hero .name-cn {display:block;margin:15px 0 0;padding:4px 0;letter-spacing:.14em;border-color:#174c38;color:#164631}
+    & .page .hero .contact {grid-area:1/1;align-self:start;justify-self:end;margin:3.5vw 4% 0 0;flex-direction:column;width:145px;background:#faffde;border:1px solid var(--fg);box-shadow:5px 5px 0 #327150}
+    & .page .hero .contact-link {padding-inline:14px;width:100%}
+    & .page .hero .contact li+li {border-top:1px solid var(--border)}
+    & .page .hero .role {grid-area:1/1;align-self:end;justify-self:end;width:220px;margin:0 4% 3.5vw 0;color:#103b24;border-left:4px solid;padding:6px 0 6px 14px;font-weight:650}
+    & .hero .landscape-controls {bottom:3.5vw;left:4%;display:grid;grid-template-columns:auto auto;gap:0;background:#f0ffbc;color:var(--fg);border:1px solid var(--fg);box-shadow:4px 4px 0 var(--fg)}
+    & .hero .landscape-controls output {grid-area:1/1/2/3;letter-spacing:.04em;padding:12px;text-align:center;border-bottom:1px solid;font:700 13px var(--font-display);text-transform:uppercase}
+    & .hero .landscape-controls button {padding-inline:16px}
+    & .hero .landscape-controls button:last-child {background:var(--fg);color:#f4ffc7}
+    & .page .hero .bio {grid-area:2/1;display:grid;grid-template-columns:1.6fr 1fr;align-items:start;gap:3.5vw;margin:0 var(--margin);padding-block:32px;max-width:none}
+    & .page .hero .bio p {margin:0;padding-top:14px;border-top:2px solid var(--fg)}
+    & .page .hero .nature-art canvas {cursor:cell}
+    @media(max-width:960px){
+        --study:clamp(462px,110vw,618px);
+        & .page .hero .name {align-self:start;justify-self:center;margin:20px 0 0;width:min(100% - 2 * var(--edge),554px)}
+        & .page .hero .name-cn {margin:0 0 0 auto}
+        & .page .hero .role {grid-area:2/1;justify-self:center;margin:20px 0 0;width:min(100% - 2 * var(--edge),554px);border:none;padding:0}
+        & .page .hero .contact {grid-area:4/1;flex-direction:row;width:min(100% - 2 * var(--edge),440px);border:none;box-shadow:none;background:none;justify-self:center;margin:8px 0 21px}
+        & .page .hero .contact li+li {border:none}
+        & .page .hero .contact-link {padding:0}
+        & .page .hero .bio {grid-area:3/1;display:block;margin:14px 0 0;padding:0}
+        & .page .hero .bio p {border:0;padding:0}
+        & .page .hero .bio p+p {margin-top:.75em}
+        & .hero .landscape-controls {left:50%;transform:translateX(-50%);bottom:17px;display:flex;white-space:nowrap}
+        & .hero .landscape-controls output {order:-1;border-bottom:none;border-right:1px solid;font-size:11px}
+        & .hero .landscape-controls button {font-size:12px;padding:0 11px}
+    }
+}
+
+/* Radiolaria. Calibrated instrument bezel with a separate objective bank. */
+html[data-collection="nature"][data-theme="nat-urchin"][data-layout] {
+    --study:clamp(504px,44vw,752px);--bg:#13131b;--fg:#f1ead2;
+    & .page .hero {grid-template-columns:1fr 1fr}
+    & .page .hero .name {grid-area:1/1;color:#ffda87;margin:27px 0 16px var(--margin)}
+    & .hero .surname {color:#fff3d3}
+    & .page .hero .name-cn {margin:0 0 0 16px;letter-spacing:.19em}
+    & .page .hero .role {grid-area:1/2;justify-self:end;align-self:center;margin:12px var(--margin) 0 0;font-size:16px;font-weight:400;color:#f6e5c7}
+    & .page .hero .nature-art {grid-area:2/1/3/-1}
+    & .hero .landscape-controls {top:74%;left:81.2%;transform:translate(-50%,-10%);border:1px solid #996937;background:#251d1a;box-shadow:0 0 0 3px #0b0d0f}
+    & .hero .landscape-controls button {min-width:clamp(47px,4.75vw,78px);font:700 18px var(--font-display);color:#f6c777;letter-spacing:.055em}
+    & .hero .landscape-controls button+button {border-left:1px solid #ae7c51}
+    & .hero .landscape-controls button[aria-pressed=true] {background:linear-gradient(#ddac60,#ffdb89,#c49349);color:#352919}
+    & .page .hero .contact {grid-area:3/1/4/-1;justify-self:center;margin:17px 0;justify-content:space-evenly;gap:0 3vw}
+    & .page .hero .bio {grid-area:4/1/5/-1;display:grid;grid-template-columns:1.54fr 1fr;gap:5vw;margin:0 var(--margin) 41px;padding-top:20px;border-top:1px solid #94794f}
+    & .page .hero .bio p {margin:0}
+    @media(max-width:960px){
+        & .page .hero {grid-template-columns:minmax(0,1fr)}
+        & .page .hero .name {margin:24px 0 0}
+        & .page .hero .name-cn {margin-left:auto}
+        & .page .hero .role {grid-area:2/1;margin:14px 0 18px;font-size:14px;justify-self:center}
+        & .page .hero .nature-art {grid-area:3/1}
+        & .page .hero .contact {grid-area:4/1;gap:0;justify-content:space-between;margin:12px 0}
+        & .page .hero .bio {grid-area:5/1;display:block;margin:0 0 27px;padding-top:13px}
+        & .page .hero .bio p+p {margin-top:.74em}
+    }
+    @media(max-width:760px){
+        --study:clamp(402px,116vw,567px);
+        & .hero .landscape-controls {top:auto;bottom:7.7%;left:50%;transform:translateX(-50%)}
+        & .hero .landscape-controls button {min-width:60px}
+    }
+}
+}

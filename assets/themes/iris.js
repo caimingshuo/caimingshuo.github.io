@@ -1,228 +1,189 @@
-// A twisted glass ring. One static geometry, shaded against a procedural studio.
-// Move the light and the object for a short entrance and in response to input.
+// An optical bench. The signed distance and its analytic gradient travel
+// together so the normal stays continuous when two drops fuse.
 window.HomepageIris = function (host) {
     'use strict';
-    const canvas = document.createElement('canvas');
-    const gl = navigator.connection?.saveData ? null :
-        canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'low-power' });
-    function fallback() {
-        host.replaceChildren();
-        host.classList.add('is-static');
-    }
-    if (!gl) return fallback();
-
-    const vertex = `
-        attribute vec2 uv;
-        uniform float shape;
-        uniform vec2 tilt;
-        varying vec3 position;
-        varying vec3 normal;
-        mat2 rot(float a) {
-            float c = cos(a), s = sin(a);
-            return mat2(c,s,-s,c);
-        }
-        // Vary the radius, twist and height of the elliptical cross-section.
-        vec3 surface(vec2 p) {
-            float u = p.x, v = p.y;
-            vec2 tube = rot(2.5*u+.5+shape*1.57) *
-                vec2((.336-.115*shape)*cos(v),(.215-.085*shape)*sin(v));
-            float radius = mix(.542 + .08*cos(5.*u-.72), .535+.19*cos(3.*u+.48), shape);
-            float height = mix(.174*sin(3.*u+.4), .28*sin(3.*u+.48), shape);
-            return vec3((radius+tube.x)*vec2(cos(u),sin(u)),height + tube.y);
-        }
-        void main() {
-            vec2 d = vec2(.001,0.);
-            vec3 p = surface(uv);
-            vec3 n = normalize(cross(surface(uv+d)-surface(uv-d),
-                                     surface(uv+d.yx)-surface(uv-d.yx)));
-            mat2 x = rot(.23+tilt.y), y = rot(-.13+tilt.x), z = rot(.16+tilt.x*.55);
-            p.xz = y*p.xz; p.yz = x*p.yz; p.xy = z*p.xy;
-            n.xz = y*n.xz; n.yz = x*n.yz; n.xy = z*n.xy;
-            normal = n;
-            position = p;
-            gl_Position = vec4(p.xy, -p.z, 1.-.105*p.z);
-        }`;
-    const fragment = `
+    const canvas=document.createElement('canvas');
+    const gl=navigator.connection?.saveData?null:canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});
+    const fragment=`
         precision highp float;
-        varying vec3 position;
-        varying vec3 normal;
-        uniform vec2 tilt;
-        float band(float x, float width, float blur) {
-            return 1. - smoothstep(width, width + blur, abs(x));
+        uniform vec2 resolution,drag;
+        uniform float mode, time;
+        const vec3 white=vec3(1.);
+        // A folded silk backdrop in studio coordinates.
+        vec3 silk(vec2 p) {
+            float t=time*.45;
+            float f=.55*p.x+.86*p.y+.22*sin(2.6*p.x+1.4*p.y+t)+.16*sin(4.5*p.y-2.2*p.x-t);
+            float band=f+.18*sin(p.x*1.7+f*2.7);
+            vec3 col=.77+.25*cos(vec3(1.9,3.7,4.9)+band*6.4);
+            col=mix(col,vec3(.26,.24,.89),.8*pow(.5+.5*sin(9.*band+1.1),4.));
+            col+=vec3(.28,.35,.25)*pow(.5+.5*sin(band*9.+3.),11.);
+            col+=.24*pow(.5+.5*sin(band*18.-.24),18.);
+            col+=.07*sin(182.*f+1.)*pow(.5+.5*cos(f*10.),5.);
+            return col;
         }
-        // Coloured softboxes, with a small channel separation at their edges.
-        vec3 studio(vec3 r, vec3 p) {
-            float t = .65*r.y+.3*r.x-.32*r.z+.16*p.x;
-            vec3 sky = mix(vec3(.35,.28,.86),vec3(.78,.88,1.),smoothstep(-.97,.08,t));
-            sky = mix(sky,vec3(1.,.69,.86),smoothstep(.12,.75,t));
-            sky = mix(sky,vec3(.36,.27,.79),band(t-.22,.009,.155)*.85);
-            sky = mix(sky,vec3(.29,.8,1.),band(t+.36,.035,.28)*.93);
-            sky = mix(sky,vec3(1.,.81,.54),band(t-.43,.015,.13)*.84);
-            float u = r.x*.74+r.z*.55+.24*p.y+.3*tilt.x;
-            sky = mix(sky,vec3(.23,.14,.62),band(u-.28,.01,.225)*.8);
-            sky += vec3(.38,.34,.28)*band(u+.3,.048,.32);
-            sky += .65*vec3(band(t-.037,.032,.075),band(t-.015,.034,.08),band(t+.01,.035,.1));
-            return sky;
+        vec3 drop(vec2 p,float r){
+            float m=length(p);
+            return vec3(p/max(.0001,m),m-r);
         }
-        void main() {
-            vec3 p = position;
-            vec3 n = normalize(normal);
-            vec3 eye = normalize(vec3(-p.xy*.105,1.));
-            float f = clamp(dot(eye,n),0.,1.);
-            vec3 r = reflect(-eye,n);
-            vec3 through = refract(-eye,n,.68);
-            vec3 exitRay = normalize(through + .86*vec3(p.xy,.18) + n*.31);
-            vec3 light = studio(r,p);
-            vec3 glass = studio(exitRay,p);
-            float edge = pow(1.-f, 2.);
-            vec3 c = mix(light,glass,.29+.22*edge);
-            // Internal bands follow the thickness of the glass.
-            float l = f+.085*sin(6.*p.x+4.*p.y)+.09*r.x;
-            c = mix(c,vec3(.25,.13,.67), .62*band(l-.33,.018,.14));
-            c += vec3(.58,.49,.23)*band(l-.42,.003,.042);
-            c += vec3(.08,.37,.57)*band(l-.27,.005,.031);
-            c += vec3(.45,.21,.1)*band(l-.51,.014,.092);
-            c = mix(c,vec3(.25,.18,.63), .6*edge);
-            c += vec3(.94,.99,1.)*band(f-.122,.015,.046);
-            c += .38*band(f-.072,.002,.016);
-            float stripe = r.y + .4*r.x-.38*r.z;
-            c += .56*band(stripe-.83,.045,.027)*smoothstep(-.6,.3,r.x);
-            c += .7*band(stripe+.31,.004,.018)*smoothstep(-.5,.55,r.z);
-            c += .68*band(r.x-.76*r.z-.58,.012,.04)*smoothstep(-.28,.45,r.y);
-            c += .37*pow(max(0.,dot(r,normalize(vec3(-.6,.7,-.22)))),14.);
-            c -= max(0.,.14-p.z)*vec3(.31,.34,.14);
-            gl_FragColor = vec4(c,1.);
-        }`;
-
-    const program = gl.createProgram();
-    function attach(type, source) {
-        const shader = gl.createShader(type);
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-        gl.attachShader(program, shader);
-        gl.deleteShader(shader);
-    }
-    attach(gl.VERTEX_SHADER, vertex);
-    attach(gl.FRAGMENT_SHADER, fragment);
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        gl.deleteProgram(program);
-        return fallback();
-    }
-    gl.useProgram(program);
-    const tilt = gl.getUniformLocation(program, 'tilt');
-    const sides = 96, slices = 320, tau = Math.PI * 2;
-    const coords = [], triangles = [];
-    for (let i = 0; i <= slices; i++) {
-        for (let j = 0; j <= sides; j++) {
-            coords.push(tau*i/slices, tau*j/sides);
-            if (i === slices || j === sides) continue;
-            const a = i*(sides+1)+j, b = a+sides+1;
-            triangles.push(a,b,b+1,a,b+1,a+1);
+        vec3 join(vec3 a,vec3 b,float k){
+            float u=clamp(.5+.5*(b.z-a.z)/k,0.,1.);
+            return mix(b,a,u)-vec3(0.,0.,k*u*(1.-u));
         }
-    }
-    const vertices = gl.createBuffer(), indices = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, vertices);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(coords), gl.STATIC_DRAW);
-    const uv = gl.getAttribLocation(program, 'uv');
-    gl.enableVertexAttribArray(uv);
-    gl.vertexAttribPointer(uv, 2, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indices);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(triangles), gl.STATIC_DRAW);
-    gl.enable(gl.DEPTH_TEST);
-    gl.enable(gl.CULL_FACE);
-    const shape = gl.getUniformLocation(program, 'shape');
-    const button = document.createElement('button');
-    button.type='button';
-    button.textContent='✧  Reshape';
-    button.className='iris-turn';
-    canvas.tabIndex=0;
-    canvas.setAttribute('aria-label','Glass ring. Drag or use arrow keys to rotate. Home resets.');
-    host.append(canvas,button);
-    let mode=0, morph=0, hand=null, yaw=0, pitch=0;
-    button.onclick=()=>{
-        mode=1-mode;
-        button.textContent=mode ? '✧  Restore' : '✧  Reshape';
-        queue();
-    };
-    canvas.onpointerdown=e=>{
-        if(!e.isPrimary||e.button)return;
-        hand={x:e.clientX,y:e.clientY,yaw,pitch,id:e.pointerId};
-        canvas.setPointerCapture(e.pointerId);
-    };
-    canvas.onlostpointercapture=()=>{hand=null;};
-    canvas.onkeydown=e=>{
-        const step={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,.2],ArrowDown:[0,-.2],Home:[-yaw,-pitch]}[e.key];
-        if(!step)return;
-        e.preventDefault();
-        yaw+=step[0];pitch+=step[1];
-        reset();
-    };
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let x = reduced.matches ? 0 : -.45, y = reduced.matches ? 0 : .23;
-    let tx = 0, ty = 0, frame, last = 0, visible = true;
-    function paint(time) {
-        frame = 0;
-        const blend = reduced.matches ? 1 : 1 - Math.exp(-Math.min(64, time-last)/134);
-        last = time;
-        morph += (mode-morph)*blend*.8;
-        if(reduced.matches)morph=mode;
-        x += (tx-x)*blend;
-        y += (ty-y)*blend;
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        gl.uniform1f(shape, morph);
-        gl.uniform2f(tilt, x, y);
-        gl.drawElements(gl.TRIANGLES, triangles.length, gl.UNSIGNED_SHORT, 0);
-        if (Math.hypot(tx-x,ty-y,mode-morph) > .0008) queue();
-    }
-    function queue() {
-        if (!frame && visible) frame = requestAnimationFrame(paint);
-    }
-    function aim(e) {
-        if (hand) {
-            if(hand.id===e.pointerId) {
-                yaw=hand.yaw+(e.clientX-hand.x)*.012;
-                pitch=hand.pitch-(e.clientY-hand.y)*.012;
-                reset();
+        void main(){
+            float ratio=resolution.x/resolution.y;
+            float wide=smoothstep(.86,1.8,ratio);
+            vec2 p=(gl_FragCoord.xy-.5*resolution)/resolution.y;
+            float x=ratio*.36, y=.32*(1.-wide);
+            vec2 d=vec2(.036*sin(time),.027*cos(time*.8));
+            vec2 center=vec2(-x,.065+y*.53)+drag;
+            vec3 g=drop(p-center-d,.19+.13*wide);
+            g=join(g,drop(p-center+vec2(-.21,.193)+d,.101+.056*wide),.092);
+            g=join(g,drop(p-vec2(x,-.06-y*.53)+d,.191+.083*wide),.13);
+            g=join(g,drop(p-vec2(x-.145,.199-y*.36)-d,.09+.047*wide),.079);
+            g=join(g,drop(p-vec2(x+.22,.29)+d,.111),.06);
+            g=join(g,drop(p-vec2(-.17*ratio,.43)+d,.074),.07);
+            g=join(g,drop(p-vec2(-.227*ratio,-.302)+d,.047),.06);
+            g=join(g,drop(p-vec2(.095*ratio,-.39)-d,.063),.055);
+            vec3 color=silk(p);
+            float a=g.z;
+            if(a>0.){
+                color*=1.-.38*exp(-a*14.)*clamp(.5-.42*g.y+.2*g.x,0.,1.);
+                color+=.19*exp(-a*30.);
+            }else{
+                float depth=1.-exp(a*6.);
+                float slope=1.-depth;
+                vec2 v=g.xy*slope;
+                if(mode==1.) {
+                    // Fold the normal around each of twelve facet boundaries.
+                    float theta=floor(atan(v.y,v.x)*1.90986+.5)*.523599;
+                    v=mix(v,vec2(cos(theta),sin(theta))*floor(slope*5.+1.)*.19,.83);
+                }
+                if(mode==2.)v.x+=.27*sin(116.*p.x+time)*smoothstep(.0,.06,-a);
+                vec3 N=normalize(vec3(v,sqrt(max(.01,1.-dot(v,v)))));
+                vec3 ray=refract(vec3(0.,0.,-1.),N,.659);
+                vec3 R=reflect(vec3(0.,0.,-1.),N);
+                vec2 uv=p+ray.xy*(.76+.44*depth)+.08*R.xy;
+                vec2 split=.062*N.xy;
+                color=vec3(silk(uv+split).r,silk(uv).g,silk(uv-split).b);
+                float rim=pow(1.-N.z,2.);
+                vec3 iridescence=.52+.48*cos(vec3(0.,2.,4.)+R.y*5.+a*44.);
+                color=mix(color,iridescence,.39*slope);
+                // A dark horizon, the softbox above it, a strip light and the
+                // focused caustic opposite the light source.
+                color*=.49+.51*smoothstep(-.91,-.23,R.y);
+                color=mix(color,vec3(.13,.08,.34),.81*exp(-abs(R.z+.49)*7.));
+                color+=.85*pow(max(0.,dot(R,normalize(vec3(-.46,.75,.5)))),15.);
+                color+=.86*pow(max(0.,dot(R,normalize(vec3(.35,-.74,-.58)))),10.);
+                color+=.8*exp(-28.*abs(R.y+.18*R.x-.84));
+                color+=.92*exp(-80.*abs(R.z+.24))+.64*exp(-53.*abs(R.z+.82));
+                color=mix(color,white,.89*rim);
+                color+=.36*pow(max(dot(N,normalize(vec3(.37,-.5,.26))),0.),14.);
             }
-            return;
-        }
-        if (!visible || reduced.matches || e.pointerType === 'touch') return;
-        const box = host.getBoundingClientRect();
-        tx = yaw + .75 * Math.tanh((e.clientX-box.left)/box.width-.5);
-        ty = pitch + .55 * Math.tanh((e.clientY-box.top)/box.height-.5);
-        queue();
+            gl_FragColor=vec4(color,1.);
+        }`;
+    let program,buffer;
+    function release(){
+        if(!gl)return;
+        if(buffer)gl.deleteBuffer(buffer);
+        if(program)gl.deleteProgram(program);
     }
-    function reset() { tx = yaw; ty = pitch; queue(); }
-    function resize() {
-        const size = Math.min(1200, Math.round(host.clientWidth * Math.min(2, devicePixelRatio * 1.55)));
-        if (!size) return;
-        canvas.width = canvas.height = size;
-        gl.viewport(0, 0, size, size);
-        queue();
+    function fallback(){
+        release();host.classList.add('is-static');host.replaceChildren();
     }
-    const observer = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible) queue();
+    function shader(type,src){
+        const part=gl.createShader(type);
+        gl.shaderSource(part,src);gl.compileShader(part);
+        gl.attachShader(program,part);gl.deleteShader(part);
+    }
+    if(!gl)return fallback();
+    program=gl.createProgram();
+    shader(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
+    shader(gl.FRAGMENT_SHADER,fragment);
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))return fallback();
+    gl.useProgram(program);
+    buffer=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const pos=gl.getAttribLocation(program,'p');
+    gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+    const uniform=k=>gl.getUniformLocation(program,k);
+    const size=uniform('resolution'),drag=uniform('drag'),time=uniform('time'),mode=uniform('mode');
+    const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+    let x=0,y=0,t=0,current=0,frame=0,last=0,visible=false,paused=false;
+    const buttons=document.createElement('div');
+    const switches=['Liquid','Prism','Fluted','Ⅱ'].map((s,i)=>{
+        const button=document.createElement('button');
+        button.type='button';button.textContent=s;
+        button.onclick=()=>{
+            if(i===3)paused=!paused;
+            else current=i;
+            sync();
+        };
+        buttons.append(button);return button;
     });
-    const dimensions = new ResizeObserver(resize);
-    dimensions.observe(host);
-    observer.observe(host);
-    const hero = host.parentElement;
-    hero.addEventListener('pointermove', aim, { passive: true });
-    hero.addEventListener('pointerleave', reset);
-    reduced.addEventListener('change', reset);
-    canvas.addEventListener('webglcontextlost', fallback);
-    return function () {
-        observer.disconnect();
-        dimensions.disconnect();
-        hero.removeEventListener('pointermove', aim);
-        hero.removeEventListener('pointerleave', reset);
-        reduced.removeEventListener('change', reset);
+    canvas.tabIndex=0;
+    canvas.setAttribute('role','button');
+    canvas.setAttribute('aria-label','Drag to merge the glass drops. Arrows move the lens. Enter switches finish. Home resets.');
+    host.append(canvas,buttons);
+    function paint(){
+        gl.uniform2f(size,canvas.width,canvas.height);
+        gl.uniform2f(drag,x,y);
+        gl.uniform1f(mode,current);gl.uniform1f(time,t);
+        gl.drawArrays(gl.TRIANGLES,0,3);
+    }
+    function animate(now){
+        if(now-last>=46){
+            t+=Math.min(now-last,80)*.00064;
+            last=now;paint();
+        }
+        frame=requestAnimationFrame(animate);
+    }
+    function sync(){
         cancelAnimationFrame(frame);
-        gl.deleteBuffer(vertices);
-        gl.deleteBuffer(indices);
-        gl.deleteProgram(program);
-        gl.getExtension('WEBGL_lose_context')?.loseContext();
+        switches.slice(0,3).forEach((b,i)=>b.setAttribute('aria-pressed',i===current));
+        switches[3].hidden=reduce.matches;
+        switches[3].textContent=paused?'▶':'Ⅱ';
+        switches[3].setAttribute('aria-label',paused?'Animate glass':'Pause glass');
+        if(!visible||document.hidden)return;
+        paint();
+        if(!paused&&!reduce.matches)frame=requestAnimationFrame(animate);
+    }
+    const resize=new ResizeObserver(()=>{
+        const w=canvas.clientWidth,h=canvas.clientHeight;
+        if(!w||!h)return;
+        const scale=Math.min(devicePixelRatio,2,Math.sqrt(960000/(w*h)));
+        canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+        gl.viewport(0,0,canvas.width,canvas.height);paint();
+    });
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});
+    function move(X,Y){
+        const aspect=canvas.clientWidth/canvas.clientHeight;
+        x=Math.min(.8*aspect,Math.max(-.13*aspect,X));
+        y=Math.min(.32,Math.max(-.6,Y));paint();
+    }
+    function grab(e){
+        const r=canvas.getBoundingClientRect();
+        move((e.clientX-r.left-.14*r.width)/r.height,.435-(e.clientY-r.top)/r.height-.17*Math.max(0,Math.min(1,(1.8-r.width/r.height)/.94)));
+    }
+    canvas.onpointerdown=e=>{if(!e.button){canvas.setPointerCapture(e.pointerId);grab(e);}};
+    canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))grab(e);};
+    canvas.onkeydown=e=>{
+        const steps={ArrowLeft:[-.07,0],ArrowRight:[.07,0],ArrowDown:[0,-.07],ArrowUp:[0,.07]};
+        if(steps[e.key])move(x+steps[e.key][0],y+steps[e.key][1]);
+        else if(e.key==='Home'){x=y=t=current=0;sync();}
+        else if(e.key==='Enter'||e.key===' '){current=(current+1)%3;sync();}
+        else return;
+        e.preventDefault();
     };
+    function cleanup(){
+        cancelAnimationFrame(frame);resize.disconnect();observer.disconnect();
+        document.removeEventListener('visibilitychange',sync);
+        reduce.removeEventListener('change',sync);release();
+    }
+    canvas.onwebglcontextlost=()=>{cleanup();host.classList.add('is-static');host.replaceChildren();};
+    document.addEventListener('visibilitychange',sync);
+    reduce.addEventListener('change',sync);
+    resize.observe(canvas);observer.observe(host);sync();
+    return cleanup;
 };

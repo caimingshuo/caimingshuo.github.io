@@ -66,7 +66,9 @@ function buttons(el,labels,group,click){
     return index=>[...el.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
 }
 
-export function mount(host,id,sculpt,render){
+export {random,clamp,mix,smooth,surface,gradient,fill,disc,halo,shape,ring,stamp,buttons}
+
+export function mount(host,id,sculpt,render,createView){
     const reduce=matchMedia('(prefers-reduced-motion: reduce)')
     const controller=new AbortController()
     const on=(el,type,fn)=>el.addEventListener(type,fn,{signal:controller.signal})
@@ -82,12 +84,13 @@ export function mount(host,id,sculpt,render){
     let gpu, still, cached, playing=true, raf=0, time=0, last=0, dirty=true, alive=true
     const pointer={x:.5,y:.5,active:false,pressed:false}
     const g={host,c,tools,pointer,w:0,h:0,d:1,t:0,dt:0,mobile:false,still:reduce.matches,invalidate,model,poseCache:[]}
-    const view=({morpho,jelly,crane,reef,bonsai})[id](g)
+    const view=(createView||({morpho,jelly,crane,reef,bonsai})[id])(g)
     canvas.setAttribute('aria-label',view.label+' Use the arrow keys or Enter. Home resets the scene.')
     canvas.title=view.label
     if(gl){
         const scene=sculpt(id)
         if(view.scale)scene.scale*=view.scale
+        if(view.lens)scene.lens=true
         if(view.repaint)scene.repaint=view.repaint
         if(view.deform)scene.deform=view.deform
         gpu=render(gl,scene)
@@ -140,7 +143,7 @@ export function mount(host,id,sculpt,render){
         canvas.width=Math.round(w*d)
         canvas.height=Math.round(h*d)
         c.setTransform(d,0,0,d,0,0)
-        if(gpu)off.width=off.height=Math.round(clamp(min(h,w)*d,320,768))
+        if(gpu)off.width=off.height=Math.round(clamp(min(h,w)*d,view.minPixels||320,768))
         view.resize()
         invalidate()
     }
