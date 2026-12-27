@@ -9,18 +9,25 @@ window.HomepageObjects = function(host, spec) {
     };
     const family=Object.keys(paths).find(k=>paths[k].includes(key));
     const poster='assets/themes/objects/'+key+'.webp';
+    const installation=['keys','synth','lamp','lantern','habitat'].includes(key);
     // Directly manipulate mechanisms with an intermediate position worth
     // examining. Other models use a discrete switch or a one-shot gesture.
     const travel={
-        synth:'Mixer faders',beacon:'Periscope height',orbiter:'Solar array fold',
-        observatory:'Telescope angle',habitat:'Floor separation',watch:'Wind hands',
-        mobile:'Swing angle',lamp:'Lamp angle',puzzle:'Turn layers',harbour:'Cargo height',
-        keys:'Keycap height',jet:'Barrel roll angle'
+        beacon:'Periscope height',orbiter:'Solar array fold',
+        observatory:'Telescope angle',watch:'Wind hands',
+        mobile:'Swing angle',puzzle:'Turn layers',harbour:'Cargo height',
+        jet:'Barrel roll angle'
     };
     let remove,done=false;
-    Promise.all([import('./renderer.js?v=101'),import('./'+family+'.js?v=101')]).then(([studio,models])=>{
+    Promise.all([
+        import('./renderer.js?v=102'),
+        import('./'+family+'.js?v=102'),
+        installation && import('./stage.js?v=102'),
+        installation && import('./'+key+'-scene.js?v=102')
+    ]).then(([studio,models,stage,scene])=>{
         if(done)return;
-        remove=studio.mount(host,{title:'3D '+spec.name,poster,interactive:true,travel:travel[key],...models[key]});
+        if (installation) remove=stage.mount(host,scene,studio,models[key],poster);
+        else remove=studio.mount(host,{title:'3D '+spec.name,poster,interactive:true,travel:travel[key],...models[key]});
     }).catch(error=>{
         if(done)return;
         console.warn(error);

@@ -1,4 +1,4 @@
-/* A single interactive model on a quiet drafting surface. */
+/* An orthographic blueprint with a movable section plane. */
 [data-theme="mesh"] {
     --bg:#f8f9fb;
     --fg:#151b27;
@@ -14,88 +14,108 @@
     --page-width:1330px;
     color-scheme:light;
 }
-html[data-theme="mesh"] body {background:linear-gradient(168deg,#fff 10%,transparent 44%)}
-html[data-theme="mesh"] .page {padding:0 clamp(24px,6vw,84px) 90px;gap:0}
-html[data-theme="mesh"] .section-nav {
-    order:-1;display:flex;align-items:center;justify-content:flex-end;gap:clamp(16px,3vw,42px);
-    padding:23px 0;border-bottom:1px solid var(--border);
+html[data-theme="mesh"] {
+    --paper:#f6f6f2;
+    --fg:#11264d;
+    --bg:var(--paper);
+    --border:#aabbd5;
+    --accent:#0e4ec4;
+    .page {padding:0 clamp(20px,4.3vw,64px) 80px;gap:0}
+    .section-nav {
+        order:-1;display:flex;align-items:center;justify-content:flex-end;gap:clamp(14px,2.6vw,36px);
+        padding:18px 0;border-bottom:1px solid var(--border);
+    }
+    .section-nav::before {
+        content:"";margin-right:auto;width:34px;height:30px;
+        background:url('fold.svg') center / contain no-repeat;
+    }
+    .section-nav a {font:500 13px var(--font-mono);color:var(--fg);text-decoration:none}
+    .hero {display:block;border-bottom:1px solid var(--border)}
+    .hero-text {
+        display:grid;grid-template-columns:1.65fr 1fr;align-items:center;
+        gap:0 45px;
+    }
+    .name {font-weight:610;line-height:1.08;letter-spacing:-.065em;margin-block:25px 24px}
+    .name-cn {display:inline-block;margin-left:.36em;color:var(--accent);font-weight:500;
+        letter-spacing:.12em;vertical-align:.2em}
+    .role {font:540 13px/1.65 var(--font-mono);text-align:right;color:var(--accent);text-wrap:balance}
+    .bio {display:contents}
+    .bio p {margin:24px 0;align-self:start;color:#394c69;font-size:clamp(16px,1.32vw,18px);letter-spacing:-.01em;line-height:1.55}
+    .bio strong {color:var(--fg);font-weight:660}
+    .contact {
+        grid-column:1/-1;gap:4px 16px;margin:0;
+        justify-content:space-between;border-top:1px solid var(--border);padding:7px 0
+    }
+    :is(.contact-link,.link) {font-size:14px;font-weight:540;min-height:36px;gap:8px;text-decoration:none;color:var(--fg)}
+    .contact-link .icon {width:16px;height:16px;stroke-width:1.7;color:var(--accent)}
+    .page a:hover {color:var(--accent)}
+    .work-sample {
+        grid-area:2/1/3/-1;display:block;margin:0;position:relative;min-width:0;
+        color:#f5faff;background:
+            linear-gradient(#76b9ff19 1px,transparent 1px) center / 22px 22px,
+            linear-gradient(90deg,#76b9ff19 1px,transparent 1px) center / 22px 22px,
+            radial-gradient(ellipse at 52% 52%,#165adb,#0b3db6 62%,#082e9a);
+        font:500 12px/1.3 var(--font-mono);container-type:inline-size;
+    }
+    .work-sample::before,.work-sample::after {
+        position:absolute;top:19px;left:22px;pointer-events:none;
+        font:12px/1 var(--font-mono);letter-spacing:.12em;
+    }
+    .work-sample::before {content:"FIG. 01   /   TORUS KNOT";white-space:pre}
+    .work-sample::after {content:"X   Y   Z    ＋";left:auto;right:20px;white-space:pre}
+    .work-sample canvas {
+        width:100%;height:clamp(330px,39vw,490px);display:block;cursor:grab;
+        touch-action:pan-y;outline-offset:-3px;
+    }
+    .work-sample canvas:active {cursor:grabbing}
+    .work-sample :focus-visible {outline:2px solid #ffcf61;outline-offset:-2px}
+    .work-sample figcaption {
+        display:flex;align-items:center;justify-content:space-between;gap:0 14px;
+        padding:8px 22px;border-top:1px solid #ffffff59;
+        background:#082fa599;
+    }
+    .work-sample button {cursor:pointer;color:inherit;font:inherit;border:0;padding:8px 5px;background:none;min-height:38px}
+    .work-sample button:hover {color:#ffdc8b}
+    .model-plane {display:flex;align-items:center;gap:12px;color:#ffe193}
+    .model-plane input {width:clamp(85px,22vw,295px);accent-color:#ffd35c;cursor:pointer;height:30px;margin:0}
+    .model-plane output {min-width:4ch}
+    .work-sample figcaption>span {margin-left:auto;opacity:.8}
+    .work-sample .model-knot {border:1px solid #98befa;padding:5px 13px}
+    .model-status {display:none}
 }
-html[data-theme="mesh"] .section-nav::before {
-    content:"";margin-right:auto;width:38px;height:34px;
-    background:url('fold.svg') center / contain no-repeat;
+@media(min-width:981px){
+    html[data-theme="mesh"] {
+        .work-sample {display:grid;grid-template-columns:minmax(0,1fr) 175px;grid-template-rows:1fr auto}
+        .work-sample canvas {grid-area:1/1/3/2;height:clamp(460px,41vw,550px)}
+        .work-sample::after {right:200px}
+        .work-sample figcaption {
+            grid-area:1/2;display:flex;flex-direction:column;
+            border-left:1px solid #ffffff73;gap:6px;padding:16px;
+            border-top:none;justify-content:center
+        }
+        .work-sample figcaption>span {display:none}
+        .model-plane {flex-direction:column;margin-bottom:10px;gap:9px}
+        .model-plane output {text-align:center;font-size:15px}
+        .model-plane input {width:40px;height:clamp(145px,13vw,190px);writing-mode:vertical-lr;cursor:ns-resize}
+        .work-sample button {width:100%}
+        .work-sample .model-status {
+            grid-area:2/2;display:grid;gap:6px;padding:14px 8px;
+            text-align:center;white-space:pre;font-size:11px;background:#f6f6f2;color:#1748ba;
+            border:1px solid currentColor
+        }
+        .model-status strong {font-weight:650}
+    }
 }
-html[data-theme="mesh"] .section-nav a {
-    font-size:14px;color:var(--muted);text-decoration:none;font-weight:490;
+@container (max-width:700px) {
+    html[data-theme="mesh"] .work-sample figcaption>span {display:none}
 }
-html[data-theme="mesh"] .section-nav [href="#publications"] {order:-2}
-html[data-theme="mesh"] .section-nav [href="#projects"] {order:-1}
-html[data-theme="mesh"] .section-nav::before {order:-3}
-html[data-theme="mesh"] .hero {padding-block:clamp(38px,3.5vw,56px);border-bottom:1px solid var(--border)}
-html[data-theme="mesh"] .hero-text {
-    display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
-    grid-template-rows: minmax(auto,1fr) auto auto auto minmax(0,1fr);column-gap:4%;align-items:start;
-}
-html[data-theme="mesh"] .name {
-    grid-area:2/1;letter-spacing:-.066em;font-size:clamp(43px,5.64vw,77px);
-    font-weight:640;line-height:1.09;font-kerning:normal;
-}
-html[data-theme="mesh"] .name-cn {
-    display:inline-block;margin:0 0 0 .3em;
-    color:var(--accent);font-size:max(14px,.26em);font-weight:500;letter-spacing:.08em;
-    vertical-align:.2em;border-left:1px solid #a5b9ee;padding-left:.78em;
-}
-html[data-theme="mesh"] .role {
-    grid-area:1/1;align-self:end;position:relative;padding-left:1.4em;
-    font:500 clamp(12px,.97vw,13px)/1.55 var(--font-mono);letter-spacing:.012em;
-    margin:0 0 15px;color:var(--accent);text-wrap:balance;
-}
-html[data-theme="mesh"] .role::before {
-    content:"";position:absolute;left:0;top:.44em;width:.58em;height:.58em;
-    background:var(--accent);box-shadow:3px 3px 0 #cbd9ff;
-}
-html[data-theme="mesh"] .bio {
-    grid-area:3/1;color:#424e62;font-size:clamp(16px,1.29vw,18px);
-    letter-spacing:-.012em;line-height:1.64;margin-top:21px;max-width:53ch;
-}
-html[data-theme="mesh"] .bio strong {color:#182237;font-weight:610}
-html[data-theme="mesh"] .contact {grid-area:4/1;gap:4px clamp(13px,1.6vw,24px);margin-top:26px}
-html[data-theme="mesh"] :is(.contact-link,.link) {
-    font-size:14px;font-weight:530;min-height:36px;gap:7px;text-decoration:none;color:var(--fg)
-}
-html[data-theme="mesh"] .contact-link .icon {width:16px;height:16px;stroke-width:1.7}
-html[data-theme="mesh"] .page a:hover {color:var(--accent)}
-html[data-theme="mesh"] .work-sample {
-    grid-area:1/2/-1/3;align-self:center;display:block;
-    position:relative;margin:0;isolation:isolate;
-}
-html[data-theme="mesh"] .work-sample::before {
-    content:"";position:absolute;inset:0;z-index:-1;
-    background:radial-gradient(circle,#9aaac4 0.65px,transparent .92px) center / 18px 18px;
-    mask-image:radial-gradient(ellipse,#000,transparent 77%);
-}
-/* Registration marks frame the drawing, independent of its turning canvas. */
-html[data-theme="mesh"] .work-sample::after {
-    content:"";position:absolute;inset:6% 2% auto;width:96%;aspect-ratio:1.4;
-    pointer-events:none;--line:linear-gradient(#8199d4 0 0);
-    background:
-        var(--line) left 5px top / 1px 11px, var(--line) left top 5px / 11px 1px,
-        var(--line) right 5px top / 1px 11px,var(--line) right top 5px / 11px 1px,
-        var(--line) left 5px bottom / 1px 11px,var(--line) left bottom 5px / 11px 1px,
-        var(--line) right 5px bottom / 1px 11px,var(--line) right bottom 5px / 11px 1px;
-    background-repeat:no-repeat;
-}
-html[data-theme="mesh"] .work-sample canvas {
-    cursor:grab;display:block;width:100%;aspect-ratio:1.27;
-    touch-action:pan-y;outline-offset:2px;
-}
-html[data-theme="mesh"] .work-sample canvas:active {cursor:grabbing}
-html[data-theme="mesh"] .work-sample canvas:focus-visible {outline:1px dashed var(--accent)}
-html[data-theme="mesh"] .work-sample figcaption {
-    display:flex;align-items:center;justify-content:center;gap:16px;margin-top:5px;
-    font:400 12px var(--font-mono);color:var(--muted)
-}
-html[data-theme="mesh"] .work-sample button {
-    cursor:pointer;color:var(--accent);border:0;background:none;padding:6px 0;font:inherit
+@container (max-width:540px) {
+    html[data-theme="mesh"] .work-sample {
+        & canvas {height:94cqw;max-height:420px;margin-top:27px}
+        & figcaption {flex-wrap:wrap;justify-content:center;padding:4px 10px 9px}
+        & .model-plane {justify-content:center;width:100%;min-height:42px}
+        & input {width:55%}
+    }
 }
 html[data-theme="mesh"] .content {
     grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:8%;
@@ -138,53 +158,31 @@ html[data-theme="mesh"] .honor-list {list-style:none;padding:0}
 html[data-theme="mesh"] .honor-list li {padding:12px 0;border-top:1px solid var(--border)}
 html[data-theme="mesh"] .site-footer {margin-top:36px;border-top:1px solid var(--border);padding:24px 0;color:var(--muted);font-size:14px}
 @media(max-width:980px) {
-    html[data-theme="mesh"] .page {padding-inline:4vw}
-    html[data-theme="mesh"] .contact {gap:3px 16px}
-    html[data-theme="mesh"] .role {letter-spacing:-.018em}
-    html[data-theme="mesh"] .contact-link .icon {display:none}
     html[data-theme="mesh"] .news-item {grid-template-columns:1fr;gap:4px}
 }
 @media(max-width:760px) {
-    html[data-theme="mesh"] .page {padding-inline:6vw}
-    html[data-theme="mesh"] .hero-text {display:flex;flex-direction:column}
-    html[data-theme="mesh"] .section-nav {gap:clamp(8px,3.3vw,22px);padding:16px 0}
-    html[data-theme="mesh"] .section-nav::before {width:29px;height:27px}
-    html[data-theme="mesh"] .section-nav a {font-size:clamp(12px,3.3vw,14px)}
-    html[data-theme="mesh"] .name {font-size:clamp(32px,10.6vw,67px)}
-    html[data-theme="mesh"] .role {order:-1;align-self:flex-start;max-width:100%;letter-spacing:-.018em;margin-bottom:12px}
-    html[data-theme="mesh"] .hero {padding:34px 0 20px}
-    html[data-theme="mesh"] .bio {margin-top:18px;font-size:16px;line-height:1.58}
-    html[data-theme="mesh"] .contact {margin-top:14px;width:100%;max-width:390px;gap:3px;justify-content:space-between}
-    html[data-theme="mesh"] .contact-link {font-size:13px}
-    html[data-theme="mesh"] .work-sample {order:5;width:min(100%,420px);margin-top:10px}
-    html[data-theme="mesh"] .work-sample figcaption {margin:0}
-    html[data-theme="mesh"] .content {grid-template-columns: minmax(0,1fr);gap:40px;margin-top:32px}
-    html[data-theme="mesh"] .col {gap:32px}
-    html[data-theme="mesh"] .block-title {margin-bottom:16px}
+    html[data-theme="mesh"] {
+        .page {padding-inline:5vw}
+        .hero-text {grid-template-columns:minmax(0,1fr);padding-top:21px;gap:0}
+        .name {margin:0}
+        .role {text-align:left;margin:10px 0 17px;font-size:12px}
+        .work-sample {grid-area:3/1;margin-inline:-5vw}
+        .work-sample::before,.work-sample::after {font-size:10px;top:17px}
+        .bio p {margin:18px 0 12px;font-size:16px}
+        .bio p + p {margin:0 0 16px}
+        .section-nav {gap:3vw;padding-block:14px}
+        .section-nav a {font-size:clamp(11px,3.1vw,14px);letter-spacing:-.04em}
+        .section-nav::before {width:23px}
+        .contact {gap:2px}
+        .contact-link {font-size:12px}
+        .contact-link .icon {display:none}
+        .content {grid-template-columns:minmax(0,1fr);gap:40px;margin-top:32px}
+        .col {gap:32px}
+        .block-title {margin-bottom:16px}
+    }
 }
-
-@media(max-width:365px) {
-    html[data-theme="mesh"] .section-nav {gap:8px}
-    html[data-theme="mesh"] .section-nav::before {width:23px}
-    html[data-theme="mesh"] .contact-link {font-size:12px}
-    html[data-theme="mesh"] .block-title {font-size:23px}
-}
-@media(min-width:761px) and (max-width:1050px) {
-    html[data-theme="mesh"] .hero-text {grid-template-rows:auto auto auto auto}
-}
-html[data-theme="mesh"] .work-sample button { min-height: 38px; min-width: 44px; }
-html[data-theme="mesh"] .work-sample button:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
-    html[data-theme="mesh"] .model-turn { display: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-    html[data-theme="mesh"] .section-nav::before { animation: fold-open .9s cubic-bezier(.23,.73,.29,1) backwards; }
-    html[data-theme="mesh"] .entry {transition:border-color .23s ease}
-    html[data-theme="mesh"] .contact-link .icon { transition: translate .25s ease; }
-    html[data-theme="mesh"] .contact-link:is(:hover,:focus-visible) .icon { translate: 0 -3px; }
-}
-@keyframes fold-open {
-    from { transform: perspective(160px) rotateY(-78deg); opacity: .35; }
+    html[data-theme="mesh"] .model-turn {display:none}
 }
 
 /* Signature scale for the research masthead. */
@@ -193,10 +191,4 @@ html[data-theme="mesh"] .page .hero .name .name-cn {font-size:16px}
 @media (max-width: 760px) {
     html[data-theme="mesh"] .page .hero .name {font-size:clamp(27px,8.27vw,32px)}
     html[data-theme="mesh"] .page .hero .name .name-cn {font-size:15px}
-}
-
-html[data-theme="mesh"] .work-sample {container-type:inline-size}
-html[data-theme="mesh"] .work-sample figcaption {flex-wrap:wrap;row-gap:0}
-@container (max-width:365px) {
-    html[data-theme="mesh"] .work-sample figcaption span {flex-basis:100%;text-align:center}
 }

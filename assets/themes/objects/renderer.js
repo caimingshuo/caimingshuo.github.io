@@ -129,13 +129,16 @@ function geometry(build) {
     let row=0;
     function label(pos,text,w,h,color,opt={}) {
         const k=row++;
-        const x=k%2*512, y=Math.floor(k/2)*80;
+        // A keyboard atlas fits many short legends. Studio models keep their
+        // original 512-pixel strips when narrow glyphs aren't requested.
+        const columns=opt.narrow?8:2, cell=1024/columns;
+        const x=k%columns*cell, y=Math.floor(k/columns)*80;
         ctx.font=(opt.font||'700 56px Arial');
         ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='white';
-        ctx.save();ctx.translate(x+256,y+40);
-        ctx.scale(475/Math.max(1,ctx.measureText(text).width),1.12);
+        ctx.save();ctx.translate(x+cell/2,y+40);
+        ctx.scale((cell-37)/Math.max(1,ctx.measureText(text).width),1.12);
         ctx.fillText(text,0,0);ctx.restore();
-        surface(pos,color,{...opt,m:5},1,1,(i,j)=>[(j-.5)*w,(.5-i)*h,0,0,0,1,(x+4+j*504)/1024,(y+2+i*76)/1024]);
+        surface(pos,color,{...opt,m:5},1,1,(i,j)=>[(j-.5)*w,(.5-i)*h,0,0,0,1,(x+4+j*(cell-8))/1024,(y+2+i*76)/1024]);
     }
     build({group,box,disc,ball,ring,rod,label,lathe,plate});
     finish();
@@ -301,6 +304,7 @@ function renderer(gl,model) {
             }
             pass(depth,fb,768,768);
             pass(lit,null,gl.drawingBufferWidth,gl.drawingBufferHeight);
+            return zoom;
         },
         dispose() {
             gl.deleteFramebuffer(fb);gl.deleteTexture(shadow);gl.deleteTexture(decal);
@@ -457,3 +461,6 @@ export function mount(host,spec) {
     on(canvas,'webglcontextlost',()=>{cleanup();fallback();});
     return cleanup;
 }
+
+// The custom installations provide their own camera and interaction model.
+export {matrix,renderer};

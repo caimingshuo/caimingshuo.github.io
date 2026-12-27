@@ -1276,12 +1276,7 @@ html[data-collection="worlds"][data-layout] .page .hero .name-cn {font-size:17px
         .page .role {margin-top:24px;border-top:1px solid var(--border);padding-top:18px}
         .page .bio p:first-child::first-letter {float:left;color:var(--accent);font:500 3.6em/.95 var(--font-display);padding:4px 9px 0 0}
     }
-    html[data-theme="world-orbit"][data-layout] {
-        .page .hero .surname {display:inline}
-        .page .hero .name-cn {margin:22px 0 0}
-        .page .hero {grid-template-columns:48% 48%;gap:4%}
-        .page .hero .contact-link {font-size:13px}
-    }
+
     html[data-theme="world-volcano"][data-layout] {
         .page .hero {margin-block:34px;grid-template-columns:minmax(0,1fr) 40% minmax(0,1fr);gap:0 3%;grid-template-rows:1fr auto auto 1fr}
         .page .hero-text {display:contents}
@@ -1351,20 +1346,8 @@ html[data-collection="worlds"][data-layout] .page .hero .name-cn {font-size:17px
         .page .hero .contact {justify-content:center}
         .page .hero .name-cn {display:block;margin:15px auto 0}
     }
-    html[data-theme="world-abyss"][data-layout] {
-        .page .hero {grid-template-columns:42% 54%;margin-block:46px;gap:4%}
-        .page .hero .worlds-art {min-height:480px;mask-image:radial-gradient(ellipse at 67% 48%,black 50%,transparent 75%)}
-        .page .hero .worlds-art button {right:13%;bottom:18%}
-        .page .hero .worlds-art .world-action {right:calc(13% + 44px)}
-        .page .hero .hero-text {padding-block:32px}
-        .page .hero .name-cn {margin-top:24px}
-    }
-    html[data-theme="world-tundra"][data-layout] {
-        .page .hero {grid-template-columns:53% 47%}
-        .page .hero-text {padding:clamp(38px,4.8vw,80px) clamp(23px,3.7vw,72px)}
-        .page .hero .worlds-art {grid-area:1/2;min-height:455px}
-        .page .hero .name-cn {display:inline-block;margin-left:.6em}
-    }
+
+
 }
 
 /* Small screens use local reading orders. Keep the controls within the
@@ -1424,11 +1407,7 @@ html[data-collection="worlds"][data-layout] .page .hero .name-cn {font-size:17px
         .contact-link .icon {display:none}
         .contact-link {min-height:34px;font-size:16px}
     }
-    html[data-theme="world-orbit"][data-layout] .page .hero {
-        .role {font-size:12px}
-        .contact-link {padding:8px;font-size:12px}
-        .contact .icon {font-size:14px}
-    }
+
     html[data-theme="world-volcano"][data-layout] .page .hero {
         .name .name-cn {display:inline-block;margin:0 0 0 5px}
         .role {font-size:17px;margin-top:6px}
@@ -1488,16 +1467,173 @@ html[data-collection="worlds"][data-layout] .page .hero .name-cn {font-size:17px
         .role {grid-row:3}
         .name .name-cn {display:inline-block;margin:0 0 0 .5em}
     }
-    html[data-theme="world-abyss"][data-layout] .page .hero {
-        .name,.role {text-align:left;margin-inline:6%}
-        .name .name-cn {display:inline-block;margin:0 0 0 .58em}
-        .worlds-art {height:clamp(294px,85vw,485px)}
-        .contact-link {font-size:19px;min-height:38px}
+
+
+}
+
+/* Three stages with instrument panels. Use the existing optical bylines. */
+html[data-collection="worlds"]:is([data-layout="flight"],[data-layout="dive"],[data-layout="observatory"]) .page .hero {
+    display:grid;
+    margin:0 0 clamp(30px,3.8vw,54px);
+    grid-template-columns:minmax(0,1fr);
+    padding:0;
+    .hero-text {display:contents}
+    .worlds-art {grid-area:1/1;align-self:stretch;margin:0;width:100%;height:var(--stage);aspect-ratio:auto}
+    .world-panel {
+        position:absolute;bottom:22px;left:var(--inset);right:var(--inset);
+        display:flex;align-items:center;gap:10px;pointer-events:none;
+        font:500 12px/1.3 var(--font-mono);
     }
-    html[data-theme="world-tundra"][data-layout] .page .hero {
-        .name,.role {text-align:left;margin-inline:6%}
-        .name .name-cn {display:inline-block;margin:0 0 0 .4em}
-        .role {font-size:13px}
-        .contact-link {font-size:12px}
+    .world-panel>* {pointer-events:auto}
+    .world-panel button {
+        position:static;background:#061323cc;color:#fff;border:1px solid #fff7;
+        height:40px;min-width:40px;cursor:pointer;display:grid;place-items:center;line-height:1
+    }
+    .world-panel button[hidden] {display:none}
+    .world-panel label {
+        display:flex;align-items:center;gap:12px;
+        background:#04152bdf;min-height:40px;color:#eeffff;
+        padding:0 15px;letter-spacing:.03em;
+    }
+    .world-panel input {accent-color:var(--accent);height:33px;width:clamp(96px,16vw,225px);margin:0;cursor:pointer}
+    .world-panel output {min-width:4ch;text-align:right}
+    .world-panel .world-action {
+        display:flex;width:auto;margin-left:auto;gap:6px;padding:0 18px;
+        font:600 14px/1.15 var(--font-body);
+    }
+    .world-panel .world-action::before {margin:0}
+    .world-panel button:is(:hover,:focus-visible) {background:#fff;color:#001022}
+    .name,.role {pointer-events:none;z-index:1;text-wrap:balance}
+    .bio {max-width:none;display:grid;text-align:left;margin:0 var(--inset);gap:5%;grid-template-columns:1.62fr 1fr}
+    .bio p+p {margin:0}
+    @media(max-width:800px){
+        .world-panel {left:4%;right:4%;bottom:12px;gap:6px}
+        .world-panel label {gap:6px;padding:0 9px;font-size:11px}
+        .world-panel input {width:clamp(54px,20vw,138px)}
+        .world-panel .world-action {padding:0 11px;font-size:13px}
+        .world-panel .world-action::before {display:none}
+        .bio {grid-template-columns:1fr;gap:13px}
+    }
+}
+
+/* The flight path wraps around a calm aperture at the vanishing point. */
+html[data-theme="world-orbit"][data-layout="flight"] .page .hero {
+    --stage:clamp(460px,62svh,705px);
+    .name,.role {grid-area:1/1;align-self:start;justify-self:center;text-align:center;color:white}
+    .name {margin:calc(var(--stage)*.47 - 56px) 0 0;letter-spacing:-.05em;line-height:1.08}
+    .name .name-cn {display:block;margin:13px auto 0;color:var(--accent);letter-spacing:.48em;padding-left:.48em}
+    .role {margin:calc(var(--stage)*.47 + 43px) 0 0;letter-spacing:.02em;font-size:14px;text-transform:none}
+    .contact {
+        grid-area:2/1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
+        margin:0;padding-inline:var(--inset);border-block:1px solid #89beff4a;
+        background:#0a1030;
+    }
+    .contact-link {
+        background:none;clip-path:none;border-left:1px solid #89beff4a;
+        font:650 14px/1.3 var(--font-body);width:100%;padding:16px 0;justify-content:center;
+        gap:10px;min-height:60px;
+    }
+    .contact li:last-child {border-right:1px solid #89beff4a}
+    .contact-link:hover {background:#28dcff1c}
+    .bio {grid-area:3/1;margin-top:clamp(24px,3vw,45px)}
+    .world-panel label {border-left:3px solid var(--accent);background:#05051de8}
+    .world-panel .world-action {background:var(--accent);color:var(--bg);border-radius:0;letter-spacing:.12em;text-transform:uppercase}
+    @media(max-width:800px) {
+        --stage:clamp(408px,58svh,552px);
+        .name {margin-top:calc(var(--stage)*.45 - 56px)}
+        .role {margin-top:calc(var(--stage)*.45 + 25px);max-width:min(70%,32ch);font-size:13px}
+        .contact {padding-inline:2%}
+        .contact-link {gap:6px;font-size:12px;flex-direction:column;padding:12px 0}
+    }
+}
+html[data-theme="world-orbit"][data-layout="flight"] .page .hero .name .surname {display:inline}
+
+/* A twilight station above a perforated paper logbook. */
+html[data-theme="world-tundra"][data-layout="observatory"] {
+    color-scheme:light;
+    --bg:#f5eedc;--fg:#171e3a;--accent:#b83c17;--accent-2:#24549e;
+    --surface:#fff8ea;--muted:#35374c;--border:#25274c55;
+    .page .hero {
+        --stage:clamp(388px,45svh,580px);
+        grid-template-columns:var(--inset) minmax(0,1fr) minmax(0,1.5fr) var(--inset);
+        grid-template-rows:var(--stage) auto auto auto;
+        background:linear-gradient(#1b274c var(--stage),transparent var(--stage));
+        .worlds-art {grid-column:1/-1}
+        .world-panel {
+            bottom:17px;left:50%;right:auto;transform:translateX(-50%);
+            background:#101f43ed;padding:4px;gap:0;border:1px solid #c1c7d799
+        }
+        .world-panel button {
+            width:auto;min-width:38px;color:#fcf6e6;border:0;border-radius:0;background:none;
+            padding-inline:17px;font:12px/1 var(--font-mono);white-space:nowrap;height:38px
+        }
+        .world-panel button[aria-pressed=true] {background:#ffe2ac;color:#1c2546}
+        .world-panel .world-action {text-transform:none;margin:0;border-left:1px solid #ffffff38}
+        .world-panel button:hover {color:#172749;background:#f7eade}
+        .name .surname {color:var(--accent)}
+        .name {grid-area:2/2;margin:34px 18px 0 0;align-self:end;text-align:left}
+        .name .name-cn {display:block;color:var(--accent-2);margin:16px 0 0;letter-spacing:.35em}
+        .role {grid-area:3/2;text-align:left;align-self:start;margin:16px 12px 8px 0;max-width:34ch}
+        .bio {grid-area:2/3/4/4;display:block;border-left:1px dashed var(--border);padding-left:7%;margin:34px 0 0}
+        .bio p+p {margin-top:12px}
+        .contact {grid-area:4/2/5/4;margin:32px 0 0;border-block:2px solid var(--fg);padding:8px 0;justify-content:space-between}
+    }
+    .content {border-top:0;padding-top:0}
+    .page .block-title {text-transform:uppercase;letter-spacing:-.02em}
+    .col-main .entry {border-top:1px dashed var(--border);padding-top:20px}
+    @media(max-width:800px){
+        .page .hero {
+            --stage:clamp(315px,78vw,410px);
+            grid-template-columns:minmax(0,1fr);grid-template-rows:var(--stage) auto auto auto auto;
+            .name {grid-area:2/1;margin:25px 6% 0}
+            .name .name-cn {display:inline-block;margin:0 0 0 6px;vertical-align:.17em;letter-spacing:.12em}
+            .role {grid-area:3/1;margin:10px 6% 0;max-width:none}
+            .contact {grid-area:4/1;padding:0;margin:20px 6% 0}
+            .bio {grid-area:5/1;border:0;padding:0;margin:20px 6% 0}
+            .world-panel button {font-size:11px;padding-inline:10px}
+            .world-panel .world-action {width:34px;min-width:34px;overflow:hidden;font-size:0;padding:0;gap:0;justify-content:center}
+            .world-panel .world-action::before {display:inline;font-size:18px;content:"→"}
+        }
+    }
+}
+
+/* A dive through the water column. The byline rides the dark foreground. */
+html[data-theme="world-abyss"][data-layout="dive"] {
+    .page .hero {
+        --stage:clamp(580px,74svh,860px);
+        .name,.role,.contact {grid-area:1/1;align-self:end;justify-self:start;text-align:left;}
+        .name {
+            margin:0 0 92px var(--inset);line-height:1.01;letter-spacing:-.026em;
+            text-shadow:0 2px 32px #001424;
+        }
+        .name .name-cn {display:inline-block;vertical-align:.43em;letter-spacing:.28em;margin:0 0 0 .48em}
+        .role {margin:0 0 53px var(--inset);color:#d8ffff;font-size:15px}
+        .worlds-art .world-panel {bottom:54px;left:auto;right:var(--inset)}
+        .world-panel label {border-radius:30px;border:1px solid #cbffff54}
+        .world-panel .world-action {background:#bbfdf5;color:#063145;border:none;letter-spacing:.02em}
+        .world-panel .world-action::before {content:"↕";font-size:16px}
+        .world-panel output {min-width:5ch}
+        .world-panel input {width:clamp(75px,11vw,160px)}
+        .bio {grid-area:2/1;border-top:1px solid var(--border);padding-top:32px}
+        .contact {justify-self:end;align-self:start;margin:23px var(--inset) 0;gap:29px;z-index:2}
+        .contact-link {color:white;font-size:23px;text-shadow:0 1px 7px #002c42,0 0 19px #001a2e}
+        .contact-link:hover {color:white;text-decoration:underline}
+        @media(max-width:1080px){
+            .worlds-art .world-panel {bottom:26px;left:var(--inset);right:auto}
+            .name {margin-bottom:126px}
+            .role {margin-bottom:89px}
+        }
+        @media(max-width:800px){
+            --stage:clamp(345px,55svh,515px);
+            .worlds-art .world-panel {left:5%;right:5%;bottom:12px}
+            .world-panel input {width:23vw}
+            .world-panel label {padding-inline:9px}
+            .name {grid-area:2/1;margin:19px 6% 0}
+            .name .name-cn {vertical-align:.1em}
+            .role {grid-area:3/1;margin:10px 6% 0}
+            .contact {grid-area:4/1;justify-self:stretch;gap:2px;margin:14px 6% 0}
+            .contact-link {font-size:clamp(16px,4.6vw,20px);min-height:42px;padding:5px 0}
+            .bio {grid-area:5/1;padding-top:18px;margin-top:8px}
+        }
     }
 }

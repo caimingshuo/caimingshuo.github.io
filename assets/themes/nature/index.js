@@ -607,6 +607,7 @@
             attribute vec4 point, ink;
             attribute vec3 normal;
             uniform vec3 angles, center;
+            ${scene.repaint ? 'uniform vec3 palette;' : ''}
             uniform float zoom, action, cycle;
             uniform bool sun;
             varying vec4 pigment;
@@ -627,6 +628,7 @@
                 shadow=.5+l*.45;
                 norm=n;
                 pigment=ink;
+                ${scene.repaint || ''}
                 gl_Position=sun?vec4(l*.9,1.):vec4(p.xy,-p.z*.7,1.-.095*p.z);
             }`;
         const fs=`
@@ -728,7 +730,9 @@
                 gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
             }
         }
-        function draw(x,y,k,t) {
+        const palette=scene.repaint && location('palette');
+        function draw(x,y,k,t,colors) {
+            if(palette && colors) gl.uniform3fv(palette,colors);
             gl.uniform1f(cycle,t);
             gl.uniform3f(angles,x+scene.view[0],y+scene.view[1],scene.view[2]);
             gl.uniform1f(action,k);
@@ -764,6 +768,14 @@
     };
 
     window.HomepageNature=function(host,spec) {
+        const key=spec.id.slice(4);
+        if(['morpho','jelly','crane','reef','bonsai'].includes(key)) {
+            let dispose, alive=true;
+            import('./landscapes.js?v=102').then(({mount})=>{
+                if(alive) dispose=mount(host,key,sculpt,render);
+            }).catch(()=>{ if(alive) fallback(); });
+            return ()=>{alive=false; dispose?.();};
+        }
         const canvas=document.createElement('canvas');
         const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
         function fallback(){
@@ -774,7 +786,7 @@
             host.classList.add('is-static');
         }
         if(!gl) return fallback();
-        const key=spec.id.slice(4), [duration,mark,option]=specimens[key];
+        const [duration,mark,option]=specimens[key];
         const scene=sculpt(key), engine=render(gl,scene);
         if(!engine)return fallback();
         const controls=document.createElement('div');

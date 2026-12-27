@@ -20,7 +20,7 @@ Unpinned visits draw each Featured theme once per round in the current tab. With
 2. `assets/styles/base.css` provides the common layout and theme switcher. `details.css` and `details.js` handle links and on-demand media previews.
 3. The first visit loads the chosen theme. The switcher requests previews close to the visible rows after it opens. A deliberate hover prepares the next theme’s stylesheet and fonts.
 4. `assets/app.js` handles theme changes with the View Transitions API, a fallback fade or an immediate switch when motion is reduced.
-5. `assets/mesh.js` projects either a trefoil or a cinquefoil onto the Mesh canvas when visible. Drag or use the arrow keys to rotate, choose Spin for a complete turn and press Home to reset. Reduced motion disables the opening turn and hides Spin.
+5. `assets/mesh.js` projects either a trefoil or a cinquefoil onto the Mesh canvas when visible. The Slice control intersects the projected tube with a plane. Wide views include two orthographic projections. Drag or use the arrow keys to rotate, choose Spin for a complete turn and press Home to reset. Reduced motion disables the opening turn and hides Spin.
 6. Themes with an `art` key load `assets/themes/<id>.js` on demand. The named initializer receives a host element inside `.hero` and its catalog record. A standalone host uses `.<id>-art`. Provide a `label` if the host includes controls. Return a cleanup function to release observers, animation frames, event listeners and GPU resources.
 7. Each collection shares a scoped `assets/themes/<collection>/index.css` and an on-demand `index.js`. A collection's initializer receives `.<collection>-art` and the selected record. The root attributes `data-theme`, `data-collection` and `data-layout` select the design and its layout. Changing the theme replaces the active scene even within one collection.
 
@@ -33,7 +33,7 @@ Unpinned visits draw each Featured theme once per round in the current tab. With
 - Archify computes luminance, Sobel edges, a halftone pattern and a colour print from a local illustration. Select or enlarge each layer to inspect the transformation. The five-stage example is an interactive illustration independent of the published research.
 - Scatter samples 36,000 points across a triangle mesh. A pointer brush displaces them in depth. The [Three.js dynamic points example](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_points_dynamic.html) informed the particle interaction. The Stanford Bunny data comes from the [Stanford University Computer Graphics Laboratory](https://graphics.stanford.edu/data/3Dscanrep/#bunny) via [mikolalysenko/bunny](https://github.com/mikolalysenko/bunny). The local mesh has been centred and quantized. The [Stanford repository terms](https://graphics.stanford.edu/data/3Dscanrep/) cover free redistribution with attribution and require permission for commercial use.
 - Orrery draws the sky, the planet and occluded rings on canvas. Its visual references include [Cosmos](https://github.com/Eluvade/cosmos) and [Solar System](https://github.com/alexnixon1228-dev/solar-system).
-- Assembly opens the camera body and separates the optics. [Exploded Lens](https://github.com/wonjyou/exploded-lens) inspired the exploded view. Objects loads the shared WebGL 2 renderer and one family of mechanical models as needed. Twelve object models also provide a slider to scrub the motion.
+- Assembly opens the camera body and separates the optics. [Exploded Lens](https://github.com/wonjyou/exploded-lens) inspired the exploded view. Objects loads the shared WebGL 2 renderer and one family of mechanical models as needed. The keyboard, mixer, reading lamp, lantern and house load individual scene modules. The mixer visualizes waveforms silently.
 - Bloom uses a golden-angle spiral of petal surfaces. [Digital Peony](https://github.com/LewisOrton/digital-peony) inspired its interaction. The Nature specimens have individual gestures such as opening wings and unfolding leaves.
 - Forms uses a local WebGL mesh renderer. Drag to rotate or use the arrow keys, then play the motion or adjust its phase. Worlds projects each scene in camera space and draws it on a canvas. Drag or use the arrow keys to look around. Tap or press Enter to trigger each scene’s action, such as an eclipse or an eruption. Home resets both the camera and action.
 - Linear reconstructs a face from 115 contour lines. Contour draws five mountain ranges in perspective and offers a moonlit version of the entire page.
@@ -42,9 +42,36 @@ Unpinned visits draw each Featured theme once per round in the current tab. With
 - Pixel has a small flight through a layered city skyline. Collect the five stars to launch fireworks.
 - Terminal renders a knot, a planet and a shell in a 42 × 22 character grid. Chalkboard evaluates small sketches in the browser. Drawings stay on the device.
 
-The artwork uses browser APIs and local assets. GPU-dependent scenes have still images for browsers without the required graphics context.
+The artwork uses browser APIs and local assets. When a GPU context is unavailable, the six multi-view form studies have separate portrait and landscape stills. The new Nature scenes composite a still subject with a live environment, except for Crane, which projects its folds in 2D canvas.
 
 For pointer parallax, use `var(--motion-x, 0)` and `var(--motion-y, 0)` on decorative layers. Both range from -1 to 1 across the viewport. Use CSS transitions to smooth the motion and respect reduced motion. Enable new themes in `syncParallax` in `assets/app.js`.
+
+### References for the interactive layouts
+
+The implementations run locally. These GitHub projects informed the visual design and interaction choices. The homepage does not import code from their servers.
+
+| Theme | Interaction | Reference |
+| --- | --- | --- |
+| [Mesh](https://caimingshuo.github.io/#theme=mesh) | Slice a torus knot on a live drafting table | [stewdio/cornell-torus](https://github.com/stewdio/cornell-torus) |
+| [Helix](https://caimingshuo.github.io/#theme=form-helix) | Unzip a luminous helix in a field of particles | [albertoyanez96/threejs-dna-scroll-animation](https://github.com/albertoyanez96/threejs-dna-scroll-animation) |
+| [Fourth Axis](https://caimingshuo.github.io/#theme=form-frame) | Compare three views of a rotating tesseract | [RorriMaesu/FourD](https://github.com/RorriMaesu/FourD) |
+| [Gyroid](https://caimingshuo.github.io/#theme=form-gyro) | Separate a crystalline gyroid into gilded slices | [mrdoob/three.js](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_clipping_stencil.html) |
+| [Menger](https://caimingshuo.github.io/#theme=form-sponge) | Travel through a corridor of nested Menger cubes | [jacksoncougar/menger-sponge-demo](https://github.com/jacksoncougar/menger-sponge-demo) |
+| [Louvre](https://caimingshuo.github.io/#theme=form-fin) | Study a twisting skyline in plan and elevation | [kurema/CellTower](https://github.com/kurema/CellTower) |
+| [Kaleido](https://caimingshuo.github.io/#theme=form-kite) | Fold and scatter two wings of coloured paper | [amandaghassaei/OrigamiSimulator](https://github.com/amandaghassaei/OrigamiSimulator) |
+| [Keycaps](https://caimingshuo.github.io/#theme=obj-keys) | Type on the 3D keyboard and lift its keycaps | [risterz/keythock](https://github.com/risterz/keythock) |
+| [Modular](https://caimingshuo.github.io/#theme=obj-synth) | Shape a luminous waveform with two dials and ten faders | [Pranaya-sht/Spec3D](https://github.com/Pranaya-sht/Spec3D) |
+| [Lantern](https://caimingshuo.github.io/#theme=obj-lantern) | Release sky lanterns and guide the breeze over a moonlit river | [Arnab27622/Lantern-And-Koi-Fish](https://github.com/Arnab27622/Lantern-And-Koi-Fish) |
+| [Habitat](https://caimingshuo.github.io/#theme=obj-habitat) | Pull apart a three-storey house and inspect each floor | [kakao74/3D-blueprint3d-modern](https://github.com/kakao74/3D-blueprint3d-modern) |
+| [Task Light](https://caimingshuo.github.io/#theme=obj-lamp) | Aim and dim a reading lamp over a walnut writing desk | [Kumar44developer/Illumination-project](https://github.com/Kumar44developer/Illumination-project) |
+| [Hyperlane](https://caimingshuo.github.io/#theme=world-orbit) | Steer a twisting tunnel and warp through the light trails | [Mamboleoo/InfiniteTubes](https://github.com/Mamboleoo/InfiniteTubes) |
+| [Pelagic](https://caimingshuo.github.io/#theme=world-abyss) | Dive from a swimming whale to a luminous jellyfish garden | [holtsetio/aurelia](https://github.com/holtsetio/aurelia) |
+| [Relay](https://caimingshuo.github.io/#theme=world-tundra) | Point three radio dishes towards a constellation | [ofrohn/d3-celestial](https://github.com/ofrohn/d3-celestial) |
+| [Morpho](https://caimingshuo.github.io/#theme=nat-morpho) | Gather a flock of blue morphos in a moonlit garden | [thebuggeddev/butterflies](https://github.com/thebuggeddev/butterflies) |
+| [Medusa](https://caimingshuo.github.io/#theme=nat-jelly) | Send a wave of coloured light through drifting jellyfish | [arodic/jellyfish](https://github.com/arodic/jellyfish) |
+| [Crane](https://caimingshuo.github.io/#theme=nat-crane) | Scrub through four stages of a paper crane | [amandaghassaei/OrigamiSimulator](https://github.com/amandaghassaei/OrigamiSimulator) |
+| [Manta](https://caimingshuo.github.io/#theme=nat-reef) | Guide two manta rays through a coral lagoon | [MalikAhed/water-studio](https://github.com/MalikAhed/water-studio) |
+| [Bonsai](https://caimingshuo.github.io/#theme=nat-bonsai) | Turn a bonsai through four seasons on a painted lake | [azidancorp/VoxelTreeMorph](https://github.com/azidancorp/VoxelTreeMorph) |
 
 ## Structure of the content
 

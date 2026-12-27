@@ -96,7 +96,7 @@
         if (!artworkScripts[spec.art]) {
             artworkScripts[spec.art] = new Promise(function (resolve) {
                 var script = document.createElement('script');
-                script.src = 'assets/themes/' + window.homepageThemePath(spec) + '.js?v=101';
+                script.src = 'assets/themes/' + window.homepageThemePath(spec) + '.js?v=102';
                 script.onload = function () { resolve(window[spec.art]); };
                 script.onerror = function () {
                     delete artworkScripts[spec.art];
@@ -664,7 +664,7 @@
                 shot.loading = 'lazy';
                 shot.decoding = 'async';
                 shot.addEventListener('error', function () { shot.remove(); });
-                shot.dataset.src = 'images/themes/' + item.id + '.webp?v=101';
+                shot.dataset.src = 'images/themes/' + item.id + '.webp?v=102';
                 swatch.appendChild(shot);
                 if (previews) previews.observe(shot);
                 else shot.src = shot.dataset.src;

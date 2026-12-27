@@ -5,6 +5,19 @@
     const frame = document.querySelector('.work-sample');
     const canvas = frame.querySelector('canvas');
     const turnButton = frame.querySelector('.model-turn');
+    // The cutting plane is measured in camera coordinates so it stays
+    // horizontal as the reader turns the knot underneath it.
+    const section=document.createElement('label');
+    section.className='model-plane';
+    section.innerHTML='Slice <input aria-label="Cutaway height" type="range" min="0" max="100" value="34"><output></output>';
+    const cut=section.querySelector('input'),readout=section.lastChild;
+    const instrument=document.createElement('div');
+    instrument.className='model-status';
+    instrument.setAttribute('aria-hidden','true');
+    instrument.innerHTML='<strong></strong><span></span>';
+    frame.append(instrument);
+    frame.querySelector('figcaption').prepend(section);
+    cut.addEventListener('input',queue);
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const {sin,cos,hypot,PI} = Math;
@@ -47,6 +60,38 @@
         const s=i/64, lo=Math.floor(s);
         return 'rgb('+stops[lo].map((v,k)=>Math.round(v+(s-lo)*(stops[lo+1][k]-v))).join(',')+')';
     });
+    // Two orthographic projections share the rotated vertices of the main view.
+    function orthographic(x,y,r,axis,level){
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.strokeStyle='#a9daff8a';ctx.lineWidth=.75;
+        ctx.strokeRect(-r,-r,r*2,r*2);
+        ctx.beginPath();
+        for(let i=-10;i<=10;i++){
+            const u=r*i/10;
+            ctx.moveTo(u,-r);ctx.lineTo(u,-r+(i%5?3:8));
+            ctx.moveTo(-r,u);ctx.lineTo(-r+(i%5?3:8),u);
+        }
+        ctx.stroke();
+        ctx.beginPath();
+        const k=r/4.24;
+        // Meridians and hoops in plan / side elevation.
+        function line(q,first){
+            const a=axis?q.z:q.u, b=axis?q.v:q.z;
+            if(first)ctx.moveTo(a*k,b*k);else ctx.lineTo(a*k,b*k);
+        }
+        for(let i=0;i<steps;i+=4)for(let j=0;j<=sides;j+=2)line(points[i*sides+j%sides],j===0);
+        for(let i=0;i<sides;i+=4)for(let j=0;j<=steps;j+=2)line(points[j%steps*sides+i],j===0);
+        ctx.strokeStyle='#aeeeffb8';ctx.lineWidth=.68;ctx.stroke();
+        if(axis){
+            ctx.strokeStyle='#ffcd67';ctx.lineWidth=1.7;
+            ctx.beginPath();ctx.moveTo(-r,level*k);ctx.lineTo(r,level*k);ctx.stroke();
+        }
+        ctx.fillStyle='#d6eaff';
+        ctx.font='11px "Geist Mono", monospace';
+        ctx.fillText(axis?'02  /  SIDE':'01  /  PLAN',-r,r+20);
+        ctx.restore();
+    }
     function draw() {
         raf=0;
         if (root.dataset.theme !== 'mesh' || !canvas.clientWidth) return;
@@ -64,44 +109,112 @@
         const r2=[sz*cy+cz*sx*sy,cz*cx,sz*sy-cz*sx*cy];
         const r3=[-cx*sy,sx,cx*cy];
         const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-        const scale=h/7.48;
-        let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
+        const side=w>620;
+        const scale=Math.min((h-12)/8.52,w/(side ? 12.8 : 9.6));
+        const type=five?'T(2, 5)   Cinquefoil':'T(2, 3)   Trefoil';
+        if(instrument.firstChild.textContent!==type)instrument.firstChild.textContent=type;
+        const degrees=v=>Math.round(v*180/PI)%360+'°';
+        instrument.lastChild.textContent='AZ '+degrees(yaw)+'    EL '+degrees(pitch);
+        const level=(cut.valueAsNumber-50)*.076;
+        readout.textContent=cut.value+'%';
         for (const q of points) {
             q.z=dot(r3,q.p);
             const s=scale*20/(20-q.z);
-            q.x=dot(r1,q.p)*s;
-            q.y=dot(r2,q.p)*s;
-            xmin=Math.min(xmin,q.x);xmax=Math.max(xmax,q.x);
-            ymin=Math.min(ymin,q.y);ymax=Math.max(ymax,q.y);
+            q.u=dot(r1,q.p);q.v=dot(r2,q.p);
+            q.x=q.u*s;q.y=q.v*s;
+            q.distance=q.v+.185*q.z-level;
             const nx=dot(r1,q.normal),ny=dot(r2,q.normal),nz=dot(r3,q.normal);
             q.front=nz-(nx*q.x+ny*q.y)/(s*(20-q.z));
             const key=-.42*nx-.76*ny+.49*nz;
             const gloss=Math.pow(Math.max(0,-.24*nx-.53*ny+.81*nz),12);
             q.light=.33+.32*key+.3*gloss+.08*q.z+.12*(1-nz);
         }
-        const x0=(w-xmax-xmin)/2, y0=(h-ymax-ymin)/2;
-        const shadow=ctx.createRadialGradient(0,0,0,0,0,1);
-        shadow.addColorStop(0,'#142e772f');shadow.addColorStop(1,'#23398700');
-        ctx.save();ctx.translate(w/2,Math.min(h*.965,y0+ymax+7));ctx.scale(w*.32,h*.033);
-        ctx.fillStyle=shadow;ctx.fillRect(-1,-1,2,2);ctx.restore();
+        const x0=w*(side ? .614 : .5), y0=h*.5;
+        const r=Math.min(w*.096,h*.153);
+        if(side) {
+            orthographic(w*.142,h*.28,r,0,level);
+            orthographic(w*.142,h*.714,r,1,level);
+        }
         ctx.translate(x0,y0);
+        const radius=3.56*scale;
+        ctx.beginPath();
+        for(let i=0;i<180;i++){
+            const t=i*PI/90;
+            const len=i%15?i%5?3:6:11;
+            ctx.moveTo(cos(t)*radius,sin(t)*radius);
+            ctx.lineTo(cos(t)*(radius+len),sin(t)*(radius+len));
+        }
+        ctx.strokeStyle='#cae9ffaa';ctx.lineWidth=.78;ctx.stroke();
+        if(side){
+            // Azimuth pointer and graduation numbers share the main camera.
+            ctx.fillStyle='#c0deff';ctx.font='11px "Geist Mono", monospace';
+            ctx.textAlign='center';ctx.textBaseline='middle';
+            for(let i=0;i<12;i++){
+                const a=i*PI/6;
+                ctx.fillText(String(i*30),cos(a)*(radius+23),sin(a)*(radius+23));
+            }
+            ctx.save();ctx.rotate(yaw);
+            ctx.beginPath();ctx.moveTo(radius-7,0);ctx.lineTo(radius+10,-5);
+            ctx.lineTo(radius+10,5);ctx.closePath();ctx.fillStyle='#ffde68';ctx.fill();
+            ctx.restore();
+        }
+        const rim=new Path2D(), cage=new Path2D();
         const faces=[];
         for (const q of quads) {
             const {a,b,c,d}=q;
-            if (a.front+b.front+c.front+d.front<-.12) continue;
+            const hi=Math.max(a.distance,b.distance,c.distance,d.distance);
+            const lo=Math.min(a.distance,b.distance,c.distance,d.distance);
+            if(lo<0){
+                cage.moveTo(a.x,a.y);cage.lineTo(b.x,b.y);cage.lineTo(c.x,c.y);
+            }
+            if(hi<0)continue;
+            let polygon=[a,b,c,d];
+            if(lo<0){
+                // Intersect actual tube faces with the plane. Project the
+                // resulting 3D points using the same pinhole camera.
+                polygon=[];
+                let start=true,prev=d;
+                for(const next of [a,b,c,d]){
+                    if((next.distance<0)!==(prev.distance<0)){
+                        const f=prev.distance/(prev.distance-next.distance);
+                        const lerp=k=>prev[k]+f*(next[k]-prev[k]);
+                        const dpr=scale*20/(20-lerp('z'));
+                        const x=lerp('u')*dpr, y=lerp('v')*dpr;
+                        polygon.push({x,y});
+                        if(start)rim.moveTo(x,y);else rim.lineTo(x,y);
+                        start=false;
+                    }
+                    if(next.distance>=0)polygon.push(next);
+                    prev=next;
+                }
+            }
+            q.polygon=polygon;
             q.depth=a.z+b.z+c.z+d.z;
             faces.push(q);
         }
+        ctx.strokeStyle='#c5f6ff98';ctx.lineWidth=.62;ctx.stroke(cage);
+        if(cut.valueAsNumber>0&&cut.valueAsNumber<100) {
+            ctx.beginPath();
+            for(const [u,z] of [[-4,-3.5],[4,-3.5],[4,3.5],[-4,3.5]]){
+                const s=scale*20/(20-z);
+                ctx.lineTo(u*s,(level-.185*z)*s);
+            }
+            ctx.closePath();ctx.fillStyle='#ffdf7526';ctx.fill();
+            ctx.strokeStyle='#ffe195';ctx.lineWidth=1;ctx.stroke();
+        }
         faces.sort((a,b)=>a.depth-b.depth);
         ctx.lineJoin='round';
-        for (const {a,b,c,d} of faces) {
+        for(const {a,b,c,d,polygon} of faces) {
             const shade=Math.max(0,Math.min(255,Math.round(64*(a.light+b.light+c.light+d.light))));
-            ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.closePath();
-            ctx.fillStyle=ctx.strokeStyle=colors[shade];
+            ctx.beginPath();
+            for(const p of polygon)ctx.lineTo(p.x,p.y);
+            ctx.closePath();ctx.fillStyle=ctx.strokeStyle=colors[shade];
             ctx.fill();ctx.lineWidth=1;ctx.stroke();
-            ctx.strokeStyle=shade>212?'#3364d766':'#d6ebffaa';
-            ctx.lineWidth=w<380?.42:.56;ctx.stroke();
+            ctx.strokeStyle=shade>212?'#2250be7b':'#c2efffb0';
+            ctx.lineWidth=w<420 ? .54 : .68;ctx.stroke();
         }
+        ctx.strokeStyle='#ff9435';ctx.lineWidth=4;ctx.stroke(rim);
+        ctx.strokeStyle='#ffefaa';ctx.lineWidth=1.8;ctx.stroke(rim);
     }
     function queue() {
         if (!raf && root.dataset.theme==='mesh') raf=requestAnimationFrame(draw);
@@ -146,7 +259,7 @@
     }
     function reset() {
         stopTurn();
-        yaw=-.27; pitch=.36; roll=.33; motion=null;
+        cut.value=34; yaw=-.27; pitch=.36; roll=.33; motion=null;
         queue();
     }
     function spin() {
@@ -197,7 +310,7 @@
         change.setAttribute('aria-label',five?'Switch to a trefoil':'Switch to a cinquefoil');
         canvas.setAttribute('aria-label','Interactive 3D '+(five?'cinquefoil':'trefoil')+' knot. Drag or use the arrow keys to rotate. Press Home to reset.');
         points.length=quads.length=0;
-        reset();
+        const height=cut.value; reset(); cut.value=height;
         if(!reduced.matches && !navigator.connection?.saveData)turn(true);
     });
     let pendingIntro = false;

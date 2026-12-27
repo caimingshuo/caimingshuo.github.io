@@ -1721,3 +1721,204 @@ html[data-collection="nature"][data-theme="nat-urchin"] {
         & .hero .contact {max-width:460px}
     }
 }
+
+/* Landscape editions use the full page for the environment and keep the
+   existing type scale and reading measure on the underlying plates. */
+@media screen {
+html[data-collection="nature"][data-layout]:is([data-theme="nat-morpho"],[data-theme="nat-jelly"],[data-theme="nat-crane"],[data-theme="nat-reef"],[data-theme="nat-bonsai"]) {
+    & .page {max-width:none;grid-template-columns:minmax(0,1fr);padding-inline:0}
+    & .page :is(.content,.site-footer) {grid-area:auto;width:min(calc(100% - 2 * var(--edge)),1120px);justify-self:center}
+    & .page .hero {max-width:none;width:100%;display:grid;padding:0;gap:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-items:center;text-align:left}
+    & .page .hero-text {display:contents}
+    & .page .hero .nature-art {
+        grid-area:1/1;display:block;align-self:stretch;justify-self:stretch;
+        margin:0;position:relative;inset:auto;width:100%;padding:0;min-height:var(--land);overflow:hidden
+    }
+    & .page .hero .nature-art:is(:empty,.is-static:empty) {background:var(--still) no-repeat center/contain}
+    & .hero .nature-art::before,& .hero .nature-art::after {display:none}
+    & .page .hero .nature-art canvas {position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;filter:none;cursor:crosshair}
+    & .page .hero .nature-art img {position:absolute;inset:0;margin:auto;max-width:min(66%,580px);filter:none}
+    & .page .hero :is(.name,.role,.contact,.bio) {z-index:1;max-width:100%;margin:0;border:0;padding:0}
+    & .page .hero :is(.name,.role) {pointer-events:none}
+    & .page .hero .name-cn {float:none;position:static;inset:auto;vertical-align:middle}
+    & .hero .landscape-controls {position:absolute;display:flex;align-items:center;justify-content:center}
+    & .hero .landscape-controls button {cursor:pointer;color:inherit;min-height:42px;padding:0;border:none;background:none;font:600 14px/1.2 var(--font-body)}
+    & .hero .landscape-controls button:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+    & .hero .landscape-controls button:hover {text-decoration:underline;text-underline-offset:4px}
+    & .hero .nature-art canvas:active {cursor:grabbing}
+    @media(max-width:760px) {
+        --edge:clamp(18px,5vw,36px);
+        & .page .hero :is(.role,.bio,.contact) {width:min(calc(100% - 2 * var(--edge)),550px);justify-self:center}
+    }
+}
+
+/* Morpho — an illuminated book opening, with a quiet clearing in the centre. */
+html[data-collection="nature"][data-theme="nat-morpho"][data-layout] {
+    --land:clamp(464px,41vw,635px);
+    & body {background:var(--bg)}
+    & .page .hero .name {grid-area:1/1;align-self:center;justify-self:center;text-align:center;margin-top:-88px;text-shadow:0 3px 14px #041431}
+    & .hero .name-cn {display:block;writing-mode:horizontal-tb;letter-spacing:.6em;margin:10px 0 0 .6em;color:#f8d7a0}
+    & .page .hero .role {grid-area:1/1;justify-self:center;margin-top:100px;text-align:center;color:#f0f7ff;text-shadow:0 2px 6px #000}
+    & .page .hero .contact {grid-area:1/1;align-self:center;margin-top:194px;justify-self:center;color:#abe6ff}
+    & .page .hero .bio {grid-area:2/1;display:grid;grid-template-columns:1.44fr 1fr;gap:5%;width:min(88%,1010px);justify-self:center;padding-block:24px 46px}
+    & .hero .bio p+p {margin:0;border-inline-start:1px solid #dec79c69;padding-left:11%}
+    & .hero .landscape-controls {bottom:6%;left:50%;transform:translateX(-50%)}
+    & .hero .landscape-controls button {color:#ffdea9;font:italic 400 19px/1.1 var(--font-display);white-space:nowrap}
+    & .hero .landscape-controls button::before,& .hero .landscape-controls button::after {content:"✧" / "";margin:0 13px;font:18px serif}
+    @media(max-width:960px){
+        & .page .hero .contact {max-width:364px}
+    }
+    @media(max-width:760px){
+        --land:clamp(389px,100vw,505px);
+        & .page .hero .name {display:block;margin:0;align-self:start;padding-top:20px}
+        & .hero .name-cn {margin-top:6px}
+        & .page .hero .role {align-self:start;margin-top:98px;max-width:340px;text-wrap:balance}
+        & .page .hero .bio {grid-area:3/1;display:block;width:min(90%,550px);padding-block:13px 30px}
+        & .hero .bio p+p {padding:0;border:none;margin-top:.75em}
+        & .page .hero .contact {grid-area:2/1;margin-top:0;border-block:1px solid var(--border)}
+        & .hero .landscape-controls {bottom:1%}
+        & .hero .landscape-controls button {font-size:17px}
+    }
+}
+
+/* Medusa — coloured light bank below the nearest bell. */
+html[data-collection="nature"][data-theme="nat-jelly"][data-layout] {
+    --land:clamp(680px,57vw,820px);
+    & body {background:var(--bg)}
+    & .page .hero {grid-template-columns:54% minmax(0,1fr);grid-template-rows:1.7fr auto auto auto 1fr;padding:0}
+    & .page .hero .nature-art {grid-area:1/1/-1/-1}
+    & .page .hero :is(.name,.role,.contact,.bio) {width:min(100% - var(--edge),570px)}
+    & .page .hero .name {grid-area:1/2;align-self:end;display:block;text-align:left;text-shadow:0 0 29px #aaddff30;color:#e6fbff}
+    & .page .hero .name-cn {display:inline-block;margin:0 0 0 20px;letter-spacing:.2em;color:#e4aaff;writing-mode:horizontal-tb}
+    & .page .hero .role {grid-area:2/2;margin-top:12px}
+    & .page .hero .bio {grid-area:3/2;margin-block:28px 20px;color:#e1e7ff}
+    & .page .hero .contact {grid-area:4/2;text-align:left}
+    & .hero .landscape-controls {bottom:8%;left:29%;transform:translateX(-50%);gap:2px;border:1px solid #acd9ff54;background:#0e12396b;border-radius:40px;padding:4px 8px}
+    & .hero .landscape-controls::before {content:"Tap to pulse" / "";color:#a4e4ff;font:500 13px var(--font-display);white-space:nowrap;margin:0 8px}
+    & .hero .landscape-controls button {font-size:0;width:42px;display:grid;place-items:center;border-radius:50%}
+    & .hero .landscape-controls button::before {content:"";width:19px;height:19px;border-radius:50%;background:var(--tone);box-shadow:0 0 15px var(--tone)}
+    & .hero .landscape-controls button[aria-pressed="true"]::before {outline:1px solid white;outline-offset:5px}
+    @media(min-width:961px){
+        & .page .content {grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:6%}
+    }
+    @media(max-width:760px){
+        --land:clamp(344px,101vw,494px);
+        & .page .hero {grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+        & .page .hero .nature-art {grid-area:1/1}
+        & .page .hero :is(.name,.role,.contact,.bio) {width:min(100% - 2 * var(--edge),550px);justify-self:center}
+        & .page .hero .name {grid-area:2/1;display:flex;align-items:center;gap:.2em;margin-top:19px}
+        & .page .hero .name-cn {margin:0 0 0 auto;letter-spacing:.12em}
+        & .page .hero .role {grid-area:3/1;margin-top:9px}
+        & .page .hero .bio {grid-area:4/1;margin-block:14px 8px}
+        & .page .hero .contact {grid-area:5/1;border-top:1px solid var(--border);padding:6px 0 24px}
+        & .hero .landscape-controls {bottom:2%;left:50%}
+    }
+}
+
+/* Crane — an indigo spine, paper study and a pinned field note. */
+html[data-collection="nature"][data-theme="nat-crane"][data-layout] {
+    --land:clamp(645px,52vw,808px);
+    & .page .hero {margin-bottom:48px}
+    & .page .hero .name {grid-area:1/1;align-self:start;color:#fff5d8;writing-mode:vertical-rl;justify-self:left;margin:4.5vw 0 0 3.4vw}
+    & .hero .surname {color:#ffc649}
+    & .page .hero .name-cn {writing-mode:horizontal-tb;background:var(--accent);color:#fff8db;margin:20px 0 0;outline-color:#fff3d3}
+    & .page .hero .contact {grid-area:1/1;flex-direction:column;align-items:flex-start;justify-content:flex-end;justify-self:start;align-self:end;width:auto;margin:0 0 3vw 4vw;color:#fff7da}
+    & .page .hero .contact .icon {color:#ffbb36}
+    & .page .hero .role {grid-area:1/1;writing-mode:vertical-rl;align-self:start;margin:4.5vw 0 0 calc(3.4vw + 81px);max-height:68%;justify-self:left;color:#ffe1b6}
+    & .page .hero .bio {grid-area:1/1;width:clamp(260px,26vw,444px);justify-self:end;align-self:start;background:#fffdf1;color:#38231b;padding:clamp(18px,2.3vw,42px);margin:6vw 3vw 0 0;box-shadow:1px 4px 0 #ab732b12,2px 9px 25px #96641c29;transform:rotate(2.5deg);position:relative;font-size:clamp(15px,1.23vw,18px)}
+    & .hero .bio::before {content:"";position:absolute;top:-12px;left:30%;width:40%;height:26px;background:#e7cb86b8;transform:rotate(-5deg)}
+    & .hero .landscape-controls {left:45.1%;bottom:5%;transform:translateX(-50%);background:#fff6d8;border:1px solid var(--fg);box-shadow:4px 4px var(--fg)}
+    & .hero .landscape-controls button {font:400 20px var(--font-display);letter-spacing:.05em;min-width:clamp(64px,7vw,117px);padding:2px 9px}
+    & .hero .landscape-controls button+button {border-left:1px solid var(--fg)}
+    & .hero .landscape-controls button[aria-pressed="true"] {background:#a92c0c;color:white}
+    & .page .hero .nature-art canvas {cursor:ew-resize}
+    @media(min-width:961px){
+        & .page .hero .name {position:relative;white-space:nowrap}
+        & .page .hero .name-cn {position:absolute;top:calc(100% + 18px);margin:0;left:0;letter-spacing:.14em}
+        & .page .hero .role {margin-left:calc(3.4vw + 89px);max-height:56%;font-size:15px}
+    }
+
+    @media(max-width:960px){
+        --land:clamp(384px,108vw,510px);
+        & .page .hero {margin-bottom:27px}
+        & .page .hero .name {writing-mode:horizontal-tb;width:100%;margin:0;color:#fff3d2;padding:14px var(--edge);background:#143b56}
+        & .page .hero .name-cn {margin:5px 2px 0 0;float:right}
+        & .page .hero .role {grid-area:2/1;writing-mode:horizontal-tb;color:var(--accent);padding:19px 0;width:min(100% - 2 * var(--edge),550px);max-height:none;margin:0;justify-self:center}
+        & .page .hero .bio {grid-area:3/1;width:min(100% - 2 * var(--edge),550px);margin:12px 0 15px;transform:rotate(-.85deg);justify-self:center}
+        & .page .hero .contact {grid-area:4/1;flex-direction:row;justify-self:center;justify-content:space-between;width:min(100% - 2 * var(--edge),440px);margin:0;color:var(--fg)}
+        & .hero .landscape-controls {left:50%;bottom:4%}
+        & .hero .landscape-controls button {font-size:17px}
+    }
+}
+
+/* Manta — a panoramic reef slides under the sloping shoreline. */
+html[data-collection="nature"][data-theme="nat-reef"][data-layout] {
+    --land:clamp(470px,42vw,690px);--bg:#daf9ed;
+    & body {background:var(--bg)}
+    & .page .hero {grid-template-columns:45% minmax(0,1fr);margin-bottom:44px}
+    & .page .hero .nature-art {grid-area:1/1/2/-1;clip-path:polygon(0 0,100% 0,100% 88%,0 100%);background:#0f7781}
+    & .page .hero .name {grid-area:2/1;align-self:end;margin-left:max(5vw,50vw - 554px);text-align:left;justify-self:start;width:fit-content}
+    & .page .hero .name-cn {display:inline-block;margin:0 0 0 8px;writing-mode:horizontal-tb;vertical-align:middle}
+    & .page .hero .role {grid-area:3/1;align-self:start;margin:16px 20px 0 max(5vw,50vw - 554px)}
+    & .page .hero .contact {grid-area:4/1;align-self:start;margin:19px 0 0 max(5vw,50vw - 554px);padding-top:10px;justify-content:flex-start;border-top:2px solid var(--fg);width:min(36vw,430px);gap:12px}
+    & .page .hero .bio {grid-area:2/2/5/3;max-width:640px;padding:35px var(--edge) 0 2.6vw}
+    & .hero .landscape-controls {left:50%;bottom:15%;transform:translateX(-50%) skew(-9deg);background:#072e42;padding:0 15px;color:#e9fff6;border-radius:4px;box-shadow:4px 4px #9ff2dd}
+    & .hero .landscape-controls button::before {content:"◎" / "";margin-right:8px;color:#a5ffee}
+    & .hero .landscape-controls button {font:400 12px var(--font-display);letter-spacing:.02em;text-transform:uppercase}
+    & .page .hero .nature-art canvas {cursor:crosshair}
+    @media(min-width:761px) {
+        & .page .hero .name {margin-right:20px}
+    }
+    @media(min-width:761px) and (max-width:1100px) {
+        & .page .hero .contact {width:calc(100% - 6vw);gap:0;justify-content:space-between}
+        & .hero .contact-link .icon,& .hero .contact-link::after {display:none}
+    }
+    @media(min-width:761px) and (max-width:1250px) {
+        & .page .hero .name-cn {display:block;width:fit-content;margin:10px 0 0}
+        & .page .hero .name {display:block;padding-top:25px}
+    }
+    @media(max-width:760px){
+        --land:clamp(342px,99vw,475px);
+        & .page .hero {grid-template-columns:minmax(0,1fr);margin-bottom:28px}
+        & .page .hero .name {grid-area:2/1;display:flex;margin:6px 0 0;padding:0;justify-self:center;width:min(100% - 2 * var(--edge),550px);justify-self:center}
+        & .page .hero .name-cn {margin:0 0 0 auto}
+        & .page .hero .role {grid-area:3/1;margin:14px 0 0}
+        & .page .hero .bio {grid-area:4/1;padding:0;margin-top:16px}
+        & .page .hero .contact {grid-area:5/1;justify-content:space-between;width:min(100% - 2 * var(--edge),440px);margin:15px 0 0;gap:4px}
+    }
+}
+
+/* Bonsai — seasons form a vertical index in the margin of a hanging scroll. */
+html[data-collection="nature"][data-theme="nat-bonsai"][data-layout] {
+    --land:clamp(470px,43vw,690px);--bg:#f5f0e0;
+    & .page .hero {grid-template-columns:44% minmax(0,1fr);margin-bottom:33px}
+    & .page .hero .nature-art {grid-area:1/1/2/-1;border-bottom:5px double #403324}
+    & .page .hero .name {grid-area:1/1/2/-1;justify-self:end;align-self:start;margin:4.7vw var(--edge) 0 0;display:block;color:#302714;text-shadow:0 1px 10px #fffbed}
+    & .hero .surname {color:inherit}
+    & .page .hero .name-cn {vertical-align:top;display:inline-block;writing-mode:vertical-rl;position:absolute;right:0;top:calc(100% + 14px);text-shadow:none}
+    & .page .hero .name {position:relative}
+    & .page .hero .role {grid-area:2/1;margin:40px 20px 0 max(5vw,50vw - 553px);text-wrap:pretty}
+    & .page .hero .contact {grid-area:3/1;align-self:start;justify-content:flex-start;margin:12px 15px 0 max(5vw,50vw - 553px);width:auto}
+    & .page .hero .bio {grid-area:2/2/4/3;margin:36px var(--edge) 0 0;max-width:630px;padding-left:42px;border-left:1px solid var(--border)}
+    & .hero .landscape-controls {left:var(--edge);top:14%;bottom:20%;flex-direction:column;align-items:flex-start;gap:16px}
+    & .hero .landscape-controls button {font:500 17px var(--font-display);background:#fff9e3a8;display:flex;gap:9px;align-items:center;padding:3px 13px 3px 3px;color:#402e21}
+    & .hero .landscape-controls button::before {content:"春" / "";border:1px solid;display:grid;place-items:center;width:34px;height:34px;font:20px serif}
+    & .hero .landscape-controls button:nth-child(2)::before {content:"夏" / ""}
+    & .hero .landscape-controls button:nth-child(3)::before {content:"秋" / ""}
+    & .hero .landscape-controls button:nth-child(4)::before {content:"冬" / ""}
+    & .hero .landscape-controls button[aria-pressed="true"] {background:#953721;color:#fff7e5}
+    & .page .hero .nature-art canvas {cursor:grab}
+    @media(max-width:760px) {
+        --land:clamp(406px,115vw,575px);
+        & .page .hero {grid-template-columns:minmax(0,1fr);margin-bottom:18px}
+        & .page .hero .name {margin:21px var(--edge) 0 0}
+        & .page .hero .name-cn {top:calc(100% + 6px);writing-mode:vertical-rl}
+        & .page .hero .role {margin:21px 0 0;text-align:left}
+        & .page .hero .bio {grid-area:3/1;border:none;padding:0;margin:14px 0 0}
+        & .page .hero .contact {grid-area:4/1;justify-content:space-between;margin:12px 0 0;width:min(100% - 2 * var(--edge),440px)}
+        & .hero .landscape-controls {inset:auto 0 4%;flex-direction:row;gap:6px}
+        & .hero .landscape-controls button {display:grid;justify-items:center;padding:4px;gap:2px;min-width:21%;font-size:14px;background:#fff6ddf2}
+        & .hero .landscape-controls button::before {border:none;width:23px;height:23px;font-size:18px}
+    }
+}
+}

@@ -31,7 +31,7 @@
             { id: 'iris',        group: 'Featured', name: 'Iris',          note: 'Twist and reshape a ring of iridescent glass', fonts: ['Manrope', 'Instrument Serif i', 'Name Sans 500'], art: 'HomepageIris', label: 'Interactive glass sculpture' },
             { id: 'tides',       group: 'Featured', name: 'Tides',         note: 'Raise the tide beneath a full moon', fonts: ['Fraunces i', 'DM Sans', 'Space Mono', 'Name Serif 600'], art: 'HomepageTides', label: 'Interactive lunar tide' },
             { id: 'riso',        group: 'Featured', name: 'Riso',          note: 'Separate the ink plates of a kinetic rosette', fonts: ['Bebas Neue', 'Public Sans', 'Space Mono', 'Name Square'], art: 'HomepageRiso', label: 'Separate the printing plates' },
-            { id: 'mesh',        group: 'Featured', name: 'Mesh',          note: 'Turn a cobalt trefoil or a cinquefoil knot', fonts: ['Geist', 'Geist Mono', 'Name Sans 500'] },
+            { id: 'mesh',        group: 'Featured', name: 'Mesh',          note: 'Slice a torus knot on a live drafting table', fonts: ['Geist', 'Geist Mono', 'Name Sans 500'] },
             { id: 'linear',      group: 'Featured', name: 'Linear',        note: 'Unwind a luminous portrait into filaments',              fonts: ['Inter', 'JetBrains Mono', 'Sora', 'Name Sans 500'], art: 'HomepageLinear', label: 'Interactive profile' },
             { id: 'archify',     group: 'Featured', name: 'Archify',       note: 'Explore the layers of an image in 3D', fonts: ['Space Grotesk', 'Instrument Sans', 'IBM Plex Mono', 'Name Square'], art: 'HomepageArchify', label: 'Interactive image processing pipeline' },
             { id: 'contour',     group: 'Featured', name: 'Contour',       note: 'Travel through ink ridges beneath a vermilion sun',   fonts: ['Newsreader', 'Geist', 'Geist Mono', 'Newsreader i', 'Name Brush'], art: 'HomepageContour', label: 'Interactive ink landscape' },
@@ -133,14 +133,14 @@
         };
 
     </script>
-    <script src="assets/catalog.js?v=101"></script>
+    <script src="assets/catalog.js?v=102"></script>
     <script>
         // Standalone designs and collections use the same asset and font loader.
         window.homepageThemePath = function (spec) {
             return spec.collection ? spec.collection + '/index' : spec.id;
         };
         window.homepageThemeSheet = function (spec) {
-            return 'assets/themes/' + window.homepageThemePath(spec) + '.css?v=101';
+            return 'assets/themes/' + window.homepageThemePath(spec) + '.css?v=102';
         };
         window.setHomepageStyle = function (spec) {
             var root = document.documentElement;
@@ -235,7 +235,7 @@
                 var art = d.createElement('link');
                 art.rel = 'preload';
                 art.as = 'script';
-                art.href = 'assets/themes/' + window.homepageThemePath(theme) + '.js?v=101';
+                art.href = 'assets/themes/' + window.homepageThemePath(theme) + '.js?v=102';
                 d.head.appendChild(art);
             }
             var sheet = d.createElement('link');
@@ -249,7 +249,7 @@
     </script>
 
     <link rel="stylesheet" href="assets/fonts.css">
-    <link rel="stylesheet" href="assets/styles/base.css?v=101">
+    <link rel="stylesheet" href="assets/styles/base.css?v=102">
     <link rel="stylesheet" href="assets/styles/details.css">
     <noscript><link rel="stylesheet" href="assets/themes/contour.css"></noscript>
 </head>
@@ -448,8 +448,8 @@
         </footer>
     </div>
 
-    <script src="assets/app.js?v=101" defer></script>
+    <script src="assets/app.js?v=102" defer></script>
     <script src="assets/details.js" defer></script>
-    <script src="assets/mesh.js?v=101" defer></script>
+    <script src="assets/mesh.js?v=102" defer></script>
 </body>
 </html>
