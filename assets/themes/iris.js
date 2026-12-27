@@ -6,13 +6,14 @@ window.HomepageIris = function (host) {
     const gl = navigator.connection?.saveData ? null :
         canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'low-power' });
     function fallback() {
-        canvas.remove();
+        host.replaceChildren();
         host.classList.add('is-static');
     }
     if (!gl) return fallback();
 
     const vertex = `
         attribute vec2 uv;
+        uniform float shape;
         uniform vec2 tilt;
         varying vec3 position;
         varying vec3 normal;
@@ -23,9 +24,11 @@ window.HomepageIris = function (host) {
         // Vary the radius, twist and height of the elliptical cross-section.
         vec3 surface(vec2 p) {
             float u = p.x, v = p.y;
-            vec2 tube = rot(2.5*u+.5) * vec2(.336*cos(v),.215*sin(v));
-            float r = .542 + .08*cos(5.*u-.72) + tube.x;
-            return vec3(r*cos(u), r*sin(u), .174*sin(3.*u+.4) + tube.y);
+            vec2 tube = rot(2.5*u+.5+shape*1.57) *
+                vec2((.336-.115*shape)*cos(v),(.215-.085*shape)*sin(v));
+            float radius = mix(.542 + .08*cos(5.*u-.72), .535+.19*cos(3.*u+.48), shape);
+            float height = mix(.174*sin(3.*u+.4), .28*sin(3.*u+.48), shape);
+            return vec3((radius+tube.x)*vec2(cos(u),sin(u)),height + tube.y);
         }
         void main() {
             vec2 d = vec2(.001,0.);
@@ -128,7 +131,33 @@ window.HomepageIris = function (host) {
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(triangles), gl.STATIC_DRAW);
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.CULL_FACE);
-    host.append(canvas);
+    const shape = gl.getUniformLocation(program, 'shape');
+    const button = document.createElement('button');
+    button.type='button';
+    button.textContent='✧  Reshape';
+    button.className='iris-turn';
+    canvas.tabIndex=0;
+    canvas.setAttribute('aria-label','Glass ring. Drag or use arrow keys to rotate. Home resets.');
+    host.append(canvas,button);
+    let mode=0, morph=0, hand=null, yaw=0, pitch=0;
+    button.onclick=()=>{
+        mode=1-mode;
+        button.textContent=mode ? '✧  Restore' : '✧  Reshape';
+        queue();
+    };
+    canvas.onpointerdown=e=>{
+        if(!e.isPrimary||e.button)return;
+        hand={x:e.clientX,y:e.clientY,yaw,pitch,id:e.pointerId};
+        canvas.setPointerCapture(e.pointerId);
+    };
+    canvas.onlostpointercapture=()=>{hand=null;};
+    canvas.onkeydown=e=>{
+        const step={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,.2],ArrowDown:[0,-.2],Home:[-yaw,-pitch]}[e.key];
+        if(!step)return;
+        e.preventDefault();
+        yaw+=step[0];pitch+=step[1];
+        reset();
+    };
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let x = reduced.matches ? 0 : -.45, y = reduced.matches ? 0 : .23;
     let tx = 0, ty = 0, frame, last = 0, visible = true;
@@ -136,24 +165,35 @@ window.HomepageIris = function (host) {
         frame = 0;
         const blend = reduced.matches ? 1 : 1 - Math.exp(-Math.min(64, time-last)/134);
         last = time;
+        morph += (mode-morph)*blend*.8;
+        if(reduced.matches)morph=mode;
         x += (tx-x)*blend;
         y += (ty-y)*blend;
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.uniform1f(shape, morph);
         gl.uniform2f(tilt, x, y);
         gl.drawElements(gl.TRIANGLES, triangles.length, gl.UNSIGNED_SHORT, 0);
-        if (Math.hypot(tx-x,ty-y) > .0008) queue();
+        if (Math.hypot(tx-x,ty-y,mode-morph) > .0008) queue();
     }
     function queue() {
         if (!frame && visible) frame = requestAnimationFrame(paint);
     }
     function aim(e) {
+        if (hand) {
+            if(hand.id===e.pointerId) {
+                yaw=hand.yaw+(e.clientX-hand.x)*.012;
+                pitch=hand.pitch-(e.clientY-hand.y)*.012;
+                reset();
+            }
+            return;
+        }
         if (!visible || reduced.matches || e.pointerType === 'touch') return;
         const box = host.getBoundingClientRect();
-        tx = .75 * Math.tanh((e.clientX-box.left)/box.width-.5);
-        ty = .55 * Math.tanh((e.clientY-box.top)/box.height-.5);
+        tx = yaw + .75 * Math.tanh((e.clientX-box.left)/box.width-.5);
+        ty = pitch + .55 * Math.tanh((e.clientY-box.top)/box.height-.5);
         queue();
     }
-    function reset() { tx = ty = 0; queue(); }
+    function reset() { tx = yaw; ty = pitch; queue(); }
     function resize() {
         const size = Math.min(1200, Math.round(host.clientWidth * Math.min(2, devicePixelRatio * 1.55)));
         if (!size) return;

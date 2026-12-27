@@ -235,3 +235,11 @@ html[data-theme="assembly"] #news .news-item:first-child .news-date::before {bac
     html[data-theme="assembly"] #projects .entry {transition:border-color .2s,box-shadow .2s}
     html[data-theme="assembly"] #projects .entry:is(:hover,:focus-within) {border-color:var(--fg);box-shadow:0 3px 0 var(--ink)}
 }
+
+/* Signature scale for the research masthead. */
+html[data-theme="assembly"] .page .hero .name {font-size:clamp(39px,4.74vw,54px)}
+html[data-theme="assembly"] .page .hero .name .name-cn {font-size:17px}
+@media (max-width: 760px) {
+    html[data-theme="assembly"] .page .hero .name {font-size:clamp(30px,9.04vw,35px)}
+    html[data-theme="assembly"] .page .hero .name .name-cn {font-size:16px}
+}

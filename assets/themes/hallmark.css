@@ -11,7 +11,7 @@
    Geist Mono for dates, one vermilion signal for the highlighted venue only.
    hallmark: theme newsprint (by request) · genre editorial · posture restrained
    · shape: broadsheet front · nav: a section strip in the masthead ·
-   footer: a colophon · motion: link state only */
+   footer: a colophon · motion: a turnable globe and printed stamp */
 
 [data-theme="hallmark"] {
     /* Paper and ink */
@@ -654,4 +654,109 @@ html[data-theme="hallmark"] .entry-title:focus-within { color: var(--vermilion);
     0% { transform: scaleX(0); opacity: 1; }
     70% { transform: scaleX(1); opacity: 1; }
     100% { opacity: 0; }
+}
+
+/* Signature scale for the research masthead. */
+html[data-theme="hallmark"] .page .hero .name {font-size:clamp(41px,4.91vw,56px)}
+html[data-theme="hallmark"] .page .hero .name .name-cn {font-size:16px}
+@media (max-width: 760px) {
+    html[data-theme="hallmark"] .page .hero .name {font-size:clamp(27px,8.27vw,32px)}
+    html[data-theme="hallmark"] .page .hero .name .name-cn {font-size:15px}
+}
+
+/* A rotating halftone plate shares the upper fold with the lead story.
+   Keep the original article flow while the on-demand script is loading. */
+html[data-theme="hallmark"] .hallmark-art {
+    display:none;
+    color:var(--ink);
+}
+@media screen {
+    html[data-theme="hallmark"] .hallmark-art:not(:empty) {
+        display:block;
+        grid-area:4/1/6;
+        width:100%;
+        max-width:445px;
+        min-width:0;
+        align-self:center;
+        justify-self:center;
+        margin-top:16px;
+    }
+    html[data-theme="hallmark"] .hallmark-art canvas {
+        width:100%;
+        height:auto;
+        display:block;
+        aspect-ratio:1.13;
+        cursor:grab;
+        touch-action:pan-y;
+    }
+    html[data-theme="hallmark"] .hallmark-art canvas:active {cursor:grabbing}
+    html[data-theme="hallmark"] .edition-caption {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:4px;
+        margin-top:6px;
+        border-block:1px solid var(--rule-ink);
+        font:400 clamp(10px,.9vw,12px)/1 var(--font-mono);
+        font-variant-numeric:tabular-nums;
+        white-space:nowrap;
+    }
+    html[data-theme="hallmark"] .edition-caption button {
+        padding:0 4px;
+        min-height:36px;
+        background:none;
+        border:none;
+        font:italic 400 16px/1 var(--font-body);
+        color:var(--ink);
+        cursor:pointer;
+    }
+    html[data-theme="hallmark"] .edition-caption button:first-child::before {
+        content:"";
+        display:inline-block;
+        vertical-align:middle;
+        margin-right:6px;
+        width:7px;height:7px;
+        border-radius:50%;
+        background:var(--vermilion);
+    }
+    html[data-theme="hallmark"] .edition-caption button:is(:hover,[aria-pressed="true"]) {
+        text-decoration:underline;
+        text-underline-offset:3px;
+        color:var(--vermilion);
+    }
+    html[data-theme="hallmark"] .hallmark-art :focus-visible {outline:2px solid var(--vermilion);outline-offset:3px}
+}
+@media screen and (min-width:641px) {
+    html[data-theme="hallmark"] .page:has(.hallmark-art canvas) {
+        .role,.bio {grid-column:2/3}
+        .role {align-self:end;font-size:clamp(23px,2.17vw,32px)}
+        .bio {align-self:start;columns:auto;line-height:1.49;margin-top:17px}
+        .bio p + p {margin-top:.5em}
+    }
+}
+@media screen and (min-width:1180px) {
+    html[data-theme="hallmark"] .page:has(.hallmark-art canvas) {
+        grid-template-columns:repeat(12,minmax(0,1fr));
+        .hallmark-art {grid-area:4/1/7/5}
+        .role,.bio,.contact {grid-column:5/10}
+        .role {margin-top:24px}
+        .contact {gap:4px 8px;padding:5px 12px}
+        .contact .icon {display:none}
+        .block[data-block="news"] {grid-column:10/13}
+        .block[data-block="publications"] {grid-column:1/7}
+        .block[data-block="projects"] {grid-column:7/13}
+    }
+}
+@media screen and (max-width:640px) {
+    html[data-theme="hallmark"] .page:has(.hallmark-art canvas) {
+        .hallmark-art {grid-area:4/1;max-width:300px}
+        .role {grid-row:5}
+        .bio {grid-row:6}
+        .contact {grid-row:7}
+        #news {grid-row:8}
+        #honors {grid-row:9}
+        #publications {grid-row:10}
+        #projects {grid-row:11}
+        .site-footer {grid-row:12}
+    }
 }

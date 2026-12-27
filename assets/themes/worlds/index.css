@@ -1001,3 +1001,503 @@ html[data-collection="worlds"][data-layout="race"] .entry:is(:hover,:focus-withi
     html[data-collection="worlds"]:is([data-layout="poster"],[data-layout="foil"],[data-layout="race"]) .entry:is(:hover,:focus-within) { translate: 4px 0; }
     html[data-collection="worlds"]:is([data-layout="dial"],[data-theme="world-sakura"],[data-theme="world-windmill"],[data-theme="world-tundra"],[data-theme="world-parade"]) .block:hover .block-title::before { rotate: 110deg; }
 }
+
+/* Controls stay clear of the focal point and can also be triggered by
+   tapping the artwork. The glass is darker than the brightest sky. */
+html[data-collection="worlds"] .hero .worlds-art .world-action {
+    width: auto;
+    height: 38px;
+    padding: 0 14px;
+    right: 60px;
+    font: 580 13px/1 var(--font-body);
+    background: #081227c9;
+    border-radius: 25px;
+    letter-spacing: .005em;
+}
+html[data-collection="worlds"] .hero .worlds-art .world-action::before {
+    content: "↗"; margin-right: 7px; font-family: system-ui,sans-serif;
+}
+html[data-collection="worlds"] .hero .worlds-art .world-action { display:flex; align-items:center; }
+html[data-collection="worlds"] .hero .worlds-art button:focus-visible { outline:3px solid white; outline-offset:1px; }
+html[data-collection="worlds"] .hero .worlds-art .world-action:is(:hover,:focus-visible) { color:#111827; background:#fff; }
+html[data-collection="worlds"] .hero .worlds-art button[hidden] + .world-action { right:12px; }
+html[data-collection="worlds"]:is([data-theme="world-sakura"],[data-layout="dial"]) .hero .worlds-art {
+    display:flex; align-items:end; justify-content:center; gap:7px; padding:0 0 6%;
+}
+html[data-collection="worlds"]:is([data-theme="world-sakura"],[data-layout="dial"]) .hero .worlds-art button {
+    position:relative; inset:auto; order:1;
+}
+html[data-collection="worlds"]:is([data-theme="world-sakura"],[data-layout="dial"]) .hero .worlds-art .world-action { order:0; }
+html[data-collection="worlds"][data-layout="poster"] .hero .worlds-art button { top:14px; bottom:auto; }
+html[data-collection="worlds"]:is([data-theme="world-atelier"],[data-theme="world-alpine"],[data-theme="world-tokyo"],[data-theme="world-fjord"],[data-theme="world-tundra"]) .hero .worlds-art .world-action {
+    border-radius:4px; text-transform:uppercase; letter-spacing:.07em; font:500 11px/1 var(--font-mono);
+}
+html[data-collection="worlds"]:is([data-theme="world-vault"],[data-theme="world-fort"],[data-theme="world-sakura"],[data-theme="world-abyss"],[data-theme="world-dunes"]) .hero .worlds-art .world-action {
+    font:var(--slant) var(--w) 18px/1 var(--font-display);
+}
+html[data-collection="worlds"]:is([data-theme="world-tokyo"],[data-theme="world-orbit"],[data-theme="world-circuit"]) .hero .worlds-art .world-action {
+    background:#171233f0; color:#a6ffff; border-color:#67f1ff; font-weight:650; box-shadow:0 0 15px #1beeff36;
+}
+
+/* Alpine: a railway ticket below the panoramic ridge. */
+html[data-theme="world-alpine"][data-layout] {
+    .hero .name {letter-spacing:-.072em}
+    .hero .name-cn {border:1px solid;padding:.23em .26em .23em .49em;font-size:clamp(14px,1.4vw,23px)}
+    .hero .role {font-weight:700;letter-spacing:.035em}
+    .hero .contact {border-block:1px dashed var(--accent);align-items:center;justify-content:space-between;padding-block:7px}
+    .hero .contact-link {text-transform:uppercase;letter-spacing:.07em;font-size:.82rem}
+    .hero .contact::after {content:"";height:36px;width:95px;background:repeating-linear-gradient(90deg,var(--fg) 0 1px,transparent 1px 4px,var(--fg) 4px 9px,transparent 9px 12px,var(--fg) 12px 14px,transparent 14px 17px)}
+}
+/* Cape Light: a nautical broadside. */
+html[data-theme="world-marina"][data-layout] {
+    .hero .name {line-height:1.06}
+    .hero .surname {color:var(--accent);font-style:italic}
+    .hero .role {border-block:3px double var(--border);padding:.85em 0;font-variant:small-caps;font-weight:650;letter-spacing:.035em}
+    .hero .name-cn {color:var(--fg)}
+    .hero .contact-link {font-family:var(--font-display);font-weight:400;letter-spacing:.02em}
+}
+/* Shinjuku: a vertical name sign and a rail route. */
+html[data-theme="world-tokyo"][data-layout] {
+    .hero .name {letter-spacing:-.046em}
+    .hero .name-cn {writing-mode:vertical-rl;border:1px solid #ff7fc1;text-shadow:0 0 9px #ff0c98;box-shadow:inset 0 0 9px #ff0c9844,0 0 12px #ff0c9844;padding:.3em .1em .14em;font-size:clamp(14px,1.6vw,29px)}
+    .hero .contact {justify-content:space-between;border-top:3px solid #fa63af;margin-top:40px}
+    .hero .contact-link {display:flex;position:relative;padding-top:12px;letter-spacing:.045em;font-family:var(--font-display);font-size:18px;font-weight:700}
+    .hero .contact-link::before {position:absolute;content:"";left:calc(50% - 6px);width:12px;height:12px;border:3px solid #fc65b1;border-radius:50%;background:#110c20;top:-8px}
+    .hero .contact-link:is(:hover,:focus-visible)::before {background:#80f4ff;box-shadow:0 0 10px #60eaff}
+    .hero .contact-link .icon {display:none}
+}
+/* Atelier: a construction grid. */
+html[data-theme="world-atelier"][data-layout] {
+    .hero .name {font-variation-settings:"wght" 800;line-height:.92}
+    .hero .name-cn {display:inline-block;background:#fcbd0d;color:#181818;padding:.38em .34em .38em .6em;rotate:-5deg}
+    .hero .role {font-weight:740;color:var(--accent-2)}
+    .hero .contact {gap:10px}
+    .hero .contact-link {border-bottom:4px solid currentColor}
+    .hero .contact li:nth-child(2n) {color:var(--accent)}
+    .hero .contact li:nth-child(3n) {color:var(--accent-2)}
+    .hero .contact-link .icon {display:none}
+    .worlds-art {background:radial-gradient(circle,#15172044 1px,transparent 1.4px) center/20px 20px}
+}
+/* Sirocco: a letterpress strip, full-frame desert and flanking rules. */
+html[data-theme="world-dunes"][data-layout] {
+    .hero .name {letter-spacing:-.054em;text-align:center}
+    .hero .name-cn {display:inline-block;font-size:.23em;line-height:1.24;margin-inline-start:1.2em;border-block:1px solid;padding-block:.36em}
+    .hero .role {margin:0;text-align:center;font-size:.91rem;letter-spacing:.115em;text-transform:uppercase}
+    .hero .surname {font-style:italic}
+    .hero .contact {justify-content:space-around}
+    .hero .contact-link {font:400 18px var(--font-display)}
+    .hero .contact-link .icon {display:none}
+}
+html[data-theme="world-boreal"][data-layout] {
+    .hero .name {text-align:center;font-weight:420;letter-spacing:-.064em}
+    .hero .name-cn {writing-mode:horizontal-tb;vertical-align:middle}
+    .hero .role {text-align:center;color:#c6f8ea;letter-spacing:.04em}
+    .hero .contact {justify-content:center}
+}
+html[data-theme="world-sakura"][data-layout] {
+    .hero .name {letter-spacing:-.048em}
+    .hero .name-cn {writing-mode:vertical-rl;background:#a63241;color:#fff3ed;border-radius:3px;font-size:24px;padding:.31em .2em .15em;line-height:1.1}
+    .hero .role {font-style:italic}
+    .hero .contact-link {font-variant:small-caps;font-size:18px;letter-spacing:.035em}
+}
+html[data-theme="world-orbit"][data-layout] {
+    .hero .name {letter-spacing:-.073em}
+    .hero .name-cn {font-size:.25em;letter-spacing:.58em;color:var(--accent-2)}
+    .hero .role {text-transform:uppercase;letter-spacing:.075em;font-size:.9rem}
+    .hero .contact {gap:8px}
+    .hero .contact-link {padding-inline:.79em;background:var(--surface);clip-path:polygon(0 11px,11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%)}
+}
+html[data-theme="world-volcano"][data-layout] {
+    .hero .name {font-size:clamp(54px,11vw,156px);letter-spacing:-.023em}
+    .hero .surname {background:linear-gradient(#fdde72,#ff6020);background-clip:text;color:transparent}
+    .hero .role {color:#ffe5cb;font-family:var(--font-display);font-weight:400;letter-spacing:.046em;font-size:25px}
+    .hero .contact-link {font-weight:730;text-transform:uppercase;font-size:13px}
+}
+html[data-theme="world-fjord"][data-layout] {
+    .hero .name {font-weight:360;letter-spacing:-.078em}
+    .hero .surname {font-weight:740}
+    .hero .name-cn {display:inline-block;font-size:17px;font-weight:500}
+    .hero .role {padding-inline-start:1em;border-inline-start:2px solid var(--accent);text-align:left}
+    .hero .worlds-art {border-radius:3px 3px 5vw 3px}
+    .hero .contact {border-left:1px solid var(--border);padding-left:2vw}
+}
+html[data-theme="world-windmill"][data-layout] {
+    .hero .name {font-variation-settings:"opsz" 128,"SOFT" 100,"WONK" 1;letter-spacing:-.055em}
+    .hero .surname {font-style:italic;color:#9e301f}
+    .hero .name-cn {letter-spacing:.16em}
+    .hero .contact {gap:12px}
+    .hero .contact-link {font:550 17px var(--font-display);border-bottom:3px solid var(--swatch,#e48634)}
+    .hero .contact li:nth-child(2) {--swatch:#cb4639}
+    .hero .contact li:nth-child(3) {--swatch:#cb3161}
+    .hero .contact li:nth-child(4) {--swatch:#599328}
+    .hero .contact li:nth-child(5) {--swatch:#396177}
+    .hero .contact-link .icon {display:none}
+}
+html[data-theme="world-vault"][data-layout] {
+    .hero .name {letter-spacing:.01em;font-weight:550}
+    .hero .surname {color:var(--accent)}
+    .hero .role {border-block:1px solid var(--border);padding:1em 0;font:600 1.27rem var(--font-display)}
+    .hero .name-cn {letter-spacing:.48em;margin-left:0}
+    .hero .contact-link {font-size:13px;letter-spacing:.115em;text-transform:uppercase}
+    .hero .contact-link .icon {display:none}
+}
+html[data-theme="world-galaxy"][data-layout] {
+    .hero .name {font-weight:380;letter-spacing:-.082em}
+    .hero .surname {font-weight:640;color:var(--accent)}
+    .hero .name-cn {font-size:18px;letter-spacing:.35em}
+    .hero .role {color:var(--muted);font:400 14px/1.48 var(--font-mono)}
+    .hero .contact-link {color:#d3c2ff}
+    .hero .worlds-art {outline:1px dashed #cdabff66;outline-offset:9px;box-shadow:0 0 80px #8d42ff2b}
+}
+html[data-theme="world-parade"][data-layout] {
+    .hero .name {font-variation-settings:"opsz" 90,"wdth" 89;letter-spacing:-.055em}
+    .hero .surname {display:inline-block;rotate:-8deg;transform-origin:10% 80%}
+    .hero .name-cn {border:1.5px solid currentColor;width:fit-content;padding:.2em .4em .18em .6em;border-radius:30px}
+    .hero .contact-link {font-size:16px;font-weight:700}
+}
+html[data-theme="world-redwood"][data-layout] {
+    .hero .name {line-height:.93}
+    .hero .name-cn {border-top:2px solid;color:#ffebaf;letter-spacing:.27em;padding-top:.45em}
+    .hero .role {font-weight:500;font-size:1.1rem}
+    .hero .contact-link {font-family:var(--font-display);font-size:17px}
+}
+html[data-theme="world-delta"][data-layout] {
+    .hero .name {line-height:.98;color:var(--fg);letter-spacing:-.04em}
+    .hero .surname {color:#ad3623}
+    .hero .role {font-weight:700}
+    .hero .name-cn {border-bottom:3px double;padding-bottom:.21em}
+    .hero .contact {justify-content:space-between}
+}
+html[data-theme="world-circuit"][data-layout] {
+    .hero .name {letter-spacing:-.05em}
+    .hero .surname {color:#8ffffa;text-shadow:0 4px #0878f5,0 0 26px #05bbfe}
+    .hero .contact-link {font:700 22px/1 var(--font-display);text-transform:uppercase;letter-spacing:.04em}
+    .hero .contact {justify-content:space-between;border-top:1px solid #fc6eff55;padding-top:12px}
+}
+html[data-theme="world-fort"][data-layout] {
+    .hero .name {letter-spacing:-.025em}
+    .hero .name-cn {letter-spacing:.25em}
+    .hero .contact-link {border-bottom:1px dashed var(--accent)}
+    .hero .worlds-art {border-radius:50% 50% 15% 15%/44% 44% 10% 10%;background:radial-gradient(circle at 65% 34%,#fff3d6,#d3ddff 62%,transparent)}
+}
+html[data-theme="world-abyss"][data-layout] {
+    .hero .name {line-height:.98}
+    .hero .name-cn {color:var(--accent-2);letter-spacing:.47em}
+    .hero .role {font-family:var(--font-body);font-size:15px;letter-spacing:.015em;color:#cbfffb}
+    .hero .contact-link {font:italic 400 22px var(--font-display)}
+    .hero .contact-link .icon {display:none}
+}
+html[data-theme="world-tundra"][data-layout] {
+    .hero .name {letter-spacing:-.075em;line-height:1.14}
+    .hero .surname {color:#ffbc5b}
+    .hero .name-cn {color:#afdcff;margin-left:0}
+    .hero .role {font:500 14px/1.55 var(--font-mono)}
+    .hero .contact-link {font:500 13px var(--font-mono)}
+    .hero .contact {gap:4px 16px;padding-top:8px;border-top:1px dashed var(--border)}
+}
+
+/* Give the scenes room to breathe. Set the optical size independently
+   for condensed, high contrast, and wide display faces. */
+html[data-theme="world-alpine"] {--byline:44px;--byline-sm:28px}
+html[data-theme="world-marina"] {--byline:54px}
+html[data-theme="world-tokyo"] {--byline:56px;--byline-sm:34px}
+html[data-theme="world-atelier"] {--byline:45px;--byline-sm:30px}
+html[data-theme="world-dunes"] {--byline:56px}
+html[data-theme="world-boreal"] {--byline:52px}
+html[data-theme="world-sakura"] {--byline:57px;--byline-sm:36px}
+html[data-theme="world-orbit"] {--byline:43px;--byline-sm:28px}
+html[data-theme="world-volcano"] {--byline:64px;--byline-sm:36px}
+html[data-theme="world-fjord"] {--byline:44px;--byline-sm:29px}
+html[data-theme="world-windmill"] {--byline:51px}
+html[data-theme="world-vault"] {--byline:54px;--byline-sm:35px}
+html[data-theme="world-galaxy"] {--byline:45px}
+html[data-theme="world-parade"] {--byline:53px}
+html[data-theme="world-redwood"] {--byline:52px}
+html[data-theme="world-delta"] {--byline:51px}
+html[data-theme="world-circuit"] {--byline:55px}
+html[data-theme="world-fort"] {--byline:54px}
+html[data-theme="world-abyss"] {--byline:60px;--byline-sm:35px}
+html[data-theme="world-tundra"] {--byline:45px;--byline-sm:28px}
+html[data-collection="worlds"][data-layout] .page .hero .name {font-size:min(4.25vw,var(--byline));text-wrap:wrap}
+html[data-collection="worlds"][data-layout] .page .hero .name-cn {font-size:17px}
+@media(min-width:801px) {
+    html[data-theme="world-alpine"][data-layout] {
+        .page .hero {grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto 1fr auto auto}
+        .page .worlds-art {grid-column:1/-1}
+        .page .hero .name {text-align:left;margin:44px 0 0 12%}
+        .page .role {grid-area:1/2;text-align:right;align-self:center;justify-self:end;margin:44px 12% 0 0;max-width:26ch;font-size:15px}
+        .page .bio,.page .contact {grid-column:1/-1}
+    }
+    html[data-theme="world-marina"][data-layout] {
+        .page .hero {grid-template-columns:44% 49%}
+        .page .hero .surname {display:inline}
+        .page .hero .name-cn {display:inline-block;border-left:1px solid var(--border);margin-left:.6em;padding-left:.7em}
+        .page .worlds-art {height:clamp(460px,43vw,580px)}
+    }
+    html[data-theme="world-tokyo"][data-layout] {
+        .page .hero {grid-template-rows:1fr auto auto auto;grid-template-columns:1.3fr 1fr}
+        .page .worlds-art {grid-column:1/-1;height:clamp(390px,33vw,530px)}
+        .page .hero .name {grid-area:2/1;margin-left:10vw;align-self:end}
+        .page .hero .role {grid-area:2/2;align-self:center;justify-self:end;text-align:right;margin:0 10vw 0 0;max-width:30ch;color:#ffbbd7}
+        .page .hero .contact {grid-area:3/1/4/-1}
+        .page .hero .bio {grid-area:4/1/5/-1;margin-top:20px}
+    }
+    html[data-theme="world-atelier"][data-layout] {
+        .page .hero {grid-template-columns:51% 43%;gap:0 6%;grid-template-rows:1fr auto auto 1fr}
+        .page .hero-text {display:contents}
+        .page .worlds-art {grid-area:1/1/5}
+        .page .name {grid-area:1/2;align-self:end}
+        .page .role {grid-area:2/2}
+        .page .bio {grid-area:3/2}
+        .page .contact {grid-area:4/2;align-self:start;gap:1.8vw}
+    }
+    html[data-theme="world-dunes"][data-layout] {
+        .page .hero {grid-template-columns:minmax(0,1fr);gap:18px;margin-top:42px}
+        .page .hero .name {grid-row:1}
+        .page .role {grid-row:2;margin-bottom:10px}
+        .page .worlds-art {grid-row:3;height:clamp(300px,27vw,450px)}
+        .page .bio {margin:16px auto 0;display:grid;grid-template-columns:1.4fr 1fr;gap:5%}
+        .page .bio p {margin:0}
+        .page .contact {display:flex;border-block:1px solid var(--border);padding:5px 0}
+    }
+    html[data-theme="world-boreal"][data-layout] {
+        .page .hero {margin:26px auto 45px;width:min(95%,1400px)}
+        .page .worlds-art {border-radius:40% 40% 0 0/21% 21% 0 0;height:clamp(410px,38vw,600px)}
+        .page .worlds-art button {top:38%;right:18px}
+        .page .worlds-art .world-action {top:auto;bottom:12%;right:20px}
+        .page .bio {display:block;text-align:center;max-width:76ch;margin:30px auto 0;padding-inline:30px}
+        .page .bio p+p {margin-top:12px}
+    }
+    html[data-theme="world-sakura"][data-layout] {
+        .page .hero {grid-template-columns:47% 46%;gap:7%;margin-block:54px}
+        .page .worlds-art {grid-area:1/2;height:auto;aspect-ratio:1/1.1;border-radius:50% 50% 4px 4px/47% 47% 4px 4px}
+        .page .hero-text {grid-area:1/1;position:relative}
+        .page .hero .name-cn {display:inline-block;margin:0 0 0 .45em;vertical-align:middle}
+        .page .role {margin-top:24px;border-top:1px solid var(--border);padding-top:18px}
+        .page .bio p:first-child::first-letter {float:left;color:var(--accent);font:500 3.6em/.95 var(--font-display);padding:4px 9px 0 0}
+    }
+    html[data-theme="world-orbit"][data-layout] {
+        .page .hero .surname {display:inline}
+        .page .hero .name-cn {margin:22px 0 0}
+        .page .hero {grid-template-columns:48% 48%;gap:4%}
+        .page .hero .contact-link {font-size:13px}
+    }
+    html[data-theme="world-volcano"][data-layout] {
+        .page .hero {margin-block:34px;grid-template-columns:minmax(0,1fr) 40% minmax(0,1fr);gap:0 3%;grid-template-rows:1fr auto auto 1fr}
+        .page .hero-text {display:contents}
+        .page .hero .name {grid-area:2/1;color:#ffedd3;line-height:1;font-size:min(4.5vw,62px)}
+        .page .hero .role {grid-area:3/1;max-width:25ch;color:#ffa06d;font-size:20px}
+        .page .hero .bio {grid-area:2/3/4;margin:0}
+        .page .hero .worlds-art {grid-area:1/2/5}
+        .page .hero .contact {grid-area:5/1/6/-1;justify-content:space-evenly;padding-top:12px;border-top:1px solid var(--border)}
+    }
+    html[data-theme="world-windmill"][data-layout] {
+        .page .hero {margin:36px var(--inset);grid-template-columns:1fr 1fr;gap:20px 4%;grid-template-rows:auto auto auto auto}
+        .page .hero .name {grid-area:1/1;text-align:left;margin:0}
+        .page .hero .role {grid-area:1/2;text-align:right;align-self:center;margin:0;justify-self:end;max-width:28ch}
+        .page .hero .worlds-art {grid-area:2/1/3/-1;height:clamp(310px,27vw,416px);border:9px solid white;box-shadow:0 5px 17px #604b1733;rotate:-.85deg}
+        .page .hero .contact {grid-area:3/1/4/-1;margin:0;justify-content:space-evenly}
+        .page .hero .bio {grid-area:4/1/5/-1;margin:0;grid-template-columns:1.42fr 1fr}
+    }
+    html[data-theme="world-vault"][data-layout] {
+        .page .hero {grid-template-columns:40% 60%}
+        .page .hero .name {font-size:min(4.16vw,53px)}
+        .page .surname {display:inline}
+        .page .hero-text {padding:64px 6vw}
+        .page .worlds-art {min-height:490px}
+    }
+    html[data-theme="world-galaxy"][data-layout] {
+        .page .hero {grid-template-columns:43% 51%;gap:0 6%;margin-block:56px}
+        .page .hero .name-cn {display:inline-block}
+        .page .hero .role {max-width:30ch;border-left:3px solid var(--accent);padding-left:14px}
+        .page .hero .contact {display:grid;grid-template-columns:repeat(3,1fr)}
+    }
+    html[data-theme="world-parade"][data-layout] {
+        .page .hero {grid-template-columns:42% 54%}
+        .page .hero .name-cn {display:inline-block;margin-left:5px}
+        .page .hero .worlds-art {border-bottom-left-radius:100% 58%}
+        .page .hero .role {color:#663b88}
+    }
+    html[data-theme="world-redwood"][data-layout] {
+        .page .hero {grid-template-columns:55% 39%;grid-template-rows:auto auto auto auto;gap:0 6%;margin:0 var(--inset) 46px}
+        .page .hero .worlds-art {grid-area:1/1/5;align-self:stretch;height:auto;min-height:510px;border-radius:0 0 46% 46%/0 0 24% 24%}
+        .page .worlds-art::after {display:none}
+        .page .hero .name {grid-area:1/2;margin:60px 0 0;align-self:end}
+        .page .hero .role {grid-area:2/2;margin:20px 0 0;align-self:center}
+        .page .hero .bio {grid-area:3/2;display:block;margin:20px 0 0}
+        .page .hero .bio p+p {margin-top:12px}
+        .page .hero .contact {grid-area:4/2;margin:22px 0;gap:0 1.5vw;align-self:start}
+    }
+    html[data-theme="world-delta"][data-layout] {
+        .page .hero {margin:44px var(--inset);grid-template-columns:37% 59%;grid-template-rows:1fr auto auto auto 1fr;gap:0 4%}
+        .page .hero .worlds-art {grid-area:1/2/6;height:clamp(375px,36vw,540px);border-radius:4px;outline:1px solid #8c6538;outline-offset:6px}
+        .page .hero .name {grid-area:2/1;align-self:end;text-align:left;margin:0 0 14px}
+        .page .hero .name-cn {display:block;width:fit-content;margin:14px 0 0}
+        .page .hero .role {grid-area:3/1;text-align:left;margin:14px 0 0}
+        .page .hero .bio {grid-area:4/1;display:block;margin:22px 0 0}
+        .page .hero .bio p+p {margin-top:14px}
+        .page .hero .contact {grid-area:5/1;gap:4px 1.5vw;margin:18px 0 0;align-self:start}
+        .page .hero .contact-link .icon {display:none}
+    }
+    html[data-theme="world-circuit"][data-layout] {
+        .page .hero .name {text-shadow:0 4px #d23abb,0 0 22px #ee1894}
+        .page .hero .role {margin-top:14px}
+        .page .hero .worlds-art {height:clamp(365px,32vw,580px)}
+    }
+    html[data-theme="world-fort"][data-layout] {
+        .page .hero {grid-template-columns:45% 49%;gap:6%}
+        .page .hero .worlds-art {grid-area:1/1}
+        .page .hero .hero-text {text-align:center}
+        .page .hero .contact {justify-content:center}
+        .page .hero .name-cn {display:block;margin:15px auto 0}
+    }
+    html[data-theme="world-abyss"][data-layout] {
+        .page .hero {grid-template-columns:42% 54%;margin-block:46px;gap:4%}
+        .page .hero .worlds-art {min-height:480px;mask-image:radial-gradient(ellipse at 67% 48%,black 50%,transparent 75%)}
+        .page .hero .worlds-art button {right:13%;bottom:18%}
+        .page .hero .worlds-art .world-action {right:calc(13% + 44px)}
+        .page .hero .hero-text {padding-block:32px}
+        .page .hero .name-cn {margin-top:24px}
+    }
+    html[data-theme="world-tundra"][data-layout] {
+        .page .hero {grid-template-columns:53% 47%}
+        .page .hero-text {padding:clamp(38px,4.8vw,80px) clamp(23px,3.7vw,72px)}
+        .page .hero .worlds-art {grid-area:1/2;min-height:455px}
+        .page .hero .name-cn {display:inline-block;margin-left:.6em}
+    }
+}
+
+/* Small screens use local reading orders. Keep the controls within the
+   crop and preserve the full width of the text outside each scene. */
+@media(max-width:800px) {
+    html[data-collection="worlds"][data-layout] .page .hero {
+        .name {font-size:clamp(25px,8.25vw,var(--byline-sm,33px));line-height:1.14}
+        .name .name-cn {font-size:15px}
+        .contact {gap:2px;flex-wrap:wrap;border-left:0;padding-left:0}
+        .contact-link {font-size:13px;letter-spacing:0}
+        .worlds-art .world-action {font-size:13px;letter-spacing:0;min-height:36px;padding-inline:10px}
+    }
+    html[data-theme="world-alpine"][data-layout] .page .hero {
+        .contact::after {display:none}
+        .contact-link {font-size:11px}
+        .name .name-cn {display:inline-block;margin:0 0 0 4px;font-size:12px}
+        .role {letter-spacing:0;font-size:14px}
+    }
+    html[data-theme="world-marina"][data-layout] .page .hero {
+        .worlds-art {grid-row:1;width:min(78%,380px);height:clamp(285px,88vw,422px)}
+        .name {grid-row:2}
+        .name .name-cn {display:inline-block;margin:0 0 0 6px}
+        .role {grid-row:3;font-size:15px;padding:8px 0}
+    }
+    html[data-theme="world-tokyo"][data-layout] .page .hero {
+        .name .name-cn {margin:0 0 0 5px;font-size:12px;vertical-align:middle}
+        .role {margin-right:8%;color:#ffbede}
+        .contact {margin-top:28px;grid-row:4}
+        .contact-link {font-size:16px;min-height:35px}
+        .bio {grid-row:5;margin-top:8px}
+    }
+    html[data-theme="world-atelier"][data-layout] .page .hero {
+        .name,.role {text-align:left;margin-inline:6%}
+        .name .name-cn {display:inline-block;margin:0 0 0 4px}
+        .contact {gap:8px}
+        .contact-link {min-height:32px}
+    }
+    html[data-theme="world-dunes"][data-layout] .page .hero {
+        .name .name-cn {writing-mode:vertical-rl;margin:0 0 0 3px;vertical-align:middle;display:inline-block;font-size:12px}
+        .role {letter-spacing:.075em;font-size:12px}
+        .worlds-art {height:clamp(176px,57vw,324px)}
+        .contact {grid-row:4;border-block:1px solid var(--border)}
+        .contact-link {font-size:14px;min-height:38px}
+        .bio {grid-row:5;margin-top:14px}
+    }
+    html[data-theme="world-boreal"][data-layout] .page .hero {
+        .name,.role {text-align:center;margin-inline:6%}
+        .name .name-cn {display:inline-block;margin:0 6px}
+        .role {font-size:15px;letter-spacing:0}
+        .worlds-art {border-radius:0 0 8% 8%}
+    }
+    html[data-theme="world-sakura"][data-layout] .page .hero {
+        .name {text-align:left;margin:28px 7% 0}
+        .name .name-cn {display:inline-block;margin:0 0 0 .46em}
+        .role {text-align:left}
+        .worlds-art {width:min(78%,402px);height:min(79vw,404px);border-radius:50%}
+        .contact-link .icon {display:none}
+        .contact-link {min-height:34px;font-size:16px}
+    }
+    html[data-theme="world-orbit"][data-layout] .page .hero {
+        .role {font-size:12px}
+        .contact-link {padding:8px;font-size:12px}
+        .contact .icon {font-size:14px}
+    }
+    html[data-theme="world-volcano"][data-layout] .page .hero {
+        .name .name-cn {display:inline-block;margin:0 0 0 5px}
+        .role {font-size:17px;margin-top:6px}
+        .contact {grid-row:4;border-block:1px solid var(--border)}
+        .contact-link {font-size:11px}
+        .bio {grid-row:5}
+        .worlds-art {margin-top:5px}
+    }
+    html[data-theme="world-fjord"][data-layout] .page .hero {
+        .role,.name {text-align:left;margin-inline:6%}
+        .name .name-cn {display:inline-block;margin:0 0 0 4px}
+        .worlds-art {width:94%;margin-left:6%;border-radius:0 0 0 55px}
+    }
+    html[data-theme="world-windmill"][data-layout] .page .hero:not([hidden]) {
+        grid-template-rows:auto auto auto auto auto;
+        .worlds-art {grid-area:2/1;rotate:-1deg;width:90%;margin:18px auto 0;border:6px solid #fff;box-shadow:0 3px 9px #39270b40;height:clamp(194px,52vw,295px)}
+        .role {grid-row:3;margin-top:20px}
+        .name .name-cn {display:inline-block;margin:0 0 0 10px}
+        .contact-link {min-height:35px}
+    }
+    html[data-theme="world-vault"][data-layout] .page .hero {
+        .role {font-size:18px;padding-block:9px}
+        .worlds-art {grid-row:1;margin:0;height:clamp(300px,85vw,410px)}
+        .name {grid-row:2}
+        .role {grid-row:3}
+        .contact-link {font-size:11px;min-height:36px}
+    }
+    html[data-theme="world-galaxy"][data-layout] .page .hero {
+        .worlds-art {grid-row:1;margin-top:24px;width:min(75vw,350px);height:min(75vw,350px)}
+        .name {grid-row:2}
+        .name .name-cn {display:inline-block;margin:0 0 0 6px}
+        .role {grid-row:3}
+    }
+    html[data-theme="world-parade"][data-layout] .page .hero {
+        .name,.role {text-align:left;margin-inline:6%}
+        .name .name-cn {display:inline-block;margin:0 0 0 12px;font-size:13px}
+        .worlds-art {margin-left:5%;width:95%;border-radius:48% 0 0 48%/55% 0 0 45%}
+    }
+    html[data-theme="world-redwood"][data-layout] .page .hero {
+        .name .name-cn {border:0;padding:0;margin:0 0 0 8px}
+        .role {font-size:16px}
+    }
+    html[data-theme="world-delta"][data-layout] .page .hero:not([hidden]) {
+        grid-template-rows:auto auto auto auto auto;
+        .worlds-art {grid-area:1/1;margin:0;height:clamp(245px,71vw,390px)}
+        .name {grid-row:2}
+        .role {grid-row:3}
+        .name .name-cn {display:inline-block;margin:0 0 0 .6em}
+    }
+    html[data-theme="world-circuit"][data-layout] .page .hero {
+        .name .name-cn {display:inline-block;margin:0 0 0 .45em;font-size:13px;vertical-align:middle}
+        .contact-link {font-size:16px;min-height:34px}
+        .contact .icon {display:none}
+    }
+    html[data-theme="world-fort"][data-layout] .page .hero {
+        .worlds-art {grid-row:2}
+        .role {grid-row:3}
+        .name .name-cn {display:inline-block;margin:0 0 0 .5em}
+    }
+    html[data-theme="world-abyss"][data-layout] .page .hero {
+        .name,.role {text-align:left;margin-inline:6%}
+        .name .name-cn {display:inline-block;margin:0 0 0 .58em}
+        .worlds-art {height:clamp(294px,85vw,485px)}
+        .contact-link {font-size:19px;min-height:38px}
+    }
+    html[data-theme="world-tundra"][data-layout] .page .hero {
+        .name,.role {text-align:left;margin-inline:6%}
+        .name .name-cn {display:inline-block;margin:0 0 0 .4em}
+        .role {font-size:13px}
+        .contact-link {font-size:12px}
+    }
+}

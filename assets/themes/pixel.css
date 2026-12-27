@@ -956,3 +956,80 @@ html[data-theme="pixel"] .contact-link:focus-visible { background: var(--px-gold
 }
 @keyframes px-charge { from { clip-path: inset(0 100% 0 0); } }
 @keyframes px-life { 48% { scale: 1.18; } }
+
+/* Signature scale for the research masthead. */
+html[data-theme="pixel"] .page .hero .name {font-size:clamp(25px,2.98vw,34px)}
+html[data-theme="pixel"] .page .hero .name .name-cn {font-size:17px}
+@media (max-width: 760px) {
+    html[data-theme="pixel"] .page .hero .name {font-size:clamp(22px,6.98vw,27px)}
+    html[data-theme="pixel"] .page .hero .name .name-cn {font-size:16px}
+}
+
+/* Dusk patrol. The playable skyline sits on the upper lip of the dialogue box. */
+@media screen {
+    html[data-theme="pixel"] .page:has(.pixel-art:not(:empty)) {
+        --sky-height:clamp(195px,19.8vw,272px);
+        padding-top:var(--sky-height);
+    }
+    html[data-theme="pixel"] .hero .pixel-art {
+        position:absolute;top:calc(-1 * var(--sky-height) - 4px);left:50%;translate:-50% 0;
+        width:100vw;height:calc(var(--sky-height) - 4px);
+        background:#372759;isolation:isolate;
+    }
+    html[data-theme="pixel"] .pixel-art:empty {display:none}
+    html[data-theme="pixel"] .hero .pixel-art::after {
+        content:"";pointer-events:none;position:absolute;inset:0;
+        background:repeating-linear-gradient(#2a114319 0 1px,transparent 1px 4px);
+    }
+    html[data-theme="pixel"] .pixel-art canvas {
+        display:block;width:100%;height:100%;cursor:crosshair;image-rendering:pixelated;
+        touch-action:pan-y;outline-offset:-4px;
+    }
+    html[data-theme="pixel"] .pixel-art canvas:focus-visible {outline:3px solid var(--px-gold)}
+    html[data-theme="pixel"] .pixel-art button {
+        position:absolute;right:max(27px,calc((100vw - 1016px)/2));bottom:21px;z-index:1;
+        display:flex;gap:12px;align-items:center;padding:9px 16px;min-height:44px;
+        color:#fffce0;border:3px solid #ffcb54;background:#1b193d;
+        font:500 21px/1 var(--font-title);letter-spacing:.01em;white-space:pre;
+        box-shadow:0 4px #8b3249,0 0 0 4px #100f26;cursor:pointer;
+    }
+    html[data-theme="pixel"] .pixel-art button::before {
+        content:"";width:12px;height:21px;clip-path:var(--px-tri);background:var(--px-gold);
+    }
+    html[data-theme="pixel"] .pixel-art button:hover {background:#42326b}
+    html[data-theme="pixel"] .pixel-art button:active {translate:0 3px}
+    html[data-theme="pixel"] .pixel-status {
+        position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+    }
+    html[data-theme="pixel"] .hero .name {z-index:1}
+    html[data-theme="pixel"] .hero {grid-template-rows:auto 1fr}
+    html[data-theme="pixel"] .hero .bio {align-self:center;font-size:clamp(18px,1.63vw,21px)}
+    html[data-theme="pixel"] .hero .contact {gap:14px}
+    html[data-theme="pixel"] .block[data-block=projects] .entry-badge {color:#c9b9ff}
+    html[data-theme="pixel"] .entry-badge::before {
+        content:"";display:inline-block;margin-right:12px;vertical-align:middle;
+        width:14px;height:14px;background:var(--item-color,var(--px-green));
+        clip-path:polygon(38% 0,62% 0,62% 22%,79% 22%,79% 38%,100% 38%,100% 62%,79% 62%,79% 79%,62% 79%,62% 100%,38% 100%,38% 79%,21% 79%,21% 62%,0 62%,0 38%,21% 38%,21% 21%,38% 21%);
+    }
+    html[data-theme="pixel"] .entry-badge::after {content:none}
+    html[data-theme="pixel"] .entry:nth-child(even) {--item-color:#ff8fa3}
+    html[data-theme="pixel"] .entry:nth-child(3n) {--item-color:#68c7ff}
+    html[data-theme="pixel"] .entry:nth-child(5n) {--item-color:#ffb82b}
+}
+@media screen and (min-width:760px) and (max-width:959px){
+    html[data-theme="pixel"] .hero .contact {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:none}
+    html[data-theme="pixel"] .hero .contact-link {padding-inline:5px}
+}
+@media screen and (max-width:759px){
+    html[data-theme="pixel"] .page:has(.pixel-art:not(:empty)) {--sky-height:clamp(190px,52vw,235px)}
+    html[data-theme="pixel"] .hero .pixel-art button {right:19px;bottom:auto;top:13px;font-size:16px;min-height:38px;padding:6px 11px;gap:8px;border-width:2px;box-shadow:0 3px #803751,0 0 0 2px #181432}
+    html[data-theme="pixel"] .pixel-art button::before {width:8px;height:14px}
+    html[data-theme="pixel"] .hero .name {padding-block:9px}
+    html[data-theme="pixel"] .page .hero {padding-top:44px;row-gap:14px}
+    html[data-theme="pixel"] .hero .role {font-size:12px;line-height:1.67}
+    html[data-theme="pixel"] .hero .contact {gap:14px 10px}
+    html[data-theme="pixel"] .hero .contact-link {box-shadow:0 5px 0 var(--px-side)}
+    html[data-theme="pixel"] .entry-title {font-size:23px;line-height:1.19}
+    html[data-theme="pixel"] :is(.entry-authors,.entry-desc,.news-text,.honor-list li) {font-size:21px;line-height:1.25}
+}
+@media print {html[data-theme="pixel"] .pixel-art {display:none}}

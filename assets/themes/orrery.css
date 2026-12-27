@@ -226,3 +226,11 @@ html[data-theme="orrery"] .site-footer {
 @media print {
     html[data-theme="orrery"] .orrery-art { display: none; }
 }
+
+/* Signature scale for the research masthead. */
+html[data-theme="orrery"] .page .hero .name {font-size:clamp(34px,4.04vw,46px)}
+html[data-theme="orrery"] .page .hero .name .name-cn {font-size:15px}
+@media (max-width: 760px) {
+    html[data-theme="orrery"] .page .hero .name {font-size:clamp(21px,6.72vw,26px)}
+    html[data-theme="orrery"] .page .hero .name .name-cn {font-size:14px}
+}

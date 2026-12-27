@@ -152,8 +152,8 @@ html[data-theme="riso"] .site-footer { padding: 24px 0; border-top: 2px solid va
 @media (prefers-reduced-motion: no-preference) {
     html[data-theme="riso"] .riso-art canvas { transition: rotate .8s cubic-bezier(.17,.74,.24,1); }
     html[data-theme="riso"] .riso-art canvas:first-child { rotate: calc(var(--motion-y,0)*-24deg); }
-    html[data-theme="riso"] .riso-art canvas:last-child { rotate: calc(var(--motion-x,0)*35deg + var(--motion-y,0)*12deg); }
-    html.js.theme-enter[data-theme="riso"] .riso-art canvas:last-child { animation: riso-turn 1.25s cubic-bezier(.17,.74,.24,1) backwards; }
+    html[data-theme="riso"] .riso-art canvas:last-of-type { rotate: calc(var(--motion-x,0)*35deg + var(--motion-y,0)*12deg); }
+    html.js.theme-enter[data-theme="riso"] .riso-art canvas:last-of-type { animation: riso-turn 1.25s cubic-bezier(.17,.74,.24,1) backwards; }
     html[data-theme="riso"] .contact-link .icon { transition: rotate .25s; }
     html[data-theme="riso"] .contact-link:hover .icon { rotate: -12deg; }
 }
@@ -184,3 +184,25 @@ html[data-theme="riso"] .site-footer { padding: 24px 0; border-top: 2px solid va
     html[data-theme="riso"] .link { font-size: 13px; gap: 5px; }
     html[data-theme="riso"] .block-title { font-size: min(11vw,48px); }
 }
+
+/* Signature scale for the research masthead. */
+html[data-theme="riso"] .page .hero .name {font-size:clamp(47px,5.61vw,64px)}
+html[data-theme="riso"] .page .hero .name .name-cn {font-size:18px}
+@media (max-width: 760px) {
+    html[data-theme="riso"] .page .hero .name {font-size:clamp(31px,9.30vw,36px)}
+    html[data-theme="riso"] .page .hero .name .name-cn {font-size:16px}
+}
+
+html[data-theme="riso"] .riso-art {
+    --split:0;
+    perspective:750px;
+    & canvas {width:92%;left:4%;pointer-events:none}
+    & canvas:first-child {transform:translateX(calc(-20% * var(--split))) rotateY(calc(-54deg * var(--split)))}
+    & canvas:last-of-type {transform:translateX(calc(18% * var(--split))) rotateY(calc(-60deg * var(--split))) translateZ(calc(28px * var(--split))) scale(calc(1 - .11 * var(--split)))}
+    & label {
+        position:absolute; bottom:0; inset-inline:0; display:flex; align-items:center; justify-content:center;
+        gap:12px; font:12px/1 var(--font-mono); text-transform:uppercase;
+    }
+    & input {accent-color:var(--orange);width:36%;height:32px;margin:0;cursor:ew-resize}
+}
+html[data-theme="riso"] .page .block-title {font-size:clamp(30px,5.2vw,48px)}

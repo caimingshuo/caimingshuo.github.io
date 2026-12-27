@@ -244,3 +244,121 @@ html[data-theme="contour"] .site-footer {font: 400 12px/1.7 var(--font-mono); co
         100% {transform: translate(0, 2%); opacity: 1}
     }
 }
+
+/* Signature scale for the research masthead. */
+html[data-theme="contour"] .page .hero .name {font-size:clamp(39px,4.74vw,54px)}
+html[data-theme="contour"] .page .hero .name .name-cn {font-size:18px}
+@media (max-width: 760px) {
+    html[data-theme="contour"] .page .hero .name {font-size:clamp(30px,9.04vw,35px)}
+    html[data-theme="contour"] .page .hero .name .name-cn {font-size:16px}
+}
+
+/* The four ink plates remain the no-script fallback. */
+html[data-theme="contour"] .contour-art:not(.is-ready),
+html[data-theme="contour"] .hero:has(.contour-art.is-ready)::before,
+html[data-theme="contour"] .hero:has(.contour-art.is-ready)::after,
+html[data-theme="contour"] .hero:has(.contour-art.is-ready) .hero-text::before,
+html[data-theme="contour"] .hero:has(.contour-art.is-ready) .hero-text::after { display:none; }
+html[data-theme="contour"] .contour-art.is-ready {
+    position:absolute;
+    width:49%;
+    height:min(100%,43vw,520px);
+    bottom:0;
+    right:0;
+    mask-image:linear-gradient(90deg,transparent,#000 23%);
+}
+html[data-theme="contour"] .contour-art canvas {
+    display:block;
+    width:100%;
+    height:100%;
+    touch-action:pan-y;
+    cursor:grab;
+    user-select:none;
+    outline-offset:-4px;
+}
+html[data-theme="contour"] .contour-art canvas:active { cursor:grabbing; }
+html[data-theme="contour"] .contour-tools {
+    position:absolute;
+    bottom:16px;
+    right:16px;
+    display:flex;
+    gap:7px;
+}
+html[data-theme="contour"] .contour-tools button {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    color:#fffae8;
+    height:40px;
+    min-width:40px;
+    font:400 17px/1 var(--font-body);
+    background:#071d21ad;
+    border:1px solid #fff9e466;
+    border-radius:50%;
+    cursor:pointer;
+}
+html[data-theme="contour"] .contour-tools button:first-child {
+    width:118px;
+    font:italic 510 18px/1 var(--font-display);
+    border-radius:21px;
+    padding:3px 6px 0;
+}
+html[data-theme="contour"] .contour-tools button:is(:hover,:focus-visible) { background:#071d21; border-color:#fff9e4; }
+html[data-theme="contour"] .contour-tools button span:first-child {
+    width:14px;
+    height:14px;
+    margin:-3px 0 0;
+    border-radius:50%;
+    box-shadow:inset 5px -2px #ffdd94;
+}
+html[data-theme="contour"] .contour-art.is-night button span:first-child {
+    background:#f58d54;
+    box-shadow:0 0 15px #fab57995;
+}
+@media(min-width:741px) and (max-width:920px) {
+    html[data-theme="contour"] .contour-art.is-ready {width:44%;height:86%}
+}
+@media(max-width:740px) {
+    html[data-theme="contour"] .contour-art.is-ready {
+        position:relative;
+        width:100%;
+        height:auto;
+        aspect-ratio:1.35;
+        mask:none;
+        margin-top:17px;
+    }
+    html[data-theme="contour"] .contour-art canvas {position:absolute;inset:0}
+    html[data-theme="contour"] .contour-tools {bottom:9px;right:9px}
+}
+@media print {
+    html[data-theme="contour"] .contour-tools {display:none}
+}
+
+/* Reflect the moving light in the page stock as well as the landscape. */
+@media screen {
+    html[data-theme="contour"]:has(.contour-art.is-night) {
+        --bg:#0e1532;
+        --fg:#f6efd9;
+        --muted:#c0c5d9;
+        --surface:#222944;
+        --border:#4a5275;
+        --accent:#ffc491;
+        --accent-2:#b5e8df;
+        color-scheme:dark;
+    }
+    html[data-theme="contour"]:has(.contour-art.is-night) .bio {color:#d1d5e7}
+    html[data-theme="contour"]:has(.contour-art.is-night) .name-cn {
+        color:#fff5e3;
+        background:#98362a;
+        outline-color:#db8a6b;
+    }
+    html[data-theme="contour"]:has(.contour-art.is-night) .block-title::before {
+        mask-image:none;
+        background:radial-gradient(circle at 74% 37%,var(--bg) 0 52%,#ffdeb2 54%);
+    }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+    html[data-theme="contour"] body {transition:background-color .85s,color .4s}
+    html[data-theme="contour"] .hero .bio {transition:color .42s}
+}

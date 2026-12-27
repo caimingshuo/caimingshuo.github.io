@@ -1,4 +1,4 @@
-// A tube around a (2,3) torus knot. A brief arrival and on-demand rotation, with no GPU
+// Trefoil and cinquefoil knots. A brief arrival and on-demand rotation, with no GPU
 // requirement and no animation loop while the visitor reads.
 (() => {
     const root = document.documentElement;
@@ -11,7 +11,11 @@
     const unit = a => a.map(x => x/hypot(...a));
     const cross = ([x,y,z],[a,b,c]) => [y*c-z*b,z*a-x*c,x*b-y*a];
     const sub = (a,b) => a.map((x,i) => x-b[i]);
-    const knot = t => [sin(t)+2*sin(2*t),cos(t)-2*cos(2*t),-sin(3*t)];
+    const change = frame.querySelector('.model-knot');
+    let five = false;
+    const knot = t => five ?
+        [(2+.92*cos(5*t))*sin(2*t),(2+.92*cos(5*t))*cos(2*t),.93*sin(5*t)] :
+        [sin(t)+2*sin(2*t),cos(t)-2*cos(2*t),-sin(3*t)];
     const steps = 156, sides = 32;
     const points = [], quads = [];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,7 +31,7 @@
             for (let j=0;j<sides;j++) {
                 const a = j*2*PI/sides;
                 const normal = u.map((x,k) => x*cos(a)+v[k]*sin(a));
-                const p = center.map((x,k) => x+.65*normal[k]);
+                const p = center.map((x,k) => x+(five ? .48 : .65)*normal[k]);
                 points.push({p,normal});
             }
         }
@@ -187,6 +191,15 @@
         else turn(false);
     });
     frame.querySelector('.model-reset').addEventListener('click',reset);
+    change.addEventListener('click',()=>{
+        five=!five;
+        change.textContent = five ? 'Trefoil' : 'Cinquefoil';
+        change.setAttribute('aria-label',five?'Switch to a trefoil':'Switch to a cinquefoil');
+        canvas.setAttribute('aria-label','Interactive 3D '+(five?'cinquefoil':'trefoil')+' knot. Drag or use the arrow keys to rotate. Press Home to reset.');
+        points.length=quads.length=0;
+        reset();
+        if(!reduced.matches && !navigator.connection?.saveData)turn(true);
+    });
     let pendingIntro = false;
     function openModel() {
         reset();

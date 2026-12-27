@@ -186,3 +186,17 @@ html[data-theme="mesh"] .work-sample button:hover { text-decoration: underline; 
 @keyframes fold-open {
     from { transform: perspective(160px) rotateY(-78deg); opacity: .35; }
 }
+
+/* Signature scale for the research masthead. */
+html[data-theme="mesh"] .page .hero .name {font-size:clamp(34px,4.12vw,47px)}
+html[data-theme="mesh"] .page .hero .name .name-cn {font-size:16px}
+@media (max-width: 760px) {
+    html[data-theme="mesh"] .page .hero .name {font-size:clamp(27px,8.27vw,32px)}
+    html[data-theme="mesh"] .page .hero .name .name-cn {font-size:15px}
+}
+
+html[data-theme="mesh"] .work-sample {container-type:inline-size}
+html[data-theme="mesh"] .work-sample figcaption {flex-wrap:wrap;row-gap:0}
+@container (max-width:365px) {
+    html[data-theme="mesh"] .work-sample figcaption span {flex-basis:100%;text-align:center}
+}

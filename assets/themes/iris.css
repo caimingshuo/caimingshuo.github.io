@@ -235,3 +235,27 @@ html[data-theme="iris"] .site-footer { margin-top: 55px; padding-block: 26px; bo
     html[data-theme="iris"] .entry { gap: 9px; }
     html[data-theme="iris"] .news-item { gap: 14px; }
 }
+
+/* Signature scale for the research masthead. */
+html[data-theme="iris"] .page .hero .name {font-size:clamp(35px,4.21vw,48px)}
+html[data-theme="iris"] .page .hero .name .name-cn {font-size:16px}
+@media (max-width: 760px) {
+    html[data-theme="iris"] .page .hero .name {font-size:clamp(29px,8.79vw,34px)}
+    html[data-theme="iris"] .page .hero .name .name-cn {font-size:15px}
+}
+html[data-theme="iris"] .page .hero .name .surname {font-size:1.17em}
+
+html[data-theme="iris"] .iris-art {
+    & canvas { cursor:grab;touch-action:pan-y; }
+    & canvas:active { cursor:grabbing; }
+    &::after {pointer-events:none}
+    & button {
+        position:absolute; bottom:0; left:50%; transform:translate(-50%,25%);
+        font:600 13px/1.2 var(--font-body); white-space:pre; padding:10px 15px;
+        border:1px solid #ffffffc9; border-radius:40px; color:#48339b;
+        background:linear-gradient(140deg,#ffffffeb,#f2efffdd); cursor:pointer;
+        box-shadow:0 3px 12px #51399c24,inset 0 -2px 3px #9b8ae526
+    }
+    & button:hover { color:#13035a; background:white }
+}
+@media(max-width:760px){html[data-theme="iris"] .page .hero .name .surname {font-size:min(1.12em,36px)}}

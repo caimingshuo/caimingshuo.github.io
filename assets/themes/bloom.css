@@ -277,3 +277,14 @@ html[data-theme="bloom"] .site-footer { text-align: center; border-top: 1px soli
 @media print {
     html[data-theme="bloom"] .bloom-art { display: none; }
 }
+
+/* Signature scale for the research masthead. */
+html[data-theme="bloom"] .page .hero .name {font-size:clamp(39px,4.65vw,53px)}
+html[data-theme="bloom"] .page .hero .name .name-cn {font-size:18px}
+@media (max-width: 760px) {
+    html[data-theme="bloom"] .page .hero .name {font-size:clamp(28px,8.53vw,33px)}
+    html[data-theme="bloom"] .page .hero .name .name-cn {font-size:16px}
+}
+html[data-theme="bloom"] .page .hero .name .surname {font-size:1.16em}
+@media(min-width:801px) {html[data-theme="bloom"] .page .hero .name {margin-inline:7%}}
+@media(max-width:760px){html[data-theme="bloom"] .page .hero .name .surname {font-size:min(1.12em,36px)}}

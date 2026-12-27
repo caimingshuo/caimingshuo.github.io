@@ -193,3 +193,44 @@ html[data-theme="swiss"] .link { min-height: 32px; }
     }
 }
 @keyframes swiss-align { from { background-position: 100% 0; opacity: 0; } }
+
+/* Signature scale for the research masthead. */
+html[data-theme="swiss"] .page .hero .name {font-size:clamp(37px,4.47vw,51px)}
+html[data-theme="swiss"] .page .hero .name .name-cn {font-size:16px}
+@media (max-width: 760px) {
+    html[data-theme="swiss"] .page .hero .name {font-size:clamp(28px,8.53vw,33px)}
+    html[data-theme="swiss"] .page .hero .name .name-cn {font-size:15px}
+}
+
+html[data-theme="swiss"] {
+    .page .hero .name {grid-area:1/1/2/8;align-self:center;line-height:1;letter-spacing:-.066em}
+    .page .hero .name::after {display:none}
+    .page .hero .name .name-cn {position:static;color:var(--accent-2);letter-spacing:.13em;margin-left:1em}
+    .page .hero .role {grid-area:1/8/2/-1;align-self:center;border:0;margin:0;padding:0;text-align:right;justify-self:end;font-size:14px;letter-spacing:.02em;max-width:30ch}
+    .swiss-art {min-width:0;grid-area:2/1/4/8;align-self:stretch;display:grid;grid-template-rows:1fr auto;gap:12px;margin-top:24px;padding:20px 0 0;border-top:4px solid var(--fg)}
+    .swiss-art canvas {display:block;width:100%;aspect-ratio:1.64;align-self:center;cursor:grab;touch-action:pan-y;filter:drop-shadow(0 8px 6px #4b241116)}
+    .swiss-art canvas:active {cursor:grabbing}
+    .swiss-art div {display:flex;align-items:center;gap:14px;border-top:1px solid var(--fg);border-bottom:1px solid var(--fg)}
+    .swiss-art div::before {content:"01 — 03" / "";margin-right:auto;font-weight:700;font-size:14px}
+    .swiss-art button {font:720 14px var(--font-display);min-height:42px;letter-spacing:-.02em;background:none;border:0;padding:0 4px;cursor:pointer;color:inherit}
+    .swiss-art button[aria-pressed=true] {color:var(--accent-2)}
+    .swiss-art button[aria-pressed=true]::before {content:"";display:inline-block;background:currentColor;width:9px;height:9px;border-radius:50%;margin-right:5px}
+    .swiss-art button:hover {background:#eee}
+    .page .hero .bio {grid-area:2/8/3/-1;margin-top:24px;border-top:4px solid var(--fg);padding-top:24px}
+    .page .hero .contact {grid-area:3/8/4/-1;margin-top:28px;align-self:end}
+    .page .contact-link {min-height:40px}
+}
+@media(max-width:960px) {
+    html[data-theme="swiss"] {
+        .page .hero .name {align-self:flex-start}
+        .page .hero .role {align-self:flex-start;text-align:left;margin:12px 0 0;font-size:13px;max-width:unset}
+        .swiss-art {order:3;margin-top:13px;padding-top:12px;gap:6px}
+        .swiss-art canvas {max-height:366px}
+        .page .hero .bio {border-top:0;padding:0;margin-top:22px}
+        .page .hero .contact {align-self:stretch;margin-top:13px}
+    }
+}
+@media(max-width:470px) {
+    html[data-theme="swiss"] .swiss-art div {gap:8px}
+    html[data-theme="swiss"] .page .hero .name .name-cn {font-size:14px;margin-left:5px}
+}

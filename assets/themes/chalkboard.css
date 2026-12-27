@@ -401,3 +401,11 @@ html[data-theme="chalkboard"] .chalkboard-art output:not(:empty)::after {
     html[data-theme="chalkboard"] .chalk-tools button::before { transition: translate .16s; }
     html[data-theme="chalkboard"] .chalk-tools button:is(:hover,:focus-visible)::before { translate: 0 -4px; }
 }
+
+/* Signature scale for the research masthead. */
+html[data-theme="chalkboard"] .page .hero .name {font-size:clamp(42px,5.00vw,57px)}
+html[data-theme="chalkboard"] .page .hero .name .name-cn {font-size:21px}
+@media (max-width: 760px) {
+    html[data-theme="chalkboard"] .page .hero .name {font-size:clamp(31px,9.30vw,36px)}
+    html[data-theme="chalkboard"] .page .hero .name .name-cn {font-size:16px}
+}

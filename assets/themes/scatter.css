@@ -101,3 +101,11 @@ html[data-theme="scatter"] .site-footer {margin-top:60px;padding-top:20px;color:
     html[data-theme="scatter"] .content {gap:34px}
     html[data-theme="scatter"] .entry-links {gap:0 11px}
 }
+
+/* Signature scale for the research masthead. */
+html[data-theme="scatter"] .page .hero .name {font-size:clamp(31px,3.77vw,43px)}
+html[data-theme="scatter"] .page .hero .name .name-cn {font-size:15px}
+@media (max-width: 760px) {
+    html[data-theme="scatter"] .page .hero .name {font-size:clamp(25px,7.75vw,30px)}
+    html[data-theme="scatter"] .page .hero .name .name-cn {font-size:14px}
+}

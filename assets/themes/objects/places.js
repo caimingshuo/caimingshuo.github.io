@@ -108,7 +108,7 @@ export const habitat={
 };
 export const espresso={
     view:[-.5,.244,.018],size:[5.824,5.172],enter:[-.304,.259,-.09],
-    action:['Pull a shot','Remove cup'],
+    action:['Pull a shot','Remove cup'],duration:1800,
     build({box,disc,ring,group,lathe,rod,label}) {
         const shell='#166754',metallic='#d5d4c1',coffee='#54240d';
         box([0,-1.737,0],[3.367,.339,2.458],shell,.132);
@@ -136,13 +136,23 @@ export const espresso={
         rod([0,.046,.807],[-1.513,-.05,1.911],.087,metallic,metal);
         rod([-.736,-.019,1.347],[-1.716,-.077,2.069],.157,wood);
         rod([1.172,.448,.707],[1.695,-.981,.803],.056,metallic,metal);
-        group(t=>[-1.019*(1-t),0,.074*(1-t)],()=>{
+        group(t=>[-1.019*Math.max(0,1-t*2.6),0,.074*Math.max(0,1-t*2.6)],()=>{
             lathe([0,-1.461,.702],[[0,.013],[.327,.013],[.475,.127],[.581,.748],[.522,.748],[.481,.512],[0,.3]],milk);
             ring([.574,-1.042,.702],.202,.063,milk);
-            disc([0,-.793,.702],.514,.037,coffee,up);
         });
-        group(t=>[0,0,0,0,0,0,.001+t*t*t,1,.001+t*t*t],()=>{
-            disc([0,-.456,.703],.027,.714,coffee,up);
+        // Seat the cup before the stream starts. Crema rises as the pump runs.
+        group(t=>{
+            const fill=Math.max(0,(t-.43)/.57);
+            return [-1.019*Math.max(0,1-t*2.6),.264*fill,.074*Math.max(0,1-t*2.6),0,0,0,.8+fill*.2,1,.8+fill*.2];
+        },()=>{
+            disc([0,-1.057,.702],.494,.037,coffee,up);
+            ring([0,-1.033,.702],.397,.042,'#b97236',up);
+        },[0,0,.702]);
+        group(t=>{
+            const flow=.001+Math.max(0,sin(PI*Math.max(0,(t-.4)/.6)));
+            return [0,0,0,0,0,0,flow,1,flow];
+        },()=>{
+            disc([0,-.594,.703],.033,.992,coffee,up);
         },[0,0,.703]);
     }
 };
@@ -170,6 +180,8 @@ export const wind={
             rod([x,-.96,z],[x,-.262,z],.046,wood);
             lathe([x,-.576,z],[[0,0],[.231,0],[0,.693]],jade,{steps:8});
         }
-        for(let k=0;k<4;k++)ball([.699+.291*k,1.748+.142*sin(k),-1.591],[.38,.266,.375],milk);
+        group(t=>[-1.61*t,.17*sin(t*PI),-.17*t],()=>{
+            for(let k=0;k<4;k++)ball([.699+.291*k,1.748+.142*sin(k),-1.591],[.38,.266,.375],milk);
+        });
     }
 };

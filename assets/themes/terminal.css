@@ -563,3 +563,11 @@ html[data-theme="terminal"] .contact-link:where(:hover,:focus-visible)::after { 
     html[data-theme="terminal"] .terminal-art .ascii { animation: term-draw .75s .2s steps(16) backwards; }
 }
 @keyframes term-draw { from { clip-path: inset(0 0 100%); } }
+
+/* Signature scale for the research masthead. */
+html[data-theme="terminal"] .page .hero .name {font-size:clamp(27px,3.25vw,37px)}
+html[data-theme="terminal"] .page .hero .name .name-cn {font-size:16px}
+@media (max-width: 760px) {
+    html[data-theme="terminal"] .page .hero .name {font-size:clamp(23px,7.24vw,28px)}
+    html[data-theme="terminal"] .page .hero .name .name-cn {font-size:15px}
+}

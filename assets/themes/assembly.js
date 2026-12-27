@@ -104,7 +104,7 @@ window.HomepageAssembly = function(host) {
     }
 
     let remove, gone=false;
-    import('./objects/renderer.js').then(({mount})=>{
+    import('./objects/renderer.js?v=101').then(({mount})=>{
         if(!gone)remove=mount(host,{title:'3D pocket camera',poster:'assets/themes/assembly.webp',
             build,view:[-.57,.346,.018],size:[5.63,4.53],scale:.643,turn:-.42,action:['Take apart','Reassemble']});
     }).catch(()=>{if(!gone)host.classList.add('is-static');});

@@ -331,6 +331,16 @@ export function mount(host,spec) {
     bar.innerHTML='<span>Drag to rotate</span><button type="button" class="object-action"></button><button type="button" class="object-home" aria-label="Reset view"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg></button>';
     const [button,home]=bar.querySelectorAll('button');
     button.textContent=spec.action[0];
+    let slider,holding=false;
+    if(spec.travel){
+        slider=document.createElement('input');
+        slider.type='range';
+        slider.value=0;
+        slider.className='object-travel';
+        slider.setAttribute('aria-label',spec.travel);
+        slider.title=spec.travel;
+        bar.firstChild.replaceWith(slider);
+    }
     host.replaceChildren(canvas,bar);
     const mq=matchMedia('(prefers-reduced-motion: reduce)');
     const events=new AbortController();
@@ -346,11 +356,12 @@ export function mount(host,spec) {
         if(disposed||!visible||document.hidden)return;
         const dt=last?Math.min(65,now-last):16;
         last=now;
-        if(mq.matches){opening=1;progress=goal;}
+        if(mq.matches){opening=1;if(!holding)progress=goal;}
         else {
             opening=Math.min(1,opening+dt/1150);
-            progress=clamp(progress+Math.sign(goal-progress)*dt/(spec.duration||940),0,1);
+            if(!holding)progress=clamp(progress+Math.sign(goal-progress)*dt/(spec.duration||940),0,1);
         }
+        if(slider && slider.valueAsNumber!==Math.round(progress*100)) slider.value=Math.round(progress*100);
         const t=progress*progress*(3-2*progress), intro=(1-opening)**3;
         const w=canvas.width,h=canvas.height;
         const [x=0,y=0]=spec.offset||[];
@@ -359,7 +370,7 @@ export function mount(host,spec) {
         const [ry=-.64,rx=.17,rz=0]=spec.enter||[];
         scene.draw(matrix([x,y,0,pitch+rx*intro,yaw+ry*intro+(spec.turn||0)*t,roll+rz*intro]),zoom,t);
         dirty=false;
-        if(progress!==goal||opening<1) request();
+        if((!holding&&progress!==goal)||opening<1) request();
         else last=0;
     }
     function update() {dirty=true;request();}
@@ -370,15 +381,26 @@ export function mount(host,spec) {
         canvas.width=Math.ceil(w*dpr);canvas.height=Math.ceil(h*dpr);
         update();
     }
-    function toggle(){
-        opening=1;goal=1-goal;
+    function reflect(){
+        if(spec.interactive)host.toggleAttribute('data-active',!!goal);
         const word=spec.action[goal];
         button.textContent=word;
         canvas.setAttribute('aria-label',spec.title+'. Drag or use arrow keys to rotate. Press Home to reset. Press Enter to '+word.toLowerCase()+'.');
         update();
     }
+    function toggle(){
+        holding=false;opening=1;goal=1-goal;
+        reflect();
+    }
+    if(slider) on(slider,'input',()=>{
+        // A manual pose stays put until the next explicit command.
+        opening=1;
+        holding=true;progress=slider.valueAsNumber/100;
+        goal=progress>=.5?1:0;
+        reflect();
+    });
     function reset(){
-        yaw=baseYaw;pitch=basePitch;opening=1;
+        holding=false;yaw=baseYaw;pitch=basePitch;opening=1;
         if(goal)toggle();else update();
     }
     function orbit(x,y) {
@@ -420,7 +442,7 @@ export function mount(host,spec) {
     on(mq,'change',update);
     function wake(){
         if(!visible||document.hidden){cancelAnimationFrame(raf);raf=0;last=0;}
-        else if(dirty||progress!==goal||opening<1)request();
+        else if(dirty||(!holding&&progress!==goal)||opening<1)request();
     }
     on(document,'visibilitychange',wake);
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake();});

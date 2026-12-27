@@ -85,7 +85,7 @@
 
         if(id==='morpho') {
             verb='Flutter'; view=[-.13,-.24,-.2]; size=1.02;
-            deform=`if(part!=0.) {mat2 wing=rot(part*k*(.68+.36*cos(15.*k)));p.xz=wing*p.xz;n.xz=wing*n.xz;}`;
+            deform=`if(part!=0.) {mat2 wing=rot(part*k*(.64+.49*cos(32.*cycle)));p.xz=wing*p.xz;n.xz=wing*n.xz;}`;
             ell([0,0,0],[.064,.41,.075],0x14152c,.38);
             range(9,i=>ell([0,.02-i*.046,.01],[.045-i*.002,.039,.073-i*.003],0x194783,.42,10));
             ell([0,.29,.05],[.074,.085,.074],0x20192b,.35);
@@ -111,7 +111,7 @@
             }
         } else if(id==='koi') {
             verb='Swim'; view=[.07,.16,.41]; size=.99;
-            deform=`p.x+=.18*k*sin(6.*p.y+4.*k)*(.82-.49*p.y);p.z+=.09*k*cos(p.y*3.+k);`;
+            deform=`p.x+=.20*k*sin(5.*p.y+13.*cycle)*(.82-.49*p.y);p.z+=.09*k*cos(p.y*3.+k);`;
             const path=t=>[.18*sin((t-.25)*tau),.88-1.6*t,.04*sin(t*PI)];
             const width=t=>.238*pow(max(.001,sin(PI*pow(t,.61))),.5)*(1-.46*t)+.026;
             patch(94,60,(u,v)=>{
@@ -159,7 +159,7 @@
             tube(t=>shell(1,t),.024,0xffedcf,74,7,.37);
         } else if(id==='jelly') {
             verb='Pulse'; view=[.09,.18,-.32]; size=1.05;
-            deform=`float a=smoothstep(.0,1.3,-p.y);p.x+=a*.16*k*sin(p.y*6.+k*5.);p.y+=k*.024;p.xz*=1.-.21*k*(1.-a);p.y+=.055*k*sin(p.y*3.);`;
+            deform=`float a=smoothstep(.0,1.3,-p.y);p.x+=a*.18*k*sin(p.y*5.+cycle*9.);p.y+=k*.024;p.xz*=1.-.26*k*(.76+.24*cos(13.*cycle))*(1.-a);p.y+=.055*k*sin(p.y*3.);`;
             const bell=(u,v)=>{
                 const a=v*tau, r=.65*sin(u*1.87)*(.984+.016*cos(26*a));
                 return polar(r,a,.67*cos(u*1.6)+.036*cos(18*a)*u*u);
@@ -209,8 +209,8 @@
                 triangle(shoulder,tip,[-.19,.39,s*.41],0xff8754);
             }
         } else if(id==='fern') {
-            verb='Unfurl'; view=[.31,.12,-.52]; size=.99;
-            deform=`float t=smoothstep(-.6,1.,p.y);p.x+=k*t*.19;p.z+=k*t*.19;p.y-=k*t*t*.18;`;
+            verb='Curl frond'; view=[.31,.12,-.52]; size=.99;
+            deform=`float t=smoothstep(-.6,1.,p.y);p.x+=k*t*.12;p.z+=k*t*.52;p.y-=k*t*t*.49;`;
             const spine=t=>[.26*sin(4.1*t),-1+2*t,.21*cos(t*5)];
             tube(spine,t=>.018*(1-.9*t),0x81732c,56,7);
             for(const s of [-1,1])range(16,(i,h)=>{
@@ -230,7 +230,7 @@
         }
         else if(id==='hummer') {
             verb='Hover'; view=[.12,.08,-.025]; size=1.02;
-            deform=`if(part!=0.){mat2 r=rot(part*k*(.43+.29*sin(25.*k)));p.yz=r*p.yz;n.yz=r*n.yz;}p.y+=.085*k;`;
+            deform=`if(part!=0.){mat2 r=rot(part*k*(.49+.36*sin(51.*cycle)));p.yz=r*p.yz;n.yz=r*n.yz;}p.y+=.085*k;`;
             function plume(root,tip,r,c1,c2,bend=.1) {
                 const dir=delta(tip,root),normal=unit(cross(dir,[0,0,1]));
                 patch(15,6,(u,v)=>{
@@ -298,7 +298,7 @@
             mushroom(-.19,.395,-.21,.52,3);
         } else if(id==='coral') {
             verb='Sway'; view=[.06,.09,-.05]; size=.99;
-            deform=`float t=clamp((p.y+.82)*.65,0.,1.);p.x+=.18*t*t*k;p.z+=.2*k*t*sin(p.x*5.+k*3.);`;
+            deform=`float t=clamp((p.y+.82)*.65,0.,1.);p.x+=.18*t*t*k*cos(7.*cycle);p.z+=.2*k*t*sin(p.x*5.+k*3.);`;
             function branch(origin,angle,r,level) {
                 const a=angle+.29*(rnd()-.5);
                 const dir=[sin(a)*r,cos(a)*r,r*(rnd()-.5)*.75];
@@ -354,7 +354,7 @@
             triangle([-.095,.305,.245],[0,.108,.28],[.095,.305,.245],0xe4b659,.8);
         } else if(id==='feather') {
             verb='Ruffle'; view=[-.12,-.07,-.41]; size=1.03;
-            deform=`p.z+=k*.16*sin(6.*p.y+3.*k);p.x+=k*.066*sin(4.*p.y);`;
+            deform=`p.z+=k*.16*sin(6.*p.y+8.*cycle);p.x+=k*.066*sin(4.*p.y);`;
             const quill=t=>[.11*sin(t*4),-1.06+1.76*t,.074*cos(t*4)];
             tube(quill,t=>.02*(1-.90*t),0xdebd72,42,7,.45);
             for(const s of [-1,1])range(112,(i,t)=>{
@@ -399,7 +399,7 @@
             });
         } else if(id==='ginkgo') {
             verb='Rustle'; view=[-.12,-.29,-.19]; size=.98;
-            deform=`float a=.18*k*sin(2.2*part+3.*k);p.xy=rot(a)*(p.xy+vec2(0.,.87))-vec2(0.,.87);n.xy=rot(a)*n.xy;`;
+            deform=`float a=.18*k*sin(2.2*part+10.*cycle);p.xy=rot(a)*(p.xy+vec2(0.,.87))-vec2(0.,.87);n.xy=rot(a)*n.xy;`;
             for(let i=-1;i<=1;i++) {
                 part=i;
                 const angle=i*.94,root=[.02,-.86,-.12],start=[.33*i,-.14-.26*abs(i),-.18*abs(i)];
@@ -415,7 +415,7 @@
         }
         else if(id==='reef') {
             verb='Glide'; view=[-.18,-.12,-.39]; size=1.04;
-            deform=`p.z+=.52*k*p.x*p.x;p.y+=.1*k*cos(p.x*5.)*sin(k*4.);p.x+=.08*k*sin(p.y*5.)*max(.0,-p.y);`;
+            deform=`p.z+=.59*k*p.x*p.x*cos(12.*cycle);p.y+=.1*k*cos(p.x*5.)*sin(k*4.);p.x+=.08*k*sin(p.y*5.)*max(.0,-p.y);`;
             const manta=(u,v,s)=>{
                 const stretch=pow(1-u,.75);
                 const center=.245-.085*cos(u*PI)+.064*sin(u*5);
@@ -444,7 +444,7 @@
             tube(t=>[.155*t*sin(5*t),-.16-1.04*t,.08*sin(PI*t)],t=>.042*(1-.94*t),0x123759,27,8);
         } else if(id==='bonsai') {
             verb='Breeze'; view=[-.13,.18,-.025]; size=.99;
-            deform=`p.x+=.065*k*smoothstep(-.28,.72,p.y);if(part>0.)p.y+=.031*k*sin(part*3.5+4.*k);`;
+            deform=`p.x+=.116*k*cos(cycle*8.)*smoothstep(-.28,.72,p.y);if(part>0.)p.y+=.044*k*sin(part*3.5+11.*cycle);`;
             patch(20,74,(u,v)=>{
                 const r=.61+.105*u+.043*exp(-1300*(u-.90)**2);
                 return [[r*cos(v*tau),-.94+.29*u,r*.63*sin(v*tau)],u>.84?0xbc8a48:0x2c4645];
@@ -474,7 +474,7 @@
             });
         } else if(id==='shell') {
             verb='Close shell'; view=[-.24,.29,-.05]; size=1.04;
-            deform=`if(part>0.){mat2 r=rot(-k*.76);p.yz=r*(p.yz-vec2(-.27,-.38))+vec2(-.27,-.38);n.yz=r*n.yz;}`;
+            deform=`if(part>0.){mat2 r=rot(k*1.16);p.yz=r*(p.yz-vec2(-.27,-.38))+vec2(-.27,-.38);n.yz=r*n.yz;}`;
             for(const s of [-1,1]) {
                 part=s;
                 const valve=(u,v)=>{
@@ -496,7 +496,7 @@
             ell([.04,-.066,.045],[.268,.268,.268],(u,v,p)=>tint(0xbdbae5,0xffefce,.48+.27*sin(u*8)+.16*cos(v*7)),.79,48);
         } else if(id==='dragonfly') {
             verb='Beat wings'; view=[.11,.18,.47]; size=.975;
-            deform=`if(part!=0.){mat2 w=rot(part*(.33+.25*sin(23.*k))*k);p.xz=w*p.xz;n.xz=w*n.xz;}`;
+            deform=`if(part!=0.){mat2 w=rot(part*(.36+.30*sin(47.*cycle))*k);p.xz=w*p.xz;n.xz=w*n.xz;}`;
             range(13,(i,t)=>{
                 ell([.044*t*sin(t*4),.22-i*.09,.045*sin(t*4)],[.048-.017*t,.061,.038],i%3?0x058199:0xf3b942,.72,11);
             });
@@ -546,7 +546,7 @@
             });
         } else if(id==='achene') {
             verb='Scatter'; view=[.04,.03,-.15]; size=.93;
-            deform=`if(part>0.){p.x+=k*part*.28;p.y+=.2*k*part;p.z+=.12*k*cos(9.*part);}`;
+            deform=`if(part>0.){p.x+=k*part*.28;p.y+=.19*k*part+.03*k*sin(cycle*14.+part);p.z+=.17*k*cos(9.*part+6.*cycle);}`;
             const head=[-.08,.17,0];
             tube(arc([.28,-1.04,-.05],[-.31,-.59,.04],head),t=>.025+.009*(1-t),0x8ab673,38,7);
             dot(head,.125,0xd7bc7d);
@@ -607,7 +607,7 @@
             attribute vec4 point, ink;
             attribute vec3 normal;
             uniform vec3 angles, center;
-            uniform float zoom, action;
+            uniform float zoom, action, cycle;
             uniform bool sun;
             varying vec4 pigment;
             varying vec3 norm, shadow;
@@ -676,7 +676,7 @@
         if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl.deleteProgram(program);return null;}
         gl.useProgram(program);
         const location=name=>gl.getUniformLocation(program,name);
-        const angles=location('angles'),action=location('action'),sun=location('sun');
+        const angles=location('angles'),action=location('action'),cycle=location('cycle'),sun=location('sun');
         gl.uniform3fv(location('center'),scene.center);
         gl.uniform1f(location('zoom'),scene.scale);
         gl.uniform1f(location('shine'),scene.shine);
@@ -728,7 +728,8 @@
                 gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
             }
         }
-        function draw(x,y,k) {
+        function draw(x,y,k,t) {
+            gl.uniform1f(cycle,t);
             gl.uniform3f(angles,x+scene.view[0],y+scene.view[1],scene.view[2]);
             gl.uniform1f(action,k);
             pass(1,mapSize);
@@ -737,68 +738,135 @@
         return {draw,dispose};
     }
 
+    // Each plate has its own mark. Hinges hold their pose, sliders scrub a
+    // deformation and a moving subject follows a short, reversible gesture.
+    const specimens={
+        morpho:[1900,'M12 10C2-5-2 12 9 13C-1 17 10 26 12 14C14 26 25 17 15 13C26 12 22-5 12 10ZM12 8V19'],
+        koi:[2320,'M2 12Q10 2 18 12L22 8V16L18 12Q10 22 2 12ZM7 11v1M10 7q4 5 0 10'],
+        nautilus:[2300,'M12 12c4-5 7 5 0 5c-10 0-8-15 2-14c10 1 12 18-2 18c-8 0-11-5-10-11','Spiral angle'],
+        jelly:[2550,'M3 11C3 0 21 0 21 11Q12 15 3 11M7 13c4 4-3 4 0 7M12 13c-4 4 3 6 0 9M17 13c4 4-3 5 0 7'],
+        crane:[820,'M2 7L11 12L9 3L16 11L22 6L17 18L10 21L2 7ZM10 21L16 11M11 12L10 21',{back:'Unfold'}],
+        fern:[2150,'M4 22L18 4M9 16Q1 15 5 10ZM12 11Q6 9 10 6ZM13 10Q19 15 20 9ZM8 17Q16 20 16 15Z','Frond curl'],
+        hummer:[1450,'M1 11L8 9L11 12Q21 -3 20 5L17 13L21 21Q13 19 8 12L1 11Z'],
+        fungi:[1700,'M3 13C3 0 21 0 21 13Q12 16 3 13ZM10 14L9 20Q12 22 15 20L14 14M9 8v1M15 10v1'],
+        coral:[2950,'M12 22V11L8 7V3M12 11L17 6V3M12 18L4 13V7M12 16L21 11V7M18 13V9'],
+        beetle:[780,'M9 6Q12 1 15 6M12 7C-2 3 2 22 7 21L12 7C26 3 22 22 17 21ZM12 10V20',{back:'Close wings'}],
+        feather:[2100,'M2 22L15 9M6 18Q2 3 19 3Q24 10 15 15L10 16L12 18Z'],
+        prism:[2400,'M3 16L8 4L17 2L22 12L15 21L3 16ZM8 4L13 10L17 2M13 10L15 21M13 10L3 16M13 10L22 12','Facet angle'],
+        ginkgo:[2200,'M14 22Q12 19 12 14L2 10Q4 3 10 3L12 9L14 3Q20 4 22 10L12 14M7 7L12 14L17 7'],
+        reef:[2250,'M2 7Q7 8 9 5Q12 3 15 5Q17 8 22 7Q14 11 12 15Q10 11 2 7M12 15Q10 18 15 22'],
+        bonsai:[2750,'M2 7Q4 3 9 6T20 6Q24 4 20 2M3 13H19Q23 13 20 17M5 18H11Q16 18 13 22'],
+        shell:[965,'M12 20Q-3 11 5 8Q5 4 9 5Q12 0 15 5Q19 4 19 8Q27 11 12 20ZM12 17V6M5 8L12 17L19 8',{back:'Reveal pearl'}],
+        dragonfly:[1580,'M12 4V22M12 10C2 0-2 10 12 10C26 10 22 0 12 10ZM12 10C2 21-1 12 12 10C25 12 22 21 12 10Z'],
+        agave:[1150,'M12 21C1 19 3 13 2 10Q8 11 12 21Q16 11 22 10C21 13 23 19 12 21ZM8 13Q8 6 12 2Q16 6 16 13',{back:'Gather leaves'}],
+        achene:[3100,'M6 22Q13 13 11 8M11 8L4 3M11 8V2M11 8L17 3M11 8L3 9M11 8L18 9M19 13L17 18M17 12L19 13L22 12'],
+        urchin:[3400,'M12 2L21 17H3ZM12 22L21 7H3ZM12 2V22M3 7L21 17M3 17L21 7','Axial rotation']
+    };
+
     window.HomepageNature=function(host,spec) {
         const canvas=document.createElement('canvas');
         const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
-        function fallback(){host.replaceChildren();host.classList.add('is-static');}
+        function fallback(){
+            const image=document.createElement('img');
+            image.src='assets/themes/nature/'+spec.id.slice(4)+'.webp';
+            image.alt=spec.name;
+            host.replaceChildren(image);
+            host.classList.add('is-static');
+        }
         if(!gl) return fallback();
-        const scene=sculpt(spec.id.slice(4)), engine=render(gl,scene);
-        if(!engine) return fallback();
+        const key=spec.id.slice(4), [duration,mark,option]=specimens[key];
+        const scene=sculpt(key), engine=render(gl,scene);
+        if(!engine)return fallback();
         const controls=document.createElement('div');
         controls.className='nature-controls';
-        controls.innerHTML='<button type="button" aria-label="Turn left">←</button><button type="button"></button><button type="button" aria-label="Turn right">→</button>';
-        const [left,play,right]=controls.children;
-        play.textContent=scene.verb;
-        canvas.tabIndex=0;
-        canvas.title='Drag to turn or use the arrow keys. Press Home to reset.';
-        canvas.setAttribute('role','img');
-        canvas.setAttribute('aria-label',spec.note+'. '+canvas.title);
-        host.append(canvas,controls);
-
+        const hinge=option?.back;
+        const slider=typeof option==='string' ? document.createElement('input') : null;
+        const icon=path=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+        controls.innerHTML='<button type="button" class="nature-action">'+icon(mark)+'<span></span></button>';
+        const play=controls.firstChild;
+        if(slider){
+            slider.type='range';slider.min=0;slider.max=100;slider.value=0;
+            slider.setAttribute('aria-label',option);
+            controls.append(slider);
+        }
+        const home=document.createElement('button');
+        home.type='button';home.className='nature-reset';home.hidden=true;
+        home.setAttribute('aria-label','Reset view');
+        home.innerHTML=icon('M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7');
         const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-        let raf=0, visible=true, last=0, drag, x=0,y=0,tx=0,ty=0,phase=reduce.matches ? 1 : .68;
-        let driftX=0, driftY=0;
-        let held=false;
         const events=new AbortController();
         const on=(el,name,fn)=>el.addEventListener(name,fn,{signal:events.signal});
-        function schedule(){ if(visible&&!document.hidden&&!raf) raf=requestAnimationFrame(frame); }
+        canvas.tabIndex=0;
+        canvas.title='Drag or use the arrow keys to turn. Press Home to reset.';
+        canvas.setAttribute('role','button');
+        canvas.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight ArrowUp ArrowDown Enter Space Home');
+        host.append(canvas,controls,home);
+
+        let raf=0, visible=true, disposed=false, last=0, drag, x=0,y=0,tx=0,ty=0;
+        let driftX=0, driftY=0, target=0, pose=0;
+        let phase=reduce.matches||option ? 1 : .69;
+        function label(){
+            const action=target>0?(hinge||'Reset pose'):scene.verb;
+            play.lastChild.textContent=action;
+            canvas.setAttribute('aria-label',spec.name+'. '+canvas.title+' Press Enter to '+action.toLowerCase()+'.');
+        }
+        function schedule(){ if(!disposed&&visible&&!document.hidden&&!raf) raf=requestAnimationFrame(frame); }
         function frame(now) {
             raf=0;
-            const dt=clamp(now-last,0,72),ease=reduce.matches||drag?1:1-exp(-dt/100);
+            if(disposed||!visible||document.hidden)return;
+            const dt=last?clamp(now-last,0,72):16,ease=reduce.matches||drag?1:1-exp(-dt/100);
             last=now;
             x+=(tx+driftX-x)*ease;
             y+=(ty+driftY-y)*ease;
-            phase=reduce.matches?1:min(1,phase+dt/2100);
-            const k=reduce.matches?(held ? .7 : 0):sin(phase*PI)**2;
-            engine.draw(x,y,k);
-            if(phase<1||abs(tx+driftX-x)+abs(ty+driftY-y)>.001) schedule();
+            phase=reduce.matches?1:min(1,phase+dt/duration);
+            if(reduce.matches)pose=target;
+            else if(pose!==target)pose=clamp(pose+Math.sign(target-pose)*dt/duration);
+            const k=phase<1 ? sin(phase*PI)**2 : (hinge ? pose*pose*(3-2*pose) : pose);
+            engine.draw(x,y,k,phase<1?phase:k);
+            if(slider)slider.value=Math.round(100*k);
+            if(phase<1||target!==pose||abs(tx+driftX-x)+abs(ty+driftY-y)>.001)schedule();
+            else last=0;
         }
         function refresh(){
-            if(!visible||document.hidden){cancelAnimationFrame(raf);raf=0;return;}
+            if(disposed)return;
+            if(!visible||document.hidden){cancelAnimationFrame(raf);raf=last=0;return;}
             const n=clamp(Math.round(canvas.clientWidth*max(1.35,devicePixelRatio)),1,880);
-            if(canvas.width!==n || canvas.height!==n) {
-                // Resizing a canvas clears its pixels. Repaint before the next composite.
+            if(canvas.width!==n||canvas.height!==n){
                 cancelAnimationFrame(raf);
                 canvas.width=canvas.height=n;
                 frame(performance.now());
-            } else schedule();
+            }else schedule();
         }
         const resize=new ResizeObserver(refresh);
         resize.observe(canvas);
         const observe=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh();});
         observe.observe(host);
         on(document,'visibilitychange',refresh);
-        on(reduce,'change',()=>{held=false;driftX=driftY=0;refresh();});
+        on(reduce,'change',()=>{driftX=driftY=0;refresh();});
         function activate(){
-            if(reduce.matches) held=!held;
-            else phase=0;
-            schedule();
+            if(slider&&target){
+                pose=target=0;phase=1;
+            }else if(hinge||reduce.matches){
+                target=target?0:(hinge||slider ? 1 : .74);phase=1;
+            }else{
+                phase=slider?Math.asin(Math.sqrt(Number(slider.value)/100))/PI:0;
+                pose=target=0;
+            }
+            label();schedule();
         }
+        function reset(){
+            tx=ty=driftX=driftY=target=pose=0;phase=1;home.hidden=true;
+            label();schedule();
+        }
+        if(slider)on(slider,'input',()=>{
+            phase=1;pose=target=Number(slider.value)/100;
+            label();schedule();
+        });
         on(play,'click',activate);
-        on(left,'click',()=>{tx-=PI/6;schedule();});
-        on(right,'click',()=>{tx+=PI/6;schedule();});
+        on(home,'click',()=>{reset();canvas.focus({preventScroll:true});});
+        on(canvas,'click',e=>{if(e.detail===0)activate();});
         on(canvas,'pointerdown',e=>{
-            if(!e.isPrimary||e.button!==0) return;
+            if(!e.isPrimary||e.button!==0)return;
             driftX=driftY=0;
             canvas.setPointerCapture(e.pointerId);
             drag={x,y,px:e.clientX,py:e.clientY,moved:false};
@@ -814,7 +882,8 @@
                 return;
             }
             const dx=e.clientX-drag.px,dy=e.clientY-drag.py;
-            if(abs(dx)+abs(dy)>4) drag.moved=true;
+            if(!drag.moved&&abs(dx)+abs(dy)<=4)return;
+            drag.moved=true;home.hidden=false;
             tx=drag.x-dx*tau/canvas.clientWidth;
             ty=clamp(drag.y+dy*.008,-1.48,1.48);
             schedule();
@@ -823,23 +892,26 @@
         on(canvas,'pointerleave',()=>{driftX=driftY=0;schedule();});
         on(canvas,'lostpointercapture',()=>{drag=null;});
         on(canvas,'keydown',e=>{
+            if(e.altKey||e.ctrlKey||e.metaKey)return;
             if(e.key==='ArrowLeft')tx-=PI/12;
             else if(e.key==='ArrowRight')tx+=PI/12;
             else if(e.key==='ArrowUp')ty=clamp(ty+.15,-1.48,1.48);
             else if(e.key==='ArrowDown')ty=clamp(ty-.15,-1.48,1.48);
-            else if(e.key==='Home'){tx=ty=driftX=driftY=0;held=false;phase=1;}
-            else if(e.key===' '||e.key==='Enter')activate();
+            else if(e.key==='Home')reset();
+            else if(e.key===' '||e.key==='Enter'){if(!e.repeat)activate();}
             else return;
-            e.preventDefault();
-            schedule();
+            if(e.key.startsWith('Arrow'))home.hidden=false;
+            e.preventDefault();e.stopPropagation();schedule();
         });
         function cleanup(){
-            visible=false;
+            if(disposed)return;
+            disposed=true;visible=false;
             cancelAnimationFrame(raf);events.abort();resize.disconnect();observe.disconnect();
             engine.dispose();
+            gl.getExtension('WEBGL_lose_context')?.loseContext();
         }
         on(canvas,'webglcontextlost',()=>{cleanup();fallback();});
-        refresh();
+        label();refresh();
         return cleanup;
     };
 })();

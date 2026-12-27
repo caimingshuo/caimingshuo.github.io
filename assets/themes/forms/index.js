@@ -446,16 +446,68 @@ const studies={
     }]
 };
 
+// Control geometry mirrors the object. All retain a native range for fine
+// adjustments, keyboard access and a continuous readout for assistive tech.
+const motions={
+    pinwheel: ['Spin', 'wheel', 2.8, t=>Math.round(360*t)+'°'],
+    orbits: ['Orbit', 'wheel', 13], pleat: ['Spread','stops',7,null,['Fold','Half','Open']],
+    helix: ['Twist','meter',8,t=>(.68+1.22*t).toFixed(2)+' turns'],
+    loom: ['Weave','stops',6,null,['Loose','Ripple','Tight']],
+    mirror: ['Flow','glass',10], cadence: ['Phase','rhythm',4.2],
+    frame: ['XW','meter',9,t=>Math.round(t*1.53*180/PI)+'°'],
+    mobius: ['Twist','wheel',11,t=>Math.round(t*180)+'°'],
+    porcelain: ['Profile','stops',14,null,['Slim','Ovoid','Round']],
+    pulse: ['Swing','rhythm',6.3], prism: ['Spread','light',8.6],
+    gyro: ['Cut','meter',8.5], glider: ['Bank','wheel',9,t=>Math.round((.22-.46*t)*180/PI)+'°'],
+    stream: ['Drift','light',12], sponge: ['Cells','stops',6.6,null,['Join','Split','Expand']],
+    chord: ['Wind','light',10.4], halo: ['Angle','meter',17,t=>((2.39996+.24*(t-.5))*180/PI).toFixed(1)+'°'],
+    fin: ['Pitch','meter',8,t=>((.012+.094*t)*180/PI).toFixed(1)+'°'],
+    wave: ['Phase','rhythm',7.1], kite: ['Fold','stops',7.8,null,['Bloom','Vortex','Fold']]
+};
+// Start from a pose that reveals the construction of the object, then settle
+// into its measured view. This uses camera uniforms only, not another mesh.
+const entrances={
+    pinwheel:[.7,.06,.75], orbits:[-1.1,.5,1.5], pleat:[-.15,-.68,.84],
+    helix:[1.45,0,1.3], loom:[.12,-.91,.94], mirror:[-.9,.28,1.16],
+    cadence:[-.21,-.45,.7], frame:[.94,.75,1.2], mobius:[-.43,1.09,1.26],
+    porcelain:[1.21,.07,1.42], pulse:[-.04,-.58,.78], prism:[.48,.14,.89],
+    gyro:[.85,-.84,1.18], glider:[-.82,-.53,.87], stream:[-.05,.8,1.33],
+    sponge:[-.86,.27,.71], chord:[1.2,.52,1.31], halo:[.03,-.86,1.44],
+    fin:[-.95,-.13,.98], wave:[.16,.48,.93], kite:[-.69,.83,.95]
+};
 window.HomepageForms=function(host,spec) {
     const id=spec.id.slice(5);
     const [azimuth,altitude,zoom,rest,label,model]=studies[id];
+    const [action,mode,period,measure,steps]=motions[id];
+    const [turn,tilt,duration]=entrances[id];
+    host.dataset.control=mode;
     host.innerHTML=`<div class="form-stage"><canvas tabindex="0" aria-label="${label}. Drag or use the arrow keys to rotate. Press Home to reset."></canvas></div>
     <div class="form-console">
       <button type="button" class="form-play" aria-label="Animate ${label}" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z"/></svg></button>
-      <label>${label}<input type="range" min="0" max="100" value="${Math.round(rest*100)}" aria-label="Adjust ${label}"></label>
+      <div class="form-track">
+        ${steps?'<div class="form-steps">'+steps.map((name,i)=>'<button type="button" data-step="'+i*50+'">'+name+'</button>').join('')+'</div>':''}
+        <label><span>${action}</span><input type="range" min="0" max="100" value="${Math.round(rest*100)}" aria-label="${label} · ${action}"><b aria-hidden="true"></b></label>
+      </div>
       <button type="button" class="form-reset" aria-label="Reset ${label}"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
     </div>`;
     const canvas=host.querySelector('canvas'), range=host.querySelector('input'), play=host.querySelector('.form-play');
+    const dial=host.querySelector('.form-track');
+    const value=dial.querySelector('b');
+    const stops=[...dial.querySelectorAll('[data-step]')];
+    let previous=-1;
+    function showPosition(t) {
+        const percent=Math.round(t*100);
+        if(previous===percent)return;
+        previous=percent;
+        range.value=percent;
+        const text=measure?measure(percent/100):percent+'%';
+        range.setAttribute('aria-valuetext',text);
+        value.textContent=text;
+        dial.style.setProperty('--progress',percent+'%');
+        dial.style.setProperty('--turn',percent*3.6+'deg');
+        for(const stop of stops)stop.setAttribute('aria-pressed',Math.abs(+stop.dataset.step-percent)<1);
+    }
+    showPosition(rest);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const abort=new AbortController(), options={signal:abort.signal};
     const renderer=studio(canvas);
@@ -469,7 +521,7 @@ window.HomepageForms=function(host,spec) {
     }
     if(!renderer){still();return}
     let yaw=azimuth,pitch=altitude,x=yaw,y=pitch,pointer,phase=rest,playing=false,frame=0;
-    let visible=true,dirty=true,last=0,clock=0,entry=0;
+    let visible=true,dirty=true,last=0,clock=0,entry=0,target=null;
     const intro=!reduced.matches && !navigator.connection?.saveData;
     function queue(){
         if(!frame && visible && !document.hidden)frame=requestAnimationFrame(render);
@@ -477,12 +529,23 @@ window.HomepageForms=function(host,spec) {
     function render(now) {
         frame=0;
         if(!visible||document.hidden)return;
+        // CPU-tessellated meshes need only 30 uploads per second. Dragging and
+        // the GPU-only cut plane remain at the native display refresh rate.
+        if(playing&&!pointer&&id!=='gyro'&&now-last<30){queue();return}
         const dt=min(66,now-last);
         last=now;
-        if(playing) {
-            clock+=dt*.00086;
-            phase=.5+.48*sin(clock);
-            range.value=Math.round(phase*100);
+        if(playing||target!==null) {
+            if(target!==null) {
+                phase+=(target-phase)*(reduced.matches?1:1-exp(-dt/100));
+                if(abs(phase-target)<.002){phase=target;target=null}
+            } else {
+                clock+=dt*.001/period;
+                phase=id==='pinwheel'?clock%1:.5+.5*sin(clock*tau);
+                // The potter's wheel turns continuously while the profile changes.
+                if(id==='porcelain')yaw+=dt*.00076;
+                if(id==='orbits')yaw-=dt*.0002;
+            }
+            showPosition(phase);
             dirty=id!=='gyro'||dirty;
         }
         const k=reduced.matches?1:1-exp(-dt/94);
@@ -491,10 +554,10 @@ window.HomepageForms=function(host,spec) {
             renderer.update(model,phase);
             dirty=false;
         }
-        entry=max(0,entry-dt/1000);
+        entry=max(0,entry-dt/(1000*duration));
         if(id==='gyro')renderer.clip(1.28-1.74*phase);
-        renderer.draw(x-entry*entry*.65,y+entry*.19,zoom*(1-.09*entry*entry));
-        if(playing||entry>0||abs(x-yaw)+abs(y-pitch)>.0004)queue();
+        renderer.draw(x+entry*entry*turn,y+entry*entry*tilt,zoom*(1-.09*entry*entry));
+        if(playing||target!==null||entry>0||abs(x-yaw)+abs(y-pitch)>.0004)queue();
     }
     function resize(){
         const size=canvas.getBoundingClientRect();
@@ -504,15 +567,15 @@ window.HomepageForms=function(host,spec) {
         queue();
     }
     function run(on){
-        playing=on;
+        playing=on;target=null;
         play.setAttribute('aria-pressed',String(playing));
         play.setAttribute('aria-label',(on?'Pause ':'Animate ')+label);
         play.querySelector('path').setAttribute('d',on?'M6 4h4v16H6z M14 4h4v16h-4z':'M7 4L20 12 7 20Z');
-        if(on){clock=Math.asin(max(-1,min(1,(phase-.5)/.48)));entry=0;queue()}
+        if(on){clock=id==='pinwheel'?phase:Math.asin(phase*2-1)/tau;entry=0;queue()}
     }
     function reset(){
         run(false);yaw=azimuth;pitch=altitude;phase=rest;entry=0;
-        range.value=rest*100;dirty=true;queue();
+        showPosition(phase);dirty=true;queue();
     }
     canvas.addEventListener('pointerdown',event=>{
         if(!event.isPrimary||event.button!==0)return;
@@ -535,9 +598,12 @@ window.HomepageForms=function(host,spec) {
         else if(e.key==='ArrowDown')pitch+=.19;
         else if(e.key==='ArrowUp')pitch-=.19;
         else return;
-        e.preventDefault();queue();
+        e.preventDefault();entry=0;queue();
     },options);
-    range.addEventListener('input',()=>{run(false);phase=range.valueAsNumber/100;dirty=id!=='gyro'||dirty;queue()},options);
+    for(const stop of stops)stop.addEventListener('click',()=>{
+        run(false);target=+stop.dataset.step/100;entry=0;queue();
+    },options);
+    range.addEventListener('input',()=>{run(false);entry=0;phase=range.valueAsNumber/100;showPosition(phase);dirty=id!=='gyro'||dirty;queue()},options);
     play.addEventListener('click',()=>run(!playing),options);
     host.querySelector('.form-reset').addEventListener('click',reset,options);
     reduced.addEventListener('change',()=>{if(reduced.matches){entry=0;run(false);queue()}},options);
@@ -548,6 +614,7 @@ window.HomepageForms=function(host,spec) {
     if(intro)entry=1;
     resize();
     function clean(){
+        if(abort.signal.aborted)return;
         abort.abort();cancelAnimationFrame(frame);size.disconnect();observer.disconnect();renderer.dispose();
     }
     canvas.addEventListener('webglcontextlost',()=>{clean();still()},options);

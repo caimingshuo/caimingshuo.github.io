@@ -221,3 +221,22 @@ html[data-theme="tides"] .site-footer {
     html[data-theme="tides"] .tides-art { display: none; }
     html[data-theme="tides"] .hero { grid-template-rows: auto; }
 }
+
+/* Signature scale for the research masthead. */
+html[data-theme="tides"] .page .hero .name {font-size:clamp(42px,5.00vw,57px)}
+html[data-theme="tides"] .page .hero .name .name-cn {font-size:17px}
+@media (max-width: 760px) {
+    html[data-theme="tides"] .page .hero .name {font-size:clamp(30px,9.04vw,35px)}
+    html[data-theme="tides"] .page .hero .name .name-cn {font-size:16px}
+}
+
+html[data-theme="tides"] .tides-art button {
+    position:absolute; bottom:7%; left:63.2%; transform:translateX(-50%); pointer-events:auto;
+    cursor:pointer; white-space:pre; color:#d3fff9; background:#032638cc;
+    border:1px solid #67d6d762; border-radius:50px;
+    font:12px/1.2 var(--font-mono); padding:10px 16px;
+}
+html[data-theme="tides"] .tides-art button:hover { border-color:#a9f5ee }
+@media(max-width:850px){
+    html[data-theme="tides"] .tides-art button {left:50%;bottom:9%}
+}

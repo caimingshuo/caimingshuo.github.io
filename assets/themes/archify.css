@@ -410,3 +410,11 @@ html[data-theme="archify"] .site-footer {
     html[data-theme="archify"] .archify-art { display: none; }
     html[data-theme="archify"] .hero { display: block; }
 }
+
+/* Signature scale for the research masthead. */
+html[data-theme="archify"] .page .hero .name {font-size:clamp(37px,4.39vw,50px)}
+html[data-theme="archify"] .page .hero .name .name-cn {font-size:17px}
+@media (max-width: 760px) {
+    html[data-theme="archify"] .page .hero .name {font-size:clamp(28px,8.53vw,33px)}
+    html[data-theme="archify"] .page .hero .name .name-cn {font-size:16px}
+}

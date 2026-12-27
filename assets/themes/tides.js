@@ -8,7 +8,16 @@ window.HomepageTides = function (element) {
     const ctx = sea.getContext('2d');
     const night = sky.getContext('2d');
     if (!ctx || !night) return () => {};
-    element.append(sky, sea);
+    const phase = document.createElement('button');
+    phase.type = 'button';
+    let full = false;
+    phase.textContent='○  Full moon';
+    phase.onclick=()=>{
+        full = !full;
+        phase.textContent=full ? '☾  Crescent' : '○  Full moon';
+        resize();
+    };
+    element.append(sky, sea, phase);
     const saveData = navigator.connection?.saveData;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const tau = Math.PI * 2;
@@ -56,11 +65,17 @@ window.HomepageTides = function (element) {
         }
         // A shaded lunar disc with a fine, brighter rim.
         const light = night.createRadialGradient(moon + .5*r, cy - r*.33, 0, moon + .5*r, cy - r*.33, r*1.63);
-        light.addColorStop(0, '#052d49');
-        light.addColorStop(.65, '#0b667c');
-        light.addColorStop(.72, '#44b8bc');
-        light.addColorStop(.76, '#baffeb');
-        light.addColorStop(.95, '#f6ffec');
+        if (full) {
+            light.addColorStop(0, '#fffae8');
+            light.addColorStop(.65, '#b9fbec');
+            light.addColorStop(1, '#48bec7');
+        } else {
+            light.addColorStop(0, '#052d49');
+            light.addColorStop(.65, '#0b667c');
+            light.addColorStop(.72, '#44b8bc');
+            light.addColorStop(.76, '#baffeb');
+            light.addColorStop(.95, '#f6ffec');
+        }
         disc(night, moon, cy, r, light);
         night.strokeStyle = '#b1ffe9a6';
         night.stroke();
@@ -125,10 +140,10 @@ window.HomepageTides = function (element) {
         // highlights on the crest and floating points in the sea spray.
         for (let row = 0; row < rows; row++) {
             const d = row / rows;
-            const height = .53 + .445 * d;
+            const height = (full ? .46 : .53) + (full ? .52 : .445) * d;
             const focus = Math.exp(-40 * (d - .33)**2);
-            const crest = (.133 + lift) * Math.sin(4.4*d + .5) + .037;
-            const drift = .84 + .05 * Math.sin(t - d*3) - d*.07 + shift;
+            const crest = ((full ? .19 : .133) + lift) * Math.sin((full ? 7.4 : 4.4)*d + .5) + .037;
+            const drift = (full ? .75 : .84) + .05 * Math.sin(t - d*3) - d*.07 + shift;
             const leftPeak = .32 + .08 * Math.cos(t + 5*d);
             const wake = .035 * Math.cos(t*6 - d*10) - .058;
             const brightness = (1 - d**4) * (.34 + .48 * focus);
@@ -202,5 +217,6 @@ window.HomepageTides = function (element) {
         reduce.removeEventListener('change', sync);
         sky.remove();
         sea.remove();
+        phase.remove();
     };
 };

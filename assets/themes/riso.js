@@ -7,7 +7,11 @@ window.HomepageRiso = function (host) {
     const hot = orange.getContext('2d');
     const cold = blue.getContext('2d');
     if (!hot || !cold) return;
-    host.append(orange,blue);
+    const press=document.createElement('label');
+    press.innerHTML='Print<input type="range" min="0" max="100" value="0" aria-label="Ink plate separation">Split';
+    const slider=press.querySelector('input');
+    slider.oninput=()=>host.style.setProperty('--split',slider.valueAsNumber/100);
+    host.append(orange,blue,press);
     const tau = Math.PI * 2;
     const ink = getComputedStyle(host);
     const red = ink.getPropertyValue('--orange');

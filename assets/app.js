@@ -96,7 +96,7 @@
         if (!artworkScripts[spec.art]) {
             artworkScripts[spec.art] = new Promise(function (resolve) {
                 var script = document.createElement('script');
-                script.src = 'assets/themes/' + window.homepageThemePath(spec) + '.js';
+                script.src = 'assets/themes/' + window.homepageThemePath(spec) + '.js?v=101';
                 script.onload = function () { resolve(window[spec.art]); };
                 script.onerror = function () {
                     delete artworkScripts[spec.art];
@@ -372,7 +372,7 @@
         document.removeEventListener('pointermove', followPointer);
         if (heroObserver) heroObserver.disconnect();
         if (reduceMotion.matches || !finePointer.matches || savingData()) return;
-        if (['riso', 'linear', 'contour', 'scrollworld', 'swiss', 'chalkboard', 'promax'].indexOf(current()) < 0) return;
+        if (['riso', 'scrollworld', 'swiss', 'chalkboard', 'promax'].indexOf(current()) < 0) return;
         heroVisible = true;
         if ('IntersectionObserver' in window) {
             if (!heroObserver) heroObserver = new IntersectionObserver(function (entries) {
@@ -664,7 +664,7 @@
                 shot.loading = 'lazy';
                 shot.decoding = 'async';
                 shot.addEventListener('error', function () { shot.remove(); });
-                shot.dataset.src = 'images/themes/' + item.id + '.webp?v=100';
+                shot.dataset.src = 'images/themes/' + item.id + '.webp?v=101';
                 swatch.appendChild(shot);
                 if (previews) previews.observe(shot);
                 else shot.src = shot.dataset.src;

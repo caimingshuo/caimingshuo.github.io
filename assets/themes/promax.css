@@ -679,6 +679,7 @@ html.js[data-theme="promax"] .entry.will-reveal:not(.is-seen) { opacity: 0; tran
 @media print {
     html[data-theme="promax"] .backdrop,
     html[data-theme="promax"] .section-nav,
+    html[data-theme="promax"] .promax-art {display:none}
 }
 
 /* A compass rose stamped in the arch. */
@@ -715,4 +716,74 @@ html[data-theme="promax"] .contact li:first-child .contact-link {
 }
 @keyframes compass-in {
     from { opacity: 0; transform: translateX(-50%) rotate(-125deg); }
+}
+
+/* Signature scale for the research masthead. */
+html[data-theme="promax"] .page .hero .name {font-size:clamp(42px,5.00vw,57px)}
+html[data-theme="promax"] .page .hero .name .name-cn {font-size:18px}
+@media (max-width: 760px) {
+    html[data-theme="promax"] .page .hero .name {font-size:clamp(30px,9.04vw,35px)}
+    html[data-theme="promax"] .page .hero .name .name-cn {font-size:16px}
+}
+
+/* A brass armillary sphere sits in the crown of the original oak arch. */
+@media screen {
+    html[data-theme="promax"] .hero:has(.promax-art canvas) {
+        display:flex;flex-direction:column;align-items:stretch;gap:2px;
+        padding-top:clamp(16px,2.6vw,26px);
+    }
+    html[data-theme="promax"] .hero:has(.promax-art canvas) .hero-text::before {display:none}
+    html[data-theme="promax"] .promax-art {
+        order:-1;position:relative;width:min(100%,370px);margin:0 auto 1px;
+        color:var(--brass-400);
+    }
+    html[data-theme="promax"] .promax-art:empty {display:none}
+    html[data-theme="promax"] .promax-art canvas {
+        display:block;width:100%;aspect-ratio:378/276;cursor:grab;touch-action:pan-y;
+        border-radius:50%;outline-offset:-5px;
+    }
+    html[data-theme="promax"] .promax-art canvas:focus-visible {outline:2px dashed var(--brass-400)}
+    html[data-theme="promax"] .promax-art canvas:active {cursor:grabbing}
+    html[data-theme="promax"] .wind-orbits {
+        display:flex;align-items:center;justify-content:center;gap:6px;
+        position:absolute;bottom:7px;right:0;min-height:41px;min-width:41px;
+        color:#efca89;background:#302119;border-radius:28px;border:1px solid var(--line-strong);
+        padding:0 13px;font:italic 500 16px/1 var(--font-body);cursor:pointer;
+    }
+    html[data-theme="promax"] .wind-orbits:is(:hover,:focus-visible) {border-color:#f3dba5;color:#ffe6b6;background:#503b2a}
+    html[data-theme="promax"] .wind-orbits .icon {width:17px;height:17px;stroke-width:1.5}
+    html[data-theme="promax"] .hero .bio {margin-top:19px;padding-top:16px}
+    html[data-theme="promax"] .hero .role {margin-top:8px}
+    html[data-theme="promax"] .hero .contact {margin-top:20px}
+    html[data-theme="promax"] .entry-title {letter-spacing:-.018em}
+    html[data-theme="promax"] .entry-list {counter-reset:folio}
+    html[data-theme="promax"] .entry {counter-increment:folio}
+    html[data-theme="promax"] .entry-badge {letter-spacing:.11em}
+    html[data-theme="promax"] .entry-badge::before {
+        content:counter(folio,decimal-leading-zero) "   ◆   " / "";
+        font:500 12px/1.2 var(--font-body);letter-spacing:.02em;white-space:pre;
+    }
+    html[data-theme="promax"] .entry-links .link:focus-visible {color:#ffeac0}
+}
+@media screen and (max-width:599px) {
+    html[data-theme="promax"] .page {padding-top:14px}
+    html[data-theme="promax"] .hero .promax-art {width:min(100%,310px)}
+    html[data-theme="promax"] .wind-orbits {padding:0;right:1%;bottom:3%}
+    html[data-theme="promax"] .wind-orbits span {display:none}
+    html[data-theme="promax"] .hero .bio {font-size:16px;margin-top:13px;padding-top:13px}
+    html[data-theme="promax"] .hero .bio p {line-height:1.53}
+    html[data-theme="promax"] .hero .contact {margin-top:15px;gap:8px}
+    html[data-theme="promax"] .hero .contact-link {letter-spacing:.02em;font-size:12px}
+    html[data-theme="promax"] .block-title span {font-size:clamp(25px,7vw,30px)}
+    html[data-theme="promax"] .block .entry-title {font-size:clamp(24px,6.4vw,28px)}
+    html[data-theme="promax"] .block .entry-links {gap:12px 18px}
+    html[data-theme="promax"] .entry-badge {letter-spacing:.055em}
+}
+@media screen and (max-width:370px){
+    html[data-theme="promax"] .page {--gutter:11px;--pad:20px}
+    html[data-theme="promax"] .hero .contact-link {gap:6px;padding:0 5px}
+}
+@media(prefers-reduced-motion:no-preference) {
+    html[data-theme="promax"] .wind-orbits .icon {transition:rotate .72s cubic-bezier(.17,.76,.38,1)}
+    html[data-theme="promax"] .wind-orbits:hover .icon {rotate:185deg}
 }
