@@ -1,0 +1,228 @@
+@media screen {
+html[data-folio="19"][data-collection="nature"] {
+    --inset:max(5vw,50vw - 564px);
+    & #main.page {max-width:none;display:grid;padding:0 0 90px;grid-template-columns:minmax(0,1fr);gap:0}
+    & #main :is(.content,.site-footer,.section-nav) {grid-area:auto;width:min(90%,1128px);justify-self:center}
+    & #main .section-nav {display:flex;gap:clamp(12px,4vw,64px);align-items:center;justify-content:center;padding-block:7px;color:var(--accent);font-size:14px}
+    & #main .section-nav a {display:flex;align-items:center;min-height:38px}
+    & #main .section-nav a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:5px;color:var(--fg)}
+    & #main .hero {
+        display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;width:100%;max-width:none;align-items:center;
+        position:relative;gap:0;isolation:isolate;padding:0;margin:0;text-align:left
+    }
+    & #main .hero-text {display:contents}
+    & #main .hero :is(.name,.role,.bio,.contact) {
+        position:relative;grid-area:auto;justify-self:start;align-self:center;margin:0;padding:0;text-align:left;
+        min-width:0;max-width:100%;width:auto;z-index:1;border:0;order:0
+    }
+    & #main .hero :is(.name,.role) {pointer-events:none}
+    & #main .name {color:var(--fg);display:block;line-height:1.08;letter-spacing:-.046em;transform:none}
+    & #main .surname {display:inline;color:var(--accent);letter-spacing:inherit}
+    & #main .name-cn {display:inline-block;position:static;inset:auto;margin:0 0 0 10px;float:none;vertical-align:middle;line-height:1.36;writing-mode:horizontal-tb}
+    & #main .role {font-size:clamp(15px,1.34vw,17px);line-height:1.44;text-wrap:pretty}
+    & #main .bio {font-size:clamp(15px,1.36vw,17px);line-height:1.61;text-wrap:pretty;color:var(--muted)}
+    & #main .contact {display:flex;flex-wrap:wrap;gap:0 clamp(10px,1.4vw,24px);justify-content:flex-start}
+    & #main .contact-link {display:inline-flex;font-size:14px;min-height:42px;gap:5px}
+    & #main .hero .nature-art {
+        display:block;position:relative;grid-area:auto;align-self:stretch;justify-self:stretch;
+        inset:auto;margin:0;padding:0;width:100%;height:auto;min-height:0;
+        background:none;overflow:hidden;isolation:isolate;clip-path:none;border:0;box-shadow:none;outline:none;rotate:none;scale:none
+    }
+    & #main .hero .nature-art::before,& #main .hero .nature-art::after {display:none}
+    & #main .hero .nature-art canvas {display:block;position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;filter:none;cursor:grab;touch-action:pan-y;outline-offset:-5px}
+    & #main .hero .nature-art canvas:active {cursor:grabbing}
+    & #main .field-actions {
+        display:flex;position:absolute;align-items:center;justify-content:center;gap:14px;
+        bottom:16px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px
+    }
+    & #main .field-actions span {display:inline-flex;align-items:center;gap:7px}
+    & #main .field-actions span::before {content:"↔" / "";font-size:17px}
+    & #main .field-actions button {font:600 14px/1.2 var(--font-body);color:inherit;cursor:pointer;border:1px solid;background:transparent;min-height:42px;padding:0 16px}
+    & #main .field-actions button:hover {text-decoration:underline;text-underline-offset:4px}
+    & #main .field-actions button:focus-visible {outline:2px solid;outline-offset:2px}
+    & #main .entry-list .entry::before {content:none}
+    & #main .content .entry-list {margin:0;border:0}
+    & #main .content .entry {border:0;padding:0}
+    @media(max-width:870px){
+        & #main .hero :is(.name,.role,.bio,.contact) {width:min(90%,560px);justify-self:center}
+        & #main .hero .contact {justify-content:space-between;gap:0;max-width:440px}
+        & #main .section-nav {gap:0;justify-content:space-around;max-width:560px}
+        & #main .hero .contact-link {font-size:13px}
+        & #main .hero .bio {font-size:15px}
+    }
+    @media(max-width:490px){
+        & #main .hero .contact-link {flex-direction:column;justify-content:center;gap:4px;min-height:58px;min-width:43px;font-size:12px}
+        & #main .hero .contact-link .icon {display:block;font-size:18px}
+        & #main .section-nav {font-size:13px;justify-content:space-between}
+        & #main .name-cn {margin-left:5px}
+    }
+}
+/* Two feather wheels surround a single gold-leaf inscription. */
+html[data-folio="19"][data-layout][data-theme="nat-feather"] {
+    --bg:#041d22;--fg:#fff8de;--accent:#ecc67e;
+    & body {background:var(--bg)}
+    & #main .hero {min-height:600px;align-content:center;padding:65px 0 114px;background:radial-gradient(ellipse at 50% 0%,#0c4341,transparent 71%)}
+    & #main .hero .nature-art {position:absolute;inset:0}
+    & #main .hero :is(.name,.role,.bio,.contact) {width:min(45%,566px);justify-self:center;text-align:center}
+    & #main .hero .name {letter-spacing:-.036em}
+    & #main .hero .name-cn {display:table;margin:18px auto 0;letter-spacing:.38em;border:none;padding:0 0 0 .38em;color:var(--accent)}
+    & #main .hero .name-cn::before,& #main .hero .name-cn::after {content:"";display:inline-block;vertical-align:middle;width:48px;height:1px;margin:0 14px;background:linear-gradient(90deg,transparent,currentColor)}
+    & #main .hero .name-cn::after {rotate:180deg}
+    & #main .hero .role {margin-top:16px;font-weight:500}
+    & #main .hero .bio {margin:17px 0 12px;text-wrap:balance;color:#d8ebde}
+    & #main .hero .contact {justify-content:center}
+    & #main .field-actions {bottom:40px;color:#e5ca90}
+    & #main .field-actions button {font:400 16px var(--font-display);border-radius:50px;letter-spacing:.04em}
+    & #main .section-nav {font:400 16px var(--font-display);border-block:1px solid #b3955d64}
+    & #main .content {border:0}
+    & #main .content .entry {padding:0 0 20px 24px;border-left:1px solid #987a48}
+    & #main .content .entry::after {content:"";position:absolute;top:0;left:-6px;width:10px;height:15px;border:1px solid var(--accent);background:radial-gradient(ellipse,#092338 27%,#22ae9f 30% 53%,#be8847 57%);border-radius:50%}
+    & #main .content .entry-title {font:400 clamp(20px,1.8vw,25px)/1.36 var(--font-display);letter-spacing:.006em}
+    @media(max-width:900px){
+        & #main .hero {min-height:0;padding:0 0 16px}
+        & #main .hero .nature-art {position:relative;grid-area:1/1;height:clamp(230px,56vw,310px)}
+        & #main .hero :is(.name,.role,.bio,.contact) {width:min(90%,530px)}
+        & #main .hero .contact {justify-content:space-between}
+        & #main .hero .name {margin-top:16px}
+        & #main .hero .role {margin-top:9px}
+        & #main .hero .bio {margin:12px 0}
+        & #main .hero .name-cn {margin-top:12px}
+        & #main .field-actions {bottom:7px;background:#031b20ee;padding:3px 4px 3px 14px;border-radius:45px}
+        & #main .section-nav {font-size:14px}
+    }
+}
+/* A luminous mineral seam divides the masthead from the research index. */
+html[data-folio="19"][data-layout][data-theme="nat-prism"] {
+    --bg:#100d24;--fg:#f6f0ff;--accent:#e1baff;--wash:#312763;
+    & body {background:radial-gradient(ellipse at 75% 0%,#36214d,transparent 720px),var(--bg)}
+    & #main .hero {grid-template-columns:46% 54%;padding:clamp(48px,6vw,96px) var(--inset) 0}
+    & #main .hero .name {grid-area:1/1;align-self:end;font-weight:320;letter-spacing:-.058em}
+    & #main .hero .surname {font-weight:730;color:#df9fef}
+    & #main .hero .role {grid-area:2/1;margin:13px 0 8px;max-width:94%;font-weight:400}
+    & #main .hero .contact {grid-area:3/1;align-self:start;gap:0 16px}
+    & #main .hero .bio {grid-area:1/2/4/3;color:#e3daef;padding-left:3vw;border-left:1px solid #dcacfb55;line-height:1.55}
+    & #main .hero .nature-art {grid-area:4/1/5/-1;width:100vw;margin:12px calc(-1 * var(--inset)) 0;height:clamp(325px,31vw,474px)}
+    & #main .field-actions {background:#110e27dd;border:1px solid #edd2ff70;padding:4px 4px 4px 18px;backdrop-filter:blur(10px);bottom:24px}
+    & #main .field-actions button {color:#17112e;background:#e3c1ff;border:none}
+    & #main .section-nav {justify-content:flex-start;gap:clamp(12px,4vw,54px);font:500 13px var(--font-display)}
+    & #main .section-nav a::after {content:"↘" / "";margin-left:8px}
+    & #main .content {background:none}
+    & #main .content .entry {border-block-start:1px solid #ad8cdc61;padding:19px 12px;background:linear-gradient(130deg,#ad8cdc18,transparent 70%)}
+    & #main .content .entry-badge {color:#f4b7e0;font-weight:500}
+    @media(max-width:1100px) {
+        & #main .hero .contact-link .icon {display:none}
+    }
+    @media(max-width:870px){
+        & #main .hero {padding:36px 0 12px;grid-template-columns:minmax(0,1fr)}
+        & #main .hero .name {grid-area:1/1}
+        & #main .hero .role {grid-area:2/1;margin:9px 0}
+        & #main .hero .nature-art {grid-area:3/1;margin:0 0 8px;width:100%;height:clamp(230px,63vw,324px)}
+        & #main .hero .bio {grid-area:4/1;border:0;padding:0}
+        & #main .hero .contact {grid-area:5/1;margin-top:10px;gap:0}
+        & #main .hero .contact-link .icon {display:block}
+        & #main .section-nav {gap:0;justify-content:space-between;font-size:12px}
+        & #main .section-nav a::after {display:none}
+        & #main .field-actions {bottom:5px}
+    }
+}
+/* A broken spiral passes behind the translucent paper. */
+html[data-folio="19"][data-layout][data-theme="nat-ginkgo"] {
+    --bg:#fffaf0;--fg:#492610;--accent:#934017;
+    & body {background:var(--bg)}
+    & #main .hero {min-height:632px;padding:54px var(--inset);align-content:center;background:linear-gradient(132deg,#fff9eb,#fff3d1 60%,#ffde8b)}
+    & #main .hero .nature-art {position:absolute;inset:0}
+    & #main .hero-text {display:block;position:relative;width:min(47%,520px);z-index:1;padding:28px 36px;border-left:2px solid #a65e1d;background:linear-gradient(90deg,#fffaf0ed 72%,#fff9ebc7);backdrop-filter:blur(9px)}
+    & #main .hero .name {letter-spacing:-.064em}
+    & #main .hero .name-cn {letter-spacing:.15em;padding:6px 8px;rotate:0;vertical-align:.36em}
+    & #main .hero .role {margin:15px 0 20px;font-weight:570}
+    & #main .hero .bio {color:#553922}
+    & #main .hero .contact {width:100%;justify-content:space-between;margin:16px 0 0;gap:0}
+    & #main .field-actions {left:auto;transform:none;right:var(--inset);bottom:26px;border-radius:34px;background:#fff8e8dd;padding:3px 3px 3px 15px;backdrop-filter:blur(6px)}
+    & #main .field-actions button {font:italic 500 16px var(--font-display);color:#fff7db;background:#7a3813;border-radius:30px}
+    & #main .section-nav {justify-content:flex-start;font:italic 560 17px var(--font-display)}
+    & #main .content .entry-title {font:italic 550 clamp(20px,2.1vw,29px)/1.33 var(--font-display)}
+    & #main .content .entry {padding:17px 0;border-top:1px solid #a7693755}
+    & #main .content .entry-badge {background:none;padding:0;color:#924100;letter-spacing:.06em;font-size:13px}
+    @media(min-width:871px) and (max-width:1110px){
+        & #main .hero-text {padding:22px 20px;width:50%}
+        & #main .hero .contact-link .icon {display:none}
+    }
+    @media(max-width:870px){
+        & #main .hero {padding:0 0 12px;min-height:0;background:linear-gradient(#ffeec0,var(--bg) 60%)}
+        & #main .hero-text {display:contents}
+        & #main .hero .contact {width:min(90%,440px)}
+        & #main .hero .nature-art {position:relative;height:clamp(264px,73vw,380px);grid-area:1/1}
+        & #main .hero .name {margin:8px 0 0}
+        & #main .hero .role {margin:10px 0}
+        & #main .field-actions {bottom:8px}
+        & #main .section-nav {justify-content:space-between;font-size:14px}
+    }
+}
+/* The university line rides the light just above the shoal. */
+html[data-folio="19"][data-layout][data-theme="nat-reef"] {
+    --bg:#f3fffb;--fg:#04364b;--accent:#006068;
+    & body {background:var(--bg)}
+    & #main .hero {grid-template-columns:1.15fr 1fr;background:linear-gradient(#c1fff0 12%,#89eee4 56%,var(--bg) 60%)}
+    & #main .hero .name {grid-area:1/1;letter-spacing:-.066em;margin:42px 0 0 var(--inset);text-transform:none;line-height:1.1}
+    & #main .hero .name-cn {background:#064357;border-radius:99px;rotate:0;letter-spacing:.13em;padding:4px 9px;vertical-align:.45em}
+    & #main .hero .role {grid-area:2/1;margin:9px 0 18px var(--inset);color:#074358}
+    & #main .hero .contact {grid-area:1/2/3/3;margin:44px var(--inset) 0 0;justify-self:end;gap:0 20px}
+    & #main .hero .contact-link {font-weight:700}
+    & #main .hero .nature-art {grid-area:3/1/4/-1;height:clamp(388px,35vw,546px)}
+    & #main .hero .bio {grid-area:4/1/5/-1;display:grid;grid-template-columns:1.6fr 1fr;gap:5%;padding:33px var(--inset) 20px;background:var(--bg);width:100%}
+    & #main .hero .bio p {margin:0}
+    & #main .field-actions {color:#e5ffff;background:#022d48df;border-radius:36px;padding:4px 4px 4px 16px}
+    & #main .field-actions button {background:#fff6be;color:#004464;border:none;border-radius:32px}
+    & #main .section-nav {justify-content:space-between;letter-spacing:.035em;font-weight:750;border-block:2px solid var(--fg)}
+    & #main .content {border:0}
+    & #main .content .entry {padding:20px 22px;border-radius:5px 38px 5px 5px;background:#e0f6ef;border-left:4px solid #0c908f}
+    & #main .content .entry-badge {font-weight:780}
+    @media(min-width:871px) and (max-width:1120px){
+        & #main .hero .contact-link .icon {display:none}
+        & #main .hero .contact {gap:0 14px}
+    }
+    @media(max-width:870px){
+        & #main .hero {grid-template-columns:minmax(0,1fr);background:linear-gradient(#c1fff0 20%,var(--bg) 53%)}
+        & #main .hero .name {margin:32px 0 0}
+        & #main .hero .role {margin:8px 0 12px}
+        & #main .hero .nature-art {height:clamp(288px,79vw,420px)}
+        & #main .hero .bio {grid-area:4/1;display:block;width:min(90%,560px);padding:21px 0 5px}
+        & #main .hero .bio p+p {margin-top:11px}
+        & #main .hero .contact {grid-area:5/1;margin:8px 0 14px;justify-self:center;gap:0}
+    }
+}
+/* A tabletop tree between the signature and the author's note. */
+html[data-folio="19"][data-layout][data-theme="nat-bonsai"] {
+    --bg:#faf5e8;--fg:#193735;--accent:#914321;
+    & body {background:var(--bg)}
+    & #main .hero {grid-template-columns:24% 40% 30%;column-gap:3%;padding:56px var(--inset) 36px}
+    & #main .hero .nature-art {grid-area:1/2/4/3;height:clamp(430px,36vw + 68px,520px)}
+    & #main .hero .name {grid-area:1/1;align-self:end;letter-spacing:-.067em;font-weight:490}
+    & #main .hero .name-cn {writing-mode:vertical-rl;vertical-align:top;position:absolute;top:1px;left:0;transform:translateY(-125%);margin:0;letter-spacing:.1em;padding:6px 3px}
+    & #main .hero .surname {display:block;color:var(--fg)}
+    & #main .hero .role {grid-area:2/1;align-self:center;padding-top:13px;max-width:88%;font-weight:550}
+    & #main .hero .contact {grid-area:3/1;align-self:start;display:grid;grid-template-columns:auto auto;gap:0 20px;margin-top:20px;padding-top:10px;border-top:1px solid #946a4966}
+    & #main .hero .bio {grid-area:1/3/4/4;font:420 clamp(17px,1.53vw,21px)/1.55 var(--font-display);color:#29423f}
+    & #main .hero .bio strong {font-weight:580}
+    & #main .field-actions {color:#773820;bottom:4px}
+    & #main .field-actions button {font:480 16px var(--font-display);border-color:#8d4a2e73}
+    & #main .section-nav {display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-block:1px solid #a69985;font:500 17px var(--font-display)}
+    & #main .section-nav a {justify-content:center;border-right:1px solid #a699854f}
+    & #main .section-nav a:last-child {border:0}
+    & #main .content {border:none}
+    & #main .content .entry {border-top:1px solid #9987647d;padding:18px 0}
+    & #main .content .entry-badge {margin-bottom:5px;border:1px solid #b1604277;border-radius:0;padding:4px 7px;font-size:11px}
+    @media(max-width:960px){
+        & #main .hero {grid-template-columns:minmax(0,1fr);padding:28px 0 15px;gap:0}
+        & #main .hero :is(.name,.role,.bio,.contact) {justify-self:center;width:min(90%,518px);text-align:center}
+        & #main .hero .surname {display:inline}
+        & #main .hero .name-cn {writing-mode:horizontal-tb;position:static;transform:none;vertical-align:.24em;margin-left:9px;padding:4px}
+        & #main .hero .role {grid-area:2/1;padding:8px 0 0}
+        & #main .hero .nature-art {grid-area:3/1;margin:24px 0;justify-self:center;width:min(86%,420px);height:min(calc(86vw + 60px),480px)}
+        & #main .hero .bio {grid-area:4/1;text-align:left;font-size:16px}
+        & #main .hero .contact {grid-area:5/1;display:flex;gap:0;justify-content:space-between;margin:12px 0 0;padding:0;border:0;max-width:440px}
+        & #main .section-nav {display:flex;justify-content:space-between;font-size:15px}
+        & #main .section-nav a {border:0}
+    }
+}
+}

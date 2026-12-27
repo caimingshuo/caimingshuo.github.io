@@ -219,6 +219,8 @@ html[data-theme="pixel"] { --signature: "Name Pixel"; }
 
 /* ---- Theme switcher ------------------------------------------------------ */
 /* One palette per theme. Keep system fonts, even on the display-heavy pages. */
+/* Leave focused links above the floating theme controls. */
+html.js { scroll-padding-bottom: max(76px, calc(52px + env(safe-area-inset-bottom))); }
 .theme-switcher {
     --edge: 20px;
     --line: color-mix(in srgb, var(--switcher-fg) 14%, transparent);
@@ -432,6 +434,7 @@ html[data-theme="pixel"] { --signature: "Name Pixel"; }
     border-radius: inherit;
 }
 .theme-switcher-swatch::after { content: ""; box-shadow: inset 0 0 0 1px var(--line); }
+.theme-switcher-swatch picture { display:contents; }
 .theme-switcher-shot { object-fit: cover; object-position: top; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .theme-switcher-option:hover .theme-switcher-swatch {
@@ -507,6 +510,44 @@ html[data-theme="pixel"] { --signature: "Name Pixel"; }
     margin-right: .55em;
     font: 500 10px/1.4 ui-monospace, monospace;
     opacity: .75;
+}
+/* The guide exposes interaction instructions on touch screens, where
+   title tooltips are not available. Both views share the same image nodes. */
+.theme-switcher .theme-switcher-guide {
+    display:grid;
+    width:34px;
+    height:34px;
+    place-items:center;
+    border-radius:10px;
+    background:var(--wash);
+}
+.theme-switcher-guide .icon { font-size:17px; }
+.theme-switcher .theme-switcher-guide:hover { background:var(--switcher-hover); }
+.theme-switcher-guide[aria-pressed="true"] .icon:first-child,
+.theme-switcher-guide[aria-pressed="false"] .icon:last-child,
+.theme-switcher-tip { display:none; }
+.theme-switcher-panel.has-guide .theme-switcher-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.theme-switcher-panel.has-guide .theme-switcher-option {
+    grid-template-rows:auto auto 1fr;
+    align-items:start;
+    gap:5px;
+    padding:8px;
+    text-align:left;
+}
+.has-guide .theme-switcher-name { font-size:16px; font-weight:650; margin-top:4px; }
+.has-guide .theme-switcher-tip { display:block; font:400 13px/1.45 system-ui,sans-serif; opacity:.8; }
+@media(max-width:510px) {
+    .theme-switcher-panel.has-guide .theme-switcher-grid { grid-template-columns:minmax(0,1fr); gap:10px; }
+    .theme-switcher .theme-switcher-guide { flex:none; }
+    .theme-switcher-panel.has-guide .theme-switcher-option {
+        grid-template-columns: 41% minmax(0,1fr);
+        grid-template-rows:1fr auto auto 1fr;
+        gap:5px 14px;
+    }
+    .has-guide .theme-switcher-swatch { grid-area:1/1/5/2; aspect-ratio:256/554; }
+    .has-guide .theme-switcher-name { grid-area:2/2; white-space:normal; }
+    .has-guide .theme-switcher-tip { grid-area:3/2; text-wrap:pretty; }
+    .has-guide .theme-switcher-check { right:12px; top:13px; }
 }
 @media (max-width: 755px) {
     .theme-switcher-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }

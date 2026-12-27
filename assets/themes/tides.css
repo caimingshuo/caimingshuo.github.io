@@ -41,7 +41,7 @@ html[data-theme="tides"] .tides-art {
 html[data-theme="tides"] .tides-art canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 html[data-theme="tides"] .name {
     color: #f4fbf7;
-    margin-left: -.035em;
+    margin-left: 0;
     font: italic 405 clamp(2rem, 7.65vw, 6.5rem)/1.06 var(--font-display);
     letter-spacing: -.045em;
     word-spacing: .055em;
@@ -239,4 +239,27 @@ html[data-theme="tides"] .tides-art button {
 html[data-theme="tides"] .tides-art button:hover { border-color:#a9f5ee }
 @media(max-width:850px){
     html[data-theme="tides"] .tides-art button {left:50%;bottom:9%}
+}
+
+/* Horizon from edge to edge. */
+html[data-theme=tides] {
+    --bg:#030f20;
+    .hero {padding:84px 0 32px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto;text-align:center}
+    .hero-text {display:contents}
+    .role {margin:12px 5% 0}
+    .hero .tides-art {grid-row:3;position:relative;z-index:auto;pointer-events:auto;width:100%;height:clamp(300px,34vw,525px);
+        mask-image:none;background:radial-gradient(ellipse at 50% 47%,#0f4a6c66,transparent 66%)}
+    .tides-art canvas:last-of-type {cursor:crosshair;touch-action:pan-y;outline-offset:-4px}
+    .tides-art canvas:focus-visible {outline:1px solid var(--accent)}
+    .hero .tides-art button {left:50%;bottom:3%;background:#072237e3}
+    .tides-art::after {content:"Drag the moon";position:absolute;bottom:6%;left:var(--tide-edge);font:12px var(--font-mono);color:#aedbdc;pointer-events:none}
+    .bio {max-width:81ch;margin:22px auto 0;width:88%;text-wrap:balance}
+    .bio p+p {margin-top:9px}
+    .contact {justify-content:center;margin:14px 4% 0}
+    @media(max-width:620px){
+        .hero {padding-top:70px}
+        .bio {text-align:left;text-wrap:pretty;margin-top:14px}
+        .contact {justify-content:space-between;margin-inline:6%}
+        .hero .tides-art button {left:auto;right:6%;transform:none}
+    }
 }

@@ -766,42 +766,41 @@ html[data-theme="scrollworld"] .page .hero .name .name-cn {font-size:15px}
     html[data-theme="scrollworld"] .page .hero .name .name-cn {font-size:14px}
 }
 
-/* The first scene is a full-width drive. The printed card and the scroll
-   deck remain in normal flow above the road, including the compact view. */
+/* Night drive. The masthead, road and end credits share one horizon. */
 html[data-theme="scrollworld"] .scrollworld-art {display:none}
 @media screen {
-    html[data-theme="scrollworld"] .hero:has(.scrollworld-art canvas) {
-        justify-items:start;
-        min-height:max(650px,var(--scene-h));
-        padding:7vh 0 7vh clamp(30px,5vw,120px);
-        .scrollworld-art {
-            position:absolute;
-            inset:0;
-            display:block;
-            z-index:0;
-        }
-        .scrollworld-art canvas {
-            width:100%;
-            height:100%;
-            display:block;
-            touch-action:pan-y;
-            cursor:grab;
-        }
+    html.js[data-theme="scrollworld"] .page .hero:has(.scrollworld-art canvas) {
+        background:linear-gradient(#100d34 65%,#170e2e);
+        display:grid;align-content:start;justify-items:center;gap:0;
+        padding:clamp(24px,4vh,50px) 0 26px;min-height:0;
+        animation:none;perspective:none;
+        .hero-text {display:contents;color:var(--cream)}
+        .hero-text::before,.name-cn::after {display:none}
+        .name {text-align:center;width:auto;color:#fff3d2;transform:skew(-9deg);text-shadow:1px 2px #ff518d,2px 5px #711f6a,0 0 28px #fd5d8466}
+        .surname {color:#ffab89}
+        .name-cn {color:#ffcaa9;display:inline-block;letter-spacing:.17em;margin:0 0 0 .5em;font-weight:700}
+        .role {color:#ffc5ae;text-align:center;max-width:86%;margin:13px 0 0}
+        .scrollworld-art {grid-row:3;display:block;position:relative;width:100%;height:clamp(390px,57svh,670px)}
+        .scrollworld-art canvas {display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
         .scrollworld-art canvas:active {cursor:grabbing}
         .scrollworld-art canvas:focus-visible {outline:2px solid var(--cream);outline-offset:-5px}
-        .hero-text {width:min(43vw,590px);padding:clamp(25px,2.5vw,44px);border-radius:19px;background-color:#fff6ecfa}
-        .hero-text::before {display:none}
-        .hero-text .name {width:100%;text-wrap:balance}
-        .hero-text .bio p {font-size:clamp(16px,1.18vw,18px)}
-        .contact {gap:8px}
-        .contact-link {font-size:13px;padding:8px 10px}
+        .bio {margin:21px auto 0;display:grid;grid-template-columns:1.62fr 1fr;gap:5%;max-width:min(72%,944px)}
+        .bio p {margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.51}
+        .bio strong {color:#ffc6a9}
+        .contact {justify-content:center;margin-top:17px;gap:8px}
+        .contact-link {background:none;color:#ffe4cd;border-color:#ffb98173;padding:8px 15px;font-family:var(--font-mono);font-size:13px}
         .contact-link .icon {display:none}
+        .contact-link:hover {color:#fff;background:#57355b}
+        .drive-score {position:absolute;bottom:5%;left:5%;display:flex;align-items:center;gap:10px;color:#7afafa;font:600 13px var(--font-mono);letter-spacing:.05em;text-shadow:0 2px 4px #100d34}
+        .drive-score::before {content:"";width:13px;height:13px;transform:rotate(45deg);background:#69f2ff;box-shadow:inset 2px 2px white,inset -3px -3px #027ad4,0 0 14px #74f7ff}
+        .drive-controls {left:50%;bottom:2.5%;border-radius:9px}
+        .drive-controls button {border-radius:6px}
     }
     html[data-theme="scrollworld"] .hero:has(.scrollworld-art canvas)::before,
     html[data-theme="scrollworld"] .hero:has(.scrollworld-art canvas)::after {animation:none;display:none}
     html[data-theme="scrollworld"] .section-nav a {text-shadow:0 0 3px #170627,0 1px 8px #170627}
     html[data-theme="scrollworld"] .drive-controls {
-        position:absolute;left:67.3%;bottom:8%;translate:-50% 0;
+        position:absolute;translate:-50% 0;
         background:#19102ade;border:1px solid #f6a78788;box-shadow:0 8px 24px #0d0826aa;
         border-radius:35px;display:flex;align-items:center;gap:5px;padding:4px;
     }
@@ -819,30 +818,26 @@ html[data-theme="scrollworld"] .scrollworld-art {display:none}
     html[data-theme="scrollworld"] .drive-controls button[aria-pressed="true"] {background:var(--cream)}
     html[data-theme="scrollworld"] .drive-controls svg {width:23px;fill:none;stroke:currentColor;stroke-width:1.8}
 }
-@media screen and (min-width:861px) and (max-width:1100px) {
-    html[data-theme="scrollworld"] .hero:has(.scrollworld-art canvas) {
-        padding-left:24px;
-        .hero-text {width:43vw;padding:22px}
-        .hero-text .contact {gap:6px}
-        .hero-text .contact-link {padding-inline:7px;font-size:12px}
-    }
-}
 @media screen and (max-width:860px) {
-    html[data-theme="scrollworld"] .hero:has(.scrollworld-art canvas) {
-        display:flex;flex-direction:column;gap:0;min-height:0;
-        padding:0 0 7vh;justify-content:start;align-items:stretch;
-        .scrollworld-art {order:-1;position:relative;width:100%;height:clamp(308px,82vw,460px)}
-        .drive-controls {left:50%;bottom:3%;padding:2px}
-        .drive-controls button {width:40px;height:38px}
-        .drive-controls button[aria-pressed] {width:80px}
-        .hero-text {width:auto;margin:8px 38px 0 13px;padding:22px clamp(16px,5vw,32px);justify-self:center}
-        .hero-text .role {margin-top:12px}
-        .hero-text .name-cn {margin-top:12px}
-        .hero-text .bio p {font-size:15.5px;line-height:1.51}
-        .hero-text .contact-link {font-size:13px;padding-inline:6px}
+    html.js[data-theme="scrollworld"] .page .hero:has(.scrollworld-art canvas) {
+        .name {max-width:92%;transform-origin:center}
+        .role {font-size:12px}
+        .scrollworld-art {height:clamp(330px,92vw,452px)}
+        .drive-controls {padding:2px;bottom:4%}
+        .drive-controls button {width:39px;height:38px}
+        .drive-controls button[aria-pressed] {width:76px}
+        .drive-score {top:6%;bottom:auto;left:6%;font-size:11px}
+        .bio {max-width:88%;display:block;padding-right:13px;margin-top:10px}
+        .bio p {font-size:15.5px}
+        .bio p+p {margin-top:11px}
+        .contact {width:88%;padding-right:12px}
+        .contact-link {padding:8px 5px;font-size:12px}
     }
 }
 @media (prefers-reduced-motion:no-preference) {
     html[data-theme="scrollworld"] .drive-controls button {transition:scale .2s,background-color .2s}
     html[data-theme="scrollworld"] .drive-controls button:active {scale:.93}
+}
+@media screen {
+    html[data-theme="scrollworld"] .hero .bio .mark {color:#ffad96;background:#642344}
 }

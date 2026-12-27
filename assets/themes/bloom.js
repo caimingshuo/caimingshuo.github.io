@@ -15,6 +15,7 @@ window.HomepageBloom = function (host) {
         uniform vec2 rotation;
         uniform float opening;
         uniform bool lightPass;
+        uniform float cultivar;
         varying vec3 uv, normal, shadowPos;
         varying float variety;
 
@@ -31,7 +32,10 @@ window.HomepageBloom = function (host) {
             float base=.30+.7*stagger;
             float spread=(.50+.41*layer)*(.68+.32*stagger);
             float width=pow(max(.0001,sin(3.14159*pow(t,1.33))),.5);
-            float lateral=v*spread*width;
+            // Narrow the blade and twist its axis as the cultivar changes.
+            width=pow(width,1.+cultivar*1.7);
+            angle+=cultivar*(.62*t+.11*sin(seed));
+            float lateral=v*spread*width*(1.-cultivar*.58);
             float ripple=(sin(v*8.+phase+.9*t)+.52*cos(v*15.+1.4*phase))*smoothstep(0.,.5,width);
             float fold=sin(lateral*6.+phase+.52*t);
             float edge=smoothstep(.68,1.,t);
@@ -44,6 +48,7 @@ window.HomepageBloom = function (host) {
             float height=mix(-.44+.20*layer,tip,1.-pow(1.-t,1.55));
             height+=.08*reach*width*v*v+.048*v*width;
             height+=.018*fold*t+.017*ripple*t*t-.028*rim*(.2+reach);
+            height+=cultivar*reach*(.21*edge-.13*width+.12*width*v*v);
             angle+=lateral+.048*edge+(.025+.024*layer)*fold;
             return vec3(radius*cos(angle),radius*sin(angle),height);
         }
@@ -81,6 +86,7 @@ window.HomepageBloom = function (host) {
         precision highp float;
         uniform sampler2D shadows;
         uniform bool lightPass;
+        uniform float cultivar;
         varying vec3 uv, normal, shadowPos;
         varying float variety;
         float shade() {
@@ -110,6 +116,9 @@ window.HomepageBloom = function (host) {
             vec3 dark=vec3(.55,.072,.16);
             vec3 mid=vec3(.98,.35,.43);
             vec3 high=vec3(1.,.84,.78);
+            dark=mix(dark,vec3(.21,.08,.47),cultivar);
+            mid=mix(mid,vec3(.61,.46,.98),cultivar);
+            high=mix(high,vec3(.94,.98,1.),cultivar);
             vec3 col=mix(dark,mid,smoothstep(.14,.6,tone));
             col=mix(col,high,smoothstep(.55,1.,tone));
             col+=.072*rim+.032*pow(diffuse,8.)+.016*stria+.021*(grain-.5);
@@ -134,6 +143,7 @@ window.HomepageBloom = function (host) {
     const lightPass = gl.getUniformLocation(program, 'lightPass');
     const rotation = gl.getUniformLocation(program, 'rotation');
     const opening = gl.getUniformLocation(program, 'opening');
+    const cultivar = gl.getUniformLocation(program, 'cultivar');
     const petals = 53, length = 31, width = 34;
     const coords = [], faces = [];
     for (let i = 0; i < petals; i++) {
@@ -184,6 +194,7 @@ window.HomepageBloom = function (host) {
     function paint(spin, pitch, open) {
         gl.uniform2f(rotation, spin, pitch);
         gl.uniform1f(opening, open);
+        gl.uniform1f(cultivar, kind);
         gl.bindTexture(gl.TEXTURE_2D, null);
         gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
         gl.viewport(0, 0, mapSize, mapSize);
@@ -210,7 +221,42 @@ window.HomepageBloom = function (host) {
     controls.className = 'bloom-controls';
     controls.innerHTML = '<button type="button" aria-label="Rotate peony 45 degrees" title="Rotate peony">↻</button>' +
         '<span>Bud</span><input aria-label="Flower opening" type="range" min="0" max="100" value="91"><span>Bloom</span>';
-    host.append(canvas, controls);
+    const switcher=document.createElement('button');
+    switcher.type='button';
+    switcher.className='graft';
+    switcher.title='Switch petal shape and color';
+    switcher.dataset.kind='coral';
+    switcher.textContent='Violet';
+    controls.append(switcher);
+    // Botanical engraving. Reuse a single veined blade at different scales.
+    const sprig=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    sprig.setAttribute('viewBox','-500 -230 1000 460');
+    sprig.setAttribute('aria-hidden','true');
+    const veins=Array.from({length:19},(_,i)=>{
+        const u=(i+1)/21, x=158*u, h=24*Math.sin(Math.PI*u);
+        return `M${x} ${-h*.45} q12 -2 17 ${-h-.5} M${x} ${-h*.45} q7 9 17 ${h*.85}`;
+    }).join(' ');
+    sprig.innerHTML=`<defs>
+        <path id="bloom-blade" d="M0 0 Q64 -67 168 0 Q69 35 0 0"/>
+        <clipPath id="bloom-clip"><use href="#bloom-blade"/></clipPath>
+        <g id="bloom-leaf" fill="#718161">
+            <use href="#bloom-blade"/>
+            <path d="M0 0 Q64 -67 168 0 Q89 -21 0 0" fill="#9aab81"/>
+            <path d="M0 0 Q89 -21 168 0 ${veins}" clip-path="url(#bloom-clip)" stroke="#f2eac5" fill="none" stroke-width=".8"/>
+        </g>
+        <g id="bloom-branch">
+            <path d="M0 0 Q170 110 340 0 M174 54 Q270 52 327 102" fill="none" stroke="#687352" stroke-width="3"/>
+            <use href="#bloom-leaf" transform="translate(312 16) rotate(-40)"/>
+            <use href="#bloom-leaf" transform="translate(216 47) rotate(-60) scale(.82)"/>
+            <use href="#bloom-leaf" transform="translate(274 32) rotate(1) scale(1.2)"/>
+            <use href="#bloom-leaf" transform="translate(245 60) rotate(28)"/>
+            <use href="#bloom-leaf" transform="translate(163 53) rotate(54) scale(.85)"/>
+            <use href="#bloom-leaf" transform="translate(195 50) rotate(-28) scale(.7)"/>
+        </g>
+        </defs>
+        <use href="#bloom-branch" transform="rotate(-13)"/>
+        <use href="#bloom-branch" transform="rotate(170)"/>`;
+    host.append(sprig,canvas, controls);
     const slider = controls.querySelector('input');
     const button = controls.querySelector('button');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -221,6 +267,16 @@ window.HomepageBloom = function (host) {
     let raf = 0, visible = true, drag, last = 0;
     let spin = .13, target = spin, pitch = -.485, tilt = pitch;
     let amount = reduce.matches ? .91 : .29, goal = .91;
+    let kind=0, wanted=0;
+    listen(switcher,'click',()=>{
+        intro=false;
+        wanted=1-wanted;
+        switcher.textContent=wanted?'Coral':'Violet';
+        switcher.dataset.kind=wanted?'violet':'coral';
+        target+=tau/5;
+        updateAngle();
+        schedule();
+    });
     let intro = !reduce.matches;
     const updateAngle = () => canvas.setAttribute('aria-valuenow', target === tau ? 360 : Math.round(((target % tau) + tau) % tau / tau * 360));
     function schedule() {
@@ -234,7 +290,9 @@ window.HomepageBloom = function (host) {
         spin += (target - spin) * ease;
         pitch += (tilt - pitch) * ease;
         amount += (goal - amount) * ease;
-        const moving = Math.abs(target-spin) + Math.abs(tilt-pitch) + Math.abs(goal-amount) > .002;
+        kind+=(wanted-kind)*ease;
+        sprig.style.transform='translate(-50%,-50%) rotate('+4*Math.sin(spin)+'deg) scale('+(.8+amount*.2)+')';
+        const moving = Math.abs(wanted-kind)+Math.abs(target-spin) + Math.abs(tilt-pitch) + Math.abs(goal-amount) > .002;
         if (!moving) {
             intro = false;
             spin = target;

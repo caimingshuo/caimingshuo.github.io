@@ -3,15 +3,15 @@ import {orbit} from './stage.js?v=103';
 export const markup=`
     <canvas class="river-view" aria-hidden="true"></canvas>
     <canvas class="wish-sky" aria-hidden="true"></canvas>
-    <div class="hanging-lamp">
-        <canvas class="model" tabindex="0" role="button" aria-label="Release a sky lantern. Drag the red lantern to guide the breeze."></canvas>
+    <div class="ferry">
+        <canvas class="model" tabindex="0" role="button" aria-label="Release a sky lantern. Drag to turn the lantern boat."></canvas>
     </div>
-    <button type="button" class="light-wish">
+    <div class="fleet"><button type="button" class="light-wish">
         <svg viewBox="0 0 20 24" aria-hidden="true"><path d="M4 2Q10 0 16 2Q18 8 15 18Q10 15 5 18Q2 8 4 2ZM7 20Q10 21 13 20M8 23H12"/></svg>
-        Release a lantern
-    </button>
+        Launch a lantern
+    </button><button type="button" class="sail">Sail east</button></div>
 `;
-export const stillLabel='Pleated red lantern under a moonlit sky';
+export const stillLabel='Lantern festival over the river';
 const {sin,cos,PI}=Math;
 function random(seed){
     return ()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
@@ -42,10 +42,10 @@ function pavilion(c,x,y,s) {
 }
 function landscape({ctx:c,w,h}){
     if(!w||!h)return;
-    const rnd=random(11071),small=w<680,moonX=w*(small?.764:.79),moonY=h*(small?.191:.277);
-    const r=Math.min(h*.125,w*.092),horizon=h*.758;
+    const rnd=random(11071),small=w<680,moonX=w*(small?.827:.86),moonY=h*(small?.16:.228);
+    const r=Math.min(h*.125,w*.092),horizon=h*.644;
     const sky=c.createLinearGradient(0,0,0,h);
-    for(const [p,color] of [[0,'#11152d'],[.26,'#292145'],[.49,'#753653'],[.73,'#f18456'],[.76,'#e87655'],[.9,'#45223b'],[1,'#181225']])sky.addColorStop(p,color);
+    for(const [p,color] of [[0,'#11152d'],[.23,'#34233e'],[.44,'#a34551'],[.63,'#fd985b'],[.76,'#e87655'],[.9,'#45223b'],[1,'#151725']])sky.addColorStop(p,color);
     c.fillStyle=sky;c.fillRect(0,0,w,h);
     for(let i=0;i<w*.3;i++){
         c.fillStyle='rgba(255,232,174,'+rnd()*.74+')';
@@ -96,7 +96,7 @@ function landscape({ctx:c,w,h}){
     }
     c.fillStyle='#211932';c.fillRect(.304*w,horizon-18,.452*w,5);
     const river=c.createLinearGradient(0,horizon,0,h);
-    river.addColorStop(0,'#934052');river.addColorStop(.47,'#41213e');river.addColorStop(1,'#181225');
+    river.addColorStop(0,'#934052');river.addColorStop(.47,'#41213e');river.addColorStop(1,'#151725');
     c.fillStyle=river;c.fillRect(0,horizon,w,h-horizon);
     for(let i=0;i<w*1.53;i++){
         const d=rnd(),y=horizon+d*(h-horizon);
@@ -125,7 +125,13 @@ export function setup(api){
     const {q,on,request,createLayer,reduce,host}=api;
     const valley=createLayer('.river-view'),lights=createLayer('.wish-sky');
     const rnd=random(42),released=[];
-    let time=0,pulse=0;
+    let time=0,pulse=0,port=.61,journey=.61;
+    const sail=q('.sail');
+    on(sail,'click',()=>{
+        port=port===.75?.26:.75;
+        sail.textContent=port===.75?'Sail west':'Sail east';
+        request();
+    });
     const distant=Array.from({length:66},(_,i)=>({x:rnd(),y:rnd(),s:.002+rnd()**3*.024,seed:i*2.7}));
     function launch(){
         const x=.21+rnd()*.58;
@@ -138,26 +144,78 @@ export function setup(api){
     const wind=orbit(api,launch,{gain:2.35,limit:1.55});
     on(q('.light-wish'),'click',launch);
     return {
+        build({plate,rod,disc,ball,box,lathe,group}){
+            const gold='#ffbf50',red='#cf3524',ink='#372337',teal='#193a49',up={axis:'y'};
+            plate([0,-.63,0],[[-3,.28],[-2.28,-.43],[2.28,-.43],[3,.28]],1.46,ink);
+            box([0,-.31,0],[5.95,.114,1.57],gold,.032);
+            for(const side of [-1,1]){
+                for(let i=-8;i<=8;i++) {
+                    const x=i*.3;
+                    ball([x,-.657,.736*side],.059,gold,{steps:6});
+                    if(i%2===0)rod([x,-.25,.677*side],[x,.07,.677*side],.03,red);
+                }
+                rod([-2.57,.08,.68*side],[2.57,.08,.68*side],.047,gold);
+                for(const x of [-1.46,0,1.46])
+                    rod([x,-.27,.563*side],[x,1.063,.563*side],.067,red);
+                for(const x of [-2.75,2.75]){
+                    rod([x,-.28,.498*side],[x*1.11,.081,.498*side],.078,gold);
+                }
+            }
+            box([0,.302,0],[2.71,1.075,.72],'#ff9437',.042);
+            for(let i=-9;i<=9;i++)box([i*.146,.316,0],[.026,1.089,.769],red,.008);
+            for(let j=0;j<2;j++){
+                const width=j?1.28:2.18,y=.916+j*.568;
+                box([0,y+.253,0],[width*1.34,.46,.86],red,.043);
+                for(let i=-13;i<=13;i++){
+                    const x=i*width/13,dy=.265*(i/13)**4;
+                    for(const side of [-1,1]){
+                        rod([x,y+.436+dy,0],[x,y+dy,side*1.14],width*.051,teal);
+                        ball([x,y+dy,side*1.14],width*.04,gold,{steps:5});
+                    }
+                }
+                rod([-width,y+.509,0],[width,y+.509,0],.069,gold);
+            }
+            for(const side of [-1,1])for(let i=-3;i<=3;i++){
+                const x=i*.642,y=.589+.174*(i/3)**4,z=side*1.051;
+                group(()=>[0,0,0,0,0,.093*sin(i*.9+time*2)+.31*pulse],()=>{
+                    ball([x,y,z],[.249,.288,.249],i%2?'#fa3924':'#ff9620',{steps:12});
+                    for(let k=-3;k<=3;k++)disc([x,y+k*.068,z],Math.sqrt(.249**2-(k*.059)**2)+.007,.017,i%2?gold:red,{...up,steps:5});
+                    rod([x,y-.47,z],[x,y+.378,z],.035,gold);
+                },[x,y+.4,z]);
+            }
+        },
         resize(){landscape(valley)},
         frame(dt,quiet){
             const {ctx:c,w,h}=lights,small=w<680;
             if(!quiet){time+=dt*.001;pulse=Math.max(0,pulse-dt/1280);}
+            journey=quiet?port:journey+(port-journey)*(1-Math.exp(-dt/1080));
+            const boatX=.5+(journey-.5)*(w<901?.36:1);
+            host.style.setProperty('--mooring',boatX*100+'%');
             c.clearRect(0,0,w,h);
+            const rad=Math.min(w*(small?.37:.22),h*.48);
+            c.save();c.translate(boatX*w,h*.775);c.scale(1,.132);
+            halo(c,0,0,rad*1.12,'#ec5526');
+            c.restore();
+            for(let i=0;i<72;i++){
+                const x=(sin(i*42)+.12*sin(time+i))*rad*.86;
+                c.fillStyle=i%2?'#ffc36c8a':'#e257278c';
+                c.fillRect(boatX*w+x,h*.771+(i%24)*h*.007,rad*.113,1.59);
+            }
             for(const item of distant){
                 const y=(item.y+time*(.004+.34*item.s))%1;
                 const x=item.x+.014*sin(time*.62+item.seed)+wind.yaw*y*.04;
-                if(x>.29&&x<.71&&y>.28&&y<.85)continue;
+                if(x<.51&&y>.48)continue;
                 if(x>.71&&x<.87&&y>.57&&y<.89)continue;
                 const s=h*item.s*(.53+y*.68);
-                wish(c,x*w,h*(.739-y*.755),s,.21*sin(time*.6+item.seed));
+                wish(c,x*w,h*(.638-y*.71),s,.21*sin(time*.6+item.seed));
             }
             for(const p of released){
                 p.age+=quiet?0:dt/10500;
                 if(p.age>=1)continue;
                 const y=p.age,x=p.x+.06*sin(y*7+p.seed)+wind.yaw*y*.119;
                 const ease=Math.min(1,y*3.5);
-                const px=w*(.5+(x-.5)*ease);
-                const py=h*(.816-.915*y);
+                const px=w*(boatX+(x-boatX)*ease);
+                const py=h*(.472-.554*y);
                 const size=(31-17*y)*(small?.63:1);
                 c.globalAlpha=Math.min(1,.2+y*7);
                 wish(c,px,py,size,-.12*sin(7*y));
@@ -165,8 +223,7 @@ export function setup(api){
                 if(y<.35)halo(c,px,h*.823,size*1.6,'#fa7112');
             }
             const roll=.047*sin(time*1.14)+.13*sin(pulse*PI*2)-wind.yaw*.105;
-            host.style.setProperty('--swing',roll+'rad');
-            return {view:[-.31+wind.yaw,.07,0],t:.56*(quiet?pulse:sin(PI*pulse)**3),run:!quiet};
+            return {view:[-.31+wind.yaw,.15,.038*sin(time*1.14)+roll*.34],size:[6.9,3.67],offset:[0,-.52],t:.56*(quiet?pulse:sin(PI*pulse)**3),run:!quiet};
         }
     };
 }

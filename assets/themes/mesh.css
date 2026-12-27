@@ -192,3 +192,43 @@ html[data-theme="mesh"] .page .hero .name .name-cn {font-size:16px}
     html[data-theme="mesh"] .page .hero .name {font-size:clamp(27px,8.27vw,32px)}
     html[data-theme="mesh"] .page .hero .name .name-cn {font-size:15px}
 }
+
+/* Three-strand model, orthographic insets and a horizontal cutting scale. */
+html[data-theme=mesh] {
+    --paper:#f5f5f1;
+    --fg:#101b36;
+    --accent:#0f4ea1;
+    .work-sample {
+        display:block;background:
+            linear-gradient(#6cbbff15 1px,transparent 1px) center / 24px 24px,
+            linear-gradient(90deg,#6cbbff15 1px,transparent 1px) center / 24px 24px,
+            radial-gradient(ellipse at 62% 45%,#1e518e,#0b2954 52%,#071933)}
+    .work-sample canvas {height:clamp(360px,36vw,520px)}
+    .work-sample figcaption {display:flex;flex-direction:row;padding:7px 16px;justify-content:space-between;
+        background:#05142d9e;border:0;border-top:1px solid #7799c1;gap:8px}
+    .work-sample figcaption>span {display:none}
+    .work-sample .model-plane {flex-direction:row;gap:9px;margin:0 auto 0 0}
+    .model-plane output {font-size:13px}
+    .model-plane input {writing-mode:horizontal-tb;cursor:ew-resize;width:clamp(88px,22vw,300px);height:36px}
+    .work-sample::after {right:22px}
+    .work-sample::before {content:"FIG. 01   /   KNOT LAB"}
+    .work-sample button {width:auto}
+    .work-sample :is(.model-knot,.model-braid) {border:1px solid #96b4db;padding:5px 14px}
+    .work-sample .model-braid {background:#ffce78;color:#13263c;border-color:#ffce78}
+    .work-sample .model-braid:hover {background:#ffe9ac;color:#13263c}
+    .work-sample .model-status {display:none}
+    @media(min-width:981px) {
+        .work-sample .model-status {display:flex;justify-content:space-between;padding:6px 16px;background:#e4e7eb;border:0;color:#263e64}
+    }
+    @media(max-width:820px){
+        .work-sample figcaption {flex-wrap:wrap;justify-content:center;padding:4px 4px 10px;gap:5px}
+        .work-sample .model-plane {width:100%;justify-content:center}
+        .work-sample input {width:58%}
+        .work-sample button:is(.model-knot,.model-braid) {padding:5px 8px}
+        .work-sample button {font-size:clamp(10px,2.95vw,13px)}
+    }
+    @media(max-width:560px) {
+        .work-sample canvas {height:93vw;max-height:395px;margin-top:0}
+        .work-sample {padding-top:28px}
+    }
+}

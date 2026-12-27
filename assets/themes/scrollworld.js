@@ -2,17 +2,18 @@
 // painted once per resize. Only objects within the camera frustum move.
 window.HomepageScrollworld=function(host){
     'use strict';
-    host.innerHTML=`<canvas tabindex="0" aria-label="Sunset highway. Drag to steer or use left and right arrows. Space starts and pauses the drive. Home resets the scene."></canvas>
+    host.innerHTML=`<canvas tabindex="0" aria-label="Sunset highway. Collect five blue diamonds. Drag to steer or use left and right arrows. Space starts and pauses the drive. Home resets the scene."></canvas>
       <div class="drive-controls">
         <button type="button" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
         <button type="button" aria-label="Drive" aria-pressed="false">Drive</button>
         <button type="button" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
-      </div>`;
+        <button type="button" aria-label="Restart drive">↺</button>
+      </div><output class="drive-score" aria-label="Diamonds collected">0 / 5</output>`;
     const canvas=host.querySelector('canvas'),ctx=canvas.getContext('2d');
     const sky=document.createElement('canvas'),bg=sky.getContext('2d');
     if(!ctx||!bg){host.remove();return}
     const {PI,sin,cos,min,max,abs,exp}=Math;
-    const [left,drive,right]=host.querySelectorAll('button');
+    const [left,drive,right,restart]=host.querySelectorAll('button');
     const abort=new AbortController(),opts={signal:abort.signal};
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const compact=matchMedia('(max-width:860px)');
@@ -214,6 +215,47 @@ window.HomepageScrollworld=function(host){
             }
         }
     }
+    // A spinning octahedron sits in the next lane. Its facets and its road
+    // reflection use the same perspective projection as the wheels.
+    const score=host.querySelector('output');
+    let collected=0,gate=0,flash=0;
+    function diamonds(){
+        if(collected===5)return;
+        const lanes=[-1,1,0,1,-1,0];
+        const z=24+gate*34-progress, x=lanes[gate%lanes.length]*1.65;
+        if(z<rear+2.7){
+            gate++;
+            if(abs(steer*1.52-x)<.94){
+                collected++;flash=1;
+                score.textContent=collected===5?'5 / 5  ★':collected+' / 5';
+            }
+            return;
+        }
+        const k=focal/z,level=.98+.105*sin(progress*.35);
+        const top=point(x,level+.63,z),base=point(x,level-.63,z);
+        glow(ctx,...point(x,level,z),1.43*k,1.43*k,'#42eeffbd');
+        glow(ctx,...point(x,.01,z),1.12*k,.22*k,'#42eeffbc');
+        const ring=[];
+        for(let i=0;i<4;i++){
+            const a=progress*.14+i*PI*.5+.39;
+            ring.push([point(x+.56*cos(a),level,z+.56*sin(a)),sin(a)]);
+        }
+        for(let i=0;i<4;i++){
+            const [a,d]=ring[i],[b,e]=ring[(i+1)%4];
+            if(d+e>0)continue;
+            poly(ctx,[a,top,b],d<e?'#41e1ff':'#ebfffe','#faffff',1);
+            poly(ctx,[a,base,b],d<e?'#007cdb':'#13ceff','#c7f9ff',1);
+        }
+    }
+    function trails(){
+        if(!flash)return;
+        const k=focal/rear;
+        for(let i=0;i<20;i++){
+            const a=i*2.4,r=(1-flash)*1.8+.9;
+            const part=t=>point(1.52*steer+cos(a)*t,.74+sin(a)*t*.56,rear);
+            line(ctx,part(r),part(r+.32),'rgba(135,255,251,'+flash+')',k*.023);
+        }
+    }
     function coupe(){
         const k=focal/rear,angle=.145*(target-steer)+.086*steer;
         const x=1.52*steer;
@@ -282,7 +324,9 @@ window.HomepageScrollworld=function(host){
         camera=steer*.82;
         bend=.0023*sin(route*.036);
         ctx.drawImage(sky,0,0,w,h);
-        road();coupe();
+        road();diamonds();coupe();trails();
+        flash=reduced.matches?0:max(0,flash-dt*.002);
+        if(flash)schedule();
         if(playing||steer!==target||intro>0)schedule();
     }
     function resize(){
@@ -291,9 +335,9 @@ window.HomepageScrollworld=function(host){
         dpr=min(2,devicePixelRatio,2100/w);
         canvas.width=sky.width=Math.round(w*dpr);canvas.height=sky.height=Math.round(h*dpr);
         ctx.setTransform(dpr,0,0,dpr,0,0);bg.setTransform(dpr,0,0,dpr,0,0);
-        vanish=w*(compact.matches?.5:.673);
-        horizon=h*(compact.matches?.46:.495);
-        focal=min(h*.92,w*.72);
+        vanish=w*.5;
+        horizon=h*(compact.matches?.448:.49);
+        focal=min(h*.92,w*.88);
         skyline();schedule();
     }
     function play(value){
@@ -306,8 +350,10 @@ window.HomepageScrollworld=function(host){
         intro=0;target=clamp(target+dir*.5);schedule();
     }
     function reset(){
-        progress=0;target=0;play(false);
+        progress=gate=collected=flash=0;
+        score.textContent='0 / 5';target=0;play(false);
     }
+    restart.addEventListener('click',reset,opts);
     drive.addEventListener('click',()=>play(!playing),opts);
     left.addEventListener('click',()=>move(-1),opts);
     right.addEventListener('click',()=>move(1),opts);

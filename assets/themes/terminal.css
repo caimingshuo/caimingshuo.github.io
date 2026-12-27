@@ -458,7 +458,7 @@ html[data-theme="terminal"] .terminal-art .ascii {
     cursor: grab;
 }
 html[data-theme="terminal"] .terminal-art .ascii:active { cursor: grabbing; }
-@media (min-width: 824px) {
+@media (min-width: 860px) {
     html[data-theme="terminal"] .hero {
         display: grid;
         grid-template-columns: minmax(0,1fr) 24ch;
@@ -473,7 +473,7 @@ html[data-theme="terminal"] .terminal-art .ascii:active { cursor: grabbing; }
     html[data-theme="terminal"] .contact { grid-area: 4 / 1 / 5 / -1; }
     html[data-theme="terminal"] .terminal-art { grid-area: 1 / 2 / 3 / 3; }
 }
-@media (max-width: 823px) {
+@media (max-width: 859px) {
     html[data-theme="terminal"] .hero { display: grid; row-gap: 0; }
     html[data-theme="terminal"] .hero-text { display: contents; }
     html[data-theme="terminal"] .terminal-art { grid-row: 2; margin-top: 10px; }
@@ -570,4 +570,47 @@ html[data-theme="terminal"] .page .hero .name .name-cn {font-size:16px}
 @media (max-width: 760px) {
     html[data-theme="terminal"] .page .hero .name {font-size:clamp(23px,7.24vw,28px)}
     html[data-theme="terminal"] .page .hero .name .name-cn {font-size:15px}
+}
+
+@media screen {
+ html[data-theme=terminal] {
+    --page-width:1160px;--t-screen:#0d1821;--t-rule:#344655;
+    .backdrop {background:radial-gradient(at 90% 15%,#2b5861,#050e1b 80%)}
+    #main {margin-block:20px}
+    #main::before {justify-content:end;padding-right:22px;background-color:#122535}
+    #main .hero {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:20px var(--t-pad)}
+    #main .hero .name {line-height:1.3}
+    #main .hero .role {margin:0}
+    #main .hero .contact {display:flex;flex-wrap:wrap;gap:2px 1.5ch;margin:0;align-self:start}
+    #main .hero .contact::before {width:100%}
+    #main .contact-link::after {display:none}
+    #main .contact-link span {width:auto}
+    #main .hero .terminal-art {margin:0;grid-area:3/1;align-content:center;padding:9px 0 12px;gap:6px;
+        background:radial-gradient(ellipse,#202f42,#0a1019 86%);border:1px solid var(--t-rule)}
+    #main .terminal-art .ascii {font-size:clamp(5.4px,2vw,9.4px);line-height:1.01;letter-spacing:0}
+    #main .terminal-art .modes {display:flex;gap:3px}
+    #main .modes button {padding:3px 1ch;font-size:13px;line-height:27px;border-radius:0}
+    #main .modes button[aria-pressed=true] {background:#75edcb;color:#09272b}
+    #main .section-nav {margin:0 var(--t-pad);background:#18333e;justify-content:space-around}
+    #main .entry {background:linear-gradient(90deg,#1d354180,transparent);padding-block:18px;margin-top:10px}
+    #main .entry-title {color:#9ae7db;font-size:18px}
+    #main .entry::before,#main .entry::after {top:18px}
+    @media(min-width:860px) {
+        #main .hero {grid-template-columns:minmax(0,1fr) 39%;gap:15px 3%}
+        #main .hero .terminal-art {grid-area:2/2/4/3}
+        #main .hero .terminal-art .ascii {font-size:clamp(7.1px,.8vw,10px)}
+        #main .hero .name {grid-area:1/1;align-self:center}
+        #main .hero .contact {grid-area:1/2;align-self:center;gap:2px 1ch;justify-content:space-between;font-size:14px}
+        #main .hero .bio {grid-area:3/1;margin:0}
+        #main .hero .role {grid-area:2/1;align-self:end}
+        #main .content .col-side {display:grid;grid-template-columns:1.6fr 1fr;gap:3%}
+        #main .block[data-block=honors] {padding-left:0}
+    }
+ }
+}
+html[data-theme=terminal] #main .contact-link {display:flex}
+@media screen and (min-width:860px) {
+ html[data-theme=terminal] #main .hero {grid-template-rows:auto auto 1fr;gap:23px 4%}
+ html[data-theme=terminal] #main .hero .bio {align-self:start;line-height:1.86}
+ html[data-theme=terminal] #main .hero .terminal-art .ascii {font-size:clamp(7.1px,.75vw,9px)}
 }

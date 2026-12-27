@@ -11,8 +11,8 @@ window.HomepageArchify = function (host) {
     ];
     host.innerHTML = `
         <div class="arch-top">
-            <span class="arch-legend"><i aria-hidden="true"></i>Image processing demo</span>
-            <span class="arch-tip">↔ Drag to rotate</span>
+            <span class="arch-legend"><i aria-hidden="true"></i>Prism gallery</span>
+            <span class="arch-tip">↔ Drag to browse</span>
             <div class="arch-actions">
                 <label>Spread <input type="range" min="0" max="4" value="4" step=".1" aria-label="Separate the image layers"></label>
                 <button type="button" class="arch-toggle">Stack</button>
@@ -20,7 +20,7 @@ window.HomepageArchify = function (host) {
             </div>
         </div>
         <div class="arch-view" role="group" tabindex="0"
-             aria-label="Five image layers. Drag or use arrow keys to rotate. Home resets the view.">
+             aria-label="Five image layers. Drag or use arrow keys to browse and tilt. Enter to enlarge. Home resets the view.">
             <canvas aria-hidden="true" class="arch-rays"></canvas>
         </div>
         <div class="arch-stage-list" role="group" aria-label="Select a processing stage"></div>
@@ -31,6 +31,9 @@ window.HomepageArchify = function (host) {
         <dialog class="arch-zoom" aria-labelledby="arch-zoom-title">
             <header><h2 id="arch-zoom-title"></h2><button type="button">Close ×</button></header>
             <canvas role="img"></canvas>
+            <label class="arch-compare">
+                <span>Input</span><input aria-label="Compare the original with the selected print" type="range" min="0" max="100" value="50"><span></span>
+            </label>
             <p></p>
         </dialog>`;
     const query = s => host.querySelector(s);
@@ -43,8 +46,8 @@ window.HomepageArchify = function (host) {
     const {sin, cos, min, max, abs, floor, PI} = Math;
     const clamp = (v,a=0,b=1) => max(a,min(v,b));
     let width, height, frame = 0, visible = false, removed = false;
-    let active = 2, drag, phase = 4, startTime = 0, fromPhase = 4;
-    let yaw = 49, pitch = -8, targetYaw = yaw, targetPitch = pitch;
+    let active = 0, drag, phase = 4, startTime = 0, fromPhase = 4;
+    let yaw = 0, pitch = -4, targetYaw = yaw, targetPitch = pitch;
 
     stages.forEach(([title,color],i) => {
         const layer = document.createElement('div');
@@ -56,6 +59,10 @@ window.HomepageArchify = function (host) {
             '<i class="arch-lip"></i><i class="arch-lip"></i><div class="arch-plate"><canvas></canvas></div>';
         const map = layer.querySelector('canvas');
         map.width = map.height = size;
+        const reflection = document.createElement('canvas');
+        reflection.width = reflection.height = 320;
+        reflection.className = 'arch-mirror';
+        layer.append(reflection);
         view.append(layer);
         plates.push(layer);
         maps.push(map);
@@ -119,82 +126,53 @@ window.HomepageArchify = function (host) {
             output[j+3] = 255;
         }
         images.forEach((im,i)=>maps[i+1].getContext('2d').putImageData(im,0,0));
+        plates.forEach((layer,i)=>layer.lastChild.getContext('2d').drawImage(maps[i],0,0,320,320));
         if (zoom.open) showZoom();
     }
 
-    // The glass panels share one optical axis. Distances are measured in
-    // plate widths. Project all corner rays to keep the rig inside the view.
+    // Five easels follow a curved track. Recycle the farthest panel behind
+    // the outer wings as the visitor moves through the collection.
     function render() {
         if (!width || !height) return;
-        const small = width<640;
-        const xAngle = pitch*PI/180, yAngle = yaw*PI/180;
-        const sx=sin(xAngle), cx=cos(xAngle), sy=sin(yAngle), cy=cos(yAngle);
-        const depth=17;
-        const distances = [0];
-        for (let i=0; i<4; i++) distances.push(distances[i]+.077+clamp(phase-i)*(small ? .83 : 1.15));
-        const project = (x,y,z) => {
-            const vz=z*cy-x*sy, d=vz*cx+y*sx;
-            const scale=depth/(depth-d);
-            return [(x*cy+z*sy)*scale,(y*cx-vz*sx)*scale,d];
-        };
-        const models = distances.map((d,i)=>{
-            const z=d-distances[4]/2;
-            const lift=i===active ? -.065 : 0;
-            const polygon=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([x,y])=>project(x,y+lift,z));
-            return {z,lift,polygon,center:project(0,lift,z)};
-        });
-        const pts=models.flatMap(model=>model.polygon);
-        const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
-        const size=min(width*.924/(max(...xs)-min(...xs)),height*.89/(max(...ys)-min(...ys)),height*.79);
-        const dx=-(max(...xs)+min(...xs))*size/2;
-        const dy=-(max(...ys)+min(...ys))*size/2;
-        const pixel = p=>[width/2+dx+p[0]*size,height/2+dy+p[1]*size];
+        const size = min(height*.77,width*.61), span = phase/4;
+        const step = min(1.04, width / size * .268 + .08);
+        const fade = width/size < 2.6;
+        const shift = width*.5;
         ctx.clearRect(0,0,width,height);
-        const point = p=>ctx.lineTo(...pixel(p));
-        for (let k=0; k<4; k++) {
+        const ground = height*.87;
+        const colour = stages[active][1];
+        const glow=ctx.createRadialGradient(shift,ground,0,shift,ground,width*.62);
+        glow.addColorStop(0,colour+'64');
+        glow.addColorStop(1,colour+'00');
+        ctx.fillStyle=glow;
+        ctx.fillRect(0,0,width,height);
+        // Perspective ticks on the turntable below the photographs.
+        for(let i=0;i<4;i++) {
             ctx.beginPath();
-            for (const m of models) point(m.polygon[k]);
-            ctx.lineWidth=.9;
-            ctx.setLineDash([4,6]);
-            ctx.strokeStyle='#ccdeff61';
-            ctx.stroke();
+            ctx.ellipse(shift,ground,size*(1.38+i*.42),size*(.095+i*.032),0,0,2*PI);
+            ctx.strokeStyle=i===1?colour+'8e':colour+'33';
+            ctx.lineWidth=.83;ctx.stroke();
         }
-        ctx.setLineDash([]);
-        // Small registration marks are projected from the same optical axis.
-        if (width>660 && phase>1) {
-            ctx.strokeStyle='#b8c6d64d';
-            ctx.lineWidth=1;
-            for (let i=0; i<2; i++) {
-                const x=i?width-26:26;
-                for (let j=-6; j<=6; j++) {
-                    const y=height/2+j*11, len=j%3===0?12:5;
-                    ctx.beginPath();
-                    ctx.moveTo(x,y);
-                    ctx.lineTo(x+len*(i?-1:1),y);
-                    ctx.stroke();
-                }
-            }
+        for(let i=0;i<122;i++){
+            const t=i*2*PI/122, r=i%4 ? .044 : .12;
+            ctx.beginPath();
+            ctx.moveTo(shift+1.8*size*cos(t),ground+.127*size*sin(t));
+            ctx.lineTo(shift+(1.8+r)*size*cos(t),ground+(.127+r*.075)*size*sin(t));
+            ctx.strokeStyle=colour+'8b';ctx.stroke();
         }
-        for (let i=0; i<models.length; i++) {
-            const {z,lift,center,polygon} = models[i];
+        for(let i=0;i<5;i++){
             const layer=plates[i];
-            const color=stages[i][1];
-            const [px,py]=pixel(center);
-            const g=ctx.createRadialGradient(px,py,0,px,py,size*.81);
-            g.addColorStop(0,color+(i===active?'69':'38'));
-            g.addColorStop(1,color+'00');
-            ctx.fillStyle=g;
-            ctx.fillRect(px-size,py-size,size*2,size*2);
-            for(const p of polygon) {
-                ctx.beginPath(); ctx.arc(...pixel(p),1.9,0,2*PI);
-                ctx.fillStyle=color;ctx.fill();
-            }
+            const d=i-yaw-5*Math.round((i-yaw)/5), f=abs(d);
+            const pos=d*step*(1-.127*f)*span;
+            const z=-size*f*(1.02*span+.066);
+            const angle=-(d<0?-1:1)*(55-8*f)*min(1,f)*span;
             layer.style.width=layer.style.height=size+'px';
             layer.style.margin=-size/2+'px';
-            layer.style.setProperty('--thickness',max(2,size*.031)+'px');
-            layer.style.zIndex=200+Math.round(center[2]*24);
-            layer.style.transform='translate('+dx+'px,'+dy+'px) perspective('+(depth*size)+'px) '+
-                'rotateX('+pitch+'deg) rotateY('+yaw+'deg) translate3d(0,'+(lift*size)+'px,'+(z*size)+'px)';
+            layer.style.setProperty('--thickness',max(2,size*.022)+'px');
+            layer.style.zIndex=200-Math.round(f*40);
+            layer.style.opacity=clamp((2.5-f)*2)*(fade ? 1-.15*f:1);
+            layer.style.transform='perspective('+(4*size)+'px) translate3d('+(size*pos)+'px,'+
+                (size*(.048*f*span-.035))+'px,'+z+'px) rotateY('+angle+'deg) rotateX('+pitch+'deg)';
         }
     }
     function resize() {
@@ -204,17 +182,39 @@ window.HomepageArchify = function (host) {
         ctx.setTransform(ratio,0,0,ratio,0,0);
         render();
     }
-    function select(i) {
+    function select(index) {
+        const i=(index%5+5)%5;
+        targetYaw=i+5*Math.round((yaw-i)/5);
         active=i;
+        host.style.setProperty('--spot',stages[i][1]);
         buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
         status.textContent=stages[i][2];
-        render();
+        schedule();
     }
+    const compare=query('.arch-compare input');
+    function paintSplit(){
+        const preview=zoom.querySelector('canvas').getContext('2d');
+        const position=Math.round(size*compare.valueAsNumber/100);
+        preview.drawImage(maps[active],0,0);
+        if(!active)return;
+        if(position){
+            preview.drawImage(maps[0],0,0,position,size,0,0,position,size);
+            if(position<size){
+                preview.fillStyle='#ffffff';preview.fillRect(position-1,0,2,size);
+                preview.fillStyle='#070d22';preview.fillRect(position+1,0,1,size);
+            }
+        }
+        compare.setAttribute('aria-valuetext',compare.value+'% original');
+    }
+    compare.oninput=paintSplit;
     function showZoom() {
         const image=zoom.querySelector('canvas');
         image.width=image.height=size;
         image.setAttribute('aria-label',stages[active][0]+' layer');
-        image.getContext('2d').drawImage(maps[active],0,0);
+        compare.parentElement.hidden=active===0;
+        compare.nextElementSibling.textContent=stages[active][0];
+        compare.value=50;
+        paintSplit();
         zoom.querySelector('h2').textContent=stages[active][0];
         zoom.querySelector('p').textContent=stages[active][2];
         if (!zoom.open) zoom.showModal();
@@ -251,8 +251,8 @@ window.HomepageArchify = function (host) {
         schedule();
     }
     function reset() {
-        targetYaw=49; targetPitch=-8;
-        select(2);
+        targetPitch=-4;
+        select(0);
         spread(4);
     }
     function sync() {
@@ -274,22 +274,29 @@ window.HomepageArchify = function (host) {
         const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
         if (!drag.moved && abs(dx)+abs(dy)<4) return;
         drag.moved=true;
-        targetYaw=drag.yaw+dx*200/width;
-        targetPitch=clamp(drag.pitch-dy*84/height,-52,52);
+        targetYaw=drag.yaw-dx*max(3.2,width/height*1.85)/width;
+        targetPitch=clamp(drag.pitch-dy*64/height,-28,28);
         schedule();
     };
     view.onpointerup=e=>{
         if (!drag || drag.id!==e.pointerId) return;
-        if (!drag.moved && drag.layer) select(Number(drag.layer.dataset.index));
+        if(!drag.moved && drag.layer) {
+            const i=Number(drag.layer.dataset.index);
+            if(i===active)showZoom();else select(i);
+        }else if(drag.moved) {
+            const delta=targetYaw-drag.yaw;
+            select(Math.round(drag.yaw)+Math.sign(delta)*(abs(delta)>.17?max(1,Math.round(abs(delta))):0));
+        }
         drag=null;
     };
-    view.onlostpointercapture=()=>{drag=null;};
+    view.onlostpointercapture=()=>{if(drag)select(Math.round(targetYaw));drag=null;};
     view.onkeydown=e=>{
         switch(e.key) {
-            case 'ArrowLeft': targetYaw-=10; break;
-            case 'ArrowRight': targetYaw+=10; break;
-            case 'ArrowUp': targetPitch=min(52,targetPitch+7); break;
-            case 'ArrowDown': targetPitch=max(-52,targetPitch-7); break;
+            case 'ArrowLeft': select(active-1); break;
+            case 'ArrowRight': select(active+1); break;
+            case 'ArrowUp': targetPitch=min(28,targetPitch+7); break;
+            case 'ArrowDown': targetPitch=max(-28,targetPitch-7); break;
+            case 'Enter': showZoom(); break;
             case 'Home': reset(); break;
             default: return;
         }

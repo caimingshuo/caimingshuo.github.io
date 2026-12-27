@@ -2,8 +2,29 @@
    need a frame loop. Distances are in CSS pixels, time in seconds. */
 window.HomepageTides = function (element) {
     'use strict';
-    const hero = element.parentElement;
     const sea = document.createElement('canvas');
+    sea.tabIndex=0;
+    sea.setAttribute('role','slider');
+    sea.setAttribute('aria-label','Move the moon across the sky');
+    sea.setAttribute('aria-valuemin',15);sea.setAttribute('aria-valuemax',85);
+    let orbit=.5,dragging=false;
+    function relocate(value) {
+        orbit=Math.max(.15,Math.min(.85,value));
+        resize();
+    }
+    sea.onkeydown=e=>{
+        if(e.key==='Home') relocate(.5);
+        else if(['ArrowLeft','ArrowDown'].includes(e.key))relocate(orbit-.04);
+        else if(['ArrowRight','ArrowUp'].includes(e.key))relocate(orbit+.04);
+        else return;
+        e.preventDefault();
+    };
+    sea.onpointerdown=e=>{
+        if(e.button || !e.isPrimary)return;
+        sea.setPointerCapture(e.pointerId);
+        dragging=true;move(e);
+    };
+    sea.onlostpointercapture=()=>{dragging=false;reset();};
     const sky = document.createElement('canvas');
     const ctx = sea.getContext('2d');
     const night = sky.getContext('2d');
@@ -40,8 +61,8 @@ window.HomepageTides = function (element) {
     }
 
     function paintSky() {
-        const cy = h * (compact ? .32 : .34);
-        const r = Math.min(w * .092, h * .115);
+        const cy = h*(.28+.94*(orbit-.5)**2);
+        const r = Math.min(w * .149, h * .137);
         glow(night, moon, cy + 1.9*r, r * 2.6, '#19e3e629');
         glow(night, moon, cy, r * 5, '#129bb576');
         glow(night, moon, cy, 2.1 * r, '#4fffe870');
@@ -86,8 +107,9 @@ window.HomepageTides = function (element) {
         h = element.clientHeight;
         if (!w || !h) return;
         const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(1600000/(w*h)));
-        compact = element.clientWidth === hero.clientWidth;
-        moon = compact ? w * .5 : w * .632;
+        compact = w<690;
+        moon=w*orbit;
+        sea.setAttribute('aria-valuenow',Math.round(orbit*100));
         for (const c of [ctx, night]) {
             c.canvas.width = Math.round(w * dpr);
             c.canvas.height = Math.round(h * dpr);
@@ -100,15 +122,35 @@ window.HomepageTides = function (element) {
             return seed / 4294967296;
         }
         for (let i = 0; i < w * h / 1450; i++) {
-            const px = random()*w, py = compact ? random()*h*.53 : 64 + random()*(h*.53 - 64);
+            const px = random()*w, py = random()*h*.57;
             const magnitude = random();
             if (magnitude > .96) glow(night, px, py, 6, '#6bf8e5a6');
             night.globalAlpha = magnitude * .87;
             disc(night, px, py, .3 + magnitude**4, '#b9f7ff');
         }
         night.globalAlpha = 1;
+        // Project a broad celestial arc, ruled every five degrees.
+        night.strokeStyle='#64c8f744';night.lineWidth=.78;
+        for(let i=0;i<=96;i++){
+            const p=i/96;
+            const y=h*(.28+.94*(p-.5)**2);
+            night.beginPath();night.moveTo(p*w,y);
+            night.lineTo(p*w,y+(i%8===0?9:3));night.stroke();
+        }
         paintSky();
-        columns = Math.min(162, Math.ceil(w / 5));
+        const band=night.createLinearGradient(0,h*.37,0,h*.65);
+        band.addColorStop(0,'#03609400');band.addColorStop(.56,'#19b2d04f');band.addColorStop(1,'#066bad00');
+        night.fillStyle=band;night.fillRect(0,h*.37,w,h*.28);
+        for(let i=0;i<4;i++){
+            night.beginPath();night.moveTo(0,h*.61);
+            for(let j=0;j<=w;j+=2){
+                const p=j/w;
+                const ridge=.14+.078*Math.cos(23*p+2*i)+.044*Math.cos(74*p+i)+.015*Math.sin(197*p)+random()*.01;
+                night.lineTo(j,h*(.52+.028*i-ridge*Math.abs(p-.5)*1.63));
+            }
+            night.lineTo(w,.64*h);night.fillStyle=['#18517673','#0a3656b0','#0a2445','#06172c'][i];night.fill();
+        }
+        columns = Math.min(285,Math.ceil(w/(compact?1.85:4.9)));
         rows = compact ? 45 : 72;
         mist = Array.from({length: columns}, () => [random(), random(), random()]);
         influence = new Float32Array(columns + 1);
@@ -139,12 +181,12 @@ window.HomepageTides = function (element) {
         // The swell bends across the rows. Each row is a single path with
         // highlights on the crest and floating points in the sea spray.
         for (let row = 0; row < rows; row++) {
-            const d = row / rows;
-            const height = (full ? .46 : .53) + (full ? .52 : .445) * d;
+            const d = (row / rows)**1.29;
+            const height = .538 + .46*d;
             const focus = Math.exp(-40 * (d - .33)**2);
             const crest = ((full ? .19 : .133) + lift) * Math.sin((full ? 7.4 : 4.4)*d + .5) + .037;
-            const drift = (full ? .75 : .84) + .05 * Math.sin(t - d*3) - d*.07 + shift;
-            const leftPeak = .32 + .08 * Math.cos(t + 5*d);
+            const drift = (full ? .76 : .81) + .05 * Math.sin(t - d*3) - d*.07 + shift;
+            const leftPeak = .17 + .08 * Math.cos(t + 5*d);
             const wake = .035 * Math.cos(t*6 - d*10) - .058;
             const brightness = (1 - d**4) * (.34 + .48 * focus);
             ctx.strokeStyle = colors[focus > .95 ? 3 : focus > .5 ? 2 : d < .72 ? 1 : 0];
@@ -157,8 +199,15 @@ window.HomepageTides = function (element) {
                 const west = Math.exp(-65 * (u - leftPeak)**2);
                 const ripple = Math.sin(u*17 + 12*d - t*2) * .021 +
                     Math.sin(9*u - 5*d + t) * .039 + Math.sin(u*31 + t*3 - 18*d) * .008;
-                const py = h * (height - east*crest - west*.095 + ripple
-                    + influence[i] * wake);
+                const py = h * (height - east*crest - west*.153 + ripple
+                    + influence[i] * wake + .018*Math.sin(145*Math.hypot((u-orbit)*1.7,d*.45)-t*9)*Math.exp(-9*(u-orbit)**2));
+                const light=Math.exp(-((u-orbit+.013*Math.cos(row*29+t*3))**2)/(.0004+.009*d));
+                if(light>.15 && i%2===row%2){
+                    ctx.fillStyle=full?'#fffdda':'#9cfff7';
+                    ctx.globalAlpha=light*(1-d)*(.43+.28*Math.cos(i*5+row*7+t*3));
+                    ctx.fillRect(i*step,py,step*1.65,1.6);
+                    ctx.globalAlpha=brightness*(.73+.27*Math.sin(row*4));
+                }
                 ctx.lineTo(i*step, py);
                 if (i < columns && row % 4 === 1) {
                     const [a, b, c] = mist[i];
@@ -189,11 +238,11 @@ window.HomepageTides = function (element) {
         frame = requestAnimationFrame(tick);
     }
     function move(event) {
-        if (saveData || reduce.matches || !visible) return;
         const box = element.getBoundingClientRect();
         tx = Math.max(0, (event.clientX - box.left) / w);
         ty = Math.min(1, Math.max(0, (event.clientY - box.top) / h));
         hover = 1;
+        if(dragging)relocate(tx);
     }
     function reset() { tx = .6; ty = .5; hover = 0; }
     const view = new IntersectionObserver(([entry]) => {
@@ -203,16 +252,16 @@ window.HomepageTides = function (element) {
     const size = new ResizeObserver(resize);
     view.observe(element);
     size.observe(element);
-    hero.addEventListener('pointermove', move, { passive: true });
-    hero.addEventListener('pointerleave', reset);
+    sea.addEventListener('pointermove', move, { passive: true });
+    sea.addEventListener('pointerleave', reset);
     document.addEventListener('visibilitychange', sync);
     reduce.addEventListener('change', sync);
     return function cleanup() {
         size.disconnect();
         view.disconnect();
         cancelAnimationFrame(frame);
-        hero.removeEventListener('pointermove', move);
-        hero.removeEventListener('pointerleave', reset);
+        sea.removeEventListener('pointermove', move);
+        sea.removeEventListener('pointerleave', reset);
         document.removeEventListener('visibilitychange', sync);
         reduce.removeEventListener('change', sync);
         sky.remove();

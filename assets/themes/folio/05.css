@@ -1,0 +1,245 @@
+html[data-folio="05"] {
+    body {overflow-x:clip}
+    #main {
+        .hero {min-width:0}
+        .hero::before,.forms-art::before,.form-stage::before,.form-stage::after {content:none}
+        .hero .name {text-wrap:wrap}
+        .hero .name-cn {position:static;display:inline-block;writing-mode:horizontal-tb;vertical-align:middle;margin:0 0 0 .48em}
+        .forms-art {min-width:0;max-width:none;display:block;padding:0;outline:0;margin:0;background:none}
+        .form-stage {margin:0;width:100%;max-width:none;background:none;mask:none}
+        .form-console {margin:0 auto;max-width:min(360px,100%);width:100%}
+        .f5-modes {display:flex;align-items:center;justify-content:center;gap:4px;margin:10px auto 0}
+        .f5-modes button {
+            min-height:36px;padding:0 15px;background:none;border:none;color:var(--muted);cursor:pointer;
+            font:500 14px/1.25 var(--font-body);border-block-end:1px solid var(--border);
+        }
+        .f5-modes button:hover,.f5-modes button[aria-pressed="true"] {color:var(--accent);border-color:currentColor}
+        .f5-modes button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+        .entry-links a {text-underline-offset:4px}
+    }
+}
+
+/* A panoramic planetary chart beneath a two-column masthead. */
+html[data-theme="form-orbits"][data-folio="05"] {
+    --bg:#090f1a;--accent:#f1bd79;--fg:#fff1d9;--muted:#ced2df;
+    #main {
+        .section-nav {order:0;padding:15px 0;border-top:1px solid var(--border)}
+        .hero {grid-template-columns:40% 55%;grid-template-rows:1fr auto 1fr auto;gap:0 5%;padding:42px 0 28px}
+        .name {grid-area:1/1;align-self:end;letter-spacing:-.027em}
+        .role {grid-area:2/1;margin:10px 0 0}
+        .bio {grid-area:1/2/4;margin:0;max-width:none;padding-left:6%;border-left:1px solid var(--border);font-size:16px}
+        .contact {grid-area:3/1;justify-content:start;margin:12px 0 0;gap:0 1.4vw}
+        .contact-link {font-size:17px;font-style:italic}
+        .contact-link .icon {display:none}
+        .forms-art {grid-area:4/1/5/-1;width:100vw;justify-self:center;margin-top:24px}
+        .form-stage {height:clamp(330px,37vw,560px);aspect-ratio:auto;background:radial-gradient(ellipse 38% 61%,#bb693a77,#49304542 56%,transparent 90%)}
+        .f5-sky {position:absolute;width:100%;height:100%;mask:linear-gradient(transparent,#000 26% 72%,transparent);opacity:.8}
+        .form-stage canvas {filter:drop-shadow(0 0 11px #ffac502e)}
+        .form-console {margin:6px auto 0}
+        .f5-modes {position:absolute;right:max(6vw,(100vw - 1215px)/2);bottom:3px}
+        .f5-modes button {font:italic 500 18px var(--font-display)}
+        .entry {padding-left:25px;position:relative}
+        .entry::before {content:"";position:absolute;left:0;top:26px;width:8px;height:8px;border-radius:100%;background:var(--accent);box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--border)}
+        .entry-badge {letter-spacing:.14em;text-transform:uppercase}
+        .entry-title {font-weight:600}
+    }
+}
+
+/* A trio of gilded paper fans, printed on a vermilion sun. */
+html[data-theme="form-pleat"][data-folio="05"] {
+    --bg:#fbf1d9;--fg:#163b35;--muted:#38554b;--accent:#b5311d;
+    body {background:repeating-linear-gradient(94deg,#aa662305 0 1px,transparent 1px 4px),var(--bg)}
+    #main {
+        .section-nav {justify-content:center;gap:5vw;border-bottom:1px solid var(--border)}
+        .section-nav::before {margin:0;order:1}
+        .section-nav a:nth-child(n+3) {order:2}
+        .hero {grid-template-columns:53% 42%;grid-template-rows:1fr auto auto 1fr;gap:0 5%;padding:38px 0}
+        .name {grid-area:1/2;line-height:1.36}
+        .name .name-cn {writing-mode:vertical-rl;padding:.35em .25em;color:var(--bg);border:1px solid var(--bg)}
+        .role {grid-area:2/2;margin:10px 0 0}
+        .contact {grid-area:3/2;margin-top:19px;gap:0 1.6vw;justify-content:space-between;border-block:1px solid var(--border)}
+        .contact a {color:var(--accent)}
+        .bio {grid-area:4/2;align-self:start;margin-top:20px}
+        .forms-art {grid-area:1/1/5}
+        .form-stage {aspect-ratio:1.33;background:radial-gradient(circle at 52% 46%,#fa9266 0,#f25934 44%,transparent 44.2%)}
+        .form-stage canvas {filter:drop-shadow(0 10px 7px #45201640)}
+        .form-stage::before {content:"";inset:5% 0 25%;position:absolute;z-index:-1;background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 9px,#b7603526 10px 11px);mask:linear-gradient(transparent,#000 78%,transparent)}
+        .f5-modes {gap:18px}
+        .f5-modes button {font:13px var(--font-body);padding:3px 7px;border:none;display:flex;align-items:center;gap:6px}
+        .f5-modes button::before {content:"";background:#197764;width:13px;height:13px;border-radius:50%}
+        .f5-modes button:nth-child(2)::before {background:#e65638}
+        .f5-modes button:nth-child(3)::before {background:#5662ad}
+        .f5-modes button[aria-pressed="true"]::before {outline:1px solid var(--fg);outline-offset:2px}
+        .content {border-top:none;padding-top:12px}
+        .entry {padding:14px 18px 18px 0;background:linear-gradient(-45deg,#d9be83 0 13px,transparent 13px)}
+        .entry-title {font:400 clamp(19px,1.7vw,26px)/1.32 var(--font-display)}
+        .entry-badge {background:var(--accent);color:var(--bg);padding:.16em .6em}
+    }
+}
+
+/* A dark optical bench, with the model tilted across a ruled field. */
+html[data-theme="form-helix"][data-folio="05"] {
+    --bg:#10141e;--fg:#f9fbff;--muted:#c4cada;--accent:#ff9056;--border:#313744;
+    #main {
+        .section-nav {order:0;justify-content:space-between;border-top:1px solid var(--border);border-bottom:none}
+        .section-nav::before {display:none}
+        .section-nav a {font:var(--fine);text-transform:uppercase;letter-spacing:.08em}
+        .section-nav a::before {content:"↳ ";color:#8bcdfd}
+        .hero {grid-template-columns:40% 54%;gap:0 6%;grid-template-rows:1fr auto auto 1fr;padding:32px 0}
+        .name {grid-area:1/1;align-self:end;font-weight:620;letter-spacing:-.065em}
+        .name .name-cn {display:block;color:#a7d5ff;letter-spacing:.4em;margin:17px 0}
+        .role {grid-area:2/1;color:#fda774;line-height:1.65;margin:4px 0 0}
+        .bio {grid-area:3/1;display:block;margin:22px 0 18px;padding:0;border:0;font-size:16px}
+        .bio p+p {margin-top:.72em}
+        .contact {grid-area:4/1;align-self:start;justify-content:start;gap:0 1.4vw;border:0;margin:0}
+        .contact a {font-size:13px}
+        .forms-art {grid-area:1/2/5;align-self:center;width:100%;background:radial-gradient(ellipse at center,#2a445e 0%,#192534 52%,transparent 72%)}
+        .form-plate {display:none}
+        .form-stage {height:clamp(390px,42vw,580px);background:linear-gradient(#aaceff12 1px,transparent 1px) center / 40px 40px,linear-gradient(90deg,#aaceff12 1px,transparent 1px) center / 40px 40px;border:1px solid #b2d7ff24}
+        .form-stage::before {display:block;content:"";position:absolute;inset:0;transform:none;border:0;background:repeating-linear-gradient(90deg,#bce4ff55 0 1px,transparent 1px 8px) 50% 0/100% 9px no-repeat,repeating-linear-gradient(0deg,#bce4ff55 0 1px,transparent 1px 8px) 0 center/9px 100% no-repeat}
+        .form-stage canvas {filter:drop-shadow(0 0 12px #50a6de40)}
+        .form-console {margin:12px auto 0;max-width:100%;width:100%;gap:12px;right:auto}
+        .form-variants {background:#242e3e;border-radius:0;padding:0}
+        .form-variants button {border-radius:0}
+        .form-variants button[aria-pressed="true"] {background:var(--accent);color:#10141e}
+        .f5-modes {position:absolute;left:20px;top:17px;flex-direction:column;align-items:start;gap:0}
+        .f5-modes button {font:var(--fine);letter-spacing:.05em;text-transform:uppercase}
+        .f5-modes button[aria-pressed="true"] {color:#8aceff}
+        .entry {border:1px solid var(--border);padding:20px;margin-bottom:16px;background:#161e2c}
+        .entry-title {font-family:var(--font-display);letter-spacing:-.04em;font-weight:480}
+        .entry-badge {color:#90d5ff}
+        .entry:hover {border-color:#79b6dc}
+    }
+}
+
+/* Wide tapestry, alternating warp and weft. */
+html[data-theme="form-loom"][data-folio="05"] {
+    --bg:#fff6e6;--fg:#192c40;--muted:#35465a;--accent:#ac301f;
+    #main {
+        .section-nav {border-bottom:none;justify-content:end}
+        .section-nav::before {width:77px;height:17px;background:repeating-linear-gradient(45deg,#154f50 0 6px,#dc9e33 6px 12px,#b82922 12px 18px)}
+        .hero {grid-template-columns:43% 50%;grid-template-rows:auto auto auto auto;gap:0 7%;padding:0 0 35px}
+        .forms-art {grid-area:1/1/2/-1;width:100%;margin:0 auto 36px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 4%;padding:0 0 12px;border-block:1px dashed var(--accent)}
+        .form-stage {grid-column:1/-1;aspect-ratio:2.95;max-height:440px}
+        .form-stage canvas {filter:drop-shadow(0 9px 8px #52352243)}
+        .form-console {margin:0 0 0 auto}
+        .f5-modes {order:0;justify-self:start;margin:0}
+        .f5-modes button {font:700 16px var(--font-display);border:1px dashed;border-radius:2px;padding:0 13px}
+        .f5-modes button[aria-pressed="true"] {background:var(--fg);color:var(--bg)}
+        .name {grid-area:2/1;padding:0;margin:0;letter-spacing:-.043em}
+        .role {grid-area:3/1;border:0;padding:0;margin:12px 0 0;font-weight:700}
+        .contact {grid-area:4/1;padding:0;margin:13px 0 0}
+        .contact a {text-decoration:underline;text-underline-offset:4px;text-decoration-style:dotted}
+        .bio {grid-area:2/2/5;max-width:none;margin:0;padding:0}
+        .entry {padding:18px 18px 18px 24px;border-left:5px solid #1c5956;border-top:none;background:#faead3}
+        .entry:nth-child(2n) {border-color:#ba3825;background:#ffe2cc}
+        .entry-list {gap:18px}
+        .block-title::after {background:repeating-linear-gradient(45deg,#154f50 0 6px,#dc9e33 6px 12px,#b82922 12px 18px)}
+    }
+}
+
+/* Radial kaleidoscope and glossy type. */
+html[data-theme="form-mirror"][data-folio="05"] {
+    --bg:#e6e8ff;--fg:#151536;--muted:#404368;--accent:#5029bb;
+    body {background:radial-gradient(ellipse at 18% 360px,#e4f7ff,transparent 55%),radial-gradient(ellipse at 82% 290px,#f8d5ff,transparent 56%),var(--bg)}
+    #main {
+        .section-nav {justify-content:start;padding:24px 0 0;gap:10px}
+        .section-nav a {padding:7px 19px;border:1px solid #fff;border-radius:30px;background:#fff5}
+        .section-nav a:hover {background:#fff}
+        .hero {grid-template-columns:49% 45%;grid-template-rows:1fr auto auto 1fr;gap:0 6%;padding:8px 0 38px}
+        .forms-art {grid-area:1/1/5;align-self:center;display:flex;flex-direction:column;gap:9px}
+        .form-stage {aspect-ratio:1.04;border-radius:50%;background:repeating-conic-gradient(from 10deg,#fff5 0deg,transparent 30deg,#fff4 60deg);border:1px solid #fffd}
+        .form-stage canvas {filter:drop-shadow(0 13px 10px #3920804a)}
+        .form-stage::before {content:"";position:absolute;inset:15%;background:none;filter:none;border:1px solid white;border-radius:50%}
+        .f5-modes {order:-1;margin:0}
+        .f5-modes button {border-radius:26px;min-height:34px;font-size:13px;border:1px solid transparent}
+        .f5-modes button[aria-pressed="true"] {background:#fff9;border-color:#fff;box-shadow:0 6px 18px #5c2b9517}
+        .name {grid-area:1/2;text-align:left;line-height:.98;font-weight:760}
+        .name .surname {display:block;font-weight:570;color:var(--accent);letter-spacing:-.04em}
+        .name .name-cn {display:block;margin:15px 0 0;letter-spacing:.33em}
+        .role {grid-area:2/2;text-align:left;line-height:1.65;margin-top:20px;color:var(--accent)}
+        .bio {grid-area:3/2;margin:24px 0 0;display:block;font-size:17px}
+        .bio p {transform:none}
+        .bio p+p {margin-top:12px}
+        .contact {grid-area:4/2;justify-content:start;gap:6px;margin-top:24px}
+        .contact a {padding:0 13px;background:#fff6;border:1px solid #fff;border-radius:30px;font-size:13px}
+        .contact a:hover {background:#fff}
+        .contact .icon {display:none}
+        .content {border-top:1px solid white}
+        .entry-list {gap:16px}
+        .entry-list .entry {background:linear-gradient(140deg,#fffa,#fff3);padding:24px 19px;border-radius:20px;border:1px solid white}
+        .entry::after {display:none}
+        .entry-title {font-weight:690}
+    }
+}
+
+@media (min-width:801px) and (max-width:1010px) {
+    html[data-folio="05"] #main .hero {
+        .contact {gap:0 10px}
+        .form-variants button {padding:0 10px}
+    }
+    html[data-theme="form-orbits"][data-folio="05"] #main .f5-modes {right:3%;gap:0}
+    html[data-theme="form-orbits"][data-folio="05"] #main .f5-modes button {padding:0 9px}
+    html[data-theme="form-helix"][data-folio="05"] #main .hero .contact-link::before {display:none}
+}
+@media (max-width:800px) {
+    html[data-folio="05"][data-theme] #main {
+        .hero {grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:0;padding:24px 0 20px}
+        .hero .name {grid-area:1/1;margin:0;padding:0;text-align:left;line-height:1.14}
+        .hero .name-cn {display:inline-block;margin:0 0 0 .32em;writing-mode:horizontal-tb;letter-spacing:.13em}
+        .hero .role {grid-area:2/1;justify-self:start;text-align:left;margin:10px 0 12px;max-width:none;padding:0;font-size:14px;border:0}
+        .hero .forms-art {grid-area:3/1;width:100%;max-width:470px;margin:0;justify-self:center}
+        .hero .contact {grid-area:4/1;display:flex;gap:0 6px;margin:18px 0 0;padding:0;justify-content:space-between}
+        .hero .contact a {font-size:clamp(12px,3.6vw,15px);letter-spacing:0}
+        .hero .bio {grid-area:5/1;display:block;font-size:16px;border:0;margin:16px auto 0;padding:0;max-width:580px}
+        .hero .bio p+p {margin-top:11px}
+        .section-nav {padding:10px 0;justify-content:space-between;gap:0}
+        .section-nav a {font-size:clamp(12px,3.6vw,15px)}
+        .hero .f5-modes {position:static;flex-direction:row;justify-content:center;margin:6px auto 0}
+        .hero .f5-modes button {padding-inline:10px}
+        .hero .form-console {max-width:365px;margin:6px auto 0}
+    }
+    html[data-folio="05"][data-theme="form-orbits"] #main .hero {
+        .forms-art {width:100vw;max-width:590px}
+        .form-stage {height:min(58vw,338px)}
+        .form-console {width:88%}
+        .f5-modes button {font-size:17px}
+        .contact a {font-size:16px}
+    }
+    html[data-folio="05"][data-theme="form-pleat"] #main .hero {
+        .name .name-cn {padding:.12em}
+        .contact a {font-size:12px}
+        .bio {margin-bottom:18px}
+    }
+    html[data-folio="05"][data-theme="form-helix"] #main {
+        .hero .form-stage {height:min(91vw,420px)}
+        .hero .form-console {gap:5px}
+        .hero .form-track {min-width:75px}
+        .hero .form-variants button {min-width:39px;padding:0 5px;font-size:11px}
+        .hero .form-track span {font-size:10px}
+        .hero .contact {border-top:1px solid var(--border)}
+        .hero .contact-link::before,.section-nav a::before {display:none}
+        .section-nav a {font-size:11px}
+    }
+    html[data-folio="05"][data-theme="form-loom"] #main .hero {
+        .forms-art {display:block;width:100%;max-width:520px;padding:8px 0 15px}
+        .form-stage {aspect-ratio:2}
+        .name {line-height:1.26}
+        .form-console {margin-top:0}
+        .f5-modes button {font-size:14px}
+    }
+    html[data-folio="05"][data-theme="form-mirror"] #main {
+        .hero .name .surname {display:inline}
+        .hero .forms-art {max-width:355px}
+        .hero .contact a,.section-nav a {padding:0 7px;min-height:34px;display:inline-flex;align-items:center;font-size:12px}
+        .hero .contact {gap:0 3px}
+        .hero .f5-modes {order:0}
+        .hero .f5-modes button {font-size:12px}
+    }
+}
+@media (max-width:380px) {
+    html[data-folio="05"][data-theme="form-mirror"] #main .hero {
+        .name .name-cn {display:block;margin:8px 0 0}
+        .contact a {padding:0 4px}
+    }
+}

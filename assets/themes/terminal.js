@@ -3,8 +3,8 @@
 window.HomepageTerminal = function (host) {
     'use strict';
     const {sin, cos, PI, hypot, floor} = Math;
-    const cols = 42, rows = 22, tau = PI * 2;
-    const ramp = '.,:;=+x#%@@', shapes = ['knot', 'orbit', 'shell'];
+    const cols = 64, rows = 33, tau = PI * 2;
+    const ramp = '.,:;=+x#%@@', shapes = ['bloom', 'knot', 'orbit', 'shell'];
     const depth = new Float32Array(cols * rows);
     const pixels = new Array(cols * rows);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,6 +12,15 @@ window.HomepageTerminal = function (host) {
     host.innerHTML = '<button type="button" aria-label="Show next ASCII model"></button>' +
         '<button type="button" class="ascii" aria-label="Drag to rotate. Click or press Enter for the next shape."></button>';
     const command = host.firstChild, art = host.lastChild;
+    host.insertAdjacentHTML('beforeend','<div class="modes"><button type="button">Surface</button><button type="button">Depth</button><button type="button">Slice</button></div>');
+    let mode=0;
+    const modes=[...host.querySelectorAll('.modes button')];
+    function shade(i) {
+        mode=i;
+        modes.forEach((btn,k)=>btn.setAttribute('aria-pressed',String(i===k)));
+        queue();
+    }
+    modes.forEach((btn,i)=>btn.addEventListener('click',()=>shade(i),opts));
     let frame, last = 0, dragging, index = 0, visible = true, yaw, pitch, turn = 0, points;
 
     function build() {
@@ -21,7 +30,12 @@ window.HomepageTerminal = function (host) {
             for (let j = 0; j < 50; j++) {
                 const b = tau * j / 50;
                 let x, y, z;
-                if (index === 0) {
+                if(index===0){
+                    // A rippled spindle torus, sampled in its own tangent frame.
+                    const f=b+3*a, r=.55+.11*cos(7*a)+.22*cos(f);
+                    const h=.19*sin(7*a)+.22*sin(f);
+                    cloud.push(r*cos(a),r*sin(a),h,cos(f)*cos(a),cos(f)*sin(a),sin(f));
+                } else if (index === 1) {
                     const r = .158;
                     x = (sin(a) + 2 * sin(2*a)) * .278;
                     y = (cos(a) - 2 * cos(2*a)) * .25 - .073;
@@ -35,7 +49,7 @@ window.HomepageTerminal = function (host) {
                     const v = (dx*cos(b) - dy*dz/len*sin(b))/h;
                     const w = h/len*sin(b);
                     cloud.push(x+r*u,y+r*v,z+r*w,u,v,w);
-                } else if (index === 1) {
+                } else if (index === 2) {
                     const r = .49 + .022*sin(b*15);
                     const u = cos(a)*sin(b), v = cos(b), w = sin(a)*sin(b);
                     cloud.push(r*u,r*v,r*w,u,v,w);
@@ -67,14 +81,15 @@ window.HomepageTerminal = function (host) {
         for (let i=0; i<points.length; i+=6) {
             const u = points[i], h = points[i+1], q = points[i+2];
             const x = c*u - s*q, k = s*u + c*q, y = w*h - v*k, z = v*h + w*k;
-            const scale = index === 1 ? 1 : .97 / (1 - .07*z);
-            const col = floor(21 + x*20*scale), row = floor(11 - y*10.5*scale);
+            const scale = index === 2 ? 1 : .97 / (1 - .07*z);
+            const col = floor(32 + x*31*scale), row = floor(16.5 - y*16.2*scale);
             const pos = row*cols + col;
             if (col<0 || col>=cols || row<0 || row>=rows || depth[pos]>=z) continue;
+            if(mode===2 && z>.01)continue;
             depth[pos] = z;
             const nx = points[i+3], ny = points[i+4], nz = points[i+5];
             const light = -.52*(c*nx-s*nz) + (.65*w+.55*v)*ny + (.55*w-.65*v)*(s*nx+c*nz);
-            pixels[pos] = ramp[Math.max(0,Math.min(10,floor(4.1 + 5*light + 2*z)))];
+            pixels[pos] = ramp[Math.max(0,Math.min(10,floor(mode===1?5+7*z:4.1 + 5*light + 2*z)))];
         }
         const lines = [];
         for (let i=0; i<rows; i++) lines.push(pixels.slice(i*cols,(i+1)*cols).join(''));
@@ -86,8 +101,8 @@ window.HomepageTerminal = function (host) {
         if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw);
     }
     function reset() {
-        yaw = index===1 ? -.3 : .14;
-        pitch = [.08,.43,-.32][index];
+        yaw = index===2 ? -.3 : .14;
+        pitch = [.39,.08,.43,-.32][index];
         turn = 0;
         queue();
     }
@@ -95,7 +110,7 @@ window.HomepageTerminal = function (host) {
         index = n % shapes.length;
         points = build();
         command.textContent = '$ view ' + shapes[index] + '.asc  ↻';
-        command.setAttribute('aria-label', shapes[index] + '. Switch to ' + shapes[(index+1)%3]);
+        command.setAttribute('aria-label', shapes[index] + '. Switch to ' + shapes[(index+1)%shapes.length]);
         reset();
         if (!reduced.matches) { last=performance.now(); turn=1.2; }
     }
@@ -133,6 +148,6 @@ window.HomepageTerminal = function (host) {
     document.addEventListener('visibilitychange',queue,opts);
     const observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;queue();});
     observer.observe(host);
-    select(0);
+    select(0);shade(0);
     return () => { controller.abort(); observer.disconnect(); cancelAnimationFrame(frame); };
 };

@@ -1,0 +1,216 @@
+/* The canvas and its controls are separate hit targets, including on touch. */
+html[data-folio="08"] #main {
+    .hero .forms-art {padding:0;border:0;width:100%;max-width:none;margin:0;display:block;justify-self:center}
+    .forms-art canvas {display:block;width:100%;height:var(--field);touch-action:pan-y;cursor:grab}
+    .forms-art canvas:active {cursor:grabbing}
+    .forms-art canvas:focus-visible {outline:1px dashed var(--accent);outline-offset:-3px}
+    .f8-tools {display:flex;align-items:center;justify-content:center;gap:4px;font:500 13px/1.2 var(--font-body)}
+    .f8-tools span {margin-right:12px;color:var(--muted)}
+    .f8-tools button {border:1px solid transparent;color:var(--fg);font:inherit;background:none;padding:5px 12px;cursor:pointer;min-height:36px;white-space:nowrap}
+    .f8-tools button:hover {border-color:var(--accent)}
+    .f8-tools button[aria-pressed=true] {background:var(--accent);color:var(--bg)}
+    .hero .name .name-cn {display:inline-block;margin:0 0 0 .56em;padding:0;writing-mode:horizontal-tb;vertical-align:middle}
+    .hero .bio {max-width:none}
+    .content .entry-list .entry {min-width:0}
+    @media(max-width:800px){
+        .hero .name .name-cn {letter-spacing:.08em;margin-left:.26em}
+        .f8-tools {font-size:12px;gap:2px}
+        .f8-tools button {padding-inline:7px}
+        .f8-tools span {margin-right:6px}
+        .hero .role {max-width:100%;text-wrap:pretty}
+    }
+}
+
+/* A wide woven frontispiece with a split colophon. */
+html[data-folio="08"][data-theme="form-chord"]{
+    --bg:#fff9ec;--accent:#a3261e;--fg:#153c38;--muted:#425854;--field:clamp(198px,24vw,343px);
+    #main{
+        .section-nav {order:0;justify-content:center;border-block:1px solid;font-size:20px}
+        .section-nav::before,.section-nav::after {display:block;content:"";flex:1;margin:0;height:6px;background:repeating-linear-gradient(115deg,var(--accent) 0 1px,transparent 1px 4px);mask:none}
+        .hero {padding-block:44px 34px}
+        .name {font-weight:530}
+        .f8-tools {font:italic 500 17px var(--font-display);border-bottom:1px solid var(--border);padding-bottom:10px}
+        .f8-tools span {margin-right:auto}
+        .f8-tools button {border-radius:100px}
+        .contact a {font:italic 550 19px var(--font-display);text-decoration:underline;text-underline-offset:.24em}
+        .content {border:0}
+        .entry-list .entry {border-top:1px solid var(--border);padding-left:16px;border-left:2px solid var(--accent)}
+        .entry-list .entry-title {font-weight:500}
+        @media(min-width:801px){
+            .hero {grid-template-columns:1fr 40%;grid-template-rows:auto auto auto;gap:18px 6%}
+            .name {grid-area:1/1}
+            .role {grid-area:1/2;align-self:center;text-align:right;margin:0;justify-self:end;max-width:36ch}
+            .forms-art {grid-area:2/1/3/-1}
+            .bio {grid-area:3/1;margin:0}
+            .contact {grid-area:3/2;display:grid;grid-template-columns:repeat(3,auto);justify-content:end;margin:0;gap:3px 2.1vw}
+        }
+        @media(max-width:800px){
+            .hero {padding:30px 0 14px}
+            .hero .name,.hero .role {text-align:center;justify-self:center;grid-row:1;margin:0}
+            .hero .role {grid-row:2;margin:9px 0;font-size:12px;letter-spacing:.04em}
+            .hero .forms-art {grid-row:3}
+            .contact a {font-size:15px}
+            .section-nav {font-size:16px;justify-content:space-between}
+            .section-nav::before,.section-nav::after {display:none}
+            .f8-tools {font-size:15px}
+        }
+    }
+}
+
+/* A dark sky that extends behind the orbital controls. */
+html[data-folio="08"][data-theme="form-halo"]{
+    --bg:#090b1e;--fg:#ffefda;--accent:#ffbd85;--muted:#c8c5d8;--field:clamp(325px,34vw,524px);
+    #main{
+        .hero {padding-block:25px 30px}
+        .name .surname {color:var(--accent)}
+        .name .name-cn {color:#9ed3ff}
+        .forms-art {background:radial-gradient(ellipse at 65% 40%,#1f305c66,transparent 65%);overflow:hidden}
+        .forms-art canvas {mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
+        @media(min-width:801px) and (max-width:900px){.hero .name .name-cn {display:block;margin:10px 0 0}}
+        .f8-tools {font:400 14px var(--font-body);gap:10px}
+        .f8-tools button {border:1px solid var(--border);border-radius:50px}
+        .f8-tools button[aria-pressed=true] {background:#bcdcff;color:var(--bg)}
+        .section-nav {order:-1;padding:18px 0}
+        .contact {border-block:1px solid var(--border);padding:7px 0}
+        .contact li::before {display:none}
+        .contact a {color:#adceff}
+        .content .entry-list {gap:16px}
+        .content .entry-list .entry {background:linear-gradient(125deg,#131932,#0c1026);padding:23px;border:1px solid #a4cfff33;border-radius:22px}
+        .content .entry-main {font-weight:500;font-size:21px;font-family:var(--font-body)}
+        .content .entry-badge {color:#a5d7ff}
+        @media(min-width:801px){
+            .hero {grid-template-columns:41% 57%;grid-template-rows:1fr auto auto 1fr;gap:0 2%}
+            .name {grid-area:1/1;text-align:left}
+            .role {grid-area:2/1;margin-top:9px;justify-self:start}
+            .contact {grid-area:3/1;justify-content:space-between;margin-top:24px;gap:0 6px}
+            .bio {grid-area:4/1;margin-top:19px;align-self:start}
+            .forms-art {grid-area:1/2/5}
+        }
+        @media(max-width:800px){
+            --field:clamp(235px,64vw,345px);
+            .hero .bio {border-top:none;padding-top:0;margin-top:17px}
+            .hero .contact {margin-top:20px}
+            .hero .name {text-align:center}
+            .f8-tools {font-size:12px}
+            .section-nav {padding:8px 0}
+        }
+    }
+}
+
+/* Architectural section. The vertical index takes the last grid column. */
+html[data-folio="08"][data-theme="form-fin"]{
+    --bg:#edf3f2;--fg:#153032;--muted:#375051;--accent:#ac3416;--field:clamp(300px,35vw,483px);
+    #main{
+        .forms-art {background:linear-gradient(150deg,#9ecad7,#fff4d9 58%,#ece2c8)}
+        .f8-tools {font:500 12px var(--font-body);background:var(--fg);color:var(--bg);gap:0}
+        .f8-tools span {color:#f4f5e6;margin-right:auto;padding-left:14px}
+        .f8-tools button {color:white;border-left:1px solid #ffffff50;min-height:43px}
+        .f8-tools button[aria-pressed=true] {background:#ebac76;color:#311501}
+        .name {font-weight:690}
+        .contact a {font-family:var(--font-display);font-weight:600;border-bottom:2px solid var(--accent)}
+        .content .entry-list .entry {border-top:1px solid;padding:21px 0}
+        .content .entry-badge {width:fit-content;padding:4px 8px;background:var(--fg);color:var(--bg)}
+        .content .entry-title {font-size:clamp(19px,2vw,25px);font-weight:550;letter-spacing:-.04em}
+        @media(min-width:801px){
+            grid-template-columns:minmax(0,1fr) 55px;
+            .section-nav {grid-column:2;border-right:0;border-left:1px solid var(--fg);padding:0 0 0 12px}
+            .hero {grid-area:1/1;grid-template-columns:54% 41%;grid-template-rows:auto 1fr auto auto 1fr;gap:0 5%}
+            .forms-art {grid-area:1/1/6}
+            .role {grid-area:2/2;align-self:end;margin-bottom:17px}
+            .name {grid-area:3/2;text-align:left;border-top:2px solid;padding-top:18px}
+            .hero .name .name-cn {display:block;margin:16px 0 0}
+            .bio {grid-area:4/2;margin-top:20px}
+            .contact {grid-area:5/2;gap:4px 1.2vw}
+            .content {border-top:2px solid}
+            .content .col-main {order:-1}
+        }
+        @media(max-width:800px){
+            --field:clamp(220px,65vw,360px);
+            .hero .forms-art {grid-row:1}
+            .hero .name {grid-row:2;margin-top:24px}
+            .hero .role {grid-row:3;font:400 12px/1.5 var(--font-body)}
+            .f8-tools span {padding-left:8px}
+            .f8-tools {font-size:11px}
+            .contact {border:0}
+        }
+    }
+}
+
+/* Moonlit water runs right out to the page edge. */
+html[data-folio="08"][data-theme="form-wave"]{
+    --bg:#091d38;--fg:#f4fafc;--accent:#ffba80;--muted:#c3d7ea;--field:clamp(290px,27vw,413px);
+    #main{
+        .hero {padding-block:36px 30px}
+        .hero .name {color:#e3f1ff}
+        .hero .name .surname {color:#ffb78d}
+        .hero .name .name-cn {font-weight:450}
+        .hero .forms-art {width:100vw;background:#0c2547}
+        .f8-tools {position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;font:500 13px var(--font-display);padding:4px 6px 4px 16px;background:#051933c9;border-radius:44px}
+        .f8-tools span {color:#fff}
+        .f8-tools button {border-radius:34px}
+        .section-nav {border-block:1px solid var(--border)}
+        .section-nav::before {display:none}
+        .content {border-top:none}
+        .content .entry-list .entry {border-top:2px solid #62aacb;padding-right:0;padding-bottom:32px}
+        .content .entry::after {display:none}
+        .content .entry-title {font-size:21px;font-weight:500}
+        .content .entry-badge {font-family:var(--font-display)}
+        @media(min-width:801px){
+            .hero {grid-template-columns:53% 43%;grid-template-rows:auto auto auto auto;gap:0 4%}
+            .name {grid-area:1/1/2/-1;text-align:center}
+            .role {grid-area:2/1/3/-1;margin:10px auto 25px}
+            .forms-art {grid-area:3/1/4/-1}
+            .bio {grid-area:4/1;margin-top:24px}
+            .contact {grid-area:4/2;display:grid;grid-template-columns:repeat(2,auto);justify-content:end;gap:3px 4vw;align-self:center;border:0;padding:0}
+        }
+        @media(max-width:800px){
+            --field:clamp(260px,73vw,350px);
+            .hero .name {grid-row:1;text-align:center}
+            .hero .role {grid-row:2;margin:10px auto 18px;text-align:center}
+            .hero .forms-art {grid-row:3}
+            .f8-tools {font-size:12px}
+        }
+    }
+}
+
+/* Folded paper. A tall rosette punctuates a warm, off-centre header. */
+html[data-folio="08"][data-theme="form-kite"]{
+    --bg:#ffefdc;--fg:#201e44;--muted:#51405a;--accent:#b41e49;--field:clamp(367px,36vw,526px);
+    #main{
+        .section-nav {order:0;border-block:2px solid var(--fg);justify-content:center;font-family:var(--font-display);font-size:17px}
+        .section-nav::before {margin:0}
+        .hero .forms-art {background:radial-gradient(circle closest-side,#fffcf2 91%,transparent 91.3%)}
+        .hero canvas {filter:drop-shadow(9px 14px 9px #71192a34)}
+        .f8-tools {font-family:var(--font-display);font-weight:570}
+        .f8-tools button {border:1px solid var(--fg);border-radius:4px}
+        .f8-tools button[aria-pressed=true] {background:var(--fg);color:var(--bg)}
+        .hero .name {font-weight:800}
+        .hero .contact-link {border:0;border-bottom:2px solid var(--accent);border-radius:0;padding:0}
+        .content {border-top:0}
+        .content .block-title {font:700 clamp(21px,2.2vw,32px)/1.1 var(--font-display);letter-spacing:-.03em;text-transform:none;background:none}
+        .content .entry-list .entry {padding-block:22px;border-top:2px solid}
+        .content .entry-badge {font-family:var(--font-display);font-weight:600;font-size:14px;letter-spacing:.025em}
+        @media(min-width:801px){
+            .hero {grid-template-columns:46% 49%;grid-template-rows:auto 1fr auto 1fr;gap:0 5%}
+            .hero .forms-art {grid-area:1/1/5}
+            .hero .contact {grid-area:1/2;justify-content:space-between;gap:4px}
+            .hero .name {grid-area:2/2;align-self:end;padding:26px 0 0}
+            .hero .role {grid-area:3/2;text-align:left;padding:0;margin:19px 0 0;color:var(--accent)}
+            .hero .bio {grid-area:4/2;align-self:start;margin-top:16px}
+            .content {grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+            .content .col-main {order:-1}
+            .content .col-side {border-right:none;border-left:1px solid var(--border);padding:0 0 0 12%}
+        }
+        @media(max-width:800px){
+            --field:clamp(276px,75vw,410px);
+            .section-nav {justify-content:space-between;font-size:14px}
+            .hero .name {text-align:center;padding:0}
+            .hero .role {grid-row:2;margin:10px auto;text-align:center}
+            .hero .forms-art {grid-row:3}
+            .hero .contact {grid-row:4;border:0;padding:0}
+            .hero .bio {grid-row:5}
+            .f8-tools {font-size:12px}
+            .f8-tools button {padding-inline:5px}
+        }
+    }
+}

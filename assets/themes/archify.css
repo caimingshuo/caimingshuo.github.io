@@ -418,3 +418,49 @@ html[data-theme="archify"] .page .hero .name .name-cn {font-size:17px}
     html[data-theme="archify"] .page .hero .name {font-size:clamp(28px,8.53vw,33px)}
     html[data-theme="archify"] .page .hero .name .name-cn {font-size:16px}
 }
+
+/* Continuous gallery floor, with light picked up from the selected print. */
+html[data-theme="archify"] {
+    --bg:#090910;--fg:#fcf8ee;--accent:#ffd594;--muted:#c9c7d1;
+    .page {padding-top:clamp(21px,3vw,42px)}
+    .name-cn {vertical-align:.36em}
+    .hero {isolation:isolate}
+    .archify-art {
+        border:none;border-radius:0;background:none;
+        margin-inline:calc((100% - 100vw)/2);
+        --gutter:max(5.6vw,calc((100vw - 1260px)/2));
+        border-block:1px solid #fff2;
+    }
+    .arch-top {padding-block:6px;border-bottom:1px solid #fff1}
+    .arch-legend {color:var(--spot)}
+    .arch-legend i {background:var(--spot);box-shadow:8px 0 #fff9,16px 0 #fff4}
+    .arch-view {height:clamp(328px,34vw,530px);overflow:hidden;
+        background:linear-gradient(180deg,transparent 60%,#050616 74%,#252536 74.25%,#0b0b14 97%),
+            repeating-linear-gradient(90deg,transparent 0 6.9%,#ffffff0b 7%,transparent 7.12%),
+            radial-gradient(ellipse at top,#3c384d,#0c0a15 73%)}
+    .arch-view::after {background:linear-gradient(transparent 64%,#090910);z-index:301}
+    .arch-layer .arch-plate {border-radius:1px;padding:1.6%;background:#1f1c29;
+        box-shadow:0 0 38px color-mix(in srgb,var(--beam) 26%,transparent),0 20px 38px #040210c9}
+    .arch-layer .arch-plate canvas,.arch-layer .arch-back {border-radius:0}
+    .arch-layer .arch-side {top:0;height:100%}
+    .arch-layer .arch-lip {left:0;width:100%}
+    .arch-mirror {position:absolute;top:102%;left:0;width:100%;height:100%;opacity:.43;
+        transform:scaleY(-1);mask-image:linear-gradient(transparent 69%,black);filter:blur(1.7px);pointer-events:none}
+    .arch-stage-list {gap:0}
+    .arch-stage-list button {border-bottom:1px solid #fff3}
+    .arch-stage-list button[aria-pressed=true] {background:linear-gradient(transparent,color-mix(in srgb,var(--beam) 17%,transparent))}
+    .arch-description button {color:var(--spot)}
+    .bio {margin-block:26px 34px}
+    @media(max-width:690px){
+        .arch-view {height:clamp(250px,81vw,395px)}
+        .archify-art {--gutter:5vw}
+        .arch-description {padding-top:10px}
+        .arch-top {padding-top:11px;gap:2px}
+        .arch-actions input {width:30vw}
+    }
+}
+html[data-theme=archify] {
+    .arch-compare:not([hidden]) {display:flex;align-items:center;gap:16px;padding:12px 20px 0;font:13px var(--font-mono)}
+    .arch-compare input {flex:1;min-width:0;cursor:ew-resize;accent-color:var(--spot);min-height:36px}
+    .arch-zoom {width:min(90vw,68dvh,670px)}
+}

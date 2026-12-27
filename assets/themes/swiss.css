@@ -234,3 +234,31 @@ html[data-theme="swiss"] {
     html[data-theme="swiss"] .swiss-art div {gap:8px}
     html[data-theme="swiss"] .page .hero .name .name-cn {font-size:14px;margin-left:5px}
 }
+
+/* A red press bed and a separate strip of black registration marks. */
+html[data-theme="swiss"] {
+    .swiss-art {padding:0;gap:0;position:relative;grid-area:2/1/3/-1;background:#ed2718;border:0;color:#fff}
+    .swiss-art::before {content:"";position:absolute;inset:14px 14px 60px;pointer-events:none;
+        background:linear-gradient(white,white) 0 0/16px 2px,linear-gradient(white,white) 0 0/2px 16px,
+                   linear-gradient(white,white) 100% 100%/16px 2px,linear-gradient(white,white) 100% 100%/2px 16px;
+        background-repeat:no-repeat}
+    .swiss-art canvas {height:clamp(320px,33vw,476px);padding:0;aspect-ratio:auto;filter:drop-shadow(3px 10px 8px #5a080567)}
+    .swiss-art div {background:#151515;border:0;gap:clamp(4px,3vw,44px);padding:2px clamp(10px,2vw,26px)}
+    .swiss-art div::before {content:attr(data-label);font-weight:500;letter-spacing:.04em}
+    .swiss-art button[aria-pressed=true] {color:#ff6657}
+    .swiss-art button:hover {background:#333}
+}
+@media screen and (min-width:961px) {
+    html[data-theme="swiss"] {
+        .page .hero .bio {grid-area:3/1/4/8;margin-top:0;border:0}
+        .page .hero .contact {grid-area:3/9/4/-1;margin-top:15px;align-self:start}
+    }
+}
+@media(max-width:960px) {
+    html[data-theme="swiss"] .swiss-art canvas {height:clamp(206px,58vw,366px)}
+    html[data-theme="swiss"] .swiss-art {margin-inline:-20px}
+}
+@media(max-width:480px) {
+    html[data-theme="swiss"] .swiss-art div {justify-content:space-evenly}
+    html[data-theme="swiss"] .swiss-art div::before {display:none}
+}

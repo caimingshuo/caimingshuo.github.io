@@ -15,7 +15,7 @@ window.HomepageContour = function(host) {
         [[-.65,.194,.33],[-.17,.067,.26],[.156,.108,.25],[.47,.195,.26],[.76,.133,.14]],
         [[-.91,.149,.31],[-.58,.129,.23],[-.1,.036,.15],[.18,.085,.15],[.59,.175,.21]]
     ];
-    const steps=241, bands=43;
+    const steps=207, bands=32;
     const terrain=peaks.map((summits,k)=>{
         const grid=new Float32Array((steps+1)*(bands+1)*3);
         let p=0;
@@ -42,8 +42,8 @@ window.HomepageContour = function(host) {
     const midnight=[[121,128,168],[87,96,139],[56,70,111],[37,48,82],[19,27,52]];
     let w,h;
     function sky(dx,altitude,night,flight) {
-        const nx=w*(.641-dx*.056-.129*night), ny=h*(.337+altitude*.052-.123*night);
-        const radius=min(w*.131,h*.168)*(1-.38*night);
+        const nx=w*(.679-dx*.061-.085*night), ny=h*(.307+altitude*.052-.024*night);
+        const radius=min(w*.147,h*.208)*(1-.38*night);
         const paper=ctx.createLinearGradient(0,0,0,h*.7);
         paper.addColorStop(0,rgb([247,245,238],[14,21,50],night));
         paper.addColorStop(.72,rgb([249,246,235],[92,88,136],night));
@@ -104,6 +104,50 @@ window.HomepageContour = function(host) {
             ctx.quadraticCurveTo(x+.31*r,y-.24*r-.67*dy,x+r,y-dy-.17*r);ctx.stroke();
         }
     }
+    // Two cabins pass on opposite cables. A perspective divide makes
+    // each cabin recede with the slope while the carriage stays on the cable.
+    function tram(dx,altitude,night,travel) {
+        const dark=rgb([23,51,51],[13,20,42],night);
+        const wire=rgb([42,61,58],[218,197,153],night);
+        const trace=(pts,color,width,fill)=>{
+            ctx.beginPath();
+            for(const [x,y] of pts)ctx.lineTo(x,y);
+            if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill();}
+            ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();
+        };
+        for(let line=1;line>=0;line--){
+            const cable=t=>{
+                const depth=1/(1+.64*t+.17*line);
+                return [w*(1.64*t*depth-.055*dx+.023*line), h*(.02+.59*t+.2*sin(t*2.3)+altitude*.12+line*.088)*depth,depth];
+            };
+            const path=Array.from({length:121},(_,n)=>cable(n/76-.24));
+            trace(path,wire,line?.85:1.55);
+            trace(path.map(([x,y])=>[x,y+3]),wire,.6);
+            const phase=(travel+(line?.6:.29))%1;
+            const t=(line?1-phase:phase)*1.58-.26;
+            const [x,y,d]=cable(t),[x2,y2]=cable(t+.005);
+            const size=min(h*.00345,w*.00225)*d*(line?.63:1);
+            ctx.save();ctx.translate(x,y);ctx.scale(size,size);
+            ctx.save();ctx.rotate(Math.atan2(y2-y,x2-x));
+            trace([[-13,0],[13,0]],dark,4);ctx.restore();
+            ctx.rotate(.033*sin(phase*32));
+            trace([[0,0],[-6,11],[-6,23],[1,28]],dark,3.3);
+            trace([[-18,24],[17,24],[21,28],[-22,28]],dark,1,dark);
+            trace([[-26,29],[13,29],[16,54],[12,64],[-23,64],[-29,53]],dark,1.25,'#d83b1f');
+            trace([[13,29],[26,32],[29,54],[23,62],[12,64],[16,54]],dark,1.25,'#882517');
+            const glass=rgb([34,61,64],[255,212,121],night);
+            for(let i=0;i<3;i++){
+                const q=-24+i*12;
+                trace([[q,32],[q+10,32],[q+11,50],[q-1,50]],dark,.9,glass);
+                trace([[q+6,33],[q,44]],'#fdf5cd66',1.6);
+            }
+            trace([[16,32],[24,34],[26,51],[18,50]],dark,1,glass);
+            trace([[-27,54],[15,54],[28,54]],'#f4d588',1.9);
+            trace([[-19,64],[13,64]],dark,3);
+            ctx.fillStyle='#fff0c7';ctx.fillRect(-10,57,8,3);
+            ctx.restore();
+        }
+    }
     function paint(dx,altitude,night,flight){
         sky(dx,altitude,night,flight);
         const angle=dx*.22,c=cos(angle),s=sin(angle);
@@ -141,11 +185,12 @@ window.HomepageContour = function(host) {
                 ctx.globalAlpha=1;
             }
         }
+        tram(dx,altitude,night,travel);
     }
     const bar=document.createElement('div');
     bar.className='contour-tools';
-    bar.innerHTML='<button type="button"><span aria-hidden="true"></span><span>Moonrise</span></button><button type="button" aria-label="Reset landscape">↺</button>';
-    const [toggle,home]=bar.children;
+    bar.innerHTML='<button type="button"><span aria-hidden="true"></span><span>Moonrise</span></button><button type="button" aria-label="Reset landscape">↺</button><button type="button" aria-pressed="false">Ride →</button>';
+    const [toggle,home,ride]=bar.children;
     canvas.tabIndex=0;
     canvas.title='Drag to explore the ridges. Click for day or night.';
     canvas.setAttribute('role','button');
@@ -155,10 +200,11 @@ window.HomepageContour = function(host) {
     const reduced=matchMedia('(prefers-reduced-motion: reduce)'),events=new AbortController();
     const on=(el,name,fn)=>el.addEventListener(name,fn,{signal:events.signal});
     let x=reduced.matches?0:-.21,y=0,tx=0,ty=0,light=0,night=0,flight=reduced.matches?1:0;
-    let raf=0,last=0,visible=true,drag;
+    let raf=0,last=0,visible=true,drag,travel=0,riding=false;
     function wake(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(frame);}
     function frame(now) {
         raf=0;
+        if(riding&&!drag&&now-last<34){wake();return;}
         const dt=last?min(72,now-last):16;
         const ease=drag||reduced.matches?1:1-exp(-dt/153);
         last=now;
@@ -166,8 +212,9 @@ window.HomepageContour = function(host) {
         y+=(ty-y)*ease;
         light=reduced.matches?night:clamp(light+(night?1:-1)*dt/1320);
         flight=reduced.matches?1:clamp(flight+dt/1650);
+        if(riding)travel=(travel+dt/15500)%1;
         paint(x,y,light*light*(3-2*light),flight);
-        if(abs(tx-x)+abs(ty-y)>.001||night!==light||flight<1)wake();
+        if(riding||abs(tx-x)+abs(ty-y)>.001||night!==light||flight<1)wake();
         else last=0;
     }
     function resize(){
@@ -184,7 +231,14 @@ window.HomepageContour = function(host) {
         host.classList.toggle('is-night',!!t);
         wake();
     }
-    function reset(){tx=ty=0;change(0);}
+    function setRide(value){
+        riding=value;
+        ride.textContent=value?'Pause Ⅱ':'Ride →';
+        ride.setAttribute('aria-pressed',String(value));wake();
+    }
+    function reset(){tx=ty=travel=0;setRide(false);change(0);}
+    on(ride,'click',()=>setRide(!riding));
+    on(reduced,'change',()=>setRide(false));
     function move(a,b){tx=clamp(a,-1.25,1.25);ty=clamp(b,-.76,.76);wake();}
     on(toggle,'click',()=>change(1-night));
     on(home,'click',reset);

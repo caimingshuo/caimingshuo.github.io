@@ -2,7 +2,23 @@
 window.HomepageAssembly = function(host) {
     const cream='#f2ecda', dark='#25252a', black='#101116', red='#ff592a';
     const brass='#ffbd36', metal='#bfc4ca', blue='#215fea';
-    function build({box,disc,group,ring,label}) {
+    function build({box,disc,group:joint,ring,label,plate}) {
+        // Travel starts with the film feed. The case unlatches after the feed stops.
+        const group=(pose,draw,pivot)=>joint(t=>pose(Math.max(0,(t-.31)/.69)),draw,pivot);
+        joint(t=>{
+            const feed=Math.min(1,t/.31);
+            return [-.24*feed,1.73*feed,0,-.04*feed,0,.14*feed];
+        },()=>{
+            box([-.24,1.22,-.33],[1.76,2.07,.042],'#fffceb',.024);
+            box([-.24,1.32,-.302],[1.55,1.65,.025],'#ffa958',.005);
+            disc([.053,1.711,-.284],.258,.018,'#fff1a1');
+            // Silhouettes and reflections on a mountain lake.
+            plate([-.24,1.25,-.265],[[-.77,-.32],[-.77,.21],[-.38,.62],[.26,-.32]],.014,'#e35039');
+            plate([-.24,1.25,-.248],[[-.52,-.32],[.48,.41],[.77,.18],[.77,-.32]].reverse(),.013,'#382965');
+            box([-.24,.788,-.23],[1.55,.59,.02],'#3f73d6',.007);
+            for(let i=0;i<5;i++)box([.07,.57+i*.11,-.211],[.31+.07*Math.sin(i*4),.024,.01],cream,.006);
+            label([-.23,.36,-.288],'M C    /    0 1',.57,.098,dark);
+        },[-.24,1.24,-.33]);
         const screw=(x,y,z)=>{
             disc([x,y,z],.052,.023,metal,{m:1});
             box([x,y,z+.013],[.072,.012,.005],dark,.004,{rot:[0,0,-.65]});
@@ -46,6 +62,7 @@ window.HomepageAssembly = function(host) {
             disc([-1.54,1.424,0],.345,.224,'#465163',{axis:'y',m:2});
             disc([-1.54,1.541,0],.271,.024,dark,{axis:'y'});
             box([-1.54,1.56,.165],[.037,.014,.177],cream,.005);
+            box([-.24,1.271,-.33],[1.95,.027,.15],black,.012);
             for(let i=0;i<13;i++)box([-.6+i*.06,1.269,.06],[.022,.008,.3],dark,.006);
             box([.798,1.267,.18],[.42,.036,.22],metal,.018);
             disc([.64,1.295,.18],.13,.088,brass,{axis:'y'});
@@ -75,7 +92,9 @@ window.HomepageAssembly = function(host) {
             disc([.865,-.23,-.75],.118,.085,blue);
         });
         // Bayonet mount, blue spacer, focus ring and coated glass.
-        function barrel(distance, draw) { group(t=>[0,0,distance*t],draw); }
+        function barrel(distance, draw) {
+            group(t=>[0,0,distance*t,0,0,-distance*.66*t],draw,[-.44,-.13,1]);
+        }
         function lens(r,z,d,color,m=0){
             disc([-.44,-.13,z],r,d,color,{m});
         }
@@ -106,7 +125,9 @@ window.HomepageAssembly = function(host) {
     let remove, gone=false;
     import('./objects/renderer.js?v=103').then(({mount})=>{
         if(!gone)remove=mount(host,{title:'3D pocket camera',poster:'assets/themes/assembly.webp',
-            build,view:[-.57,.346,.018],size:[5.63,4.53],scale:.643,turn:-.42,action:['Take apart','Reassemble']});
+            build,view:[-.52,.265,-.095],size:[6,4.45],offset:[0,-.43],scale:.61,turn:-.31,
+            travel:'Feed instant film, then take apart the camera',duration:1720,interactive:true,
+            action:['Eject & open','Reassemble']});
     }).catch(()=>{if(!gone)host.classList.add('is-static');});
     return ()=>{gone=true;remove?.();};
 };

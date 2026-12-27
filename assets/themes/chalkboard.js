@@ -206,7 +206,12 @@
                 <button type="button" aria-label="Blue chalk" aria-pressed="false"></button>
                 <button type="button" aria-label="Erase drawing"></button>
             </div>
-            <output aria-label="Network guess"></output>`;
+            <output aria-label="Network guess"></output>
+            <div class="chalk-solid">
+                <span>Turn the solid</span>
+                <canvas tabindex="0" role="button" aria-label="Drag or use arrows to rotate the extruded outline. Enter turns it, Home resets."></canvas>
+                <label>Depth <input type="range" min="0" max="90" value="62" aria-label="Extrusion depth"></label>
+            </div>`;
         const [pad,graph] = host.querySelectorAll('canvas');
         const paper = surface(pad,154,154), chart = surface(graph,220,190);
         if (!paper || !chart) { host.replaceChildren(); return; }
@@ -215,6 +220,64 @@
         const events = new AbortController(), reduced = matchMedia('(prefers-reduced-motion: reduce)');
         const on = (el,kind,fn) => el.addEventListener(kind,fn,{signal:events.signal});
 
+        const view=host.querySelector('.chalk-solid canvas'), depth=host.querySelector('input');
+        const solid=surface(view,220,190);
+        let yaw=-.63, pitch=.46, drag, hull=[];
+        function rotate(){
+            solid.clearRect(0,0,220,190);
+            if(!hull.length)return;
+            // Orthographic projection of both end caps and the ruled surface.
+            const project=([x,y],z)=>{
+                x-=77; y-=77;
+                const t=z*cos(yaw)-x*sin(yaw);
+                return [110+x*cos(yaw)+z*sin(yaw),95+y*cos(pitch)-t*sin(pitch),t*cos(pitch)+y*sin(pitch)];
+            };
+            const [a,b]=[-1,1].map(k=>hull.map(p=>project(p,k*depth.value/2)));
+            const faces=[a,b,...a.map((p,i)=>{
+                const j=(i+1)%a.length;
+                return [p,b[i],b[j],a[j]];
+            })].map((v,i)=>({v,i,z:v.reduce((r,p)=>r+p[2],0)/v.length}));
+            for(const {v,i,z} of faces.sort((l,r)=>l.z-r.z)){
+                solid.beginPath();
+                v.forEach(([x,y])=>solid.lineTo(x,y));
+                solid.closePath();
+                solid.fillStyle='#1a3938'; solid.fill();
+                solid.fillStyle=i<2?colors[selected]:palette[i%3];
+                solid.globalAlpha=.18+z*.0016;
+                solid.fill(); solid.globalAlpha=1;
+                if(i<2){
+                    solid.save(); solid.clip();
+                    for(let n=-180;n<220;n+=7)line(solid,[n,0],[n+165,190],colors[selected],.58,n);
+                    solid.restore();
+                }
+                solid.strokeStyle=i<2?colors[selected]:'#a9e7f5';
+                solid.lineWidth=i<2?2.6:1.05;
+                solid.stroke();
+            }
+        }
+        on(depth,'input',rotate);
+        on(view,'pointerdown',e=>{
+            if(e.button||!e.isPrimary)return;
+            view.setPointerCapture(e.pointerId);
+            drag=[e.clientX,e.clientY,yaw,pitch];
+        });
+        on(view,'lostpointercapture',()=>drag=null);
+        on(view,'pointermove',e=>{
+            if(!drag||!e.isPrimary)return;
+            yaw=drag[2]+(e.clientX-drag[0])*.021;
+            pitch=drag[3]-(e.clientY-drag[1])*.021;
+            rotate();
+        });
+        on(view,'keydown',e=>{
+            if(e.key==='Home'){yaw=-.63; pitch=.46; depth.value=62}
+            else if(e.key==='ArrowLeft')yaw-=.2;
+            else if(e.key==='ArrowRight')yaw+=.2;
+            else if(e.key==='ArrowUp')pitch+=.2;
+            else if(e.key==='ArrowDown')pitch-=.2;
+            else if(e.key==='Enter'||e.key===' ')yaw+=.77;
+            else return;
+            e.preventDefault();rotate();
+        });
         let raf=0, points=[], previous, pointer, selected=1, values, started=0, isExample=true, visible=true;
         function frame(t) {
             raf=0;
@@ -225,6 +288,9 @@
         }
         function run() {
             values=classify(points);
+            const outlinePoints=values?outline(points):[];
+            hull=outlinePoints.filter((_,i)=>i%Math.ceil(outlinePoints.length/30)===0);
+            rotate();
             started=performance.now();
             result.textContent = '';
             cancelAnimationFrame(raf);

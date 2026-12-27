@@ -1,4 +1,4 @@
-/* Bloom · a double-page botanical plate, with the peony set into the name. */
+/* Bloom · a botanical plate with a live cultivar study. */
 [data-theme="bloom"] {
     --bg: #fff8f2;
     --fg: #451c29;
@@ -288,3 +288,34 @@ html[data-theme="bloom"] .page .hero .name .name-cn {font-size:18px}
 html[data-theme="bloom"] .page .hero .name .surname {font-size:1.16em}
 @media(min-width:801px) {html[data-theme="bloom"] .page .hero .name {margin-inline:7%}}
 @media(max-width:760px){html[data-theme="bloom"] .page .hero .name .surname {font-size:min(1.12em,36px)}}
+
+/* Botanical plate with an engraved branch spreading underneath the petals. */
+html[data-theme="bloom"] {
+    --bg:#faf8ea; --fg:#2d3625; --muted:#525941; --accent:#973b42; --border:#a8a98a90;
+    body {background:radial-gradient(ellipse 74% 510px at center 250px,#ffe3cd,transparent 80%),var(--bg)}
+    .page .hero {overflow:clip;padding:4px 0 0}
+    .page .hero .name {grid-area:1/1;margin:0 auto;justify-content:center;color:var(--fg)}
+    .hero .name .surname {margin-left:.24em}
+    .hero .name-cn {writing-mode:horizontal-tb;padding:.32em .48em .32em .62em;border:1px solid;border-radius:50%;margin-left:1em}
+    .hero .role {grid-area:2/1;margin-top:16px;font-size:12px;letter-spacing:.09em}
+    .hero .bloom-art {--flower:min(45vw,440px);grid-area:3/1;margin:0 auto 14px}
+    .bloom-art svg {position:absolute;left:50%;top:45%;z-index:-2;width:min(256%,95vw);pointer-events:none;transform:translate(-50%,-50%)}
+    .hero .bloom-controls {margin-top:0;position:relative;gap:10px}
+    .bloom-controls .graft {display:flex;align-items:center;gap:8px;width:auto;font:inherit;min-width:80px;border-radius:40px;padding:0 13px}
+    .graft::before {content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(at 32% 22%,#ede8ff,#7554ce)}
+    .graft[data-kind=violet]::before {background:radial-gradient(at 32% 22%,#ffd0bd,#b93153)}
+    .hero .contact {order:4}
+    .hero .bio {grid-area:4/1;align-items:start}
+    @media(min-width:890px){
+        .hero .bio {display:grid;grid-template-columns:1.5fr 1fr;gap:5%;width:min(100%,1080px);text-align:left;margin-top:20px}
+        .hero .bio p+p {margin:0;padding-left:8%;border-left:1px solid var(--border)}
+    }
+    @media(max-width:760px){
+        .page {padding-top:20px}
+        .hero .role {margin-top:11px;font-size:11px}
+        .hero .bloom-art {--flower:min(69vw,330px);margin-top:5px}
+        .hero .bloom-controls {width:max-content;left:50%;translate:-50% 0;gap:8px;font-size:14px}
+        .hero .bloom-controls input {width:min(18vw,99px)}
+        .bloom-art svg {width:min(216%,92vw)}
+    }
+}

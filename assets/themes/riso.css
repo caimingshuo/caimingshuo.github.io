@@ -164,3 +164,21 @@ html[data-theme="riso"] .page .hero {
         .contact-link {flex-direction:column; font-size:12px; gap:6px}
     }
 }
+
+/* Proof table */
+html[data-theme=riso] .page .hero {
+    .riso-art canvas {aspect-ratio:2.54;
+        background:repeating-linear-gradient(-58deg,#fff2 0 1px,transparent 1px 6px),linear-gradient(120deg,#ec502c,#ff7041 50%,#f44d24)}
+    .riso-art div::before {content:"ED. 01   /   DRAG TO FOLD"}
+    .riso-art:has(button[aria-pressed=false]) div::before {content:"ED. 01   /   DRAG TO PRINT"}
+    .riso-art div {border-bottom:2px solid}
+    .riso-art button:first-child {background:none;color:var(--fg)}
+    .riso-art button:nth-child(2) {background:var(--fg);color:var(--bg)}
+    .riso-art button:hover {color:var(--bg);background:var(--accent)}
+    @media(max-width:760px){
+        .riso-art canvas {aspect-ratio:1.72}
+        .riso-art div::before {display:none}
+        .riso-art div {justify-content:center;padding-inline:0}
+        .riso-art button {padding-inline:8px}
+    }
+}

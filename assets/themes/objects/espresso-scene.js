@@ -7,15 +7,17 @@ export const markup=`
         <canvas class="backup" aria-hidden="true"></canvas>
         <div class="milk-pad" aria-hidden="true"></div>
     </div>
+    <label class="volume">Milk <input type="range" min="0" max="180" step="5" value="120"><output>120 ml</output></label>
     <div class="latte-tools">
-        <button type="button" aria-pressed="true">Rosetta</button>
-        <button type="button" aria-pressed="false">Hearts</button>
+        <button type="button" aria-pressed="false">Rosetta</button>
+        <button type="button" aria-pressed="false">Tulip</button>
+        <button type="button" aria-pressed="true">Dahlia</button>
         <button type="button" aria-pressed="false">Draw</button>
     </div>
 `;
 const {PI,sin,cos}=Math,tau=PI*2;
 const cream='#fffae2',green='#175945',brass='#d79d48',steel='#b9c3c1';
-function foam(c,mode,strokes){
+function foam(c,mode,strokes,milk){
     c.save();c.translate(160,160);
     c.beginPath();c.arc(0,0,159,0,tau);c.clip();
     const coffee=c.createRadialGradient(19,23,1,0,0,161);
@@ -32,6 +34,7 @@ function foam(c,mode,strokes){
         c.bezierCurveTo(r*.4,y-r*1.03,r,y-r*.86,r,y-r*.31);
         c.bezierCurveTo(r,y+r*.31,r*.28,y+r*.57,0,y+r*.97);c.fill();
     }
+    c.scale(Math.sqrt(milk/120),Math.sqrt(milk/120));
     if(mode===0){
         c.rotate(.25);
         for(let i=0;i<12;i++){
@@ -47,8 +50,28 @@ function foam(c,mode,strokes){
         c.fillStyle=cream;c.beginPath();c.moveTo(-6,-91);c.quadraticCurveTo(-8,0,1,133);c.quadraticCurveTo(7,21,5,-91);c.fill();
     }else if(mode===1){
         c.rotate(-.258);
-        for(let i=0;i<7;i++)heart(5-i*7,127-i*14,i%2?'#bc6e36':cream);
+        for(let i=0;i<5;i++){
+            const r=123-i*19,y=28-i*27;
+            heart(y,r,cream);if(i!==4)heart(y-13,r*.925,'#ab5825');
+        }
         c.beginPath();c.moveTo(-3,-72);c.lineTo(0,132);c.lineTo(4,-72);c.fillStyle=cream;c.fill();
+    }else if(mode===2){
+        // Swirl a pin through alternating rings of milk and crema.
+        for (let ring=0;ring<13;ring++){
+            const radius=127-9*ring;
+            c.fillStyle=ring%2?'#b76229':ring%4===0?'#fff7d6':'#ffe6ae';
+            c.beginPath();
+            for(let j=0;j<=420;j++){
+                const a=j/420*tau,phi=a+radius*.0065;
+                const r=radius*(.92+.105*cos(phi*10)+.023*cos(phi*20));
+                c.lineTo(cos(a)*r,sin(a)*r);
+            }
+            c.fill();
+        }
+        for(let j=0;j<10;j++){
+            const a=tau*j/10-.86;
+            c.fillStyle=cream;c.beginPath();c.ellipse(142*cos(a),142*sin(a),5,3.5,a,0,tau);c.fill();
+        }
     }else{
         c.strokeStyle=cream;c.lineCap=c.lineJoin='round';c.lineWidth=13;
         for(const path of strokes){
@@ -70,13 +93,20 @@ function porcelain({group,lathe,ring,box,disc,ball,rod,print},paint,scale){
     ring([1.458,.453,.233],.378,.091,cream,up);
     disc([0,.738,0],1.20,.064,'#73361b',up);
     print([0,.791,0],2.415,2.415,paint,{rot:[-PI/2,0,0]});
-    group(()=>[0,0,0,0,0,0,scale.v,scale.v,scale.v],()=>{
+    const jug=()=>scale.v<1?[-2.91,-.212,.942,0,0,0,.001,.001,.001]:[-1.08*scale.t,1.6*scale.t,.47*scale.t,0,0,.85*scale.t,scale.v,scale.v,scale.v];
+    const pivot=[2.91,.212,-.942];
+    group(jug,()=>{
         // A steel milk jug and its loop handle.
         const x=2.91,z=-.942;
         lathe([x,-.414,z],[[0,0],[.702,0],[.801,.173],[.735,.74],[.606,1.201],[.534,1.22],[.511,1.064],[.643,.323],[0,.26]],steel,{m:1});
         ring([x,.801,z],.573,.043,'#f4dbb0',{...up,m:1});
-        disc([x,.592,z],.537,.036,cream,up);
+        for(let i=0;i<5;i++){
+            const a=i*.184+.007;
+            ring([x,-.19+a,z],.80-.21*a,.014,brass,up);
+        }
         ring([x+.71,.222,z],.321,.075,steel,{...up,m:1});
+    },pivot);
+    group(()=>[0,0,0,0,0,0,scale.v,scale.v,scale.v],()=>{
         // Teaspoon and sugar cubes.
         rod([1.97,-.308,1.525],[3.5,-.308,.49],.063,steel,{m:1});
         ball([3.56,-.29,.46],[.26,.092,.221],'#dadcd1',{m:1});
@@ -102,47 +132,70 @@ function porcelain({group,lathe,ring,box,disc,ball,rod,print},paint,scale){
             rod([x-.103*sin(a),-.26,z-.103*cos(a)],[x+.103*sin(a),-.26,z+.103*cos(a)],.017,'#9e593b');
         }
     });
+    // The jug drains as foam is dispensed.
+    group(()=>{
+        const pose=jug();
+        pose[1]-=.25*scale.milk/180;
+        return pose;
+    },()=>disc([2.91,.73,-.942],.535,.036,cream,up),pivot);
+    group(()=>{
+        const flow=Math.max(.001,(scale.t-.9)*10);
+        return [0,0,0,0,0,0,flow,1,flow];
+    },()=>rod([.981,.791,-.472],[.981,1.821,-.472],.041,cream),[.981,0,-.472]);
 }
 export function setup({host,canvas,q,all,on,request,createLayer}){
     const controls=all('button'),pad=q('.milk-pad'),backup=createLayer('.backup');
-    const strokes=[],scale={v:1};
-    let mode=0,dirty=false,line,still=false,pulse=0;
+    const strokes=[],scale={v:1,milk:120,t:0};
+    let milk=120;
+    on(q('input'),'input',e=>{
+        milk=+e.target.value;
+        q('output').textContent=milk+' ml';
+        scale.milk=milk;pulse=1;dirty=true;request();
+    });
+    let mode=2,dirty=false,line,still=false,pulse=0;
     function choose(k){
         mode=k;dirty=true;pulse=1;strokes.length=0;line=null;
         controls.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
-        controls[2].textContent=mode===2?'Clear':'Draw';
-        host.classList.toggle('free-pour',mode===2);request();
+        controls[3].textContent=mode===3?'Clear':'Draw';
+        host.classList.toggle('free-pour',mode===3);request();
     }
     controls.forEach((b,i)=>on(b,'click',()=>choose(i)));
     on(canvas,'keydown',e=>{
-        if(e.key==='ArrowLeft'||e.key==='ArrowRight')choose((mode+(e.key==='ArrowLeft'?2:1))%3);
-        else if(e.key==='Enter'||e.key===' ')choose(mode===0?1:0);
+        if(e.key==='ArrowLeft'||e.key==='ArrowRight')choose((mode+(e.key==='ArrowLeft'?3:1))%4);
+        else if(e.key==='Enter'||e.key===' ')choose((mode+1)%3);
         else return;e.preventDefault();
     });
     function pour(e){
         const r=pad.getBoundingClientRect();
-        line.push([(e.clientX-r.left)/r.width*320-160,(e.clientY-r.top)/r.height*320-160]);
+        line.push([((e.clientX-r.left)/r.width*320-160)/Math.sqrt(milk/120),((e.clientY-r.top)/r.height*320-160)/Math.sqrt(milk/120)]);
         dirty=true;request();
     }
     on(pad,'pointerdown',e=>{
         if(!e.isPrimary||e.button!==0)return;
-        if(mode!==2)return;
+        if(mode!==3)return;
+        if(!milk){milk=scale.milk=120;q('input').value=120;q('output').textContent='120 ml'}
         line=[];strokes.push(line);
         if(strokes.length>64)strokes.shift();
         pad.setPointerCapture(e.pointerId);pour(e);
     });
-    on(pad,'click',()=>{if(mode!==2)choose(1-mode)});
+    on(pad,'click',()=>{if(mode!==3)choose((mode+1)%3)});
     on(pad,'pointermove',e=>{if(line&&e.isPrimary&&line.length<2000)pour(e)});
     on(pad,'lostpointercapture',()=>{line=null});
-    function bounds(x,y,w,h){Object.assign(pad.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'})}
-    function paint(c){foam(c,mode,strokes)}
+    // Keep the pointer surface inside the cup between a resize and the next frame.
+    function bounds(x,y,w,h){
+        const W=canvas.clientWidth,H=canvas.clientHeight;
+        if(!W||!H)return;
+        const pct=(value,span)=>(100*value/span)+'%';
+        Object.assign(pad.style,{left:pct(x,W),top:pct(y,H),width:pct(w,W),height:pct(h,H)});
+    }
+    function paint(c){foam(c,mode,strokes,milk)}
     function backupView(){
         const {ctx:c,w,h}=backup;
         if(!w||!h)return;
-        // The still is a transparent render of the same camera at 1320×536.
+        // The still is a transparent render of the same camera at 1320×546.
         // Match its projected coffee ellipse and keep the paint layer live.
         c.clearRect(0,0,w,h);
-        const k=w<670?h:Math.min(h,w*536/1320);
+        const k=w<560?h:Math.min(h,w*546/1320);
         canvas.style.backgroundSize='auto '+k+'px';
         const width=.601*k,height=.567*k,x=(w-width)/2,y=(h-k)/2+.159*k;
         c.save();c.translate(x,y);c.scale(width/320,height/320);paint(c);c.restore();
@@ -154,16 +207,17 @@ export function setup({host,canvas,q,all,on,request,createLayer}){
             still=true;canvas.tabIndex=0;canvas.setAttribute('role','button');
             canvas.setAttribute('aria-label','Switch latte designs');
         },
-        resize(){scale.v=canvas.clientWidth<670?.001:1},
+        resize(){scale.v=canvas.clientWidth<560?.001:1},
         project(point){
             const [x]=point(-1.206,.791,0),[,y]=point(0,.791,-1.206);
             bounds(x,y,point(1.206,.791,0)[0]-x,point(0,.791,1.206)[1]-y);
         },
         frame(dt,quiet){
             const repaint=dirty;dirty=false;
-            pulse=quiet?0:Math.max(0,pulse-dt/355);
+            pulse=quiet?0:Math.max(0,pulse-dt/1040);
+            scale.t=scale.v===1?Math.min(1,sin(pulse*PI)*1.3):0;
             if(still)backupView();
-            return {run:pulse>0,repaint,view:[0,1.249+.066*sin(pulse*PI),0],size:[scale.v===1?8.82:4.29,4.15]};
+            return {run:pulse>0,repaint,view:[0,1.04+.38*milk/180+.066*sin(pulse*PI),0],size:[scale.v===1?8.82:4.29,4.15]};
         }
     };
 }

@@ -1111,3 +1111,29 @@ html[data-theme="linear"] .hero:has(.linear-art.is-ready)::before {
         background-position:50% 91%;
     }
 }
+
+/* Three simultaneous exposures, all on the same optical axis. */
+html[data-theme=linear] .hero:has(.linear-art.is-ready) {
+    grid-template-columns:minmax(0,1fr);
+    padding-block:calc(var(--l-bar-h) + 27px) 30px;
+    gap:0;text-align:center;
+    &::before {background-position:center 50%;opacity:1}
+    .hero-text {display:contents}
+    .name {margin:0}
+    .role {margin:9px 0 0;text-wrap:balance}
+    .linear-art.is-ready {position:relative;inset:auto;grid-row:3;width:min(100vw,1510px);height:clamp(315px,35vw,495px);margin:8px 0 0}
+    .linear-art::before {content:"";position:absolute;inset:0 0 12%;z-index:-1;
+        background:radial-gradient(ellipse at 19% 55%,#25599770,transparent 31%),radial-gradient(ellipse at 81% 55%,#9a442862,transparent 31%),
+        repeating-linear-gradient(90deg,#bdd5ff0c 0 1px,transparent 1px 3%);mask-image:linear-gradient(transparent,black 40% 70%,transparent)}
+    .linear-tools button:nth-child(4) {padding:0 14px;font:500 13px var(--font-display);border-radius:24px}
+    .linear-tools button[aria-pressed=true] {background:#6e428d}
+    .bio {margin:20px 0 0;max-width:80ch;text-wrap:balance}
+    .bio p+p {margin-top:8px}
+    .contact {margin-top:16px}
+    @media(max-width:680px){
+        .bio {text-align:left;text-wrap:pretty}
+        .linear-tools {gap:5px}
+        .linear-tools button:nth-child(2) {min-width:82px}
+        .linear-art.is-ready {height:clamp(330px,86vw,421px)}
+    }
+}

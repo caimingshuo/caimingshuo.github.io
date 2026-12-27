@@ -768,13 +768,13 @@
         urchin:[3400,'M12 2L21 17H3ZM12 22L21 7H3ZM12 2V22M3 7L21 17M3 17L21 7','Axial rotation']
     };
 
-    window.HomepageNature=function(host,spec) {
+    window.HomepageNature=function(host,spec,settings={}) {
         const key=spec.id.slice(4);
-        const exhibit=['fern','hummer','feather','agave','urchin'].includes(key);
-        if(exhibit||['morpho','jelly','crane','reef','bonsai'].includes(key)) {
+        const exhibit=!settings.view&&['fern','hummer','feather','agave','urchin'].includes(key);
+        if(settings.view||exhibit||['morpho','jelly','crane','reef','bonsai'].includes(key)) {
             let dispose, alive=true;
             (exhibit?import('./instruments.js?v=103'):import('./landscapes.js?v=103')).then(({mount})=>{
-                if(alive) dispose=mount(host,key,sculpt,render);
+                if(alive) dispose=mount(host,key,sculpt,render,settings.view);
             }).catch(()=>{ if(alive) fallback(); });
             return ()=>{alive=false; dispose?.();};
         }

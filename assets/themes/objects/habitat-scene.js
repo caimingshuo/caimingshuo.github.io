@@ -17,7 +17,7 @@ export const markup=`
             <g><path stroke-width="2" d="M44 0V46H4M103 48H83M63 48H44M4 61H103M29 61V71M50 61V71"/><path d="M46 46Q46 32 61 32V46M50 8H90V26H50ZM8 6H40V18H8Z"/></g>
             <g><path d="M15 6H128V54H15ZM17 50H127M30 6V50M95 6V50M80 50V37Q93 37 93 50"/><circle cx="17" cy="71" r="9"/><circle cx="116" cy="68" r="7"/><circle cx="129" cy="77" r="8"/></g>
         </svg>
-        <button type="button" class="assemble">Assemble</button>
+        <button type="button" class="assemble">Assemble</button><label>Cutaway <input type="range" min="0" max="100" value="88" aria-label="Cut away walls and roofs"></label>
     </div>
 `;
 
@@ -26,7 +26,9 @@ export function setup(api){
     const toggle=q('.assemble'),buttons=all('.level-picker button').reverse(),plans=all('.plan g').reverse();
     const lines=createLayer('.leader');
     let selected=-1,expanded=true,gap=1,still=false;
-    const emphasis=[0,0,0];
+    const emphasis=[0,0,0],slider=q('input');
+    let cut=.88;
+    on(slider,'input',request);
     function update(){
         buttons.forEach((b,i)=>{
             b.setAttribute('aria-pressed',String(selected===i));
@@ -50,7 +52,9 @@ export function setup(api){
     // the viewer rotates the house or slides a storey out for inspection.
     function position(floor){
         const level=floor-1,focus=emphasis[floor];
-        return [level*.75*gap+focus*.51,level*(1.08+.88*gap)-.31,focus*1.54];
+        const spread=host.clientWidth>650?1.77:1.18;
+        const fade=1-.54*(Math.max(...emphasis)-focus);
+        return [level*spread*gap,level*(1.08+.38*gap)-.47,focus*.85,0,0,0,fade,fade,fade];
     }
     function build({group,box,rod,ball,disc}){
         const oak='#c27a42',white='#fffaeb',ink='#263f4d',teal='#4d9280',sun='#ffb94f',up={axis:'y'};
@@ -70,18 +74,39 @@ export function setup(api){
             }
             if(n<=1){
                 const ox=n?-.18:.11;
-                box([ox,.586,-.3],[3.895,.93,1.803],n?'#c66538':teal,.018);
-                box([ox,1.019,-.199],[4.071,.117,2.272],white,.02);
-                for(let k=0;k<7;k++){
-                    const x=ox-1.524+.507*k;
-                    box([x,.554,.608],[.438,.74,.052],k===3?oak:ink,.012);
-                    box([x,.55,.635],[.373,.672,.015],k===3?'#f6ae54':k%2?'#55859a':'#376073',.005);
-                    box([x,.761,.65],[.397,.031,.022],white,.004);
+                const color=n?'#be502b':teal;
+                box([ox,.59,-1.102],[3.91,.93,.108],color,.012);
+                for(let i=0;i<6;i++){
+                    box([ox-1.55+i*.615,.603,-1.035],[.515,.628,.041],ink,.01);
+                    box([ox-1.55+i*.615,.603,-1.002],[.464,.591,.042],'#bdd8db',.01);
                 }
-                for(const a of [-1,1]){
-                    for(let k=0;k<4;k++)box([ox+a*1.954,.55,-.963+k*.364],[.047,.62,.246],ink,.007);
-                    rod([2.074*a,.112,1.026],[2.074*a,1.019,1.026],.041,white);
+                for(const side of [-1,1]){
+                    box([ox+1.906*side,.546,-.244],[.095,.832,1.73],color,.012);
+                    rod([2.074*side,.112,1.026],[2.074*side,1.019,1.026],.041,white);
                 }
+                // Miniature studio and reading room behind the glazed frontage.
+                box([ox-.57,.44,-.531],[.079,.68,1.12],white,.014);
+                box([ox+.57,.133,-.13],[1.61,.03,1.12],n?'#236577':'#eb743f',.018);
+                box([ox+.69,.39,-.29],[1.26,.104,.582],white,.02);
+                for(let i=0;i<3;i++){
+                    const x=ox+.242+i*.44;
+                    disc([x,.26,.202],.143,.231,n?sun:teal,up);
+                    if(n)box([x,.621,-.348],[.354,.259,.052],ink,.027);
+                }
+                box([ox-1.217,.239,-.343],[.986,.251,.592],sun,.077);
+                box([ox-1.217,.407,-.636],[.986,.432,.162],sun,.077);
+                tree(ox+1.56,.131,-.617,.572);
+                group(()=>{
+                    const [x,y,z,a,b,c,k]=position(n);
+                    return [x,y,z,a,b,c,k,k*(1-.96*cut),k];
+                },()=>{
+                    box([ox,1.019,-.199],[4.071,.117,2.272],white,.02);
+                    for(let i=0;i<7;i++){
+                        const x=ox-1.524+.507*i;
+                        box([x,.554,.608],[.488,.74,.052],ink,.012);
+                        box([x,.55,.635],[.401,.652,.015],i===3?sun:'#55859a',.005);
+                    }
+                });
                 if(n===1){
                     for(let j=0;j<=24;j++)rod([-2.094+j*.174,.117,1.17],[-2.094+j*.174,.524,1.17],.014,ink);
                     box([0,.527,1.17],[4.3,.055,.047],ink,.012);
@@ -110,7 +135,7 @@ export function setup(api){
         const {ctx:c,w,h}=lines;
         if(!w||!h)return;
         c.clearRect(0,0,w,h);
-        c.strokeStyle='#bdffdd28';c.lineWidth=.8;
+        c.strokeStyle='#2451b32a';c.lineWidth=.8;
         c.beginPath();
         for(const dir of [-1,1]){
             for(let i=-12;i<=12;i++){
@@ -119,7 +144,7 @@ export function setup(api){
             }
         }
         c.stroke();
-        c.strokeStyle='#dcffe49c';c.beginPath();
+        c.strokeStyle='#2351b3ac';c.beginPath();
         for(let n=0;n<w;n+=8){c.moveTo(n,0);c.lineTo(n,n%40===0?12:5);}
         for(let n=0;n<h;n+=8){c.moveTo(0,n);c.lineTo(n%40===0?12:5,n);}
         c.stroke();
@@ -131,7 +156,7 @@ export function setup(api){
             const X=sx+(point?canvas.offsetLeft:0),Y=sy+(point?canvas.offsetTop:0);
             const b=buttons[n].getBoundingClientRect();
             const end=b.left-origin.left,ey=b.top+b.height/2-origin.top;
-            c.strokeStyle=c.fillStyle=n===selected?'#ffdb51':'#e1ffea';
+            c.strokeStyle=c.fillStyle=n===selected?'#dd4827':'#2259af';
             c.lineWidth=n===selected?2:1.15;
             c.beginPath();c.arc(X,Y,3.25,0,Math.PI*2);c.fill();
             c.beginPath();c.moveTo(X,Y);c.lineTo((X+end)*.5,ey);c.lineTo(end,ey);c.stroke();
@@ -139,17 +164,18 @@ export function setup(api){
     }
     return {
         build,project:draw,
-        fallback(){still=true;update()},
+        fallback(){still=true;slider.parentElement.hidden=true;update()},
         frame(dt,quiet){
             let moving=false;
             function smooth(v,d){
                 if(quiet||Math.abs(v-d)<.002)return d;
                 moving=true;return v+(d-v)*(1-Math.exp(-dt*.0065));
             }
+            cut=smooth(cut,+slider.value/100);
             gap=smooth(gap,expanded?1:0);
             for(let n=0;n<3;n++)emphasis[n]=smooth(emphasis[n],selected===n?1:0);
             if(still)draw(null);
-            return {run:moving,view:[-.59+drag.yaw,.394,0],size:[6.13,5.1],t:gap};
+            return {run:moving,view:[-.46+drag.yaw,.326+.347*cut,0],size:[5.58+gap*2.13,4.82],t:gap};
         }
     };
 }

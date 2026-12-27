@@ -760,3 +760,47 @@ html[data-theme="hallmark"] .hallmark-art {
         .site-footer {grid-row:12}
     }
 }
+
+/* The globe is the front page illustration, between the two lead columns. */
+@media screen {
+    html[data-theme="hallmark"] .hallmark-art {
+        .dispatch {display:flex;justify-content:space-around;gap:4px;margin-top:9px}
+        .dispatch button {background:none;border:0;font:600 clamp(14px,1.25vw,17px)/1.2 var(--font-display);padding:6px 3px;color:var(--ink);cursor:pointer;min-height:38px}
+        .dispatch button:is(:hover,[aria-pressed=true]) {color:var(--vermilion);text-decoration:underline;text-underline-offset:5px}
+        .edition-caption {border-bottom:3px double var(--ink)}
+    }
+    html[data-theme="hallmark"] .section-nav {padding-block:4px;border:0;color:var(--paper);background:var(--ink)}
+    html[data-theme="hallmark"] .section-nav a {color:inherit}
+    html[data-theme="hallmark"] .section-nav a:is(:hover,[aria-current]) {color:#ffb49d}
+}
+@media screen and (min-width:1180px) {
+    html[data-theme="hallmark"] .page:has(.hallmark-art canvas) {
+        .hallmark-art {grid-area:4/5/7/10;max-width:520px;margin-top:22px}
+        .role,.bio,.contact {grid-column:1/5}
+        .role {font-size:clamp(28px,2.55vw,40px);line-height:1.09;align-self:center;font-weight:600}
+        .bio {font-size:clamp(17px,1.35vw,19px)}
+        .contact {padding:2px 0;border-inline:0;gap:0 4px}
+        .block[data-block="news"] {padding-left:16px}
+    }
+}
+@media screen and (min-width:641px) and (max-width:960px) {
+    html[data-theme="hallmark"] .page:has(.hallmark-art canvas) {
+        .hallmark-art {grid-area:4/1/5/-1;max-width:370px}
+        .role {grid-area:5/1/6/2}
+        .bio {grid-area:5/2/6/3;font-size:17px}
+        .role {align-self:start;font-size:clamp(26px,4.1vw,36px);line-height:1.16}
+    }
+}
+@media screen and (max-width:640px) {
+    html[data-theme="hallmark"] .page:has(.hallmark-art canvas) {
+        .hallmark-art {max-width:390px}
+        .role {font-size:clamp(23px,6vw,31px);line-height:1.12}
+    }
+}
+@media screen and (max-width:1179px) {
+    html[data-theme="hallmark"] .page:has(.hallmark-art canvas) {
+        .bio p:first-child::first-letter {font-size:3.75em;line-height:.8}
+        .bio {margin-top:18px}
+        .bio p+p {margin-top:12px}
+    }
+}

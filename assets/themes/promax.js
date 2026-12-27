@@ -19,7 +19,20 @@ window.HomepagePromax = function (host) {
     wind.className='wind-orbits';
     wind.setAttribute('aria-label','Wind the orrery');
     wind.innerHTML='<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M19 4v6h-6m6 0a8 8 0 1 0 0 6"/><circle cx="11" cy="12" r="2.5"/></svg><span>Wind</span>';
-    host.append(canvas,wind);
+    const open=document.createElement('button');
+    open.type='button';
+    open.className='wind-orbits map-mode';
+    open.textContent='Unfold';
+    open.setAttribute('aria-pressed','false');
+    host.append(canvas,wind,open);
+    let spread=0,flat=false;
+    function mapMode(state){
+        flat=state;
+        open.setAttribute('aria-pressed',String(state));
+        open.textContent=state?'Fold':'Unfold';
+        schedule();
+    }
+    on(open,'click',()=>mapMode(!flat));
     let yaw=0,tilt=0,angle=0,from=0,goal=0,step=1,last=0,raf=0;
     let opening=motion.matches?1:0,visible=true,disposed=false,drag=null;
     const brass=['#72401e','#ae7338','#efd394','#a86932','#704420','#ffdb85','#885022'];
@@ -77,7 +90,27 @@ window.HomepagePromax = function (host) {
         c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
         c.clearRect(0,0,w,h);c.translate(w*.5,117);
         const intro=(1-opening)**3;
-        const axis=p=>pitch(turn(p,yaw-.52*intro),tilt+.09*intro);
+        const axis=p=>pitch(turn(p,(yaw-.52*intro)*(1-spread)),(tilt+.09*intro)*(1-spread));
+        // The two lateral scales counter-rotate with the spindle.
+        for (const sign of [-1,1]) {
+            const x=sign*143;
+            circle(x,0,33,'#0c2434');
+            for(const r of [20,28,32])circle(x,0,r,'#bc9157',.55);
+            for(let i=0;i<32;i++) {
+                const a=tau*i/32+sign*(yaw+angle)/4;
+                line(x+cos(a)*21,sin(a)*21,x+cos(a)*(i%4?24:28),sin(a)*(i%4?24:28),'#cfac72',.75);
+                if(i%8===0)star(x+cos(a)*28,sin(a)*28,2.6,'#fff0b4');
+            }
+            const a=sign*(yaw+angle)*.55;
+            glow(x,0,19,'#ffa857a0');
+            sphere(x+9*cos(a),9*sin(a),6,sign===1?1:2);
+            sphere(x-6*cos(a),-6*sin(a),3,3);
+            for(const k of [-1,1]){
+                line(x,k*38,x,k*74,'#956f46',.65);
+                star(x,k*78,5,'#efc78c');
+                star(x,k*50,2,'#efc78c');
+            }
+        }
         const gold=palette(c.createLinearGradient(-92,-92,93,93),brass);
         const base=palette(c.createLinearGradient(-37,0,42,0),brass);
         const deep=c.createRadialGradient(-25,-43,10,0,0,111);
@@ -127,18 +160,18 @@ window.HomepagePromax = function (host) {
         function ball(p,r,index){
             segments.push({z:p[2],p,r,index});
         }
-        const plane=(a,r,lean,pole)=>axis(roll(pitch([r*cos(a),0,r*sin(a)],lean),pole));
+        const plane=(a,r,lean,pole)=>axis(roll(pitch([(r+(r>82?spread*(r-95)*.65:0))*cos(a),0,r*sin(a)],lean*(1-spread)+PI*.5*spread),pole+yaw*spread));
         // Brass meridians. The wide belt carries individual graduation cuts.
         arc(a=>plane(a,91,1.17,-.44),2.3,1);
         arc(a=>plane(a,93,.50,-.46),6.6,1,2,160);
         arc(a=>plane(a,90,-.27,.65),2.2,1);
         arc(a=>plane(a,84,.41,1.12),1.9,1);
-        const axle=u=>axis(roll([0,u,0],-.46));
+        const axle=u=>axis(roll([0,u*(1-spread),0],-.46));
         for(let i=-24;i<24;i++){
             const p=axle(i*4),q=axle((i+1)*4);
             segments.push({p,q,z:(p[2]+q[2])*.5,width:3.6,luster:1,tone:.64});
         }
-        ball(axle(96),4,4);ball(axle(-96),4,4);
+        if(spread<.85){ball(axle(96),4,4);ball(axle(-96),4,4);}
         ball([0,0,0],20,0);
         const worlds=[
             [45,.87,.36,angle*1.43+3.65,6.8,2],
@@ -185,10 +218,12 @@ window.HomepagePromax = function (host) {
         if(disposed||!visible||document.hidden)return;
         const dt=last?min(.08,(now-last)/1000):.016;last=now;
         opening=motion.matches?1:min(1,opening+dt/1.55);
+        spread+=(Number(flat)-spread)*(motion.matches?1:min(1,dt*7));
+        if(abs(spread-Number(flat))<.002)spread=Number(flat);
         step=motion.matches?1:min(1,step+dt/3.35);
         angle=from+(goal-from)*(1-(1-step)**3);
         draw();
-        if(step<1||opening<1)schedule();else last=0;
+        if(step<1||opening<1||spread!==Number(flat))schedule();else last=0;
     }
     function resize(){
         const ratio=min(devicePixelRatio||1,2.5);
@@ -227,7 +262,7 @@ window.HomepagePromax = function (host) {
             case 'ArrowUp': move(yaw,tilt+.16);break;
             case 'ArrowDown': move(yaw,tilt-.16);break;
             case 'Enter':case ' ': if(!e.repeat)advance();break;
-            case 'Home': step=1;angle=goal=from=0;move(0,0);break;
+            case 'Home': mapMode(false);step=1;angle=goal=from=0;move(0,0);break;
             default:return;
         }
         e.preventDefault();e.stopPropagation();

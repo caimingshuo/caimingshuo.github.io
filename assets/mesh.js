@@ -29,12 +29,32 @@
     const knot = t => five ?
         [(2+.92*cos(5*t))*sin(2*t),(2+.92*cos(5*t))*cos(2*t),.93*sin(5*t)] :
         [sin(t)+2*sin(2*t),cos(t)-2*cos(2*t),-sin(3*t)];
-    const steps = 156, sides = 32;
+    const braid=document.createElement('button');
+    braid.type='button';
+    braid.className='model-braid';
+    change.before(braid);
+    let woven=true;
+    let steps=156, sides=16;
+    braid.addEventListener('click',()=>{
+        woven=!woven;
+        points.length=quads.length=0;
+        motion=null;
+        stopTurn();
+        queue();
+    });
     const points = [], quads = [];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let yaw, pitch, roll, raf = 0, motion = null, pointer = null;
     function makeKnot() {
         if (points.length) return;
+        braid.textContent=woven?'Smooth tube':'Braid';
+        braid.setAttribute('aria-label',woven?'Switch to a smooth tube':'Weave a three-strand braid');
+        const strands=woven?3:1;
+        sides=woven?14:30;
+        // Parallel strands wind around the normal plane at each sample.
+        // An integral twist count closes the seam on both knots.
+        for(let strand=0;strand<strands;strand++){
+        const offset=points.length;
         for (let i=0;i<steps;i++) {
             const t = i*2*PI/steps;
             const center = knot(t);
@@ -44,14 +64,18 @@
             for (let j=0;j<sides;j++) {
                 const a = j*2*PI/sides;
                 const normal = u.map((x,k) => x*cos(a)+v[k]*sin(a));
-                const p = center.map((x,k) => x+(five ? .48 : .65)*normal[k]);
+                const theta=t*(five?10:9)+2*PI*strand/3;
+                const radius=five?.49:.66;
+                const p = center.map((x,k) => x+radius*(woven?
+                    .47*normal[k]+.55*(cos(theta)*u[k]+sin(theta)*v[k]):normal[k]));
                 points.push({p,normal});
             }
         }
         for (let i=0;i<steps;i++) for (let j=0;j<sides;j++) {
-            const next = ((i+1)%steps)*sides;
+            const next = offset+((i+1)%steps)*sides;
             const k = (j+1)%sides;
-            quads.push({a:points[i*sides+j], b:points[i*sides+k], c:points[next+k], d:points[next+j]});
+            quads.push({strand,a:points[offset+i*sides+j], b:points[offset+i*sides+k], c:points[next+k], d:points[next+j]});
+        }
         }
     }
     // Five stops from deep ultramarine shadow to a porcelain highlight.
@@ -60,6 +84,15 @@
         const s=i/64, lo=Math.floor(s);
         return 'rgb('+stops[lo].map((v,k)=>Math.round(v+(s-lo)*(stops[lo+1][k]-v))).join(',')+')';
     });
+    // Studio reflections, lowlights and a narrow specular highlight.
+    const metals=[
+        [[77,18,5],[175,56,18],[255,118,35],[255,214,131],[255,252,229]],
+        [[11,33,63],[37,99,141],[113,209,236],[215,251,255],[255,255,255]],
+        [[39,33,62],[103,102,144],[187,180,212],[247,240,255],[255,255,255]]
+    ].map(stops=>Array.from({length:256},(_,i)=>{
+        const f=i/64,k=Math.floor(f);
+        return 'rgb('+stops[k].map((v,j)=>Math.round(v+(stops[k+1][j]-v)*(f-k))).join(',')+')';
+    }));
     // Two orthographic projections share the rotated vertices of the main view.
     function orthographic(x,y,r,axis,level){
         ctx.save();
@@ -80,8 +113,9 @@
             const a=axis?q.z:q.u, b=axis?q.v:q.z;
             if(first)ctx.moveTo(a*k,b*k);else ctx.lineTo(a*k,b*k);
         }
-        for(let i=0;i<steps;i+=4)for(let j=0;j<=sides;j+=2)line(points[i*sides+j%sides],j===0);
-        for(let i=0;i<sides;i+=4)for(let j=0;j<=steps;j+=2)line(points[j%steps*sides+i],j===0);
+        for(let i=0;i<points.length/sides;i+=woven?7:4)for(let j=0;j<=sides;j+=2)line(points[i*sides+j%sides],j===0);
+        for(let n=0;n<points.length;n+=steps*sides)
+            for(let i=0;i<sides;i+=woven?6:4)for(let j=0;j<=steps;j+=2)line(points[n+j%steps*sides+i],j===0);
         ctx.strokeStyle='#aeeeffb8';ctx.lineWidth=.68;ctx.stroke();
         if(axis){
             ctx.strokeStyle='#ffcd67';ctx.lineWidth=1.7;
@@ -127,7 +161,7 @@
             q.front=nz-(nx*q.x+ny*q.y)/(s*(20-q.z));
             const key=-.42*nx-.76*ny+.49*nz;
             const gloss=Math.pow(Math.max(0,-.24*nx-.53*ny+.81*nz),12);
-            q.light=.33+.32*key+.3*gloss+.08*q.z+.12*(1-nz);
+            q.light=woven?.33+.23*key+.46*gloss+.03*q.z+.18*(1-nz)+.16*cos(9*ny+3*nx):.33+.32*key+.3*gloss+.08*q.z+.12*(1-nz);
         }
         const x0=w*(side ? .614 : .5), y0=h*.5;
         const r=Math.min(w*.096,h*.153);
@@ -204,12 +238,13 @@
         }
         faces.sort((a,b)=>a.depth-b.depth);
         ctx.lineJoin='round';
-        for(const {a,b,c,d,polygon} of faces) {
+        for(const {a,b,c,d,polygon,strand} of faces) {
             const shade=Math.max(0,Math.min(255,Math.round(64*(a.light+b.light+c.light+d.light))));
             ctx.beginPath();
             for(const p of polygon)ctx.lineTo(p.x,p.y);
-            ctx.closePath();ctx.fillStyle=ctx.strokeStyle=colors[shade];
+            ctx.closePath();ctx.fillStyle=ctx.strokeStyle=woven?metals[strand][shade]:colors[shade];
             ctx.fill();ctx.lineWidth=1;ctx.stroke();
+            if(woven)continue;
             ctx.strokeStyle=shade>212?'#2250be7b':'#c2efffb0';
             ctx.lineWidth=w<420 ? .54 : .68;ctx.stroke();
         }
@@ -259,7 +294,7 @@
     }
     function reset() {
         stopTurn();
-        cut.value=34; yaw=-.27; pitch=.36; roll=.33; motion=null;
+        cut.value=25; yaw=-.27; pitch=.36; roll=.33; motion=null;
         queue();
     }
     function spin() {
@@ -315,6 +350,7 @@
     });
     let pendingIntro = false;
     function openModel() {
+        if(!woven){woven=true;points.length=quads.length=0;}
         reset();
         pendingIntro = root.dataset.theme === 'mesh' && !reduced.matches && !navigator.connection?.saveData;
     }

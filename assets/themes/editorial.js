@@ -17,7 +17,7 @@ window.HomepageEditorial = function (host) {
     const shelf=host.firstElementChild,rack=shelf.firstElementChild;
     const [prev,next]=host.querySelectorAll('button');
     const caption=host.querySelector('span');
-    let current=0, drag, animation;
+    let current=0, drag, dragged=false;
     // Original line engravings for the eight covers. The curves follow
     // the same ink separations as the typographic furniture.
     function print(canvas,id) {
@@ -76,26 +76,27 @@ window.HomepageEditorial = function (host) {
         rack.append(book);
         return book;
     });
-    function show(index,direction=0) {
-        if(animation)animation.cancel();
+    function show(index) {
         current=(index+links.length)%links.length;
         books.forEach((book,i)=>{
-            const order=(i-current+links.length)%links.length;
-            book.dataset.rank=order;
-            book.hidden=order>2;
-            book.inert=order!==0;
-            book.tabIndex=order ? -1 : 0;
+            const side=(i-current+12)%8-4, rank=Math.abs(side);
+            book.dataset.rank=rank;
+            book.style.setProperty('--side',side);
+            book.style.setProperty('--distance',rank);
+            book.style.setProperty('--turn',Math.sign(side));
+            book.tabIndex=rank?-1:0;
+            book.setAttribute('aria-label',(rank?'Select ':'Open ')+links[i].textContent);
         });
         const type=links[current].closest('#publications')?'Paper':'Project';
         caption.textContent=type+'   '+str(current+1)+' / '+str(links.length);
-        if(direction && !small.matches) {
-            animation=books[current].animate([
-                {transform:'translateX('+direction*18+'%) rotateY('+direction*72+'deg) rotateZ(8deg)',opacity:.35},
-                {transform:'translateX(0) rotateY(-7deg) rotateZ(-6deg)',opacity:1}
-            ],{duration:495,easing:'cubic-bezier(.19,.75,.23,1)'});
-        }
     }
-    function turn(d) {show(current+d,d);}
+    function turn(d) {show(current+d);}
+    shelf.onclick=e=>{
+        const book=e.target.closest('a');
+        if(!book)return;
+        if(dragged && e.detail) {e.preventDefault();dragged=false;return;}
+        if(book!==books[current]) {e.preventDefault();show(books.indexOf(book));}
+    };
     prev.onclick=()=>turn(-1);
     next.onclick=()=>turn(1);
     host.onkeydown=e=>{
@@ -108,16 +109,17 @@ window.HomepageEditorial = function (host) {
     };
     shelf.ondragstart=e=>e.preventDefault();
     shelf.onpointerdown=e=>{
+        dragged=false;
         if (e.isPrimary && !e.button) drag={x:e.clientX,id:e.pointerId};
     };
     shelf.onpointermove=e=>{
         if(!small.matches && e.pointerType==='mouse'){
             const r=shelf.getBoundingClientRect();
-            rack.style.transform='rotateY('+((e.clientX-r.left)/r.width-.5)*28+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*22+'deg)';
+            rack.style.transform='rotateY('+((e.clientX-r.left)/r.width-.5)*10+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*9+'deg)';
         }
         if(!drag||drag.id!==e.pointerId)return;
         if(Math.abs(e.clientX-drag.x)>15) {
-            drag.moved=true;
+            drag.moved=dragged=true;
             shelf.setPointerCapture(e.pointerId);
         }
     };
@@ -128,5 +130,5 @@ window.HomepageEditorial = function (host) {
     shelf.onpointercancel=()=>{drag=null;};
     shelf.onpointerleave=()=>{rack.style.transform='';if(!drag?.moved)drag=null;};
     show(0);
-    return ()=>animation?.cancel();
+
 };

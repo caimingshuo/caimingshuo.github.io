@@ -65,10 +65,27 @@ window.HomepageLinear = function(host) {
     // Rotate the complete volume, then project it. Each section retains its
     // depth when peeled away. Hidden spans receive a much dimmer thread.
     let w,h,ink,edge;
+    // Three cameras on a common turntable. The outer views peel away
+    // into rings whose radii follow the original facial contours.
     function draw(yaw,pitch,t,scan) {
+        ctx.clearRect(0,0,w,h);
+        ctx.globalCompositeOperation='lighter';
+        const wide=w>h*1.58;
+        const offset=wide?.302:.368;
+        const r=w*offset;
+        for (const side of [-1,1]) {
+            render(yaw+side*(.95+t*.6),pitch*.4,t,scan,side*r,wide?.74:.39);
+        }
+        render(yaw,pitch,t,scan,0,1);
+        ctx.globalAlpha=1;
+        ctx.globalCompositeOperation='destination-in';
+        ctx.fillStyle=edge;ctx.fillRect(0,0,w,h);
+        ctx.globalCompositeOperation='source-over';
+    }
+    function render(yaw,pitch,t,scan,offset,weight) {
         const c=cos(yaw),s=sin(yaw),u=cos(pitch),v=sin(pitch);
-        const scale=min(h*.404,w*.368)*(1-.195*t);
-        const cx=w*.5,cy=h*.47;
+        const scale=min(h*.388,w*.315)*weight*(1-.195*t);
+        const cx=w*.5+offset,cy=h*.47;
         let k=0;
         for(let i=0;i<rows;i++){
             const q=i/(rows-1),a=t*((q-.5)*7.9+sin(q*18));
@@ -81,13 +98,15 @@ window.HomepageLinear = function(host) {
                 const X=b*c+d*s, Z=d*c-b*s;
                 const height=y+tilt*z;
                 const Y=height*u+Z*v, depth=Z*u-height*v, mag=scale/(1-depth*.145);
-                image[k++]=cx+X*mag;
-                image[k++]=cy+Y*mag;
+                // In the alternate projection each section winds onto a torus.
+                const blend=rings?t:0;
+                const phi=q*tau+yaw;
+                const radius=1.05+.47*x;
+                image[k++]=cx+(X*(1-blend)+blend*radius*cos(phi))*mag;
+                image[k++]=cy+(Y*(1-blend)+blend*(radius*sin(phi)*cos(pitch)+.58*z*sin(pitch)))*mag;
                 image[k++]=depth;
             }
         }
-        ctx.clearRect(0,0,w,h);
-        ctx.globalCompositeOperation='lighter';
         ctx.strokeStyle=ink;
         const faded=new Path2D(),near=new Path2D(),mesh=new Path2D(),rim=new Path2D(),lights=new Path2D();
         let lastRight,lastLeft;
@@ -118,7 +137,7 @@ window.HomepageLinear = function(host) {
             }
             lastLeft=left;lastRight=right;
         }
-        function stroke(path,width,alpha) {ctx.lineWidth=width;ctx.globalAlpha=alpha;ctx.stroke(path);}
+        function stroke(path,width,alpha) {ctx.lineWidth=width;ctx.globalAlpha=alpha*weight;ctx.stroke(path);}
         stroke(faded,.67,.14+t*.08);
         stroke(mesh,.72,.17*(1-t));
         stroke(near,1.18,.83);
@@ -134,15 +153,15 @@ window.HomepageLinear = function(host) {
             beam.addColorStop(0,'#80c5ff00');beam.addColorStop(.5,'#ddf1ff');beam.addColorStop(1,'#80c5ff00');
             ctx.strokeStyle=beam;stroke(near,1.42,.76);stroke(faded,.83,.42);
         }
-        ctx.globalAlpha=1;
-        ctx.globalCompositeOperation='destination-in';
-        ctx.fillStyle=edge;ctx.fillRect(0,0,w,h);
-        ctx.globalCompositeOperation='source-over';
     }
     const controls=document.createElement('div');
     controls.className='linear-tools';
     controls.innerHTML='<button type="button" aria-label="Rotate left">←</button><button type="button">Unweave</button><button type="button" aria-label="Rotate right">→</button><button type="button" aria-label="Reset profile">↺</button>';
     const [left,mode,right,home]=controls.children;
+    const loop=document.createElement('button');
+    loop.type='button';loop.textContent='Rings';loop.setAttribute('aria-pressed','false');
+    controls.insertBefore(loop,home);
+    let rings=false;
     canvas.setAttribute('aria-label','Three-dimensional profile. Drag or use arrow keys to turn. Enter separates the strands. Home resets.');
     canvas.title='Drag to rotate. Click to separate the strands.';
     canvas.setAttribute('role','button');
@@ -151,8 +170,8 @@ window.HomepageLinear = function(host) {
     host.classList.add('is-ready');
     const reduced=matchMedia('(prefers-reduced-motion: reduce)'), events=new AbortController();
     const on=(el,name,fn)=>el.addEventListener(name,fn,{signal:events.signal});
-    const start=.294;
-    let x=reduced.matches?start:.94,y=.229,xTo=start,yTo=y,t=0,to=0,last=0,sweep=reduced.matches?1:.01;
+    const start=.76;
+    let x=reduced.matches?start:.94,y=.08,xTo=start,yTo=y,t=0,to=0,last=0,sweep=reduced.matches?1:.01;
     let visible=true,raf=0,drag;
     function wake(){if(visible&&!document.hidden&&!raf) raf=requestAnimationFrame(frame);}
     function frame(now){
@@ -180,14 +199,18 @@ window.HomepageLinear = function(host) {
         edge.addColorStop(0,'#fff');edge.addColorStop(1,'#fff0');
         wake();
     }
-    function setMode(value){
+    function setMode(value,asRings=false){
+        rings=asRings;
+        loop.setAttribute('aria-pressed',String(rings));
+        loop.textContent=rings?'Reform':'Rings';
         to=value;sweep=.01;
-        mode.textContent=to?'Reform':'Unweave';
+        mode.textContent=to&&!rings?'Reform':'Unweave';
         wake();
     }
     function turn(dx,dy){xTo+=dx;yTo=max(-.82,min(.82,yTo+dy));wake();}
-    function reset(){xTo=start;yTo=.229;setMode(0);}
-    on(mode,'click',()=>setMode(1-to));
+    function reset(){xTo=start;yTo=.08;setMode(0);}
+    on(mode,'click',()=>setMode(rings?1:1-to));
+    on(loop,'click',()=>setMode(rings?0:1,!rings));
     on(home,'click',reset);
     on(left,'click',()=>turn(-.51,0));on(right,'click',()=>turn(.51,0));
     on(canvas,'pointerdown',e=>{

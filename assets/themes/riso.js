@@ -6,14 +6,17 @@ window.HomepageRiso = function(host){
     const canvas=document.createElement('canvas'),c=canvas.getContext('2d');
     const controls=document.createElement('div'),print=document.createElement('button'),ink=document.createElement('button');
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-    host.append(canvas,controls);controls.append(print,ink);
+    const proof=document.createElement('button');
+    proof.type='button';
+    host.append(canvas,controls);controls.append(proof,print,ink);
+    let folded=true,angle=.48;
     canvas.tabIndex=0;canvas.setAttribute('role','slider');
     canvas.setAttribute('aria-label','Drag the roller to overprint, or use the arrow keys.');
     canvas.setAttribute('aria-valuemin',0);canvas.setAttribute('aria-valuemax',100);
     print.type=ink.type='button';
     const palettes=[['#10359e','#fc4320','#ffc527'],['#113d3c','#f52b81','#95d54a'],['#441772','#0679e6','#f6a018']];
     const tau=Math.PI*2,{sin,cos,min,max}=Math;
-    let plates=[],position=.78,color=0,frame,drag,w,h;
+    let plates=[],position=1,color=0,frame,drag,w,h;
     const clamp=x=>max(0,min(1,x));
     function plate(index,overprint){
         const sheet=document.createElement('canvas'),g=sheet.getContext('2d');
@@ -78,13 +81,55 @@ window.HomepageRiso = function(host){
         ink.textContent='Swap inks  ↻';
         draw();
     }
+    // The accordion has two vertical creases, changing the depth
+    // gradient. Project strips onto the same camera for all three prints.
+    function display(){
+        const slim=w<590, size=min(w/(slim?2.5:2.81),h/1.24);
+        const a=(slim?.4:.18)+.91*angle, middle=angle-.5;
+        const screens=[];
+        for(let j=0;j<3;j++){
+            const side=j-1, yaw=-side*a+middle*.57;
+            const hinge=side*.505;
+            const offset=slim?.921:1;
+            const column=u=>{
+                const distance=u-(side<0?1:side>0?0:.5);
+                const z=-.09+distance*sin(yaw)-(side?0:.03);
+                const scale=size*3.2/(3.2-z);
+                const x=w/2+scale*(hinge+distance*cos(yaw))*offset;
+                return [x,h/2-.535*scale,scale*1.07];
+            };
+            const [x,y,H]=column(0),[r,t,R]=column(1);
+            c.save();
+            c.beginPath();c.moveTo(x,y);c.lineTo(r,t);c.lineTo(r,t+R);c.lineTo(x,y+H);c.closePath();
+            c.shadowColor='#210526a6';c.shadowBlur=size*.06;c.shadowOffsetY=size*.056;
+            c.fillStyle='#fff8e2';c.fill();c.restore();
+            screens.push({column,j,side});
+        }
+        for(const {column,j,side} of screens){
+            const n=150;
+            for(let i=0;i<n;i++){
+                const u=i/n;
+                const [x,y,H]=column(u), [next]=column((i+1)/n);
+                const width=next-x+.58;
+                const k=(j+u)/3<=position?1:0;
+                c.drawImage(plates[j][k],u*840,0,840/n+1,900,x,y,width,H);
+                const d=side<0?1-u:u;
+                c.fillStyle=side?'rgba(33,10,54,'+(.18*a*(1-d)+.05)+')':'rgba(255,255,255,'+(.14*u)+')';
+                c.fillRect(x,y,width,H);
+            }
+        }
+    }
     function draw(){
         if(!w||!h)return;
         const unit=min(w/1360,h/498),x=-10+position*(w+20);
         const radius=max(11,unit*26);
-        print.textContent=position>=.999?'Lift ink  ←':'Print  →';
-        canvas.setAttribute('aria-valuenow',Math.round(100*position));
+        print.textContent=folded?'Print  →':position>=.999?'Lift ink  ←':'Print  →';
+        proof.textContent=folded?'Flatten':'Fold';
+        proof.setAttribute('aria-pressed',String(folded));
+        canvas.setAttribute('aria-label',folded?'Drag to open or close the folded proof. Enter to print.':'Drag the ink roller. Enter to print.');
+        canvas.setAttribute('aria-valuenow',Math.round(100*(folded?angle:position)));
         c.clearRect(0,0,w,h);
+        if(folded){display();return;}
         const gradient=(l,r,colors)=>{
             const g=c.createLinearGradient(l,0,r,0);
             colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g;
@@ -134,6 +179,8 @@ window.HomepageRiso = function(host){
     }
     function run(){
         cancelAnimationFrame(frame);
+        if(folded && position>=.999)position=0;
+        folded=false;
         const start=position,to=start>.999?0:1,begin=performance.now();
         function roll(now){
             const q=reduce.matches?1:clamp((now-begin)/1100);
@@ -142,7 +189,7 @@ window.HomepageRiso = function(host){
         }
         roll(begin);
     }
-    function slide(p){cancelAnimationFrame(frame);position=clamp(p);draw();}
+    function slide(p){cancelAnimationFrame(frame);if(folded)angle=clamp(p);else position=clamp(p);draw();}
     function grab(e){
         const r=canvas.getBoundingClientRect();slide((e.clientX-r.left)/r.width);
     }
@@ -150,14 +197,15 @@ window.HomepageRiso = function(host){
     canvas.onpointermove=e=>{if(drag===e.pointerId)grab(e);};
     canvas.onlostpointercapture=()=>{drag=null;};
     canvas.onkeydown=e=>{
-        if(e.key==='ArrowLeft'||e.key==='ArrowDown')slide(position-.055);
-        else if(e.key==='ArrowRight'||e.key==='ArrowUp')slide(position+.055);
+        if(e.key==='ArrowLeft'||e.key==='ArrowDown')slide((folded?angle:position)-.055);
+        else if(e.key==='ArrowRight'||e.key==='ArrowUp')slide((folded?angle:position)+.055);
         else if(e.key==='Home')slide(0);
         else if(e.key==='End')slide(1);
         else if(e.key==='Enter'||e.key===' ')run();
         else return;
         e.preventDefault();
     };
+    proof.onclick=()=>{cancelAnimationFrame(frame);folded=!folded;draw();};
     print.onclick=run;
     ink.onclick=()=>{color=(color+1)%palettes.length;press();};
     const observer=new ResizeObserver(()=>{

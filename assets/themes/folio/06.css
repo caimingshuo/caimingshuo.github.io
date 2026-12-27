@@ -1,0 +1,185 @@
+html[data-folio="06"] #main {
+    .hero .forms-art {min-width:0;max-width:640px;justify-self:center}
+    .study6 {display:block;width:100%;height:auto;cursor:grab;touch-action:pan-y}
+    .study6:active {cursor:grabbing}
+    .tools6 {display:flex;align-items:center;justify-content:center;gap:4px;font:600 14px/1.1 var(--font-body);margin-top:12px;flex-wrap:wrap}
+    .tools6 button {background:transparent;color:var(--fg);font:inherit;padding:0 12px;min-height:39px;cursor:pointer;border:1px solid transparent}
+    .tools6 button:hover {border-color:var(--accent)}
+    .tools6 button[aria-pressed=true] {background:var(--accent);color:var(--bg)}
+    .tools6 button.run6 {color:var(--accent);border:1px solid currentColor;margin-right:8px}
+    .tools6 button.run6:hover {background:var(--accent);color:var(--bg)}
+    .forms-art :focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+    .content .entry-links a:hover {text-decoration-thickness:2px}
+}
+html[data-theme="form-cadence"][data-folio="06"] {
+    --bg:#100c24;--accent:#80f2f5;--muted:#cfc6e9;
+    body {background:radial-gradient(ellipse at 25% 290px,#351e53,transparent min(55vw,630px)),var(--bg)}
+    #main {
+        .hero::before {display:none}
+        .hero .name .surname {color:#ff9fae;font-weight:600}
+        .hero .name .name-cn {display:block;color:var(--accent);letter-spacing:.4em}
+        .hero .contact {justify-content:flex-start;gap:0 1.4vw}
+        .hero .contact-link {border-bottom:1px solid #a480c2}
+        .section-nav {order:-1;border-top:0;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.09em}
+        .tools6 {font:var(--fine);margin-top:0}
+        .tools6 button {border-radius:24px}
+        .content {border-image:linear-gradient(90deg,#69eeff,#f38bca,#ffbb7a) 1}
+        .content .entry-list {gap:25px}
+        .content .entry-list .entry {background:linear-gradient(100deg,#c49aff15,transparent);border-top:0;border-left:2px solid #dc8acb;padding:16px 20px}
+        .content .entry:nth-child(even) {border-left-color:var(--accent)}
+        .content .entry-title {font:650 clamp(21px,2vw,28px)/1.18 var(--font-body)}
+        @media(min-width:801px){
+            .hero {grid-template-columns:minmax(0,1fr) max(44%,353px);grid-template-rows:1fr auto auto 1fr;gap:0 4%;padding-block:45px}
+            .hero .forms-art {grid-area:1/1/5}
+            .name {grid-area:1/2}
+            .role {grid-area:2/2;justify-self:start;margin:16px 0 0}
+            .bio {grid-area:3/2;max-width:46ch}
+            .contact {grid-area:4/2;display:flex}
+        }
+    }
+}
+html[data-theme="form-frame"][data-folio="06"] {
+    --bg:#f1f6fc;--muted:#334568;--accent:#1647b7;--fg:#0a2048;--wash-ink:#d7e6f8;color-scheme:light;
+    #main {
+        .hero::before {display:none}
+        .forms-art {background:linear-gradient(#175abd12 1px,transparent 1px) center/24px 24px,linear-gradient(90deg,#175abd12 1px,transparent 1px) center/24px 24px;outline:1px solid var(--border)}
+        .tools6 {background:var(--bg);gap:0;border-top:1px solid var(--border);margin:0}
+        .tools6 button {border-radius:0;min-width:14%;padding-inline:6px;border-left-color:var(--border)}
+        .tools6 button.run6 {flex:1;margin:0;border:0;color:#aa3c1d}
+        .tools6 button.run6:hover {color:white}
+        .name .name-cn {color:#ae381e}
+        .bio {line-height:1.72}
+        .section-nav {order:-1;text-transform:uppercase;letter-spacing:.095em;justify-content:flex-start;gap:4vw;border-top:0}
+        .content .block-title {color:#fff;background:var(--fg);border-color:#e86a37}
+        .content .entry-list .entry {border-top:0;border-bottom:1px solid #b2c3dd;padding:13px 0 23px;margin-bottom:12px}
+        .content .entry-badge {background:#dce8fb;padding:.32em .68em;width:fit-content}
+        @media(min-width:801px) {
+            .hero {grid-template-columns:25% 43% 26%;gap:0 3%;grid-template-rows:1fr auto 1fr;padding:32px 0;
+                background:linear-gradient(#175abd0c 1px,transparent 1px) center/24px 24px,linear-gradient(90deg,#175abd0c 1px,transparent 1px) center/24px 24px}
+            .hero .forms-art {grid-area:1/2/4;background:none;outline:none}
+            .tools6 {border:1px solid var(--border);font-size:13px}
+            .name {grid-area:1/1;white-space:normal;text-wrap:wrap;line-height:1.03}
+            .hero .name .surname {display:block}
+            .hero .name .name-cn {display:inline-block;margin:.65em 0 0}
+            .role {grid-area:2/1;font-size:14px;color:var(--accent);margin-top:14px}
+            .contact {grid-area:3/1;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);gap:0 5px;padding-block:8px}
+            .hero .contact-link {font-size:13px;min-height:31px}
+            .hero .bio {grid-area:1/3/4;font-size:clamp(13px,1.1vw,16px);margin:0;align-self:center;text-align:left;line-height:1.63}
+            .bio p {position:relative;border-top:1px solid #17448b87;padding-top:12px}
+            .bio p::before {content:"";position:absolute;top:-4px;left:-3px;width:7px;height:7px;background:var(--accent)}
+            .hero .bio p+p {margin-top:28px}
+            .section-nav {border-bottom:1px solid #17448b87}
+            .content {border-top:1px solid #17448b87}
+        }
+    }
+}
+html[data-theme="form-mobius"][data-folio="06"] {
+    --bg:#2a0e1c;--fg:#fff1dc;--accent:#ffcf89;--muted:#e4c5c4;color-scheme:dark;
+    body {background:radial-gradient(ellipse 52% 380px at 50% 285px,#711832,transparent),var(--bg)}
+    #main {
+        .name .name-cn {writing-mode:horizontal-tb;margin:0 0 0 .7em;letter-spacing:.25em}
+        .tools6 {font:italic 400 21px/1 var(--font-display);margin:0}
+        .tools6 button {border-radius:30px}
+        .section-nav {border-block:1px solid #fcc1845e}
+        .contact .contact-link {color:var(--accent)}
+        .content .block-title {font-style:normal;color:var(--accent)}
+        .content .entry {border-top:1px solid #d49c8247;padding:28px 0}
+        .content .entry-title {font-size:clamp(26px,2.8vw,39px)}
+        .entry-badge {font-variant:small-caps}
+        @media(min-width:801px){
+            .hero {grid-template-columns:22% 50% 22%;gap:0 3%;grid-template-rows:auto auto 1fr auto;padding-block:32px}
+            .name {grid-area:1/1/2/-1;text-align:center}
+            .role {grid-area:2/1/3/-1;border:0;letter-spacing:.01em;font-size:21px;padding:0}
+            .forms-art {grid-area:3/2;margin-block:10px}
+            .bio {display:contents}
+            .bio p {grid-area:3/1;align-self:center;color:var(--muted);font:400 clamp(14px,1.17vw,17px)/1.65 var(--font-body)}
+            .bio p+p {grid-area:3/3;margin:0}
+            .bio p::before {display:block;content:"";width:35px;margin-bottom:16px;border-top:3px double var(--accent)}
+            .contact {grid-area:4/1/5/-1;justify-content:center;gap:5vw}
+        }
+    }
+}
+html[data-theme="form-porcelain"][data-folio="06"] {
+    --bg:#f6f5ec;--fg:#123e49;--muted:#3c5862;--accent:#1a5b85;--wash-ink:#eadcca;
+    #main {
+        .hero .forms-art {background:linear-gradient(transparent 75%,#a8865566 75.2%,#ead9bc 76%,#fff5dc 92%,#c3a37b 93%,#967850 94%,#f4ead5 94.4%),repeating-radial-gradient(circle at 50% 50%,#faf5df55 0 1px,transparent 1px 12px),linear-gradient(#345873,#b8cdd0 80%);border-radius:46% 46% 3px 3px / 38% 38% 2px 2px;box-shadow:inset 0 0 0 1px #a28150}
+        .tools6 {background:var(--bg);margin:0;padding-top:17px;font:400 17px/1 var(--font-display)}
+        .tools6 button {border-radius:2px}
+        .tools6 button:nth-child(3)[aria-pressed=true] {background:#12514e}
+        .tools6 button:nth-child(4)[aria-pressed=true] {background:#923c12}
+        .name .name-cn {color:#A73D21;display:inline-block;margin:0 0 0 .65em;vertical-align:middle}
+        .contact a {font-family:var(--font-display);color:var(--accent);font-weight:400;font-size:17px}
+        .section-nav {order:0;border-block:3px double var(--border);padding:12px 0}
+        .section-nav::before {background:repeating-conic-gradient(var(--fg) 0 6deg,transparent 6deg 15deg)}
+        .content {border:none}
+        .content .entry {border-top:0;padding:22px 0;border-bottom:1px solid #b59a77}
+        .content .entry-badge {color:#8d421a;font-family:var(--font-body);font-weight:700}
+        @media(min-width:801px) {
+            .hero {grid-template-columns:42% 51%;gap:0 7%;grid-template-rows:1fr auto auto 1fr;padding-top:50px}
+            .hero .forms-art {grid-area:1/2/5}
+            .name {grid-area:1/1}
+            .role {grid-area:2/1;margin-top:22px;font-size:12px}
+            .bio {grid-area:3/1}
+            .contact {grid-area:4/1;gap:0 2vw}
+        }
+    }
+}
+html[data-theme="form-pulse"][data-folio="06"] {
+    --bg:#fff1d8;--fg:#331b16;--muted:#624133;--accent:#a13011;
+    #main {
+        .hero .forms-art {margin:0}
+        .tools6 {font:600 15px/1 var(--font-body)}
+        .tools6 button.run6 {background:var(--fg);border-color:var(--fg);color:var(--bg)}
+        .tools6 button.run6:hover {background:var(--accent)}
+        .hero .name .name-cn {display:inline-block;vertical-align:middle;margin:0 0 0 .6em}
+        .section-nav {order:0;border-block:3px solid var(--fg);padding-block:8px}
+        .section-nav::before {background:repeating-radial-gradient(ellipse,var(--accent) 0 2px,transparent 2px 6px);border-radius:50%}
+        .content {border:0}
+        .content .entry-list .entry {border-top:3px solid var(--accent);padding:18px 0}
+        .content .entry-title {font:400 clamp(28px,2.5vw,36px)/1.04 var(--font-display);letter-spacing:.005em}
+        .content .entry-badge::before {display:none}
+        @media(min-width:801px) {
+            .hero {grid-template-columns:26% 53% 15%;gap:0 3%;grid-template-rows:1fr 1fr auto;padding:25px 0 29px}
+            .hero .name {grid-area:1/1;padding:0 0 14px}
+            .hero .name .name-cn {display:block;margin:9px 0 0;color:var(--accent);letter-spacing:.38em}
+            .role {grid-area:2/1;align-self:start;border-top:3px solid var(--fg);margin:0;padding-top:15px;color:var(--accent);max-width:24ch}
+            .hero .forms-art {grid-area:1/2/3}
+            .bio {grid-area:3/1/4/-1;display:grid;grid-template-columns:1.5fr 1fr;gap:7%;font-size:clamp(16px,1.4vw,20px);line-height:1.55;max-width:none;margin:34px 0 0;padding-top:20px;border-top:1px solid var(--border)}
+            .bio p+p {margin:0}
+            .contact {grid-area:1/3/3;align-self:center;display:grid;gap:0;margin:0}
+            .contact li {border-block-end:1px solid var(--border)}
+            .contact-link {font-size:16px;min-height:48px}
+            .contact-link .icon {margin-right:6px}
+        }
+    }
+}
+@media(max-width:800px) {
+    html[data-folio="06"] #main {
+        .hero .forms-art {max-width:465px;margin-block:18px}
+        .hero .tools6 {gap:3px;font-size:clamp(12px,3.4vw,15px)}
+        .hero .tools6 button {padding-inline:clamp(6px,1.8vw,11px)}
+        .hero .tools6 .run6 {margin-right:2px}
+        .hero .contact {justify-content:space-between}
+        .hero .bio {margin-top:8px}
+    }
+    html[data-folio="06"][data-theme="form-cadence"] #main .hero .tools6 {font-size:12px}
+    html[data-folio="06"][data-theme="form-porcelain"] #main .hero {padding-top:12px}
+    html[data-folio="06"][data-theme="form-porcelain"] #main .hero .forms-art {margin-bottom:22px}
+    html[data-folio="06"][data-theme="form-mobius"] #main .hero .tools6 {font-size:17px}
+    html[data-folio="06"][data-theme="form-mobius"] #main .section-nav a {font-size:19px}
+}
+html[data-folio="06"] #main .hero .tools6 button.run6 {min-width:5.5em}
+@media(min-width:801px) and (max-width:1100px){
+    html[data-folio="06"] #main .hero .tools6 button {padding-inline:7px}
+    html[data-folio="06"][data-theme="form-porcelain"] #main {
+        .hero .tools6 {font-size:15px}
+        .contact {gap:0 1.4vw}
+        .contact a {font-size:14px}
+    }
+    html[data-folio="06"][data-theme="form-mobius"] #main .hero .tools6 {font-size:18px}
+}
+@media(max-width:380px) {
+    html[data-folio="06"] #main .hero .tools6 button {padding-inline:4px}
+    html[data-folio="06"][data-theme="form-mobius"] #main .hero .tools6 {font-size:15px}
+    html[data-folio="06"][data-theme="form-porcelain"] #main .contact a {font-size:14px}
+}

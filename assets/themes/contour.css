@@ -362,3 +362,35 @@ html[data-theme="contour"] .contour-art.is-night button span:first-child {
     html[data-theme="contour"] body {transition:background-color .85s,color .4s}
     html[data-theme="contour"] .hero .bio {transition:color .42s}
 }
+
+/* The landscape unfolds between a centred seal and a two-column inscription. */
+@media screen {
+    html[data-theme="contour"] .page {padding-top:21px}
+    html[data-theme="contour"] .hero:has(.contour-art.is-ready) {
+        gap:0;padding:18px 0 14px;
+        .hero-text {display:contents}
+        .name,.role {text-align:center}
+        .name-cn {vertical-align:middle}
+        .role {color:var(--muted);margin:8px 0 0}
+        .contour-art {position:relative;grid-row:3;width:100%;height:clamp(284px,33vw,435px);mask:none;margin-top:0;aspect-ratio:auto}
+        .bio {max-width:100%;margin-top:24px;display:grid;grid-template-columns:1.55fr 1fr;gap:5%}
+        .bio p+p {margin:0;padding-left:8%;border-left:1px solid var(--border)}
+        .contact {justify-content:center;gap:2px 4vw;margin:16px auto 0}
+    }
+    html[data-theme="contour"] .contour-tools {left:14px;right:14px;bottom:14px}
+    html[data-theme="contour"] .contour-tools button:last-child {
+        margin-left:auto;border-radius:23px;min-width:90px;padding:0 12px;
+        font:500 14px/1 var(--font-body);background:#122a2dbf;
+    }
+    html[data-theme="contour"] .contour-tools button:last-child[aria-pressed=true] {background:#9c3924}
+}
+@media screen and (max-width:740px) {
+    html[data-theme="contour"] .hero:has(.contour-art.is-ready) {
+        .bio {display:block;margin-top:17px}
+        .bio p+p {margin-top:.6em;padding-left:0;border:0}
+        .contact {justify-content:space-between;gap:0 4px}
+        .contour-tools {left:9px;right:9px;bottom:10px;gap:4px}
+        .contour-tools button:last-child {min-width:76px;font-size:13px}
+        .role {margin-top:12px}
+    }
+}

@@ -2604,3 +2604,13 @@ html[data-collection="objects"][data-layout]:has(.recast)[data-theme="obj-espres
         & .coffee-tray::before {inset:15% 10% 0}
     }
 }
+
+/* Fit the entire transparent model, including scenes that only use the
+   shared stage for their WebGL layer. */
+html[data-collection="objects"] #main .hero .objects-art.recast.still .model {
+    background-position:center;
+    background-size:contain;
+    background-repeat:no-repeat;
+    cursor:default;
+}
+html[data-collection="objects"] #main .objects-art [hidden] { display:none !important; }

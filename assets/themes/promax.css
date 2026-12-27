@@ -787,3 +787,49 @@ html[data-theme="promax"] .page .hero .name .name-cn {font-size:18px}
     html[data-theme="promax"] .wind-orbits .icon {transition:rotate .72s cubic-bezier(.17,.76,.38,1)}
     html[data-theme="promax"] .wind-orbits:hover .icon {rotate:185deg}
 }
+
+/* An open atlas with a brass instrument on the verso. */
+@media screen {
+ html[data-theme=promax] {
+    --page-width:1140px;--surface:#102130;--line:#b8965948;
+    .backdrop {background:radial-gradient(ellipse at 35% 25%,#1b3747,#06121d 71%)}
+    #main {gap:19px;padding-top:20px}
+    #main .hero {display:grid;grid-template-columns:44% minmax(0,1fr);align-items:center;
+        border-radius:3px;padding:clamp(23px,3.3vw,45px);gap:4%;
+        background:linear-gradient(90deg,#0a1928,#13283a 46%,#071624 47%,#162e40 48%,#102333)}
+    #main .hero::before {border-radius:1px}
+    #main .hero .promax-art {width:100%;margin:auto;padding-bottom:45px}
+    #main .hero .wind-orbits {background:#0c2132;bottom:0;right:calc(50% + 5px);border-radius:2px;min-width:98px}
+    #main .hero .map-mode {left:calc(50% + 5px);right:auto}
+    #main .hero .wind-orbits:is(:hover,:focus-visible,[aria-pressed=true]) {background:#e5c48d;color:#0c2132}
+    #main .hero .bio p:last-child {color:#c4d9e1}
+    #main .hero .contact {display:flex;flex-wrap:wrap;gap:4px 13px;justify-content:center}
+    #main .hero .contact li .contact-link {flex:auto;padding:0;background:none;border:0;color:#f1cf90;letter-spacing:.06em}
+    #main .hero .contact-link:hover {text-decoration:underline}
+    #main .section-nav {display:flex;position:static;flex-wrap:wrap;justify-content:space-evenly;width:100%;gap:0 10px;
+        text-transform:uppercase;font-size:13px;padding:0;transform:none;translate:none;border:0}
+    #main .section-nav::before {display:none}
+    #main .section-nav a {color:#dfc297;line-height:2.6;padding:0;text-decoration:none;font-size:inherit;letter-spacing:.07em}
+    #main .section-nav a:hover {color:white}
+    #main .block {background-color:#102331}
+    #main .entry {border-left:1px solid #ad8c5d;padding:24px clamp(14px,2vw,30px)}
+    #main .entry::before {content:"";position:absolute;top:31px;left:-5px;width:9px;height:9px;rotate:45deg;background:#e4b771}
+    #main .entry-title {font-style:italic}
+    @media(min-width:900px) {
+        #main .content {display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+        #main .content .col {display:contents}
+        #main :is(#publications,#projects) {grid-column:1/-1}
+        #main .block {padding:33px}
+        #main .entry-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+        #main .entry {border-top:1px solid var(--line)}
+    }
+    @media(max-width:899px) {
+        #main {max-width:680px;margin:auto}
+        #main .hero {display:flex;gap:0;background:#102536}
+        #main .hero .hero-text {display:contents}
+        #main .hero .promax-art {order:0;max-width:390px;margin-top:9px}
+        #main .hero .name,#main .hero .role {order:-1}
+        #main .section-nav a {font-size:11px;letter-spacing:0}
+    }
+ }
+}

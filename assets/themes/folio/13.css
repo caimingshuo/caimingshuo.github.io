@@ -1,0 +1,187 @@
+/* Each panorama shares only its input affordances and a compact fallback. */
+html[data-folio="13"] #main {
+  .hero {display:grid;grid-template: auto / minmax(0,1fr);margin:0;gap:0;align-items:center}
+  .hero-text {display:contents}
+  .hero :is(.name,.role,.contact,.bio,.worlds-art) {margin:0;min-width:0}
+  .hero .name {text-align:left;align-self:auto}
+  .hero .name-cn {display:inline-block;vertical-align:middle}
+  .hero .role {text-align:left;justify-self:start;max-width:none}
+  .hero .bio {display:block}
+  .hero .bio p+p {margin-top:.85em}
+  .hero .contact {display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding:0;border:0}
+  .hero .contact::before,.hero .contact::after,.hero .contact-link::before,.worlds-art::after,.worlds-art::before {display:none}
+  .hero .contact-link {writing-mode:horizontal-tb;rotate:none;border:none;padding:0}
+  .hero .worlds-art {width:100%;max-width:none;aspect-ratio:auto;outline:none;border:0;border-radius:0;z-index:0;align-self:stretch}
+  .hero .worlds-art button {top:auto;bottom:16px;right:16px;width:38px;height:38px;background:var(--key,var(--fg));color:var(--button-text,white);border:1px solid #fff6}
+  .hero .worlds-art .world-action {right:61px;width:auto;font:650 13px/1 var(--font-body);letter-spacing:.02em;text-transform:none;padding:0 14px;box-shadow:none}
+  .hero .worlds-art .world-action::before {content:var(--glyph);font-size:17px}
+  .hero .worlds-art button[hidden]+.world-action {right:16px}
+  .hero .worlds-art button:is(:hover,:focus-visible){background:#fff;color:#18162f;box-shadow:0 0 0 2px var(--key)}
+  .hero .worlds-art:has(canvas:focus-visible) {outline:3px solid var(--accent);outline-offset:-4px}
+  .section-nav {display:flex;margin:0 var(--inset);gap:4%;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+  .section-nav a {padding:14px 0;font-size:clamp(12px,1.2vw,16px);font-weight:650}
+  .section-nav a:is(:hover,:focus-visible,[aria-current]) {color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+  .content {padding-top:34px;border-top:0}
+  .content .entry-title {line-height:1.2}
+  @media(max-width:800px) {
+    .hero {margin:0 0 18px;grid-template-columns:minmax(0,1fr)}
+    .hero .name {grid-area:1/1;margin:24px 5% 0}
+    .hero .role {grid-area:2/1;margin:10px 5% 16px;font-size:14px}
+    .hero .worlds-art {grid-area:3/1;height:clamp(310px,84vw,410px)}
+    .hero .contact {grid-area:4/1;margin:14px 5%;gap:2px}
+    .hero .bio {grid-area:5/1;margin:0 5%}
+    .hero .contact-link {min-width:0;min-height:40px;justify-content:center}
+    .section-nav {margin:0 5%;gap:4px}
+  }
+}
+html[data-folio="13"][data-theme="world-alpine"] {
+  --bg:#f5f9ff;--fg:#112850;--accent:#0c569e;--key:#c9311e;--glyph:'⛷';
+  #main {
+    .name {letter-spacing:-.058em;font-style:italic}
+    .surname {color:var(--key)}
+    .hero .name-cn {border:0;padding:0;letter-spacing:.12em}
+    .hero .role {letter-spacing:0}
+    .worlds-art .world-action {border-radius:0;transform:skewX(-9deg)}
+    .section-nav {background:var(--fg);color:white;padding:0 6%;margin:0;justify-content:center;gap:8%;text-transform:uppercase}
+    .section-nav a {font:bold clamp(11px,1vw,15px) var(--font-mono);padding:16px 0}
+    .section-nav a:is(:hover,:focus-visible,[aria-current]) {color:#ffb3a0}
+    .content .block .entry {padding:10px 4% 0;border:0;border-left:4px solid var(--key);background:none}
+    .entry-badge {color:#b92a1d}
+    @media(min-width:801px) {
+      .hero {grid-template: 1fr auto auto auto 1fr / 37% minmax(0,1fr);min-height:540px}
+      .hero .worlds-art {grid-area:1/1/6/3;width:68%;justify-self:end;height:auto;min-height:clamp(500px,44vw,680px);clip-path:polygon(22% 0,100% 0,100% 100%,4% 100%,17% 21%,15% 21%,2% 100%,0 100%,16% 0)}
+      .hero :is(.name,.role,.bio,.contact){position:relative;margin-left:12%;z-index:1}
+      .hero .name {grid-area:1/1;align-self:end;margin-top:40px;width:104%}
+      .hero .role {grid-area:2/1;margin-top:12px}
+      .hero .bio {grid-area:3/1;margin-block:28px;width:83%}
+      .hero .contact {grid-area:4/1;width:79%;border-top:1px solid var(--border)}
+      .contact-link {letter-spacing:0;font-size:clamp(10px,.91vw,14px)}
+      .contact-link .icon {display:none}
+    }
+    @media(max-width:800px) {
+      .hero .name-cn {margin:0}
+      .hero .worlds-art {clip-path:polygon(0 5%,100% 0,100% 95%,0 100%)}
+      .hero .worlds-art button {top:24px;bottom:auto}
+      .section-nav {gap:0;justify-content:space-between}
+    }
+  }
+}
+html[data-folio="13"][data-theme="world-marina"] {
+  --bg:#eff5f4;--fg:#0e3247;--accent:#a53924;--key:#ffdb99;--button-text:#17263a;--glyph:'☼';
+  #main {
+    .hero {grid-template-columns:38% minmax(0,1fr)}
+    .hero .worlds-art {grid-area:1/1/2/-1;height:clamp(390px,37vw,620px)}
+    .hero .name {grid-area:1/1/2/-1;align-self:start;justify-self:start;position:relative;z-index:1;color:#ffefd5;margin:3.6% 0 0 6%;text-shadow:0 2px 18px #112439}
+    .hero .name-cn,.hero .surname {color:#ffd898;border:none;margin:0;padding:0}
+    .hero .role {grid-area:2/1;margin:30px 7% 0 16%;border:0;padding:0;font:400 clamp(19px,1.8vw,28px)/1.35 var(--font-display);font-variant:normal;letter-spacing:0;color:var(--fg)}
+    .hero .contact {grid-area:3/1;margin:10px 7% 30px 16%;align-self:start}
+    .hero .contact-link {font:600 clamp(12px,1.12vw,17px) var(--font-body);color:var(--accent)}
+    .hero .contact-link .icon {display:none}
+    .hero .bio {grid-area:2/2/4;margin:28px 10% 28px 2%;border-left:1px solid var(--border);padding-left:6%}
+    .section-nav {border-block:3px double var(--accent)}
+    .section-nav a {font-family:var(--font-display);font-weight:400}
+    .content {grid-template-columns:minmax(0,1.85fr) minmax(240px,1fr)}
+    .content .col-main {order:-1}
+    .content .entry {border:0;padding:18px 0 0;border-top:1px solid #578695}
+    .entry-title {font:400 clamp(22px,2vw,29px)/1.28 var(--font-display)}
+    @media(max-width:800px){
+      .hero,.content {grid-template-columns:minmax(0,1fr)}
+      .hero .name {margin:24px 5%;letter-spacing:-.04em}
+      .hero .worlds-art {height:clamp(350px,96vw,420px)}
+      .hero .role {grid-area:2/1;margin:18px 5% 0}
+      .hero .contact {grid-area:3/1;margin:6px 5% 12px}
+      .hero .bio {grid-area:4/1;margin:0 5%;border:0;padding:0}
+    }
+  }
+}
+html[data-folio="13"][data-theme="world-tokyo"] {
+  --bg:#090e23;--fg:#fff5ea;--accent:#62eee0;--accent-2:#ff9c8e;--key:#013947;--glyph:'⇥';
+  #main {
+    .hero {grid-template-columns:auto minmax(0,1fr) 29%;margin:3% 4%;border:1px solid #435473}
+    .hero .name {grid-area:1/1/4;writing-mode:vertical-rl;color:#061328;background:var(--accent);text-shadow:none;align-self:stretch;display:flex;align-items:center;gap:.2em;padding:24px 12px}
+    .hero .name-cn {color:inherit;border:0;box-shadow:none;text-shadow:none;padding:0;margin:0}
+    .hero .worlds-art {grid-area:1/2/4;height:auto;min-height:clamp(460px,43vw,690px)}
+    .hero .role {grid-area:1/3;align-self:end;margin:22px 10% 0;font:700 clamp(18px,1.85vw,30px)/1.16 var(--font-display);color:var(--accent-2)}
+    .hero .bio {grid-area:2/3;margin:18px 10%;font-size:clamp(15px,1.22vw,18px)}
+    .hero .contact {grid-area:3/3;align-self:start;margin:0 10% 22px;display:grid;grid-template-columns:1fr 1fr}
+    .hero .contact-link {min-height:36px;border-bottom:1px solid var(--border);width:100%}
+    .hero .contact-link::after {content:'↗';margin-left:auto;color:var(--accent)}
+    .section-nav {margin-inline:4%;border-top:0;justify-content:start}
+    .section-nav a {font:700 17px var(--font-display);text-transform:uppercase}
+    .content .entry {padding:18px 4%;background:#121d38;border:0;border-left:2px solid var(--accent)}
+    .entry-badge {color:var(--accent-2)}
+    @media(max-width:800px){
+      .hero {grid-template-columns:46px minmax(0,1fr);margin:12px 3%}
+      .hero .name {grid-area:1/1;padding:12px 4px;justify-content:center}
+      .hero .worlds-art {grid-area:1/2;min-height:350px}
+      .hero .role {grid-area:2/1/3/-1;margin:17px 5% 0}
+      .hero .contact {grid-area:3/1/4/-1;margin:10px 5%;display:flex}
+      .hero .contact-link {font-size:15px}
+      .hero .contact-link::after {display:none}
+      .hero .bio {grid-area:4/1/5/-1;margin:8px 5% 20px}
+      .section-nav {justify-content:space-between}
+      .section-nav a {font-size:14px}
+    }
+  }
+}
+html[data-folio="13"][data-theme="world-atelier"] {
+  --bg:#f9f7f3;--fg:#201d22;--key:#213fd2;--glyph:'◩';
+  #main {
+    .hero {border:0}
+    .hero .name-cn {rotate:none;border-radius:50%;background:#ffcf32}
+    .hero .worlds-art {background:none}
+    .hero .worlds-art button {border:0;border-radius:0}
+    .hero .contact-link {border:0;font-size:clamp(13px,1.3vw,20px)}
+    .section-nav {margin-top:24px;border-block:2px solid var(--fg)}
+    .section-nav a {font-family:var(--font-display)}
+    .content .entry {border:0;padding:20px 5%;box-shadow:none;background:#ffdf64}
+    .content .entry:nth-child(even){background:#e0e4fd}
+    .content .entry-title {font-weight:700;letter-spacing:-.03em}
+    @media(min-width:801px) {
+      .hero {grid-template:auto auto / 35% minmax(0,1fr) 31%;margin:24px var(--inset) 0;border-top:3px solid}
+      .hero .worlds-art {grid-area:1/1/2/-1;height:clamp(460px,41vw,650px)}
+      .hero .name {grid-area:1/1;position:relative;z-index:1;align-self:start;margin:6% 0 0 3%}
+      .hero .surname {display:inline}
+      .hero .role {grid-area:1/3;align-self:start;position:relative;z-index:1;text-align:right;margin:8% 4% 0 0}
+      .hero .bio {grid-area:2/1/3/3;margin:22px 7% 0 0}
+      .hero .contact {grid-area:2/3;display:grid;grid-template-columns:1fr 1fr;padding-left:8%;border-left:2px solid}
+    }
+    @media(max-width:800px) {
+      .hero {margin:0 4% 22px}
+      .hero .name {margin-inline:0}
+      .hero .name-cn {padding:3px}
+      .hero .role,.hero .contact,.hero .bio {margin-inline:0}
+      .hero .worlds-art {height:76vw;max-height:410px}
+      .section-nav {margin-top:0}
+    }
+  }
+}
+html[data-folio="13"][data-theme="world-dunes"] {
+  --bg:#fcf1dc;--fg:#482116;--accent:#9d381f;--key:#743122;--glyph:'↕';
+  #main {
+    .hero .name-cn {writing-mode:horizontal-tb;border:none;margin:0;padding:0}
+    .hero .worlds-art {border-radius:50% 50% 0 0/42% 42% 0 0;box-shadow:0 0 0 7px var(--bg),0 0 0 8px #ae7543}
+    .hero .role {letter-spacing:.048em;line-height:1.6}
+    .section-nav {justify-content:center;border-top:1px solid var(--border)}
+    .section-nav a {font:400 clamp(14px,1.55vw,20px) var(--font-display)}
+    .content .entry {padding:20px 0 0;border-top:1px solid #ad774f}
+    .content .block-title {justify-content:start}
+    .content .block-title::before,.content .block-title::after {display:none}
+    .content .entry-list {column-gap:4vw}
+    @media(min-width:801px){
+      .hero {margin:48px var(--inset);grid-template-columns:16% 44% minmax(0,1fr);grid-template-rows:1fr auto 1.5fr;gap:0}
+      .hero .contact {grid-area:1/1/4;flex-direction:column;align-items:start;gap:12px}
+      .hero .contact-link {font-style:italic}
+      .hero .worlds-art {grid-area:1/2/4;height:auto;min-height:clamp(490px,45vw,650px)}
+      .hero .name {grid-area:1/3;align-self:end;margin-left:13%}
+      .hero .role {grid-area:2/3;margin:20px 0 0 13%;align-self:start}
+      .hero .bio {grid-area:3/3;margin:30px 0 20px 13%;align-self:start}
+    }
+    @media(max-width:800px){
+      .hero .worlds-art {grid-area:1/1;width:88%;justify-self:center;margin-top:24px;height:clamp(300px,85vw,420px)}
+      .hero .name {grid-area:2/1;margin:28px 6% 0}
+      .hero .role {grid-area:3/1;margin:8px 6% 0}
+      .hero .contact {border-block:1px solid var(--border)}
+    }
+  }
+}

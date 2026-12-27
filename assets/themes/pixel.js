@@ -11,7 +11,13 @@ window.HomepagePixel = function (host) {
     const status = document.createElement('span');
     status.className = 'pixel-status';
     status.setAttribute('role','status');
-    host.append(canvas,fly,status);
+    const warp=document.createElement('button');
+    warp.type='button';
+    warp.className='pixel-warp';
+    warp.textContent='Warp';
+    warp.setAttribute('aria-pressed','false');
+    let tunnel=false;
+    host.append(canvas,fly,status,warp);
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
     const events = new AbortController();
     const on = (el,key,fn) => el.addEventListener(key,fn,{signal:events.signal});
@@ -87,6 +93,39 @@ window.HomepagePixel = function (host) {
             }
         }
     }
+    // Perspective projection of octagonal gates with the plane steering the vanishing point.
+    function gates(){
+        const vx=w*(.45+.12*point[0]),vy=h*(.5+.15*point[1]);
+        const near=1+(scroll*.024)%1;
+        const radius=max(w,h)*.74;
+        const rim=(i,z)=>{
+            const a=(i+.5)*PI/4+sin(z*.42+scroll*.008)*.34;
+            return [vx+(radius*cos(a)+12*sin(z*.5))/z,vy+radius*sin(a)/z];
+        };
+        function beam(a,b,col,n=1){
+            const steps=max(abs(a[0]-b[0]),abs(a[1]-b[1]));
+            for(let i=0;i<=steps;i++)rect(a[0]+(b[0]-a[0])*i/steps,a[1]+(b[1]-a[1])*i/steps,n,n,col);
+        }
+        if(tunnel){
+            rect(0,0,w,h,'#121432');
+            for(let i=0;i<w;i++)rect(hash(i)*w,hash(i*9)*h,1,1,i%5?'#665590':'#fff0ac');
+            for(let j=13;j>=0;j--){
+                const z=j+2.45-near;
+                for(let i=0;i<8;i++){
+                    beam(rim(i,z),rim(i,z+1),'#8c50b9');
+                    beam(rim(i,z),rim(i+1,z),z>6?'#383479':z>4?'#6855c4':i%2?'#f76cc2':'#6de2f2',z<2?2:1);
+                }
+            }
+        }else{
+            const base=.74*h;
+            rect(0,base,w,h,'#2b2459');
+            for(let i=-15;i<=15;i++){
+                beam([vx+i*w*.017,base],[vx+i*w*.115,h],'#a153b2');
+            }
+            for(let i=0;i<10;i++)rect(0,base+(h-base)/(i+2-near),w,1,i>3?'#a8529b':'#fd76bf');
+            rect(0,base,w,1,'#ffc88a');
+        }
+    }
     function draw(){
         const sky=['#232254','#3e3479','#684398','#9457a9','#c86ca5','#f38292','#ff9a72','#ffc676','#f9b567'];
         for(let i=0;i<sky.length;i++)rect(0,round(i*h/10),w,round(h/10)+2,sky[i]);
@@ -112,9 +151,10 @@ window.HomepagePixel = function (host) {
         skyline(0,'#ab5d92',10,h*.85,shift*.23);
         skyline(1,'#584280',14,h*.94,shift*.51);
         skyline(2,'#252249',17,h*1.035,shift);
+        gates();
         // A foreground rail, rooftop antennas and sagging wires.
         const pitch=round(h*.92);
-        for(let i=-1;i<w/pitch+2;i++){
+        for(let i=-1;!tunnel&&i<w/pitch+2;i++){
             const x=round(i*pitch-shift*1.2%pitch);
             rect(x,h*.77,2,h*.26,'#161a39');
             rect(x-3,h*.805,8,1,'#161a39');
@@ -192,6 +232,12 @@ window.HomepagePixel = function (host) {
         if(index<0)reset();else travel(stops[index]);
     }
     on(fly,'click',next);
+    on(warp,'click',()=>{
+        tunnel=!tunnel;
+        warp.textContent=tunnel?'City':'Warp';
+        warp.setAttribute('aria-pressed',String(tunnel));
+        schedule();
+    });
     on(canvas,'click',e=>{
         if(!e.detail){next();return;}
         const x=e.offsetX/canvas.clientWidth,y=e.offsetY/canvas.clientHeight;

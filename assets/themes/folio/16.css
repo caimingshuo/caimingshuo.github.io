@@ -1,0 +1,221 @@
+html[data-folio="16"] #main{
+    .hero{display:grid;gap:0;align-items:center;padding:0;background:none}
+    .hero-text{display:contents}
+    .hero .worlds-art{aspect-ratio:auto;min-height:0;width:100%;margin:0;mask-image:none;z-index:0}
+    .hero .name,.hero .role,.hero .bio,.hero .contact{min-width:0;position:relative;z-index:1}
+    .hero .bio{padding:0;max-width:none;border:0;text-align:left}
+    .hero .contact{display:flex;flex-wrap:wrap;padding:0;border:0}
+    .section-nav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-inline:var(--inset)}
+    .section-nav a{display:block;padding:13px 0}
+    .section-nav a:is(:hover,:focus-visible,[aria-current]){color:var(--accent);text-decoration:underline;text-underline-offset:.35em}
+    @media(max-width:800px){
+        .hero .contact{gap:0;justify-content:space-between}
+        .hero .contact-link{flex-direction:row;min-height:40px}
+        .contact .icon{display:none}
+        .section-nav a{font-size:13px}
+        .hero .name .name-cn{display:inline-block;margin:0 0 0 .32em;vertical-align:middle;letter-spacing:.12em}
+    }
+}
+
+/* Riverside broadsheet */
+html[data-theme="world-delta"][data-folio="16"]{
+    --bg:#fff9e7;--fg:#104b41;--accent:#af3421;
+    #main .hero{
+        grid-template-columns:minmax(0,1fr) 112px;grid-template-rows:auto auto auto;
+        margin:0 var(--inset) 24px;border-top:8px solid;
+        .name{grid-area:1/1/2/-1;padding:0;margin:26px 0;align-self:center;justify-self:start;background:none;box-shadow:none}
+        .name-cn{border:1px solid;border-radius:2px;padding:.25em .14em .25em .34em;vertical-align:.45em}
+        .role{grid-area:1/1/2/-1;align-self:center;justify-self:end;text-align:right;margin:0;max-width:34%;font:400 clamp(17px,1.65vw,24px)/1.24 var(--font-display)}
+        .worlds-art{grid-area:2/1;height:clamp(360px,33vw,520px);border:none;border-radius:0 52px 0 0}
+        .worlds-art::before,.worlds-art::after{content:none}
+        .contact{grid-area:2/2;align-self:stretch;flex-flow:column;justify-content:space-around;margin:0 0 0 20px;border-block:3px double}
+        .contact li+li{border-top:1px solid var(--border)}
+        .contact-link{font:700 15px var(--font-body);border:0;min-height:52px}
+        .contact-link .icon{display:block}
+        .bio{grid-area:3/1/4/-1;margin:25px 0 0;display:grid;grid-template-columns:1.52fr 1fr;gap:5%}
+        .bio p+p{margin:0}
+        @media(max-width:800px){
+            grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto;margin-bottom:16px;
+            .name{margin:22px 0 0}
+            .role{grid-area:2/1;max-width:none;justify-self:start;text-align:left;margin:10px 0 20px;font:700 15px/1.4 var(--font-body)}
+            .worlds-art{grid-area:3/1;height:clamp(285px,68vw,370px);border-radius:0 28px 0 0}
+            .worlds-art button{bottom:12px}
+            .contact{grid-area:4/1;flex-direction:row;border-top:none;margin:0;justify-content:space-between}
+            .contact li+li{border:none}
+            .contact-link{font-size:13px;min-height:44px}
+            .contact-link .icon{display:none}
+            .bio{grid-area:5/1;grid-template-columns:100%;gap:12px;margin-top:16px}
+        }
+    }
+    #main .section-nav{border-block:3px double;font:400 clamp(14px,1.6vw,21px) var(--font-display)}
+    #main .content{border:0}
+    #main .entry{border-radius:0;padding:0 0 19px;border-bottom:1px solid var(--border);background:none}
+    #main .entry-title{font:400 clamp(19px,1.64vw,25px)/1.24 var(--font-display)}
+    #main .entry-links a{color:var(--accent)}
+}
+
+/* Track map with an angled nameplate and a side index */
+html[data-theme="world-circuit"][data-folio="16"]{
+    --bg:#0a1319;--fg:#f2faf9;--accent:#d2fb41;--accent-2:#76e4fe;
+    #main .hero{
+        grid-template-columns:1fr 1.2fr;grid-template-rows:auto auto auto;
+        margin:0 0 24px;
+        .worlds-art{grid-area:1/1/3/-1;height:clamp(475px,43vw,660px)}
+        .worlds-art button{right:var(--inset);bottom:25px;background:#132633;border-radius:2px}
+        .worlds-art .world-action{right:calc(var(--inset) + 48px);color:var(--accent);border-color:var(--accent);box-shadow:none}
+        .worlds-art button[hidden]+.world-action{right:var(--inset)}
+        .name{grid-area:1/1/2/-1;justify-self:start;align-self:start;text-align:left;transform:none;text-shadow:none;color:var(--bg);padding:24px 57px 17px 6vw;margin:0;background:var(--accent);clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
+        .name .surname,.name .name-cn{color:inherit;text-shadow:none}
+        .name .name-cn{vertical-align:middle}
+        .role{grid-area:2/1/3/-1;align-self:end;justify-self:start;color:var(--fg);font:700 clamp(16px,1.55vw,23px)/1.2 var(--font-display);text-shadow:none;text-align:left;margin:0 0 32px var(--inset)}
+        .contact{grid-area:1/2;justify-self:end;align-self:start;margin:22px 6vw 0 0;gap:0 1.9vw}
+        .contact-link{font-size:clamp(15px,1.49vw,21px)}
+        .contact-link .icon{display:none}
+        .bio{grid-area:3/1/4/-1;margin:10px var(--inset) 0;padding-top:21px;border-top:1px solid #d2fb4188;grid-template-columns:1.6fr 1fr}
+        @media(max-width:800px){
+            grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto;
+            .name{padding:15px 11vw 11px 5vw}
+            .worlds-art{grid-area:1/1/3;height:clamp(304px,71vw,470px)}
+            .worlds-art button{bottom:12px}
+            .role{grid-area:3/1;margin:10px 6% 0;font-size:18px}
+            .contact{grid-area:4/1;margin:9px 6% 0;justify-self:stretch;gap:0}
+            .contact-link{font-size:15px;color:var(--accent)}
+            .bio{grid-area:5/1;grid-template-columns:100%;display:grid;gap:12px;padding-top:16px}
+        }
+    }
+    #main .section-nav{font:700 19px var(--font-display);text-transform:uppercase;background:#182831;padding-inline:4%;border-left:6px solid var(--accent)}
+    #main .section-nav a{font-size:clamp(14px,1.6vw,22px)}
+    #main .content{border:0}
+    #main .block-title::before{background:repeating-linear-gradient(90deg,var(--accent) 0 18%,transparent 18% 33%)}
+    #main .block-title::after{background:linear-gradient(90deg,var(--accent),transparent);box-shadow:none}
+    #main .entry{border:0;border-top:2px solid #588484;padding:16px 0}
+    #main .entry-title{font:700 24px/1.02 var(--font-display)}
+    #main .entry:hover{border-color:var(--accent)}
+}
+
+/* Triptych around a gilded lancet */
+/* A panoramic illuminated scroll bound by two turned brass rods. */
+html[data-theme="world-fort"][data-folio="16"]{
+    --bg:#fff7e7;--fg:#392520;--accent:#93281c;--accent-2:#256056;--border:#bf985d;
+    #main .hero{
+        --metal:linear-gradient(#f5cc76,#ac6d2b 2%,#744018 3%,#f4cf83 4%,#b57831 5%,transparent 5.5% 94.5%,#bf7e34 95%,#ffe7a1 96%,#784723 97%,#ab7b46 98%,#ffd780);
+        width:min(90%,1290px);margin:26px auto 32px;
+        grid-template-columns:1.1fr 1fr;column-gap:4%;
+        background:linear-gradient(90deg,transparent,#b99650,transparent) center bottom /100% 1px no-repeat;
+        .name {grid-area:1/1;text-align:left;line-height:1.16;letter-spacing:-.035em}
+        .name .surname {display:inline;color:var(--accent)}
+        .name .name-cn {display:inline-block;color:var(--fg);margin:0 0 0 .45em;vertical-align:middle}
+        .role {grid-area:1/2;text-align:right;margin:0;font:italic 500 clamp(19px,1.68vw,25px)/1.22 "EB Garamond",serif;text-wrap:balance}
+        .worlds-art {grid-area:2/1/3/-1;height:clamp(355px,36vw,522px);border:0;border-radius:0;overflow:visible;margin:30px 0 19px;outline:2px solid #8e5f2e;box-shadow:0 10px 17px #57331829}
+        .worlds-art::before,.worlds-art::after{
+            content:"";position:absolute;display:block;inset:-3.5% auto -3.5% -10px;width:20px;height:auto;transform:none;z-index:2;
+            border:1px solid #8d5725;border-radius:5px;
+            background:var(--metal),linear-gradient(90deg,#7d401b,#cf7534 26%,#f2b660 42%,#a94e22 69%,#662910);
+            box-shadow:2px 6px 7px #62361b3b;pointer-events:none;
+        }
+        .worlds-art::after{left:auto;right:-10px}
+        .worlds-art canvas{border-radius:0}
+        .worlds-art .world-action {bottom:5%;right:4%;background:var(--bg);color:var(--fg);border:1px solid #b48f54}
+        .contact {grid-area:3/1/4/-1;justify-content:center;gap:5%;margin:0 0 9px;border:0;padding:0}
+        .contact-link {font:italic 400 19px var(--font-display);border:0;min-height:40px}
+        .contact .icon {display:none}
+        .bio {grid-area:4/1/5/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:5%;border-top:1px solid var(--border);margin:0;padding:18px 0}
+        .bio p {margin:0}
+        .bio p:first-child::first-letter{float:left;font:italic 400 57px/.87 var(--font-display);margin:5px 9px 0 0;color:var(--accent)}
+        @media(max-width:800px){
+            margin:20px auto;width:88%;grid-template-columns:100%;
+            .name {grid-area:1/1;text-align:center}
+            .role {grid-area:2/1;margin:8px 0 0;font-size:18px;text-align:center}
+            .worlds-art{grid-area:3/1;height:clamp(338px,80vw,409px);margin:25px 0 23px}
+            .worlds-art::before,.worlds-art::after{width:14px}
+            .contact {grid-area:4/1;justify-content:space-between;gap:0}
+            .contact-link {font-size:clamp(14px,4vw,19px)}
+            .bio {grid-area:5/1;display:block}
+            .bio p+p {margin-top:11px}
+        }
+    }
+    #main .section-nav{justify-content:space-evenly;border-block:3px double var(--border);font:italic 400 20px var(--font-display)}
+    #main .section-nav a{font-size:clamp(15px,2vw,22px)}
+    #main .content{border:0}
+    #main .entry{border:1px solid #d9bc84;border-radius:0;background:#fffdf3;box-shadow:4px 4px 0 #ead5ab;padding:24px}
+    #main .entry-title{font:italic 400 23px/1.21 var(--font-display)}
+    #main .entry::after{color:var(--accent)}
+}
+
+/* Two ocean creatures orbit the byline */
+html[data-theme="world-abyss"][data-folio="16"]{
+    --bg:#001622;--accent:#80fff2;--accent-2:#c5d8ff;
+    #main .hero{
+        grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;margin:0 0 20px;
+        .worlds-art{grid-area:1/1;height:clamp(510px,49vw,745px)}
+        .name,.role{grid-area:1/1;justify-self:center;align-self:center;text-align:center;pointer-events:none;text-shadow:0 1px 14px #022736,0 3px 30px #001521}
+        .name{margin:0 0 65px}
+        .name .name-cn{display:block;margin:16px auto 0;letter-spacing:.51em;color:#c3fafa}
+        .role{margin:106px 0 0;max-width:30ch;font-weight:400}
+        .worlds-art .world-panel{bottom:24px;left:auto;right:var(--inset)}
+        .contact{grid-area:1/1;align-self:end;justify-self:start;margin:0 0 21px var(--inset);gap:0 2.3vw}
+        .bio{grid-area:2/1;border:0;margin:18px var(--inset) 0;padding:0}
+        @media(max-width:990px){
+            .worlds-art .world-panel{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+            .contact{grid-area:2/1;justify-self:stretch;justify-content:space-between;margin:8px var(--inset) 0}
+            .bio{grid-area:3/1}
+        }
+        @media(max-width:800px){
+            .worlds-art{height:clamp(430px,112vw,550px)}
+            .worlds-art .world-panel{bottom:14px}
+            .world-panel input{width:clamp(48px,18vw,116px)}
+            .world-panel .world-action{padding:0 9px}
+            .name{margin:0 0 57px}
+            .name .name-cn{display:block;margin:11px auto 0}
+            .role{font-size:14px;margin:68px 0 0}
+            .bio{margin-top:10px}
+        }
+    }
+    #main .section-nav{justify-content:space-around;font:italic 400 23px var(--font-display)}
+    #main .section-nav a{font-size:clamp(16px,2vw,23px)}
+    #main .entry{border-top:0;padding:3px 0 8px 22px;border-left:1px solid #59d4cc88}
+    #main .entry-title{font:italic 400 clamp(24px,2.2vw,32px)/1.15 var(--font-display)}
+    #main .entry-badge{letter-spacing:.09em}
+}
+
+/* Polar field notes */
+html[data-theme="world-tundra"][data-folio="16"]{
+    --bg:#f4fafc;--fg:#0c2740;--accent:#a7301e;--accent-2:#135f83;--border:#61869d66;
+    #main .hero{
+        margin:0 var(--inset) 27px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto;
+        .name{grid-area:1/1;align-self:center;margin:28px 0}
+        .name .name-cn{display:inline-block;vertical-align:middle;color:var(--accent-2);margin:0 0 0 .55em}
+        .contact{grid-area:1/2;justify-content:space-between;margin:0;gap:0 10px}
+        .contact-link{font-size:13px}
+        .worlds-art{grid-area:2/1/3/-1;height:clamp(375px,36vw,567px);border:1px solid var(--border)}
+        .worlds-art .world-panel{left:12px;bottom:10px;transform:none;background:#0f2f4b}
+        .world-panel button[aria-pressed=true]{background:#9aefd6}
+        .role{grid-area:3/1;align-self:start;margin:28px 5vw 0 0;color:var(--accent);max-width:30ch;font:700 clamp(19px,1.8vw,26px)/1.35 var(--font-display);letter-spacing:-.03em}
+        .bio{grid-area:3/2;margin:28px 0 0}
+        @media(max-width:1120px){
+            .name .name-cn{display:block;margin:8px 0 0}
+            .contact-link .icon{display:none}
+        }
+        @media(max-width:800px){
+            grid-template-columns:100%;grid-template-rows:repeat(5,auto);
+            .name{grid-area:1/1;margin:19px 0 8px}
+            .name .name-cn{display:inline-block;margin:0 0 0 4px}
+            .contact{grid-area:2/1;gap:0;margin-bottom:5px}
+            .contact-link{font-size:12px}
+            .worlds-art{grid-area:3/1;height:clamp(302px,77vw,427px)}
+            .worlds-art .world-panel{left:50%;transform:translateX(-50%);bottom:8px}
+            .worlds-art .world-panel button{padding-inline:6px}
+            .role{grid-area:4/1;margin:16px 0 0;max-width:none;font-size:17px}
+            .bio{grid-area:5/1;margin:15px 0 0}
+        }
+    }
+    #main .section-nav{background:var(--fg);color:var(--bg);padding-inline:3%;text-transform:uppercase;font:500 13px var(--font-mono)}
+    #main .section-nav a{font-size:clamp(11px,1.3vw,14px)}
+    #main .section-nav a:is(:hover,:focus-visible,[aria-current]){color:#99f0d6}
+    #main .content{padding-top:35px}
+    #main .entry{padding:18px 0;border-top:1px solid var(--border)}
+    #main .entry-badge{display:inline-block;background:#dceef4;padding:5px 8px}
+    #main .entry-title{font-weight:700;color:var(--fg)}
+}
+html[data-theme="world-fort"][data-folio="16"] #main .content{padding-top:32px}
+html[data-theme="world-tundra"][data-folio="16"] #main .hero .worlds-art .world-panel{bottom:6px}

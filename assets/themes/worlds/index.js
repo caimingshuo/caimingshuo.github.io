@@ -1,7 +1,8 @@
 /* Worlds. Small camera-space models, a depth-sorted canvas renderer, and
    a painted sky for each view. Positions are [east, up, toward viewer]. */
-window.HomepageWorlds = function (host, spec) {
+window.HomepageWorlds = function (host, spec, settings) {
     'use strict';
+    settings = settings || {};
     const name = spec.id.slice(6);
     const canvas = document.createElement('canvas');
     const c = canvas.getContext('2d');
@@ -25,6 +26,7 @@ window.HomepageWorlds = function (host, spec) {
         circuit: ['Turbo','Coast'], fort: ['Lift towers','Lower towers'],
         abyss: ['Dive','Surface'], tundra: ['Next signal','Next signal']
     };
+    if(settings.actions)actions[name]=settings.actions;
     const effect=document.createElement('button');
     const instrument=['tundra','orbit','abyss'].includes(name);
     let channel=0,receiver=0,signal=0,trim=.74;
@@ -1344,7 +1346,13 @@ window.HomepageWorlds = function (host, spec) {
         seed=97;
         c.clearRect(0,0,w,h);
         c.lineJoin='round';
-        scenes[name]();
+        if(settings.draw){
+            const g={c,canvas,w,h,t,phase,progress,active,pan,lift,paused,reduce:reduce.matches,
+                queue,rand,mix,clamp,shade,tint,gradient,sky,path,poly,stroke,oval,glow,sun,stars,cloud,haze,
+                peaks,water,view,project,face,wire,sphere,paint,box,cone,pine,cottage,base:scenes[name],
+                get unit(){return unit},get cx(){return cx},get cy(){return cy}};
+            settings.draw(g);
+        }else scenes[name]();
         paint();
     }
     function resize() {
@@ -1473,6 +1481,7 @@ window.HomepageWorlds = function (host, spec) {
         control.append(effect,button);
         host.append(control);
     }
+    settings.bind?.({draw,move,trigger,setEffect,canvas,button,effect});
     setEffect(false);
     const size=new ResizeObserver(resize);
     const viewObserver=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});

@@ -1,0 +1,37 @@
+@media screen {
+ html[data-theme="form-pinwheel"][data-folio="04"] #main {
+    .hero:has(.workshop-stage) {
+        display:grid;grid-template-columns:minmax(0,1fr) min(44vw,545px) minmax(0,1fr);
+        grid-template-rows:1fr auto auto auto auto 1fr;align-items:center;gap:0;
+        .forms-art {grid-area:1/1/-1/-1;--studio-size:clamp(532px,46vw,650px);background:
+            radial-gradient(circle,#fbdf9d5c 1px,transparent 1.6px) 0 0/32px 32px,
+            radial-gradient(ellipse at 62% 45%,#14636a,#093d48 65%,#082d40)}
+        &::before {grid-area:2/2/6/3;background:#fff8e1;inset:-24px -28px;position:absolute;
+            mask:none;border:1px solid #e4b64c;box-shadow:0 0 0 6px #fff8e1,0 12px 24px #09233466}
+        .name {grid-area:2/2;padding:0;justify-self:center;text-align:center}
+        .role {grid-area:3/2;border:0;padding:0;text-align:center;margin-top:8px}
+        .bio {display:block;grid-area:4/2;padding:15px 0;font-size:16px}
+        .bio p+p {margin-top:.7em}
+        .contact {grid-area:5/2;gap:0 12px;justify-content:space-between;margin:0;border-top:1px dashed #c45943;padding-top:6px}
+        .workshop-controls {right:50%;translate:50% 0;bottom:12px;white-space:nowrap;border-radius:5px}
+        .workshop-controls [data-key=fold] {border-left:1px solid #c09a58;font-size:15px;color:#a52e24}
+    }
+    .section-nav {margin:0;border-top:0}
+    .entry {border-top:3px solid #196677;padding-top:16px}
+    .entry:nth-child(even) {border-top-color:#ea613d}
+    .entry-title {color:#094753}
+    @media(max-width:919px) {
+        .hero:has(.workshop-stage) {
+            grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto;
+            &::before {display:none}
+            .forms-art {grid-area:1/1;--studio-size:clamp(292px,88vw,394px)}
+            .name {grid-area:2/1;margin-top:20px}
+            .role {grid-area:3/1}
+            .bio {grid-area:4/1;justify-self:center;max-width:560px}
+            .contact {grid-area:5/1;justify-content:space-evenly;flex-wrap:wrap}
+            .workshop-controls button {min-width:32px;padding:0 5px}
+            .workshop-controls button[data-key=gust] {padding-inline:6px}
+        }
+    }
+ }
+}

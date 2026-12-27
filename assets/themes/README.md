@@ -7,14 +7,16 @@ The [gallery](https://caimingshuo.github.io/#themes) has 100 themes. All use the
 | Featured | 13 | [Archify](https://caimingshuo.github.io/#theme=archify), [Scatter](https://caimingshuo.github.io/#theme=scatter), [Orrery](https://caimingshuo.github.io/#theme=orrery), [Bloom](https://caimingshuo.github.io/#theme=bloom), [Assembly](https://caimingshuo.github.io/#theme=assembly) |
 | Print | 3 | Editorial, Swiss, Dark Academia |
 | Play | 3 | Chalkboard, Terminal, Pixel |
-| Forms | 21 | [Armillary](https://caimingshuo.github.io/#theme=form-orbits), [Gyroid](https://caimingshuo.github.io/#theme=form-gyro), [Pleats](https://caimingshuo.github.io/#theme=form-pleat) |
+| Forms | 21 | [Armillary](https://caimingshuo.github.io/#theme=form-orbits), [Facets](https://caimingshuo.github.io/#theme=form-gyro), [Pleats](https://caimingshuo.github.io/#theme=form-pleat) |
 | Objects | 20 | [Teletext](https://caimingshuo.github.io/#theme=obj-monitor), [Vinyl](https://caimingshuo.github.io/#theme=obj-vinyl) |
 | Worlds | 20 | [Alpine](https://caimingshuo.github.io/#theme=world-alpine), [Shinjuku](https://caimingshuo.github.io/#theme=world-tokyo) |
 | Nature | 20 | [Morpho](https://caimingshuo.github.io/#theme=nat-morpho), [Koi](https://caimingshuo.github.io/#theme=nat-koi) |
 
+Open the [interaction guide](https://caimingshuo.github.io/#themes=guide) for larger previews and a gesture or control to try in every scene. Up to 510px wide the guide shows a portrait preview of the mobile layout. Use the view button next to “Surprise me” to return to the compact grid.
+
 Unpinned visits draw each Featured theme once per round in the current tab. With session storage disabled each visit is independent. The gallery link opens at the first design. The bottom-right arrows and the `[` and `]` keys step through all 100. The palette opens a searchable grid with group filters and keyboard navigation. Search by theme, number, typeface or keyword. “Copy link” shares the active style. “Remember my theme” stores the preference in this browser. An explicit link such as [Contour](https://caimingshuo.github.io/#theme=contour) takes priority. With JavaScript disabled the page uses Contour.
 
-[Series 1](https://caimingshuo.github.io/#themes=series-1) and [Series 2](https://caimingshuo.github.io/#themes=series-2) each open a selection of 20 redesigns. When the search field contains just `series-1` or `series-2`, the step buttons and bracket keys cycle within the active series. Clear the search field to restore the full collection.
+[Series 1](https://caimingshuo.github.io/#themes=series-1) and [Series 2](https://caimingshuo.github.io/#themes=series-2) preserve the two earlier selections of 20 themes each. When the search field contains just `series-1` or `series-2`, the step buttons and bracket keys cycle within the active series. Clear the search field to restore the full collection.
 
 ## How a theme is put together
 
@@ -26,74 +28,123 @@ Unpinned visits draw each Featured theme once per round in the current tab. With
 6. Themes with an `art` key load `assets/themes/<id>.js` on demand. The named initializer receives a host element inside `.hero` and its catalog record. A standalone host uses `.<id>-art`. Provide a `label` if the host includes controls. Return a cleanup function to release observers, animation frames, event listeners and GPU resources.
 7. Each collection shares a scoped `assets/themes/<collection>/index.css` and an on-demand `index.js`. A collection's initializer receives `.<collection>-art` and the selected record. The root attributes `data-theme`, `data-collection` and `data-layout` select the design and its layout. Changing the theme replaces the active scene even within one collection.
 
-### Interactive artwork
+8. For a collection entry, `assets/catalog.js` maps the theme ID to a pair of files in `assets/themes/folio/`. The first 19 designs use the standalone loader. Module 04 adds Pinwheel, then modules 05 through 20 each handle five related designs. The opening page preloads only the active module and stylesheet. Subsequent visits reuse the imported module.
+9. Scope styles to the chosen `data-theme` and `data-folio`. Export `mount(host, spec, start)` to draw a scene from scratch or call `start(settings)` once to use the collection renderer with a custom model, camera or interaction. Return a cleanup function for any extra listeners, observers or animation frames. The app separately releases the collection renderer when switching, including switches within one module. A failed module import falls back to the collection initializer.
 
-- Iris shades the normals of merging drops against a folded spectrum in WebGL. Drag the lens or use arrow keys, switch between three finishes and press Home to reset. Devices without WebGL and browsers requesting reduced data load a portrait or landscape still of the same scene.
-- Tides draws the sky and sea on separate canvases. The pointer bends the waves. Switching lunar phase changes both the moon and the swell. The animation pauses offscreen and respects reduced motion. The wave studies were inspired by [Vanta](https://github.com/tengbao/vanta).
-- Riso prints a triptych with a draggable ink roller. The paper curves around the cylinder between colour passes. The plates and their three palettes are drawn in the browser.
+### Artwork and local data
 
-- Archify computes luminance, Sobel edges, a halftone pattern and a colour print from a local illustration. Select or enlarge each layer to inspect the transformation. The five-stage example is an interactive illustration independent of the published research.
-- Scatter samples 36,000 points across a triangle mesh. A pointer brush displaces them in depth. The [Three.js dynamic points example](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_points_dynamic.html) informed the particle interaction. The Stanford Bunny data comes from the [Stanford University Computer Graphics Laboratory](https://graphics.stanford.edu/data/3Dscanrep/#bunny) via [mikolalysenko/bunny](https://github.com/mikolalysenko/bunny). The local mesh has been centred and quantized. The [Stanford repository terms](https://graphics.stanford.edu/data/3Dscanrep/) cover free redistribution with attribution and require permission for commercial use.
-- Orrery draws the sky, the planet and occluded rings on canvas. Its visual references include [Cosmos](https://github.com/Eluvade/cosmos) and [Solar System](https://github.com/alexnixon1228-dev/solar-system).
-- Assembly opens the camera body and separates the optics. [Exploded Lens](https://github.com/wonjyou/exploded-lens) inspired the exploded view. Objects loads the shared WebGL 2 renderer and one family of mechanical models as needed. The keyboard, mixer, reading lamp, lantern, house, cassette, record sleeves, racetrack, television wall and coffee bar load individual scene modules. The mixer visualizes waveforms silently.
-- Bloom uses a golden-angle spiral of petal surfaces. [Digital Peony](https://github.com/LewisOrton/digital-peony) inspired its interaction. The Nature specimens have individual gestures such as opening wings and unfolding leaves.
-- Five Forms workshops project the pinwheels, loom, walkway, ceramics and gold particles into a 2D canvas. Other forms use the local WebGL mesh renderer with a draggable view and playback controls. Worlds projects each scene in camera space and draws it on a canvas. Drag or use the arrow keys to look around. Tap or press Enter to trigger each scene’s action, such as an eclipse or an eruption. Home resets both the camera and action.
-- Linear reconstructs a face from 115 contour lines. Contour draws five mountain ranges in perspective and offers a moonlit version of the entire page.
-- Newsprint uses a local orthographic globe. Its engraved dots use land boundaries from [Natural Earth, 1:110m](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson) in the public domain. Scroll World combines a steerable highway with the existing scroll navigation.
-- Editorial derives the covers and links from the actual publication and project entries. Swiss projects a 19 × 11 relief with three patterns. Dark Academia adds a brass armillary sphere with movable rings.
-- Pixel has a small flight through a layered city skyline. Collect the five stars to launch fireworks.
-- Terminal renders a knot, a planet and a shell in a 42 × 22 character grid. Chalkboard evaluates small sketches in the browser. Drawings stay on the device.
-
-The artwork uses browser APIs and local assets. When a GPU context is unavailable, the six multi-view form studies have separate portrait and landscape stills. Nature composites live environments with local specimen renders when the GPU is unavailable. Crane projects its folds into a 2D canvas.
-
-For pointer parallax, use `var(--motion-x, 0)` and `var(--motion-y, 0)` on decorative layers. Both range from -1 to 1 across the viewport. Use CSS transitions to smooth the motion and respect reduced motion. Enable new themes in `syncParallax` in `assets/app.js`.
+- Scatter samples the Stanford Bunny mesh. The data comes from the [Stanford University Computer Graphics Laboratory](https://graphics.stanford.edu/data/3Dscanrep/#bunny) via [mikolalysenko/bunny](https://github.com/mikolalysenko/bunny). The local mesh has been centred and quantized. The [Stanford repository terms](https://graphics.stanford.edu/data/3Dscanrep/) cover free redistribution with attribution and require permission for commercial use.
+- Newsprint projects a globe from the public domain [Natural Earth land boundaries](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson). The routes illustrate the globe controls.
+- Archify illustrates image processing stages on a local illustration. Its five prints are independent of the published research. Editorial uses the actual titles and links from the eight publications and projects. Chalkboard evaluates sketches on the device.
+- Iris, several Forms, the Objects and many Nature pieces use WebGL. They can fall back to local stills or composite specimen renders with drawn environments. Some controls require a live renderer. Other designs project geometry in JavaScript and draw directly on canvas. The musical instruments are silent.
+- For pointer parallax, use `var(--motion-x, 0)` and `var(--motion-y, 0)` on decorative layers. Both range from -1 to 1 across the viewport. Enable themes in `syncParallax` in `assets/app.js`. Respect reduced motion, stop idle work offscreen and allow the page to scroll on touch screens.
 
 ### References for the interactive layouts
 
-The implementations run locally. These GitHub projects informed the visual design and interaction choices. The homepage does not import code from their servers.
+These projects informed the visuals, camera movement and controls. The scenes run locally without fetching scripts or artwork from GitHub. Each theme name links to a live example. The [previous design notes](https://github.com/caimingshuo/caimingshuo.github.io/blob/acf8cabd800a6f2262711061a8fcedcaf0e8e738/assets/themes/README.md#interactive-artwork) include additional sources for the underlying models.
 
-| Theme | Interaction | Reference |
-| --- | --- | --- |
-| [Mesh](https://caimingshuo.github.io/#theme=mesh) | Slice a torus knot on a live drafting table | [stewdio/cornell-torus](https://github.com/stewdio/cornell-torus) |
-| [Helix](https://caimingshuo.github.io/#theme=form-helix) | Unzip a luminous helix in a field of particles | [albertoyanez96/threejs-dna-scroll-animation](https://github.com/albertoyanez96/threejs-dna-scroll-animation) |
-| [Fourth Axis](https://caimingshuo.github.io/#theme=form-frame) | Compare three views of a rotating tesseract | [RorriMaesu/FourD](https://github.com/RorriMaesu/FourD) |
-| [Gyroid](https://caimingshuo.github.io/#theme=form-gyro) | Separate a crystalline gyroid into gilded slices | [mrdoob/three.js](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_clipping_stencil.html) |
-| [Menger](https://caimingshuo.github.io/#theme=form-sponge) | Travel through a corridor of nested Menger cubes | [jacksoncougar/menger-sponge-demo](https://github.com/jacksoncougar/menger-sponge-demo) |
-| [Louvre](https://caimingshuo.github.io/#theme=form-fin) | Study a twisting skyline in plan and elevation | [kurema/CellTower](https://github.com/kurema/CellTower) |
-| [Kaleido](https://caimingshuo.github.io/#theme=form-kite) | Fold and scatter two wings of coloured paper | [amandaghassaei/OrigamiSimulator](https://github.com/amandaghassaei/OrigamiSimulator) |
-| [Keycaps](https://caimingshuo.github.io/#theme=obj-keys) | Type on the 3D keyboard and lift its keycaps | [risterz/keythock](https://github.com/risterz/keythock) |
-| [Modular](https://caimingshuo.github.io/#theme=obj-synth) | Shape a luminous waveform with two dials and ten faders | [Pranaya-sht/Spec3D](https://github.com/Pranaya-sht/Spec3D) |
-| [Lantern](https://caimingshuo.github.io/#theme=obj-lantern) | Release sky lanterns and guide the breeze over a moonlit river | [Arnab27622/Lantern-And-Koi-Fish](https://github.com/Arnab27622/Lantern-And-Koi-Fish) |
-| [Habitat](https://caimingshuo.github.io/#theme=obj-habitat) | Pull apart a three-storey house and inspect each floor | [kakao74/3D-blueprint3d-modern](https://github.com/kakao74/3D-blueprint3d-modern) |
-| [Task Light](https://caimingshuo.github.io/#theme=obj-lamp) | Aim and dim a reading lamp over a walnut writing desk | [Kumar44developer/Illumination-project](https://github.com/Kumar44developer/Illumination-project) |
-| [Hyperlane](https://caimingshuo.github.io/#theme=world-orbit) | Steer a twisting tunnel and warp through the light trails | [Mamboleoo/InfiniteTubes](https://github.com/Mamboleoo/InfiniteTubes) |
-| [Pelagic](https://caimingshuo.github.io/#theme=world-abyss) | Dive from a swimming whale to a luminous jellyfish garden | [holtsetio/aurelia](https://github.com/holtsetio/aurelia) |
-| [Relay](https://caimingshuo.github.io/#theme=world-tundra) | Point three radio dishes towards a constellation | [ofrohn/d3-celestial](https://github.com/ofrohn/d3-celestial) |
-| [Morpho](https://caimingshuo.github.io/#theme=nat-morpho) | Gather a flock of blue morphos in a moonlit garden | [thebuggeddev/butterflies](https://github.com/thebuggeddev/butterflies) |
-| [Medusa](https://caimingshuo.github.io/#theme=nat-jelly) | Send a wave of coloured light through drifting jellyfish | [arodic/jellyfish](https://github.com/arodic/jellyfish) |
-| [Crane](https://caimingshuo.github.io/#theme=nat-crane) | Scrub through four stages of a paper crane | [amandaghassaei/OrigamiSimulator](https://github.com/amandaghassaei/OrigamiSimulator) |
-| [Manta](https://caimingshuo.github.io/#theme=nat-reef) | Guide two manta rays through a coral lagoon | [MalikAhed/water-studio](https://github.com/MalikAhed/water-studio) |
-| [Bonsai](https://caimingshuo.github.io/#theme=nat-bonsai) | Turn a bonsai through four seasons on a painted lake | [azidancorp/VoxelTreeMorph](https://github.com/azidancorp/VoxelTreeMorph) |
-| [Iris](https://caimingshuo.github.io/#theme=iris) | Merge liquid glass lenses and switch the optical finish | [bkmashiro/liquid-glass-playground](https://github.com/bkmashiro/liquid-glass-playground) |
-| [Riso](https://caimingshuo.github.io/#theme=riso) | Roll a second ink across three hand-drawn prints | [javocsoft/grabfold](https://github.com/javocsoft/grabfold) |
-| [Pinwheel](https://caimingshuo.github.io/#theme=form-pinwheel) | Send a gust across a hill of pinwheels | [AtaGowani/wind-turbine-simulation](https://github.com/AtaGowani/wind-turbine-simulation) |
-| [Loom](https://caimingshuo.github.io/#theme=form-loom) | Pick a yarn and pass a shuttle through a loom | [wixette/jacquard-loom-simulator](https://github.com/wixette/jacquard-loom-simulator) |
-| [Möbius](https://caimingshuo.github.io/#theme=form-mobius) | Walk both laps of a continuous Möbius ribbon | [SaolGhra/Mobius-Strip](https://github.com/SaolGhra/Mobius-Strip) |
-| [Porcelain](https://caimingshuo.github.io/#theme=form-porcelain) | Shape a porcelain vessel and change its painted glaze | [victimofleisure/PotterDraw](https://github.com/victimofleisure/PotterDraw) |
-| [Sunburst](https://caimingshuo.github.io/#theme=form-halo) | Merge two orbiting clouds of golden beads | [lemmingapex/n-body-gravity](https://github.com/lemmingapex/n-body-gravity) |
-| [Tape Deck](https://caimingshuo.github.io/#theme=obj-tape) | Wind a cassette between two reels with analogue meters | [iverene/the-cassette-player](https://github.com/iverene/the-cassette-player) |
-| [Vinyl](https://caimingshuo.github.io/#theme=obj-vinyl) | Browse five original sleeves and slide out a vinyl record | [mintdotgg/bookshelf](https://github.com/mintdotgg/bookshelf) |
-| [Grand Prix](https://caimingshuo.github.io/#theme=obj-circuit) | Steer a race car along the waterfront and brake into bends | [AgentiLoop/F1](https://github.com/AgentiLoop/F1) |
-| [Teletext](https://caimingshuo.github.io/#theme=obj-monitor) | Tune a wall of CRTs to five original pixel channels | [SawyerHood/html-in-canvas-room](https://github.com/SawyerHood/html-in-canvas-room) |
-| [Espresso](https://caimingshuo.github.io/#theme=obj-espresso) | Choose a latte pattern or draw your own in the foam | [p-sun/typescript-fluid-simulator](https://github.com/p-sun/typescript-fluid-simulator) |
-| [Atelier](https://caimingshuo.github.io/#theme=world-atelier) | Release a marble onto a three-tier switchback track | [dvdjrnx/marble-race](https://github.com/dvdjrnx/marble-race) |
-| [Balloon Day](https://caimingshuo.github.io/#theme=world-parade) | Fire the burner to rise above a patchwork valley | [joaquimorg/lowpoly-fly](https://github.com/joaquimorg/lowpoly-fly) |
-| [Lagoon](https://caimingshuo.github.io/#theme=world-delta) | Plot a course between three island moorings | [markldn/sail-simulator](https://github.com/markldn/sail-simulator) |
-| [Fern](https://caimingshuo.github.io/#theme=nat-fern) | Turn the pages of a fern album and inspect its prints | [JunyaUkyou/3D-book](https://github.com/JunyaUkyou/3D-book) |
-| [Hummingbird](https://caimingshuo.github.io/#theme=nat-hummer) | Guide a hummingbird to three tropical flowers | [RajKandane/fleur-3d](https://github.com/RajKandane/fleur-3d) |
-| [Plume](https://caimingshuo.github.io/#theme=nat-feather) | Open a peacock’s iridescent train in a gilded theatre | [merrypranxter/structural_color](https://github.com/merrypranxter/structural_color) |
-| [Agave](https://caimingshuo.github.io/#theme=nat-agave) | Plant a miniature glasshouse one agave at a time | [ramnosan/little-worlds](https://github.com/ramnosan/little-worlds) |
-| [Radiolaria](https://caimingshuo.github.io/#theme=nat-urchin) | Pan across a rotating golden lattice under three objectives | [iamtechartist/human-cell-visualizer](https://github.com/iamtechartist/human-cell-visualizer) |
+| No. | Theme | Try this | GitHub reference |
+| ---: | --- | --- | --- |
+| 01 | [Scatter](https://caimingshuo.github.io/#theme=scatter) | Weave 36,000 points into a trefoil or scatter them by hand | [potree/potree](https://github.com/potree/potree) |
+| 02 | [Orrery](https://caimingshuo.github.io/#theme=orrery) | Move the sun across a ringed planet and watch the shadows shift | [cosmonium/cosmonium](https://github.com/cosmonium/cosmonium) |
+| 03 | [Bloom](https://caimingshuo.github.io/#theme=bloom) | Unfold a coral peony or twist its petals into a violet bloom | [jasonwebb/morphogenesis-resources](https://github.com/jasonwebb/morphogenesis-resources) |
+| 04 | [Assembly](https://caimingshuo.github.io/#theme=assembly) | Eject an instant print and unscrew the camera lens in stages | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 05 | [Iris](https://caimingshuo.github.io/#theme=iris) | Pull a glass pearl through a ring of liquid lenses | [evanw/webgl-water](https://github.com/evanw/webgl-water) |
+| 06 | [Tides](https://caimingshuo.github.io/#theme=tides) | Drag the moon across a rippling sea and change the tide | [evanw/webgl-water](https://github.com/evanw/webgl-water) |
+| 07 | [Riso](https://caimingshuo.github.io/#theme=riso) | Fold a triptych and roll a second ink across the prints | [amandaghassaei/OrigamiSimulator](https://github.com/amandaghassaei/OrigamiSimulator) |
+| 08 | [Mesh](https://caimingshuo.github.io/#theme=mesh) | Braid a knot in three metals and slice through the strands | [mrdoob/three.js](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_geometry_extrude_splines.html) |
+| 09 | [Linear](https://caimingshuo.github.io/#theme=linear) | Turn three views of a portrait and wind its contours into rings | [mrdoob/three.js](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_multiple_views.html) |
+| 10 | [Archify](https://caimingshuo.github.io/#theme=archify) | Turn a five-print gallery and compare each process with the original | [mrdoob/three.js](https://github.com/mrdoob/three.js/blob/dev/examples/css3d_periodictable.html) |
+| 11 | [Contour](https://caimingshuo.github.io/#theme=contour) | Ride the cable cars through ink mountains and switch to moonlight | [mrdoob/three.js](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_geometry_terrain.html) |
+| 12 | [Newsprint](https://caimingshuo.github.io/#theme=hallmark) | Trace four air routes from Nanjing on an engraved globe | [vasturiano/three-globe](https://github.com/vasturiano/three-globe) |
+| 13 | [Scroll World](https://caimingshuo.github.io/#theme=scrollworld) | Steer through a neon sunset and collect five blue diamonds | [jakesgordon/javascript-racer](https://github.com/jakesgordon/javascript-racer) |
+| 14 | [Editorial](https://caimingshuo.github.io/#theme=editorial) | Fan through eight illustrated volumes and open the featured work | [Nodlik/StPageFlip](https://github.com/Nodlik/StPageFlip) |
+| 15 | [Swiss](https://caimingshuo.github.io/#theme=swiss) | Turn a wave of type blocks or draw a custom relief tile by tile | [mrdoob/three.js](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_interactive_voxelpainter.html) |
+| 16 | [Dark Academia](https://caimingshuo.github.io/#theme=promax) | Wind the orrery or unfold it into a star chart | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 17 | [Chalkboard](https://caimingshuo.github.io/#theme=chalkboard) | Draw a shape and rotate its extruded outline | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 18 | [Terminal](https://caimingshuo.github.io/#theme=terminal) | Rotate ASCII models and inspect depth or slices | [xtermjs/xterm.js](https://github.com/xtermjs/xterm.js) |
+| 19 | [Pixel](https://caimingshuo.github.io/#theme=pixel) | Collect five stars and warp into a neon tunnel | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 20 | [Pinwheel](https://caimingshuo.github.io/#theme=form-pinwheel) | Change the blade count and spin folded paper wheels | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 21 | [Armillary](https://caimingshuo.github.io/#theme=form-orbits) | Rotate a brass armillary sphere and set five satellites in motion | [d3/d3-geo](https://github.com/d3/d3-geo) |
+| 22 | [Pleats](https://caimingshuo.github.io/#theme=form-pleat) | Unfold three gilded fans and choose a paper color | [rabbit-ear/rabbit-ear](https://github.com/rabbit-ear/rabbit-ear) |
+| 23 | [Helix](https://caimingshuo.github.io/#theme=form-helix) | Split the double helix and switch between rungs, wires and fins | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 24 | [Loom](https://caimingshuo.github.io/#theme=form-loom) | Roll a wave through a woven textile and change its dyes | [thi-ng/umbrella](https://github.com/thi-ng/umbrella) |
+| 25 | [Quicksilver](https://caimingshuo.github.io/#theme=form-mirror) | Refract a chrome knot through four, six or eight mirrors | [pmndrs/drei](https://github.com/pmndrs/drei) |
+| 26 | [Cadence](https://caimingshuo.github.io/#theme=form-cadence) | Sweep a neon mountain range and switch between three wave patterns | [mrdoob/three.js](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_points_waves.html) |
+| 27 | [Fourth Axis](https://caimingshuo.github.io/#theme=form-frame) | Turn a tesseract through three planes and watch its projection change | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 28 | [Möbius](https://caimingshuo.github.io/#theme=form-mobius) | Race two beads around a ribbon with one, three or five half twists | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 29 | [Porcelain](https://caimingshuo.github.io/#theme=form-porcelain) | Rotate three painted vessels and bring a favorite glaze to the center | [mrdoob/three.js](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_geometry_shapes.html) |
+| 30 | [Pendulum](https://caimingshuo.github.io/#theme=form-pulse) | Draw rosettes in sand with a pendulum and change its frequency ratio | [processing/p5.js](https://github.com/processing/p5.js) |
+| 31 | [Dispersion](https://caimingshuo.github.io/#theme=form-prism) | Aim a beam through a glass prism and switch between three light sources | [ricktu288/ray-optics](https://github.com/ricktu288/ray-optics) |
+| 32 | [Facets](https://caimingshuo.github.io/#theme=form-gyro) | Turn three gemstones and change the cut of the central emerald | [pmndrs/drei](https://github.com/pmndrs/drei) |
+| 33 | [Air Mail](https://caimingshuo.github.io/#theme=form-glider) | Bank a folded plane over the coast, snowy peaks or sunset hills | [nagyf/aviator](https://github.com/nagyf/aviator) |
+| 34 | [Advection](https://caimingshuo.github.io/#theme=form-stream) | Pull a luminous current into a vortex or twin loops | [PavelDoGreat/WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) |
+| 35 | [Menger](https://caimingshuo.github.io/#theme=form-sponge) | Steer through three views of a rotating fractal tunnel | [paulrobello/fractals](https://github.com/paulrobello/fractals) |
+| 36 | [Tension](https://caimingshuo.github.io/#theme=form-chord) | Pluck a silk strand and weave it into a braid or spiral | [zz85/threejs-path-flow](https://github.com/zz85/threejs-path-flow) |
+| 37 | [Sunburst](https://caimingshuo.github.io/#theme=form-halo) | Draw two gravitational lenses together and switch the spiral pattern | [rossning92/Blackhole](https://github.com/rossning92/Blackhole) |
+| 38 | [Louvre](https://caimingshuo.github.io/#theme=form-fin) | Turn the wooden fins and open an arch through the pavilion | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 39 | [Interference](https://caimingshuo.github.io/#theme=form-wave) | Tap the water to send ripples toward a paper boat | [evanw/webgl-water](https://github.com/evanw/webgl-water) |
+| 40 | [Kaleido](https://caimingshuo.github.io/#theme=form-kite) | Twist an origami rosette and change its radial folds | [rabbit-ear/rabbit-ear](https://github.com/rabbit-ear/rabbit-ear) |
+| 41 | [Tape Deck](https://caimingshuo.github.io/#theme=obj-tape) | Separate the shell, screws and spinning reels of a cassette | [pmndrs/drei](https://github.com/pmndrs/drei) |
+| 42 | [Vinyl](https://caimingshuo.github.io/#theme=obj-vinyl) | Scratch a spinning record, lift the tonearm and switch speeds | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 43 | [Keycaps](https://caimingshuo.github.io/#theme=obj-keys) | Draw a raised pixel pattern on 42 mechanical keycaps | [pmndrs/drei](https://github.com/pmndrs/drei) |
+| 44 | [Modular](https://caimingshuo.github.io/#theme=obj-synth) | Sculpt and freeze a moving field of 207 spectrum bars | [oframe/ogl](https://github.com/oframe/ogl) |
+| 45 | [Submersible](https://caimingshuo.github.io/#theme=obj-beacon) | Dive through shoals of fish and send out a sonar pulse | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 46 | [Airshow](https://caimingshuo.github.io/#theme=obj-jet) | Bank three jets and switch smoke formations | [pmndrs/drei](https://github.com/pmndrs/drei) |
+| 47 | [Orbiter](https://caimingshuo.github.io/#theme=obj-orbiter) | Dock the satellite and fold its solar arrays | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 48 | [Observatory](https://caimingshuo.github.io/#theme=obj-observatory) | Aim the telescope and explore three celestial targets | [Stellarium/stellarium](https://github.com/Stellarium/stellarium) |
+| 49 | [Grand Prix](https://caimingshuo.github.io/#theme=obj-circuit) | Scrub a lap and change the replay speed | [jakesgordon/javascript-racer](https://github.com/jakesgordon/javascript-racer) |
+| 50 | [Teletext](https://caimingshuo.github.io/#theme=obj-monitor) | Spin the television carousel to tune five channels | [pmndrs/postprocessing](https://github.com/pmndrs/postprocessing) |
+| 51 | [Lantern](https://caimingshuo.github.io/#theme=obj-lantern) | Steer a festival boat and launch lanterns over the river | [pmndrs/drei](https://github.com/pmndrs/drei) |
+| 52 | [Noodle Bar](https://caimingshuo.github.io/#theme=obj-ramen) | Toss in fish cakes and chilli oil, then lift the noodles | [mrdoob/three.js](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_geometry_extrude_splines.html) |
+| 53 | [Habitat](https://caimingshuo.github.io/#theme=obj-habitat) | Slice away the facade and inspect a furnished floor | [pmndrs/drei](https://github.com/pmndrs/drei) |
+| 54 | [Espresso](https://caimingshuo.github.io/#theme=obj-espresso) | Pour a dahlia, adjust the milk or draw your own latte art | [pmndrs/react-three-fiber](https://github.com/pmndrs/react-three-fiber) |
+| 55 | [Chronograph](https://caimingshuo.github.io/#theme=obj-watch) | Separate the dial and case, then wind the exposed gears | [lo-th/phy](https://github.com/lo-th/phy) |
+| 56 | [Balance](https://caimingshuo.github.io/#theme=obj-mobile) | Slide a brass counterweight and rebalance a hanging sculpture | [pmndrs/react-three-rapier](https://github.com/pmndrs/react-three-rapier) |
+| 57 | [Task Light](https://caimingshuo.github.io/#theme=obj-lamp) | Aim a reading lamp and project constellations above a stack of books | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 58 | [Interlock](https://caimingshuo.github.io/#theme=obj-puzzle) | Twist three separate rows of a floating puzzle | [cubing/cubing.js](https://github.com/cubing/cubing.js) |
+| 59 | [Wind Farm](https://caimingshuo.github.io/#theme=obj-wind) | Bend the air currents and reverse a pair of wind turbines | [mapbox/webgl-wind](https://github.com/mapbox/webgl-wind) |
+| 60 | [Harbour](https://caimingshuo.github.io/#theme=obj-harbour) | Operate a harbour crane to move a container between ship and quay | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 61 | [Alpine](https://caimingshuo.github.io/#theme=world-alpine) | Carve through the slalom gates and steer across the snow | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 62 | [Cape Light](https://caimingshuo.github.io/#theme=world-marina) | Guide a sailing boat home in the lighthouse beam | [metafizzy/zdog](https://github.com/metafizzy/zdog) |
+| 63 | [Shinjuku](https://caimingshuo.github.io/#theme=world-tokyo) | Send the night train down a neon railway and call it back | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 64 | [Atelier](https://caimingshuo.github.io/#theme=world-atelier) | Turn the gallery and rearrange the kinetic sculpture | [metafizzy/zdog](https://github.com/metafizzy/zdog) |
+| 65 | [Sirocco](https://caimingshuo.github.io/#theme=world-dunes) | Fire the burners to lift a fleet of striped balloons | [pmndrs/drei](https://github.com/pmndrs/drei) |
+| 66 | [Borealis](https://caimingshuo.github.io/#theme=world-boreal) | Bend curtains of aurora over a lighthouse and call down meteors | [josephg/noisejs](https://github.com/josephg/noisejs) |
+| 67 | [Hanami](https://caimingshuo.github.io/#theme=world-sakura) | Fan cherry petals across a lacquered bridge and its reflection | [pmndrs/drei](https://github.com/pmndrs/drei) |
+| 68 | [Hyperlane](https://caimingshuo.github.io/#theme=world-orbit) | Steer a jump gate and twist its concentric rings | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 69 | [Caldera](https://caimingshuo.github.io/#theme=world-volcano) | Split the crater to expose a glowing magma chamber | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 70 | [Ice Shelf](https://caimingshuo.github.io/#theme=world-fjord) | Steer a sailboat through a channel of drifting ice | [pmndrs/drei](https://github.com/pmndrs/drei) |
+| 71 | [Polder](https://caimingshuo.github.io/#theme=world-windmill) | Set the tulip bloom and send a gust through the sails | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 72 | [Arcadia](https://caimingshuo.github.io/#theme=world-vault) | Cast a rose window across the floor and switch to twilight | [tsherif/webgl2examples](https://github.com/tsherif/webgl2examples) |
+| 73 | [Parallax](https://caimingshuo.github.io/#theme=world-galaxy) | Tilt the spiral and fly through its stars | [oframe/ogl](https://github.com/oframe/ogl) |
+| 74 | [Balloon Day](https://caimingshuo.github.io/#theme=world-parade) | Tune the lead balloon burner and rise above the hills | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 75 | [Redwood](https://caimingshuo.github.io/#theme=world-redwood) | Gather fireflies into a figure eight above the brook | [pmndrs/drei](https://github.com/pmndrs/drei) |
+| 76 | [Lagoon](https://caimingshuo.github.io/#theme=world-delta) | Choose a buoy and steer a sampan through a floating market | [metafizzy/zdog](https://github.com/metafizzy/zdog) |
+| 77 | [Outrun](https://caimingshuo.github.io/#theme=world-circuit) | Fold a hovering raceway into a figure eight | [BKcore/HexGL](https://github.com/BKcore/HexGL) |
+| 78 | [Citadel](https://caimingshuo.github.io/#theme=world-fort) | Lift the drawbridge and orbit a lakeside citadel | [brunosimon/folio-2019](https://github.com/brunosimon/folio-2019) |
+| 79 | [Pelagic](https://caimingshuo.github.io/#theme=world-abyss) | Descend past spotted manta rays into a garden of luminous jellies | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 80 | [Relay](https://caimingshuo.github.io/#theme=world-tundra) | Aim a polar antenna array and follow its signal trace | [metafizzy/zdog](https://github.com/metafizzy/zdog) |
+| 81 | [Morpho](https://caimingshuo.github.io/#theme=nat-morpho) | Move a firefly to gather the blue morphos, then release them | [mrdoob/three.js](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_gpgpu_birds.html) |
+| 82 | [Koi](https://caimingshuo.github.io/#theme=nat-koi) | Drop food among the lotus pads and watch four koi turn toward it | [evanw/webgl-water](https://github.com/evanw/webgl-water) |
+| 83 | [Nautilus](https://caimingshuo.github.io/#theme=nat-nautilus) | Pull apart the spiral shell to reveal its inner chambers | [paperjs/paper.js](https://github.com/paperjs/paper.js) |
+| 84 | [Medusa](https://caimingshuo.github.io/#theme=nat-jelly) | Paint travelling waves of colour through a school of moon jellies | [anvaka/fieldplay](https://github.com/anvaka/fieldplay) |
+| 85 | [Crane](https://caimingshuo.github.io/#theme=nat-crane) | Unfold a flying crane into a sheet of paper and fold it again | [amandaghassaei/OrigamiSimulator](https://github.com/amandaghassaei/OrigamiSimulator) |
+| 86 | [Fern](https://caimingshuo.github.io/#theme=nat-fern) | Drag a dewdrop over the fronds and switch from rain to sunlight | [dgreenheck/ez-tree](https://github.com/dgreenheck/ez-tree) |
+| 87 | [Hummingbird](https://caimingshuo.github.io/#theme=nat-hummer) | Draw a flight path through the flowers and replay it at sunset | [pmndrs/drei](https://github.com/pmndrs/drei) |
+| 88 | [Fly Agaric](https://caimingshuo.github.io/#theme=nat-fungi) | Turn the mushroom grove and release glowing spores in two kinds of light | [pmndrs/postprocessing](https://github.com/pmndrs/postprocessing) |
+| 89 | [Coral](https://caimingshuo.github.io/#theme=nat-coral) | Grow a sea fan branch by branch and turn it in its pearl bed | [dgreenheck/ez-tree](https://github.com/dgreenheck/ez-tree) |
+| 90 | [Scarab](https://caimingshuo.github.io/#theme=nat-beetle) | Choose a gemstone inlay and unfold the golden wings of a scarab | [pmndrs/drei](https://github.com/pmndrs/drei) |
+| 91 | [Plume](https://caimingshuo.github.io/#theme=nat-feather) | Twist two iridescent peacock fans into spirals | [metafizzy/zdog](https://github.com/metafizzy/zdog) |
+| 92 | [Amethyst](https://caimingshuo.github.io/#theme=nat-prism) | Grow an amethyst seam and sweep light across its facets | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
+| 93 | [Ginkgo](https://caimingshuo.github.io/#theme=nat-ginkgo) | Trace an autumn vortex through a drift of golden ginkgo leaves | [jasonwebb/2d-space-colonization-experiments](https://github.com/jasonwebb/2d-space-colonization-experiments) |
+| 94 | [Reef](https://caimingshuo.github.io/#theme=nat-reef) | Guide a shoal through sunlit coral and coax it into a ring | [evanw/webgl-water](https://github.com/evanw/webgl-water) |
+| 95 | [Bonsai](https://caimingshuo.github.io/#theme=nat-bonsai) | Turn a moonlit kumquat bonsai, harvest the fruit and water it | [metafizzy/zdog](https://github.com/metafizzy/zdog) |
+| 96 | [Pearl](https://caimingshuo.github.io/#theme=nat-shell) | Tilt the hinged scallop and swap rose, lagoon and lilac pearls | [metafizzy/zdog](https://github.com/metafizzy/zdog) |
+| 97 | [Dragonfly](https://caimingshuo.github.io/#theme=nat-dragonfly) | Lead a dragonfly to pools of light and change its colors | [processing/p5.js](https://github.com/processing/p5.js) |
+| 98 | [Agave](https://caimingshuo.github.io/#theme=nat-agave) | Turn the agave rosette, open its flowers and bring up the moon | [metafizzy/zdog](https://github.com/metafizzy/zdog) |
+| 99 | [Dandelion](https://caimingshuo.github.io/#theme=nat-achene) | Steer a breeze through the dandelions and gather the seeds again | [processing/p5.js](https://github.com/processing/p5.js) |
+| 100 | [Radiolaria](https://caimingshuo.github.io/#theme=nat-urchin) | Rotate a radiolarian and section its lattice to inspect the nucleus | [mrdoob/three.js](https://github.com/mrdoob/three.js) |
 
 ## Structure of the content
 

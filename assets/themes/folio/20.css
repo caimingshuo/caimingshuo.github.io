@@ -1,0 +1,196 @@
+/* All five canvases project their own geometry, including in software mode. */
+html[data-folio="20"][data-theme] {
+ --edge:clamp(16px,5vw,70px); --pad:max(var(--edge),50vw - 565px);
+ --sheet:min(100% - 2 * var(--edge),1130px);
+ & body {background:var(--bg)}
+ & #main {padding-inline:0;max-width:none;grid-template-columns:minmax(0,1fr)}
+ & #main :is(.section-nav,.content,.site-footer) {grid-area:auto;width:var(--sheet);justify-self:center}
+ & #main .hero {max-width:none;width:100%;display:grid;padding:0;gap:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-items:center}
+ & #main .hero-text {display:contents}
+ & #main .hero :is(.name,.role,.bio,.contact) {position:relative;inset:auto;grid-area:auto;z-index:1;border:0;margin:0;padding:0;background:none;width:auto;max-width:none;text-align:left;align-self:center;justify-self:start;color:var(--fg)}
+ & #main .hero .name {display:flex;align-items:center;gap:.18em;line-height:1.07;white-space:nowrap}
+ & #main .hero .surname {display:inline;margin:0;color:var(--accent)}
+ & #main .hero .name-cn {display:inline-block;position:static;writing-mode:horizontal-tb;vertical-align:middle;float:none;border:none;margin:0 0 0 10px;letter-spacing:.14em;padding:0;color:var(--accent)}
+ & #main .hero .role {font-size:clamp(14px,1.26vw,17px);line-height:1.5;font-weight:560;color:var(--accent)}
+ & #main .hero .contact {display:flex;flex-flow:row wrap;box-shadow:none;justify-content:space-between;gap:4px 18px}
+ & #main .hero .contact li {border:0}
+ & #main .hero .contact-link {width:auto;display:flex;align-items:center;padding:0;border:0;gap:6px;font-size:14px}
+ & #main .hero .contact-link:hover {text-decoration:underline;text-underline-offset:4px}
+ & #main .hero .contact .icon {color:var(--accent)}
+ & #main .hero .bio {display:block;font-size:clamp(16px,1.32vw,18px);color:var(--muted);line-height:1.58}
+ & #main .hero .bio p {margin:0;border:0;padding:0}
+ & #main .hero .bio p+p {margin-top:.75em}
+ & #main .hero .nature-art {grid-area:auto;position:relative;inset:auto;place-self:stretch;width:100%;min-height:0;margin:0;padding:0;display:block;box-shadow:none;outline:none;border:none;overflow:hidden;background:none;rotate:none}
+ & #main .hero .nature-art::before,& #main .hero .nature-art::after {display:none}
+ & #main .hero .nature-art canvas {position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;filter:none;touch-action:pan-y;cursor:grab;outline-offset:-5px}
+ & #main .hero .nature-art canvas:active {cursor:grabbing}
+ & #main .t20-controls {position:absolute;inset:auto auto 22px 50%;translate:-50% 0;display:flex;align-items:center;gap:6px;white-space:nowrap}
+ & #main .t20-controls button {border:1px solid var(--border);padding:0 16px;min-height:42px;background:var(--bg);color:var(--fg);border-radius:32px;font:590 14px/1 var(--font-body);cursor:pointer}
+ & #main .t20-controls button:is(:focus-visible,:hover) {outline:2px solid currentColor;outline-offset:2px}
+ & #main .section-nav {display:flex;align-items:center;justify-content:space-evenly;font-size:14px;font-weight:590;gap:10px;border-bottom:1px solid var(--border)}
+ & #main .section-nav a {padding:17px 0}
+ & #main .content {padding-top:36px;border-top:0}
+ & #main .content .entry {box-shadow:none;outline:0}
+ @media(max-width:960px){
+  & #main .hero :is(.role,.bio,.contact,.name) {justify-self:center;width:min(100% - 2 * var(--edge),555px)}
+  & #main .hero .name-cn {margin-left:auto}
+  & #main .hero .role {margin-top:9px}
+  & #main .hero .bio {margin-top:16px}
+  & #main .hero .contact {gap:0 4px;max-width:432px;margin:14px 0 20px}
+  & #main .t20-controls {bottom:14px}
+  & #main .t20-controls button {padding:0 13px;font-size:13px}
+  & #main .section-nav {justify-content:space-between;max-width:555px;font-size:13px}
+ }
+ @media(max-width:520px){
+  & #main .hero .contact-link {font-size:clamp(12px,3.4vw,14px)}
+ }
+}
+/* Nacre. The necklace forms the top edge of the portrait. */
+html[data-folio="20"][data-theme="nat-shell"] {
+ --bg:#fffbf5;--accent:#92415b;--fg:#3e2133;
+ & #main .hero {grid-template-columns:54% 46%;grid-template-rows:1fr auto auto 1fr;min-height:clamp(620px,51vw,760px)}
+ & #main .hero .nature-art {grid-area:1/1/5/-1}
+ & #main .hero .name {grid-area:1/1;margin:38px 0 0 var(--pad);align-self:start}
+ & #main .hero .role {grid-area:2/2;margin:80px var(--pad) 0 0;max-width:385px;font-size:18px;letter-spacing:0;text-wrap:balance}
+ & #main .hero .bio {grid-area:3/2;margin:18px var(--pad) 0 0;max-width:490px;color:#533745}
+ & #main .hero .contact {grid-area:4/2;align-self:start;margin:21px var(--pad) 0 0;border-top:1px solid var(--border);padding-top:10px}
+ & #main .t20-controls {left:28%;bottom:6%;gap:9px}
+ & #main .t20-controls button {background:#fffaf4c9;border:1px solid #fff;box-shadow:0 3px 10px #712d471c;color:#75304a}
+ & #main .t20-controls button:first-child::before {content:"✧" / "";margin-right:7px}
+ & #main .section-nav {border-block:1px solid var(--border);font:italic 400 24px var(--font-display)}
+ & #main .content .entry {background:linear-gradient(154deg,#f8e5db,#fff8f2 53%,#f4e5ef);border:0;border-radius:90px 90px 8px 8px;padding:29px 8% 15px}
+ & #main .entry-title {font:italic 400 clamp(25px,2.3vw,31px)/1.11 var(--font-display)}
+ @media(max-width:960px){
+  & #main .hero {grid-template-columns:1fr;grid-template-rows:auto;min-height:0;padding-bottom:4px}
+  & #main .hero .nature-art {grid-area:1/1;height:clamp(398px,111vw,530px)}
+  & #main .hero .name {grid-area:1/1;margin:24px 0 0}
+  & #main .hero .role {grid-area:2/1;max-width:555px;margin:14px 0 0;font-size:16px}
+  & #main .hero .bio {grid-area:3/1;margin:10px 0 0;max-width:555px}
+  & #main .hero .contact {grid-area:4/1;margin:14px 0;padding:4px 0 0}
+  & #main .t20-controls {left:50%;bottom:13px}
+  & #main .section-nav {font-size:19px}
+ }
+}
+/* Lotus pond. Contact links sit at the waterline. */
+html[data-folio="20"][data-theme="nat-dragonfly"] {
+ --bg:#061e22;--fg:#f0ffef;--accent:#bbef98;
+ & #main .hero {grid-template-columns:40% 60%;grid-template-rows:auto auto auto}
+ & #main .hero .nature-art {grid-area:1/1/3/-1;height:clamp(440px,39vw,630px)}
+ & #main .hero .nature-art canvas {cursor:crosshair}
+ & #main .hero .name {grid-area:1/1/3/-1;align-self:start;margin:46px 0 0 var(--pad);pointer-events:none}
+ & #main .hero .name-cn {border:1px solid #c1feab73;border-radius:100%;padding:12px;letter-spacing:0}
+ & #main .hero .contact {grid-area:1/1/3/-1;align-self:end;margin:0 0 23px var(--pad);padding:0 15px;border-radius:30px;background:#032123bf}
+ & #main .hero .role {grid-area:3/1;margin:28px 3vw 0 var(--pad);align-self:start;font:610 clamp(22px,2.2vw,32px)/1.1 var(--font-display);letter-spacing:-.03em}
+ & #main .hero .bio {grid-area:3/2;margin:29px var(--pad) 25px 0}
+ & #main .t20-controls {right:var(--pad);left:auto;translate:none;gap:0;background:#0a2c29e8;border-radius:23px}
+ & #main .t20-controls button {border:none;background:none;color:var(--accent)}
+ & #main .t20-controls button+button {color:var(--bg);background:var(--accent)}
+ & #main .section-nav {border-top:1px solid var(--border);justify-content:space-between}
+ & #main .section-nav a {display:flex;gap:7px;align-items:center}
+ & #main .section-nav a::before {content:"↘" / "";color:var(--accent)}
+ & #main .content .entry {padding:23px;border:1px solid #28584c;border-radius:3px 48px;background:linear-gradient(134deg,#123e37,#042126)}
+ & #main .entry-badge {color:#faaf98}
+ @media(max-width:960px) {
+  & #main .hero {grid-template-columns:1fr}
+  & #main .hero .nature-art {grid-area:1/1;height:clamp(388px,108vw,540px)}
+  & #main .hero .name {grid-area:1/1;margin:24px 0 0}
+  & #main .hero .name-cn {padding:6px}
+  & #main .hero .role {grid-area:2/1;margin:22px 0 0;font-size:22px}
+  & #main .hero .bio {grid-area:3/1;margin:14px 0 0}
+  & #main .hero .contact {grid-area:4/1;margin:12px 0 18px;background:none;padding:0}
+  & #main .t20-controls {left:50%;right:auto;translate:-50% 0}
+  & #main .section-nav a {gap:3px}
+ }
+}
+/* Sonoran garden, a cut-paper panoramic print. */
+html[data-folio="20"][data-theme="nat-agave"] {
+ --bg:#faf1d7;--fg:#183d32;--accent:#a5381c;
+ & #main .hero {width:var(--sheet);justify-self:center;grid-template-columns:1fr 1fr;margin-top:32px}
+ & #main .hero .name {grid-area:1/1;letter-spacing:-.06em}
+ & #main .hero .name-cn {letter-spacing:.06em}
+ & #main .hero .contact {grid-area:1/2;justify-self:end;gap:0 1.45vw}
+ & #main .hero .contact-link {font-weight:650}
+ & #main .hero .nature-art {grid-area:2/1/3/-1;height:clamp(390px,36vw,510px);margin:20px 0 23px;border-radius:3px}
+ & #main .hero .role {grid-area:3/1;align-self:start;max-width:335px;font:775 clamp(21px,2vw,29px)/1.07 var(--font-display);letter-spacing:-.04em}
+ & #main .hero .bio {grid-area:3/2;margin-left:-16%;font-size:16px}
+ & #main .t20-controls {left:22px;translate:none}
+ & #main .t20-controls button {background:#ffedb7;border-radius:2px;border:none;color:#5d251a;font-weight:710}
+ & #main .t20-controls button+button {background:#154339;color:white}
+ & #main .section-nav {margin-top:24px;border:solid currentColor;border-width:3px 0 1px;letter-spacing:.05em;text-transform:uppercase;font-weight:790}
+ & #main .content .entry {padding:20px;background:#f6e5bc;border:0;border-top:6px solid #ce6638;border-radius:0}
+ & #main .entry-badge {justify-self:start;padding:5px 9px;background:var(--fg);color:var(--bg)}
+ & #main .entry-title {font-weight:770}
+ @media(max-width:960px){
+  & #main .hero {margin-top:23px;grid-template-columns:1fr}
+  & #main .hero :is(.name,.contact,.role,.bio) {width:100%;max-width:555px;justify-self:center}
+  & #main .hero .contact {grid-area:2/1;margin:6px 0;max-width:435px}
+  & #main .hero .nature-art {grid-area:3/1;height:clamp(330px,90vw,427px);margin:0 0 20px}
+  & #main .hero .role {grid-area:4/1;margin:0}
+  & #main .hero .bio {grid-area:5/1;margin:15px 0 0}
+  & #main .t20-controls {left:50%;translate:-50% 0}
+  & #main .section-nav {letter-spacing:0;font-size:12px}
+ }
+}
+/* Golden grassland. */
+html[data-folio="20"][data-theme="nat-achene"] {
+ color-scheme:light;--fg:#232e54;--accent:#7d3c28;--bg:#fff7e6;
+ & #main .hero {min-height:clamp(655px,52vw,748px);align-content:center;padding:65px 0 154px}
+ & #main .hero .nature-art {position:absolute;inset:0}
+ & #main .hero :is(.name,.role,.bio,.contact) {justify-self:center;text-align:center}
+ & #main .hero .name-cn {letter-spacing:.3em;margin-left:15px}
+ & #main .hero .role {margin:12px 0 23px;font-weight:540}
+ & #main .hero .bio {max-width:min(45vw,555px);text-wrap:balance;color:#253459}
+ & #main .hero .contact {margin-top:18px;gap:0 28px}
+ & #main .t20-controls {bottom:6%;gap:4px;border-radius:40px;background:#482937b8;padding:3px}
+ & #main .t20-controls button {border:0;background:none;color:#ffefd0;font-weight:550}
+ & #main .t20-controls button:first-child {background:#ffefcf;color:#622816}
+ & #main .section-nav {font:italic 450 22px var(--font-display);color:var(--accent)}
+ & #main .content .entry {padding:0 0 18px 22px;background:none;border:none;border-left:1px solid #ae765c75;border-radius:0}
+ & #main .entry-title {font:italic 520 clamp(24px,2.15vw,31px)/1.18 var(--font-display)}
+ @media(max-width:960px) {
+  & #main .hero {min-height:0;padding:0}
+  & #main .hero .nature-art {position:relative;grid-area:1/1;height:clamp(361px,96vw,469px)}
+  & #main .hero .name {grid-area:1/1;align-self:start;margin:28px 0;justify-content:center}
+  & #main .hero .name-cn {margin-left:9px}
+  & #main .hero .role {grid-area:2/1;margin:20px 0 0;text-wrap:balance;font-size:16px}
+  & #main .hero .bio {grid-area:3/1;margin-top:12px;max-width:555px}
+  & #main .hero .contact {grid-area:4/1;gap:0 4px;margin:12px 0 18px}
+  & #main .section-nav {font-size:18px;border-top:1px solid var(--border)}
+ }
+}
+/* Pelagic microscope. */
+html[data-folio="20"][data-theme="nat-urchin"] {
+ --bg:#070e21;--fg:#e6f4ff;--accent:#71f5ea;
+ & #main .hero {min-height:clamp(612px,49vw,755px);align-content:center;padding-block:56px 90px}
+ & #main .hero .nature-art {position:absolute;inset:0}
+ & #main .hero :is(.name,.role,.bio,.contact) {margin-left:var(--pad)}
+ & #main .hero .name {letter-spacing:.03em;line-height:.94}
+ & #main .hero .name-cn {margin-left:10px;letter-spacing:.2em}
+ & #main .hero .role {max-width:36vw;margin-top:13px;font-weight:440;color:#91cddf}
+ & #main .hero .bio {margin-block:24px;max-width:min(36vw,476px);border-left:2px solid var(--accent);padding-left:20px}
+ & #main .hero .contact {max-width:40vw}
+ & #main .hero .contact-link {text-transform:uppercase;letter-spacing:.03em;font:700 16px var(--font-display)}
+ & #main .t20-controls {left:72%;gap:0;border:1px solid #5abacf9e;background:#080f24dc}
+ & #main .t20-controls button {font:700 17px var(--font-display);text-transform:uppercase;letter-spacing:.09em;background:none;border:0;color:var(--fg);border-radius:0}
+ & #main .t20-controls button+button {border-left:1px solid #5abacf9e}
+ & #main .t20-controls button[aria-pressed=true] {background:var(--accent);color:#041322}
+ & #main .section-nav {font:700 18px var(--font-display);text-transform:uppercase;letter-spacing:.08em;border-top:1px solid #27617a}
+ & #main .section-nav a {text-align:center;flex:1}
+ & #main .section-nav a+a {border-left:1px solid #27617a}
+ & #main .content .entry {background:#0d1932;position:relative;padding:22px;border:0;border-left:2px solid #72ede5;gap:9px}
+ & #main .content .entry::before {display:none}
+ & #main .entry-title {font:700 25px/1.04 var(--font-display)}
+ & #main .entry-badge {color:#f4ad95}
+ @media(max-width:960px){
+  & #main .hero {padding:0;min-height:0}
+  & #main .hero :is(.name,.role,.bio,.contact) {margin-left:0;max-width:555px}
+  & #main .hero .nature-art {position:relative;grid-area:2/1;height:clamp(372px,107vw,487px)}
+  & #main .hero .name {grid-area:1/1;margin:24px 0 8px}
+  & #main .hero .role {grid-area:3/1;margin-top:15px}
+  & #main .hero .bio {grid-area:4/1;margin:12px 0 0;padding-left:12px}
+  & #main .hero .contact {grid-area:5/1;max-width:432px}
+  & #main .hero .contact-link {font-size:14px}
+  & #main .t20-controls {left:50%}
+  & #main .section-nav {font-size:15px;gap:0;letter-spacing:0}
+ }
+}

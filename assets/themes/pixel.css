@@ -1033,3 +1033,42 @@ html[data-theme="pixel"] .page .hero .name .name-cn {font-size:17px}
     html[data-theme="pixel"] :is(.entry-authors,.entry-desc,.news-text,.honor-list li) {font-size:21px;line-height:1.25}
 }
 @media print {html[data-theme="pixel"] .pixel-art {display:none}}
+
+@media screen {
+ html[data-theme=pixel] {
+    .backdrop {background:repeating-linear-gradient(#2f2555 0 2px,#271e49 2px 6px)}
+    #main:has(.pixel-art:not(:empty)) {padding-top:30px;gap:24px}
+    #main .hero {grid-template-columns:56% minmax(0,1fr);grid-template-rows:auto auto auto;align-items:center;
+        gap:24px 28px;padding:26px 27px 32px;background:#181b3b}
+    #main .hero-text::before,#main .hero-text::after {display:none}
+    #main .hero .name {position:static;grid-area:1/1;justify-self:start;max-width:none;box-shadow:6px 6px #cd526c}
+    #main .hero .role {grid-area:1/2;font-size:11px}
+    #main .hero .pixel-art {position:relative;grid-area:2/1;inset:auto;translate:none;width:100%;height:auto;min-height:312px;
+        align-self:stretch;box-shadow:0 0 0 4px var(--px-void),0 0 0 6px #725383}
+    #main .pixel-art canvas {position:absolute;inset:0}
+    #main .hero .pixel-art button {top:auto;right:13px;bottom:14px;min-height:36px;padding:6px 9px;font-size:17px}
+    #main .hero .pixel-art .pixel-warp {left:13px;right:auto;border-color:#94fae9}
+    #main .pixel-art .pixel-warp::before {background:#94fae9}
+    #main .hero .bio {grid-area:2/2;font-size:19px;line-height:1.5}
+    #main .hero .contact {grid-area:3/1/4/-1;display:grid;max-width:none;grid-template-columns:repeat(5,minmax(0,1fr))}
+    #main .hero .contact li:last-child {grid-column:auto}
+    #main .hero .contact-link {padding:10px 2px;font-size:11px}
+    #main .section-nav {display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:0 12px;font-size:22px}
+    #main .section-nav a {text-decoration:none;color:#95f7de}
+    #main .section-nav a:hover {color:var(--px-gold)}
+    #main .entry {background:#171b38;padding:20px;border-left:5px solid var(--item-color,#ffcd4b)}
+    #main .entry+.entry {margin-top:20px}
+    @media(max-width:899px){
+        #main .hero {grid-template-columns:minmax(0,1fr);gap:14px;padding:15px 15px 22px}
+        #main .hero .name {padding:10px 8px}
+        #main .hero .role {grid-area:2/1;line-height:1.7}
+        #main .hero .pixel-art {grid-area:3/1;min-height:clamp(224px,60vw,334px)}
+        #main .hero .bio {grid-area:4/1;font-size:17px}
+        #main .hero .contact {grid-area:5/1;display:flex;gap:14px 8px}
+        #main .hero .contact li {flex:1 1 29%;width:auto}
+        #main .hero .contact-link {font-size:10px}
+        #main .entry {padding:12px}
+        #main .section-nav {font-size:18px}
+    }
+ }
+}

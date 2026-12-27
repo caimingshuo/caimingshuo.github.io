@@ -234,3 +234,34 @@ html[data-theme="orrery"] .page .hero .name .name-cn {font-size:15px}
     html[data-theme="orrery"] .page .hero .name {font-size:clamp(21px,6.72vw,26px)}
     html[data-theme="orrery"] .page .hero .name .name-cn {font-size:14px}
 }
+
+/* A wide observation deck on the near moon. */
+html[data-theme="orrery"] {
+    .hero {padding:0 0 40px}
+    .orbit-sky {mask-image:linear-gradient(black 86%,transparent 100%)}
+    .hero .name {grid-row:1;padding:32px 4% 0;column-gap:.46em;letter-spacing:.15em}
+    .hero .name-cn {order:0;flex-basis:auto;margin:0 0 0 .7em;letter-spacing:.34em;gap:18px}
+    .name-cn::before {width:44px}
+    .name-cn::after {content:none}
+    .hero .role {grid-row:3;margin:24px 5% 0;letter-spacing:.035em}
+    .hero .orrery-art {grid-row:2;height:clamp(442px,39vw,600px)}
+    .orbit-guide,.orbit-controls,.orbit-sun {bottom:0;min-height:44px}
+    .orbit-sun {
+        position:absolute;display:flex;align-items:center;gap:11px;bottom:0;
+        color:var(--accent);font:20px/1 var(--font-body)
+    }
+    .orbit-sun input {min-width:0;width:min(20vw,228px);height:34px;cursor:ew-resize;accent-color:#ffbd8d}
+    .hero .contact {border-top:0;margin-bottom:22px;padding:9px 0 16px}
+    .hero .bio {grid-template-columns:1.45fr 1fr}
+    @media(max-width:800px){
+        .hero .name {padding:24px 0 0;letter-spacing:.06em}
+        .hero .name-cn {order:-1;flex-basis:100%;margin:0 auto 10px;gap:13px}
+        .name-cn::after {content:"";width:44px}
+        .hero .orrery-art {height:clamp(292px,68vw,460px)}
+        .hero .bio {grid-template-columns:1fr}
+        .hero .role {margin:17px 5% 3px}
+        .orbit-guide {display:none}
+        .orbit-sun {left:var(--edge);gap:5px}
+        .orbit-controls {gap:10px}
+    }
+}

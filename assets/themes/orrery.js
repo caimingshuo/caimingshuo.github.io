@@ -5,9 +5,16 @@ window.HomepageOrrery = function (host) {
     host.innerHTML = '<canvas class="orbit-sky" aria-hidden="true"></canvas>' +
         '<div class="orbit-stage"><canvas class="orbit-world" tabindex="0" role="img" ' +
         'aria-label="Ringed planet. Drag or use arrow keys to rotate. Press Home to reset."></canvas>' +
+        '<label class="orbit-sun">☼ <input aria-label="Sun position" type="range" min="-95" max="95" value="-70"> ◐</label>' +
         '<span class="orbit-guide">↔ Drag to orbit</span><div class="orbit-controls">' +
         '<button type="button" aria-pressed="false">▶ Spin</button><button type="button">↺ Reset</button></div></div>';
     const [sky, planet] = host.querySelectorAll('canvas');
+    const sunDial=host.querySelector('input');
+    let phase=-70;
+    function lightVector() {
+        const angle=phase*PI/145;
+        return [.921*sin(angle),-.39,.921*cos(angle)];
+    }
     const [spin, reset] = host.querySelectorAll('button');
     const ctx = planet.getContext('2d'), stars = sky.getContext('2d');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,10 +50,12 @@ window.HomepageOrrery = function (host) {
     function glow(x,y,r,color) {
         const grad = stars.createRadialGradient(x,y,0,x,y,r);
         grad.addColorStop(0,color);
-        grad.addColorStop(1,'transparent');
+        grad.addColorStop(1,color.slice(0,7)+'00');
         stars.fillStyle = grad;
         stars.fillRect(x-r,y-r,r*2,r*2);
     }
+    const dust = document.createElement('canvas');
+    dust.width=0;
     let W,H,R,cy;
     function paintSky() {
         seed = 5191;
@@ -55,22 +64,31 @@ window.HomepageOrrery = function (host) {
         const ratio = min(devicePixelRatio,1.5);
         sky.width = W*ratio; sky.height = h*ratio;
         stars.setTransform(ratio,0,0,ratio,0,0);
-        const dust = document.createElement('canvas');
-        dust.width = Math.ceil(W/3); dust.height = Math.ceil(h/3);
-        const c = dust.getContext('2d'), field = c.createImageData(dust.width,dust.height);
-        for (let i=0; i<field.data.length; i+=4) {
-            const x = (i/4 % dust.width)/dust.width, y = Math.floor(i/4/dust.width)/dust.height;
-            const f = .45*noise(x*6,y*4) + .25*noise(x*19,y*20) + .18*noise(x*58,y*42) + .09*noise(x*108,y*95) + .03*rand();
-            const b = f*f*Math.exp(-15*(y-.78+.39*x+.3*(f-.5))**2);
-            field.data[i] = 10+b*(104-26*x);
-            field.data[i+1] = 9+b*59;
-            field.data[i+2] = 17+b*(56+112*x);
-            field.data[i+3] = 255;
+        if(dust.width!==Math.ceil(W/3)||dust.height!==Math.ceil(h/3)) {
+            dust.width = Math.ceil(W/3); dust.height = Math.ceil(h/3);
+            const c = dust.getContext('2d'), field = c.createImageData(dust.width,dust.height);
+            for (let i=0; i<field.data.length; i+=4) {
+                const x = (i/4 % dust.width)/dust.width, y = Math.floor(i/4/dust.width)/dust.height;
+                const f = .45*noise(x*6,y*4) + .25*noise(x*19,y*20) + .18*noise(x*58,y*42) + .09*noise(x*108,y*95) + .03*rand();
+                const b = f*f*Math.exp(-15*(y-.78+.39*x+.3*(f-.5))**2);
+                field.data[i] = 10+b*(104-26*x);
+                field.data[i+1] = 9+b*59;
+                field.data[i+2] = 17+b*(56+112*x);
+                field.data[i+3] = 255;
+            }
+            c.putImageData(field,0,0);
         }
-        c.putImageData(field,0,0);
+        seed = 817;
         stars.drawImage(dust,0,0,W,h);
         const center = cy + host.offsetTop;
-        glow(W*.5-R*.87,center-R*.43,R*1.8,'#f0974d6b');
+        const [lx,ly] = lightVector();
+        const sx=W*.5+lx*1.16*R,sy=center+ly*1.16*R;
+        glow(sx,sy,R*2.2,'#ff865dac');
+        glow(sx,sy,R*.65,'#ffcca0db');
+        glow(sx,sy,R*.19,'#fffbde');
+        glow(sx,sy,R*.092,'#ffffff');
+        stars.save(); stars.translate(sx,sy); stars.scale(1,.008);
+        glow(0,0,1.67*R,'#ffcf94d0'); stars.restore();
         glow(W*.5+R*.7,center+R*.35,R*2,'#7c67bd26');
         for (let i=0; i<W*h/365; i++) {
             const x = W*rand(), y = h*rand(), b = rand()**8;
@@ -83,12 +101,31 @@ window.HomepageOrrery = function (host) {
         stars.globalAlpha = 1;
         for (const [dx,dy,r] of [[-1.63,-.56,.1],[1.68,.55,.19]]) {
             const x = W*.5 + dx*R, y = center + dy*R;
-            const light = stars.createRadialGradient(x-r*R*.85,y-r*R*.5,0,x-r*R*.73,y-r*R*.48,r*R*1.4);
+            const light = stars.createRadialGradient(x+r*R*lx,y-r*R*.5,0,x+r*R*lx*.85,y-r*R*.48,r*R*1.4);
             light.addColorStop(0,'#fff2ca');
             light.addColorStop(.2,'#bb8465');
             light.addColorStop(.57,'#2b2230');
             light.addColorStop(1,'#090812');
             stars.beginPath(); stars.arc(x,y,r*R,0,2*PI); stars.fillStyle=light; stars.fill();
+        }
+        // Layered ridgelines at the edge of the observer's moon.
+        const foot=H+host.offsetTop;
+        const dustLine=stars.createLinearGradient(0,foot-H*.42,0,foot);
+        dustLine.addColorStop(0,'#ec9f7600');dustLine.addColorStop(.74,'#f2a68860');
+        dustLine.addColorStop(1,'#0b0b11');
+        stars.fillStyle=dustLine;stars.fillRect(0,foot-H*.42,W,H*.42);
+        for(let k=0;k<5;k++) {
+            stars.beginPath();
+            stars.moveTo(0,h);
+            for(let x=0;x<=W+2;x+=2) {
+                const t=x/H;
+                const edge=Math.pow(Math.abs(2*x/W-1),1.24);
+                const ridge=.37*noise(t*7,k)+.16*noise(t*21,k)+.08*noise(t*64,k)+.037*noise(t*210,k);
+                stars.lineTo(x,foot-H*(.125-.029*k+edge*(.1+.62*ridge)+ridge*.08));
+            }
+            stars.lineTo(W,h);stars.closePath();
+            stars.fillStyle=['#cc928f80','#925f72c9','#50354d','#231d31','#0b0b11'][k];
+            stars.fill();
         }
     }
 
@@ -108,7 +145,7 @@ window.HomepageOrrery = function (host) {
         // Fit the projected ring ellipse even when the user tips it forward.
         const radius=min(R, (cy-3) / (2.43*sqrt(sr*sr + (st*cr)**2)));
         const inv=1/(radius*ratio), center=cy*ratio;
-        const lx=-.825, ly=-.49, lz=.282;
+        const [lx,ly,lz]=lightVector();
         const axisL=(sr*lx + cr*ly)*ct-st*lz;
         const left = max(0,Math.floor(width/2 - 2.45/inv));
         for (let j=0; j<height; j++) {
@@ -126,8 +163,8 @@ window.HomepageOrrery = function (host) {
                     const cloud = clouds[((latitude(lat))<<9) + (Math.floor(longitude*81.487)&511)];
                     const light = u*lx + v*ly + z*lz;
                     // The sun ray can cross the rings before reaching the surface.
-                    const depth = -lat/axisL;
-                    const shadow = depth>0 ? ring(sqrt(1+depth*(2*light+depth))) : 0;
+                    const depth = -lat/(axisL||.0001);
+                    const shadow = depth>0 && depth<4 ? ring(sqrt(1+depth*(2*light+depth))) : 0;
                     const sun = sqrt(max(0,light))*(1-.74*shadow);
                     const rim = (1-z)**4;
                     const air = (1-z)**2 * max(0,light+.13);
@@ -162,8 +199,8 @@ window.HomepageOrrery = function (host) {
     function resize() {
         W=host.clientWidth; H=host.clientHeight;
         if (!W || !H) return;
-        cy=H*.5-(W<=1080 ? 24 : 0);
-        R=min(W*.199,cy*.875);
+        cy=H*.426;
+        R=min(W*.198,cy*.91);
         paintSky();
         render(false);
     }
@@ -196,7 +233,17 @@ window.HomepageOrrery = function (host) {
         tilt=max(.06,min(.43,tilt+dy*.36));
         roll=.28+.17*sin(.18+azimuth);
     }
+    sunDial.oninput=()=>{
+        phase=sunDial.valueAsNumber;
+        if(!frame || running) {
+            running=false;spin.textContent='▶ Spin';spin.setAttribute('aria-pressed','false');cancelAnimationFrame(frame);
+            frame=requestAnimationFrame(()=>{frame=0;paintSky();render(true);});
+        }
+    };
+    sunDial.onchange=()=>{paintSky();update();};
     function home() {
+        sunDial.value=phase=-70;
+        if(W)paintSky();
         azimuth=0; tilt=.24; roll=.31;
         running=false;
         update();

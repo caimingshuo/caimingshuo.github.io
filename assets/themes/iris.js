@@ -33,24 +33,39 @@ window.HomepageIris = function (host) {
             float ratio=resolution.x/resolution.y;
             float wide=smoothstep(.86,1.8,ratio);
             vec2 p=(gl_FragCoord.xy-.5*resolution)/resolution.y;
-            float x=ratio*.36, y=.32*(1.-wide);
-            vec2 d=vec2(.036*sin(time),.027*cos(time*.8));
-            vec2 center=vec2(-x,.065+y*.53)+drag;
-            vec3 g=drop(p-center-d,.19+.13*wide);
-            g=join(g,drop(p-center+vec2(-.21,.193)+d,.101+.056*wide),.092);
-            g=join(g,drop(p-vec2(x,-.06-y*.53)+d,.191+.083*wide),.13);
-            g=join(g,drop(p-vec2(x-.145,.199-y*.36)-d,.09+.047*wide),.079);
-            g=join(g,drop(p-vec2(x+.22,.29)+d,.111),.06);
-            g=join(g,drop(p-vec2(-.17*ratio,.43)+d,.074),.07);
-            g=join(g,drop(p-vec2(-.227*ratio,-.302)+d,.047),.06);
-            g=join(g,drop(p-vec2(.095*ratio,-.39)-d,.063),.055);
-            vec3 color=silk(p);
+            // Two interleaved rings of droplets in a rotating, tilted plane.
+            // A free lens can gather the drops into a single continuous surface.
+            vec2 center=vec2(0.,.045)+drag;
+            vec2 q=p-vec2(0.,.045);
+            float radius=min(.307,ratio*.301);
+            float units=radius/.307;
+            vec3 g=drop(p-center,.129*units);
+            for(int j=0;j<10;j++){
+                float a=float(j)*.6283185+.38*time;
+                float z=sin(3.*a-time*.87);
+                vec2 bead=vec2(cos(a),sin(a))*(radius+.036*z*units);
+                bead.x*=1.+wide*.44;
+                bead.y*=.87;
+                bead.y+=bead.x*.11;
+                g=join(g,drop(q-bead,(.095+.036*z)*units),.10*units);
+                vec2 outer=bead*1.39;
+                outer.x*=1.+.28*wide;
+                g=join(g,drop(q-outer,(.022-.008*z)*units),.037*units);
+            }
+            vec2 ripple=p-center;
+            float range=length(ripple);
+            float wave=sin(61.*range-6.*time)*exp(-3.3*range);
+            p+=ripple*.12*wave;
+            vec3 color=vec3(.054,.044,.145)+vec3(.22,.15,.43)*exp(-1.7*length(q));
+            float line=sin(87.*length(p-vec2(.07,.1))+.72*sin(p.x*14.+time*.4));
+            color+=vec3(.24,.20,.49)*pow(.5+.5*line,12.)*.51;
+            color+=vec3(.16,.11,.24)*wave;
             float a=g.z;
             if(a>0.){
                 color*=1.-.38*exp(-a*14.)*clamp(.5-.42*g.y+.2*g.x,0.,1.);
                 color+=.19*exp(-a*30.);
             }else{
-                float depth=1.-exp(a*6.);
+                float depth=1.-exp(a*13.);
                 float slope=1.-depth;
                 vec2 v=g.xy*slope;
                 if(mode==1.) {
@@ -59,6 +74,7 @@ window.HomepageIris = function (host) {
                     v=mix(v,vec2(cos(theta),sin(theta))*floor(slope*5.+1.)*.19,.83);
                 }
                 if(mode==2.)v.x+=.27*sin(116.*p.x+time)*smoothstep(.0,.06,-a);
+                v+=.14*wave*ripple;
                 vec3 N=normalize(vec3(v,sqrt(max(.01,1.-dot(v,v)))));
                 vec3 ray=refract(vec3(0.,0.,-1.),N,.659);
                 vec3 R=reflect(vec3(0.,0.,-1.),N);
@@ -67,7 +83,8 @@ window.HomepageIris = function (host) {
                 color=vec3(silk(uv+split).r,silk(uv).g,silk(uv-split).b);
                 float rim=pow(1.-N.z,2.);
                 vec3 iridescence=.52+.48*cos(vec3(0.,2.,4.)+R.y*5.+a*44.);
-                color=mix(color,iridescence,.39*slope);
+                color=mix(color,iridescence,.52*slope);
+                color*=vec3(.93,.88,1.16)*(.62+.39*sin(24.*a+1.3));
                 // A dark horizon, the softbox above it, a strip light and the
                 // focused caustic opposite the light source.
                 color*=.49+.51*smoothstep(-.91,-.23,R.y);
@@ -122,6 +139,12 @@ window.HomepageIris = function (host) {
         };
         buttons.append(button);return button;
     });
+    const recenter=document.createElement('button');
+    recenter.type='button';
+    recenter.textContent='↺';
+    recenter.setAttribute('aria-label','Center lens');
+    recenter.onclick=()=>{x=y=t=0;sync();};
+    buttons.append(recenter);
     canvas.tabIndex=0;
     canvas.setAttribute('role','button');
     canvas.setAttribute('aria-label','Drag to merge the glass drops. Arrows move the lens. Enter switches finish. Home resets.');
@@ -159,12 +182,12 @@ window.HomepageIris = function (host) {
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});
     function move(X,Y){
         const aspect=canvas.clientWidth/canvas.clientHeight;
-        x=Math.min(.8*aspect,Math.max(-.13*aspect,X));
-        y=Math.min(.32,Math.max(-.6,Y));paint();
+        x=Math.min(.45*aspect,Math.max(-.45*aspect,X));
+        y=Math.min(.39,Math.max(-.43,Y));paint();
     }
     function grab(e){
         const r=canvas.getBoundingClientRect();
-        move((e.clientX-r.left-.14*r.width)/r.height,.435-(e.clientY-r.top)/r.height-.17*Math.max(0,Math.min(1,(1.8-r.width/r.height)/.94)));
+        move((e.clientX-r.left-.5*r.width)/r.height,.455-(e.clientY-r.top)/r.height);
     }
     canvas.onpointerdown=e=>{if(!e.button){canvas.setPointerCapture(e.pointerId);grab(e);}};
     canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))grab(e);};

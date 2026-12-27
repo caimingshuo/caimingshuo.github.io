@@ -264,19 +264,20 @@ html[data-theme="editorial"] .page .hero .name .name-cn {font-size:16px}
     html[data-theme="editorial"] .page .hero .name .name-cn {font-size:15px}
 }
 
-/* The issue lives beside the introduction. Each cover is a real link. */
+/* An open shelf. Every jacket faces the reader at a different angle. */
 html[data-theme="editorial"] {
     .page::before {display:none}
-    .page .hero .name {grid-area:2/1/3/7;margin:0 0 24px;align-self:end;line-height:1.06}
-    .page .bio {display:block;grid-area:3/1/4/7}
-    .page .bio p:first-child {font-size:clamp(25px,2.3vw,31px);line-height:1.23}
-    .page .bio p:last-child {border:0;padding:0;margin:22px 0 0;max-width:42ch;font-size:16px}
-    .page .contact {grid-area:4/1/5/7;align-self:start;gap:0 14px;margin-top:29px;border-block:1px solid var(--border);padding:8px 0}
+    .page .hero .name {grid-area:1/1/2/7;margin:0;line-height:1.06;align-self:center}
+    .page .hero .name .name-cn {position:static;float:left;margin:1.2em 1.2em 0 0;letter-spacing:.16em}
+    .page .hero .role {grid-area:1/7/2/-1;text-align:right;align-self:center;margin:0;padding:0;border:0;letter-spacing:.11em}
+    .page .bio {grid-area:3/1/4/-1;padding-top:22px}
+    .page .bio p:last-child {grid-column:8/-1}
+    .page .contact {grid-area:4/1/5/-1;justify-content:center;gap:0 clamp(14px,4vw,65px);margin-top:22px;border-block:1px solid var(--border);padding:6px 0}
     .page .contact-link {font-size:11px;min-height:38px;letter-spacing:.095em}
     .page .contact-link::after {font-size:13px}
-    .editorial-art {grid-area:2/7/5/-1;min-width:0;align-self:center;display:grid;justify-items:center}
-    .ed-shelf {width:100%;height:clamp(394px,35vw,465px);perspective:1320px;display:grid;place-items:center;touch-action:pan-y;user-select:none}
-    .ed-rack {height:80%;aspect-ratio:.742;position:relative;transform-style:preserve-3d;container-type:inline-size}
+    .editorial-art {grid-area:2/1/3/-1;margin-top:19px;position:relative;min-width:0;display:grid;justify-items:center;border-block:1px solid #231c18;background:linear-gradient(155deg,#f4f0e9,#d4caba 75%,#eeeae1)}
+    .ed-shelf {width:100%;overflow:clip;height:clamp(342px,34vw,463px);perspective:1150px;display:grid;place-items:center;touch-action:pan-y;user-select:none}
+    .ed-rack {height:79%;aspect-ratio:.742;position:relative;transform-style:preserve-3d;container-type:inline-size}
     .ed-book {
         position:absolute;inset:0;
         display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;
@@ -285,31 +286,37 @@ html[data-theme="editorial"] {
         text-decoration:none;transform-origin:6% 54%;
         box-shadow:-1px 1px var(--stock),-2px 3px #dbcab0,-3px 4px #f7efdd,-4px 6px var(--ed-edge),-9px 18px 18px #28160939;
     }
-    .ed-book[hidden]{display:none}
-    .ed-book[data-rank="0"]{transform:rotateY(-7deg) rotateZ(-6deg);z-index:3}
-    .ed-book[data-rank="1"]{transform:translate3d(10%,0,-17px) rotateY(-10deg) rotateZ(9deg);z-index:2}
-    .ed-book[data-rank="2"]{transform:translate3d(-16%,0,-34px) rotateY(-8deg) rotateZ(-15deg)}
+    .ed-book {
+        transform-origin:center;
+        transform:translate3d(calc(var(--side)*var(--spacing,81%)),calc(var(--distance)*3%),calc(var(--distance)*-112px)) rotateY(calc(var(--turn)*-41deg)) rotateZ(calc(var(--side)*2deg));
+        z-index:calc(6 - var(--distance)); cursor:pointer;
+    }
+    .ed-book[data-rank="4"] {opacity:0;pointer-events:none}
+    .ed-book[data-rank="0"] {transform:rotateY(-7deg) rotateZ(-3deg)}
+    .ed-book:focus-visible {outline:3px solid var(--accent);outline-offset:6px}
+    .ed-book:not([data-rank="0"]):hover {filter:brightness(1.16)}
     .ed-imprint {display:flex;justify-content:space-between;align-items:center;padding-bottom:2%;border-bottom:1px solid;font:550 4.2cqw/1.4 var(--font-body);letter-spacing:.09em;text-transform:uppercase}
     .ed-imprint i {font-style:normal}
     .ed-book strong {font:400 13cqw/.98 var(--font-display);letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
     .ed-book canvas {width:100%;height:auto}
     .ed-credit {font:500 4.6cqw/1.19 var(--font-body);text-wrap:balance;border-top:1px solid;padding-top:4%}
-    .ed-pager {display:flex;align-items:center;gap:8px;margin-top:8px}
+    .ed-pager {display:flex;align-items:center;gap:8px;margin:0 0 12px}
     .ed-pager span {min-width:126px;text-align:center;font:560 11px/1.5 var(--font-body);letter-spacing:.095em;text-transform:uppercase}
-    .ed-pager button {display:grid;place-items:center;width:42px;height:42px;color:inherit;font-size:19px;border-radius:50%;border:1px solid var(--border);background:none;cursor:pointer}
+    .ed-pager button {display:grid;place-items:center;width:42px;height:42px;color:inherit;font-size:19px;border-radius:50%;border:1px solid #241b17;background:none;cursor:pointer}
     .ed-pager button:hover {color:#fff;background:var(--accent-ink)}
 }
+
 @media(prefers-reduced-motion:no-preference) {
-    html[data-theme="editorial"] .ed-rack {transition:transform .25s ease-out}
+    html[data-theme="editorial"] .ed-rack {transition:transform .22s ease-out}
+    html[data-theme="editorial"] .ed-book {transition:transform .54s cubic-bezier(.16,.76,.23,1),opacity .23s}
 }
 @media(max-width:960px) {
     html[data-theme="editorial"] {
-        .page .hero .name {grid-area:2/1;margin-bottom:0}
-        .page .hero .name-cn {position:static;float:right;margin-top:.7em}
-        .page .hero .role {padding-right:0;font-size:11px;letter-spacing:.07em;margin-bottom:16px}
-        .page .editorial-art {grid-area:3/1;margin:6px 0 16px}
-        .ed-shelf {height:clamp(284px,80vw,395px)}
-        .ed-pager {margin-top:0}
+        .page .hero .name {grid-area:1/1}
+        .page .hero .name .name-cn {float:right;margin:.55em 0 0}
+        .page .hero .role {grid-area:2/1;text-align:left;font-size:11px;letter-spacing:.07em;margin:9px 0 0}
+        .page .editorial-art {grid-area:3/1;margin:17px -20px 0}
+        .ed-shelf {height:clamp(284px,82vw,392px);--spacing:74%}
         .page .bio {grid-area:4/1}
         .page .bio p:first-child {font-size:clamp(22px,4.4vw,28px)}
         .page .contact {grid-area:5/1;margin-top:18px}
@@ -319,3 +326,4 @@ html[data-theme="editorial"] {
         .page .block[data-block="projects"] {grid-row:9}
     }
 }
+@media(max-width:560px) {html[data-theme="editorial"] .page .contact {gap:0 6px}}

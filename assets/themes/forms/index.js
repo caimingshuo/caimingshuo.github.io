@@ -656,9 +656,9 @@ function plate(id) {
 
 // Load the interactive workshops only for their five themes. The original
 // sculpture and poster still work if the optional module is unavailable.
-window.HomepageForms=function(host,spec){
-    if(!['form-pinwheel','form-loom','form-mobius','form-porcelain','form-halo'].includes(spec.id)){
-        return sculpture(host,spec);
+window.HomepageForms=function(host,spec,settings={}){
+    if(settings.views||settings.model||!['form-pinwheel','form-loom','form-mobius','form-porcelain','form-halo'].includes(spec.id)){
+        return sculpture(host,spec,settings);
     }
     let closed=false,dispose;
     import('./workshops.js?v=103').then(({mount})=>{
@@ -666,7 +666,7 @@ window.HomepageForms=function(host,spec){
     },()=>{if(!closed)dispose=sculpture(host,spec)});
     return ()=>{closed=true;dispose?.()};
 };
-function sculpture(host,spec) {
+function sculpture(host,spec,settings={}) {
     const id=spec.id.slice(5);
     const [azimuth,altitude,zoom,rest,label,model]=studies[id];
     const [action,mode,period,measure,steps]=motions[id];
@@ -708,18 +708,18 @@ function sculpture(host,spec) {
     showPosition(rest);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const abort=new AbortController(), options={signal:abort.signal};
-    const renderer=studio(canvas,gallery);
+    const renderer=studio(canvas,!!settings.views||gallery);
     const switches=[...host.querySelectorAll('[data-variant]')];
     function still() {
         canvas.remove();
         host.classList.add('is-static');
         const img=new Image();
-        img.src='assets/themes/forms/stills/'+id+'.webp?v=103';
+        img.src='assets/themes/forms/stills/'+id+'.webp?v=104';
         img.alt=spec.note;
         if(gallery){
             const picture=document.createElement('picture'),portrait=document.createElement('source');
             portrait.media='(max-width:800px)';
-            portrait.srcset='assets/themes/forms/stills/'+id+'-mobile.webp?v=103';
+            portrait.srcset='assets/themes/forms/stills/'+id+'-mobile.webp?v=104';
             picture.append(portrait,img);
             host.firstElementChild.appendChild(picture);
         }else host.firstElementChild.appendChild(img);
@@ -727,6 +727,7 @@ function sculpture(host,spec) {
     if(!renderer){still();return}
     let yaw=azimuth,pitch=altitude,x=yaw,y=pitch,pointer,phase=rest,playing=false,frame=0;
     let visible=true,dirty=true,last=0,clock=0,entry=0,target=null;
+    if(settings.bind)settings.bind(()=>{dirty=true;queue()});
     const intro=!reduced.matches && !navigator.connection?.saveData;
     function queue(){
         if(!frame && visible && !document.hidden)frame=requestAnimationFrame(render);
@@ -764,12 +765,17 @@ function sculpture(host,spec) {
             }
         }
         if(dirty){
-            renderer.update(model,phase,id==='frame'?variant:amount);
+            const shape=settings.model ? (t,tools,k)=>settings.model(t,tools,k,model) : model;
+            renderer.update(shape,phase,id==='frame'?variant:amount);
             dirty=false;
         }
         entry=max(0,entry-dt/(1000*duration));
         const az=x+entry*entry*turn,el=y+entry*entry*tilt;
-        if(gallery){
+        if(settings.views){
+            const ratio=canvas.width/canvas.height;
+            renderer.arrange(settings.views({ratio,az:az+dx,el:el+dy,phase,amount,variant,zoom}));
+            if(gallery&&(amount!==variant||abs(dx-px)+abs(dy-py)>.001))queue();
+        }else if(gallery){
             const ratio=canvas.width/canvas.height;
             const views=projections(id,ratio,az+dx,el+dy,phase,amount,variant,window.innerWidth<=800);
             renderer.arrange(views);

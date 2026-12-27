@@ -48,6 +48,7 @@
     function loadTheme(id) {
         var spec = theme(id);
         var files = [loadSheet(id), loadFonts(spec.fonts || [])];
+        if (spec.folio) files.push(loadSheet(id, true));
         if (spec.art) files.push(loadArtwork(spec));
         return Promise.race([Promise.all(files), wait(LOAD_TIMEOUT)]).then(function () {
             var link = themeSheet(id);
@@ -59,9 +60,10 @@
         return document.querySelector('link[rel="stylesheet"][data-theme="' + window.homepageThemePath(theme(id)) + '"]');
     }
 
-    function loadSheet(id) {
+    function loadSheet(id, detail) {
         return new Promise(function (resolve) {
-            var link = themeSheet(id);
+            var spec = theme(id);
+            var link = detail ? document.querySelector('link[data-folio="' + spec.folio + '"]') : themeSheet(id);
             if (link) {
                 if (link.sheet) resolve();
                 else { link.addEventListener('load', resolve); link.addEventListener('error', resolve); }
@@ -69,8 +71,9 @@
             }
             link = document.createElement('link');
             link.rel = 'stylesheet';
-            link.href = window.homepageThemeSheet(theme(id));
-            link.setAttribute('data-theme', window.homepageThemePath(theme(id)));
+            link.href = detail ? window.homepageFolioPath(spec, 'css') : window.homepageThemeSheet(spec);
+            if (detail) link.dataset.folio = spec.folio;
+            else link.dataset.theme = window.homepageThemePath(spec);
             link.onload = resolve;
             link.onerror = function () { link.remove(); resolve(); };
             document.head.appendChild(link);
@@ -96,7 +99,7 @@
         if (!artworkScripts[spec.art]) {
             artworkScripts[spec.art] = new Promise(function (resolve) {
                 var script = document.createElement('script');
-                script.src = 'assets/themes/' + window.homepageThemePath(spec) + '.js?v=103';
+                script.src = 'assets/themes/' + window.homepageThemePath(spec) + '.js?v=104';
                 script.onload = function () { resolve(window[spec.art]); };
                 script.onerror = function () {
                     delete artworkScripts[spec.art];
@@ -105,7 +108,28 @@
                 document.head.appendChild(script);
             });
         }
-        return artworkScripts[spec.art];
+        var base = artworkScripts[spec.art];
+        if (!spec.folio) return base;
+        return Promise.all([base, import('../' + window.homepageFolioPath(spec, 'js'))])
+            .then(function (parts) {
+                var render = parts[0], folio = parts[1];
+                if (!render || !folio.mount) return render;
+                return function (host, item) {
+                    // Each scene can extend the original renderer, or own the
+                    // whole stage. Both lifetimes end on the same navigation.
+                    var stop, start = function (settings) {
+                        stop = render(host, item, settings || {});
+                    };
+                    var release = folio.mount(host, item, start);
+                    return function () {
+                        if (typeof release === 'function') release();
+                        if (typeof stop === 'function') stop();
+                    };
+                };
+            }).catch(function (err) {
+                console.warn('Could not load scene', spec.id, err);
+                return base;
+            });
     }
 
     function showArtwork(spec) {
@@ -495,7 +519,7 @@
 
     /* ---- Switcher ------------------------------------------------------- */
 
-    var panel, search, filters, remember, copy;
+    var panel, search, filters, remember, copy, guide;
     var group = 'All', visible = [];
     var preference = 'homepage.theme';
     var peekTimer;
@@ -577,6 +601,8 @@
         panel.innerHTML =
             '<div class="theme-switcher-head">' +
                 '<p class="theme-switcher-title">Themes <small role="status"></small></p>' +
+                '<button type="button" class="theme-switcher-guide" aria-pressed="false" aria-label="Larger previews and interaction tips" title="Larger previews and interaction tips">' +
+                    icon('i-theme-guide') + icon('i-theme-tiles') + '</button>' +
                 '<button type="button" class="theme-switcher-shuffle">' + icon('i-shuffle') + 'Surprise me</button>' +
                 '<button type="button" class="theme-switcher-close" aria-label="Close themes">' + icon('i-theme-close') + '</button>' +
             '</div>' +
@@ -592,6 +618,16 @@
                 '<button type="button" class="theme-switcher-copy">' + icon('i-theme-link') +
                     '<span role="status">Copy link</span></button>' +
             '</div>';
+        guide = panel.querySelector('.theme-switcher-guide');
+        guide.addEventListener('click', function () {
+            var top = grid.getBoundingClientRect().top;
+            var anchor = visible.find(function (option) { return option.getBoundingClientRect().bottom > top + 32; });
+            setGuide(!panel.classList.contains('has-guide'));
+            if (anchor) {
+                grid.scrollTop = anchor.offsetTop - 4;
+                setTabStop(anchor);
+            }
+        });
         copy = panel.querySelector('.theme-switcher-copy');
         if (!navigator.clipboard || !navigator.clipboard.writeText) copy.hidden = true;
         var clearMessage;
@@ -638,11 +674,16 @@
 
         grid = panel.querySelector('.theme-switcher-grid');
         // Only warm the next row or two. A hidden result should not fetch a preview.
+        function revealPreview(shot) {
+            var portrait = shot.previousElementSibling;
+            portrait.srcset = portrait.dataset.src;
+            shot.src = shot.dataset.src;
+        }
         var previews = window.IntersectionObserver && new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (!entry.isIntersecting) return;
                 var shot = entry.target;
-                shot.src = shot.dataset.src;
+                revealPreview(shot);
                 previews.unobserve(shot);
             });
         }, { root: grid, rootMargin: '125px 0px' });
@@ -656,6 +697,7 @@
             option.innerHTML =
                 '<span class="theme-switcher-swatch" aria-hidden="true"></span>' +
                 '<span class="theme-switcher-name"></span>' +
+                '<span class="theme-switcher-tip"></span>' +
                 '<span class="theme-switcher-check" aria-hidden="true">' + icon('i-check') + '</span>';
             var swatch = option.firstChild;
             swatch.textContent = item.name.charAt(0);
@@ -666,13 +708,20 @@
                 shot.loading = 'lazy';
                 shot.decoding = 'async';
                 shot.addEventListener('error', function () { shot.remove(); });
-                shot.dataset.src = 'images/themes/' + item.id + '.webp?v=103';
-                swatch.appendChild(shot);
+                shot.dataset.src = 'images/themes/' + item.id + '.webp?v=104';
+                var picture = document.createElement('picture');
+                var portrait = document.createElement('source');
+                portrait.media = 'not all';
+                portrait.dataset.src = 'images/themes/phone/' + item.id + '.webp?v=104';
+                picture.appendChild(portrait);
+                picture.appendChild(shot);
+                swatch.appendChild(picture);
                 if (previews) previews.observe(shot);
-                else shot.src = shot.dataset.src;
+                else revealPreview(shot);
             }
             var number = String(index + 1).padStart(2, '0');
             option.querySelector('.theme-switcher-name').textContent = item.name;
+            option.querySelector('.theme-switcher-tip').textContent = item.note;
             option.querySelector('.theme-switcher-name').dataset.number = number;
             option.setAttribute('aria-label', item.name + ', ' + number + ' of ' + THEMES.length);
             option.setAttribute('aria-description', item.note);
@@ -710,8 +759,18 @@
         } catch (e) { remember.hidden = true; }
     }
 
+    function setGuide(show) {
+        panel.classList.toggle('has-guide', show);
+        // Only loaded rows can request a new image when switching views.
+        grid.querySelectorAll('source').forEach(function (portrait) {
+            portrait.media = show ? '(max-width: 510px)' : 'not all';
+        });
+        guide.setAttribute('aria-pressed', String(show));
+        guide.title = show ? 'Compact previews' : 'Larger previews and interaction tips';
+    }
+
     function galleryLink() {
-        return location.hash.match(/^#themes(?:=(series-\d+))?$/);
+        return location.hash.match(/^#themes(?:=(series-\d+|guide))?$/);
     }
 
     function resetFilters(query) {
@@ -728,7 +787,7 @@
         });
         visible = [];
         THEMES.forEach(function (item, index) {
-            var text = [item.name, item.group, item.note, item.id, (item.fonts || []).join(' ')].join(' ').toLowerCase();
+            var text = [item.name, item.group, item.note, item.id, item.alias, (item.fonts || []).join(' ')].join(' ').toLowerCase();
             var match = (group === 'All' || group === item.group) &&
                 words.every(function (word) {
                     if (/^#?\d{1,3}$/.test(word)) return index + 1 === Number(word.replace('#', ''));
@@ -765,7 +824,8 @@
         // Keep the series on reopening, until the search field is cleared.
         var link = galleryLink();
         var query = link ? link[1] : search.value === theme(current()).series && search.value;
-        resetFilters(query);
+        if (link) setGuide(query === 'guide');
+        resetFilters(query === 'guide' ? '' : query);
         if (!visible.length) resetFilters();
         var selected = options[current()].hidden ? visible[0] : options[current()];
         selected.focus({ preventScroll: true });
