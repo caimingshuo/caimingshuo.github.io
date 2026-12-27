@@ -1,21 +1,28 @@
 # Homepage themes
 
-The 15 public themes share the same research, publications, project links and contact details in `index.html`.
+The [gallery](https://caimingshuo.github.io/#themes) has 100 themes. All use the same research, publications, project links and contact details in `index.html`.
 
-- Featured contains [Iris](https://caimingshuo.github.io/#theme=iris), [Tides](https://caimingshuo.github.io/#theme=tides), [Riso](https://caimingshuo.github.io/#theme=riso), Mesh, Linear, Archify, Contour, Newsprint and Scroll World. Unpinned visits draw each style once per round in the current tab, in random order. With session storage disabled each visit is independent.
-- Print contains Editorial, Swiss and Dark Academia.
-- Play contains Chalkboard, Terminal and Pixel.
+| Collection | Count | Examples |
+| --- | ---: | --- |
+| Featured | 13 | [Archify](https://caimingshuo.github.io/#theme=archify), [Scatter](https://caimingshuo.github.io/#theme=scatter), [Orrery](https://caimingshuo.github.io/#theme=orrery), [Bloom](https://caimingshuo.github.io/#theme=bloom), [Assembly](https://caimingshuo.github.io/#theme=assembly) |
+| Print | 3 | Editorial, Swiss, Dark Academia |
+| Play | 3 | Chalkboard, Terminal, Pixel |
+| Forms | 21 | [Armillary](https://caimingshuo.github.io/#theme=form-orbits), [Gyroid](https://caimingshuo.github.io/#theme=form-gyro), [Pleats](https://caimingshuo.github.io/#theme=form-pleat) |
+| Objects | 20 | [Teletext](https://caimingshuo.github.io/#theme=obj-monitor), [Vinyl](https://caimingshuo.github.io/#theme=obj-vinyl) |
+| Worlds | 20 | [Alpine](https://caimingshuo.github.io/#theme=world-alpine), [Shinjuku](https://caimingshuo.github.io/#theme=world-tokyo) |
+| Nature | 20 | [Morpho](https://caimingshuo.github.io/#theme=nat-morpho), [Koi](https://caimingshuo.github.io/#theme=nat-koi) |
 
-Use the bottom-right palette to filter, search by theme or font, or shuffle the collection. “Copy link” shares the current theme without changing the saved preference. The “Remember my theme” preference is local to the browser. An explicit link such as [Contour](https://caimingshuo.github.io/#theme=contour) takes priority. With JavaScript disabled the page uses Contour.
+Unpinned visits draw each Featured theme once per round in the current tab. With session storage disabled each visit is independent. The gallery link opens at the first design. The bottom-right arrows and the `[` and `]` keys step through all 100. The palette opens a searchable grid with group filters and keyboard navigation. Search by theme, number, typeface or keyword. “Copy link” shares the active style. “Remember my theme” stores the preference in this browser. An explicit link such as [Contour](https://caimingshuo.github.io/#theme=contour) takes priority. With JavaScript disabled the page uses Contour.
 
 ## How a theme is put together
 
-1. The catalog in `index.html` gives each theme an ID, group, display name, search terms and fonts.
+1. The catalog in `index.html` and `assets/catalog.js` gives each theme an ID, group, display name, search terms and fonts.
 2. `assets/styles/base.css` provides the common layout and theme switcher. `details.css` and `details.js` handle links and on-demand media previews.
-3. The first visit loads the chosen theme. The switcher loads previews the first time it opens. A deliberate hover prepares the next theme’s stylesheet and fonts.
+3. The first visit loads the chosen theme. The switcher requests previews close to the visible rows after it opens. A deliberate hover prepares the next theme’s stylesheet and fonts.
 4. `assets/app.js` handles theme changes with the View Transitions API, a fallback fade or an immediate switch when motion is reduced.
 5. `assets/mesh.js` projects a trefoil onto the Mesh canvas when visible. Drag or use the arrow keys to rotate, choose Spin for a complete turn and press Home to reset. Reduced motion disables the opening turn and hides Spin.
-6. Themes with an `art` key load `assets/themes/<id>.js` on demand. The named initializer gets an empty, decorative `.<id>-art` element inside `.hero` and returns a cleanup function. The switcher calls it before removing the element.
+6. Themes with an `art` key load `assets/themes/<id>.js` on demand. The named initializer receives a host element inside `.hero` and its catalog record. A standalone host uses `.<id>-art`. Provide a `label` if the host includes controls. Return a cleanup function to release observers, animation frames, event listeners and GPU resources.
+7. Each collection shares a scoped `assets/themes/<collection>/index.css` and an on-demand `index.js`. A collection's initializer receives `.<collection>-art` and the selected record. The root attributes `data-theme`, `data-collection` and `data-layout` select the design and its layout. Changing the theme replaces the active scene even within one collection.
 
 ### Interactive artwork
 
@@ -23,7 +30,15 @@ Use the bottom-right palette to filter, search by theme or font, or shuffle the 
 - Tides draws a fixed moon and a moving sea on separate canvases. The pointer bends the waves. The animation pauses offscreen and respects reduced motion. The wave studies were inspired by [Vanta](https://github.com/tengbao/vanta).
 - Riso layers a halftone disc and a guilloche made of 186 ellipses. The independently rotating plates take inspiration from [p5.riso](https://github.com/antiboredom/p5.riso) and [vsketch](https://github.com/abey79/vsketch).
 
-All three run with browser APIs and local assets.
+- Archify computes luminance, Sobel edges, a halftone pattern and a colour print from a local illustration. Select or enlarge each layer to inspect the transformation. The five-stage example is an interactive illustration independent of the published research.
+- Scatter samples 36,000 points across a triangle mesh. A pointer brush displaces them in depth. The [Three.js dynamic points example](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_points_dynamic.html) informed the particle interaction. The Stanford Bunny data comes from the [Stanford University Computer Graphics Laboratory](https://graphics.stanford.edu/data/3Dscanrep/#bunny) via [mikolalysenko/bunny](https://github.com/mikolalysenko/bunny). The local mesh has been centred and quantized. The [Stanford repository terms](https://graphics.stanford.edu/data/3Dscanrep/) cover free redistribution with attribution and require permission for commercial use.
+- Orrery draws the sky, the planet and occluded rings on canvas. Its visual references include [Cosmos](https://github.com/Eluvade/cosmos) and [Solar System](https://github.com/alexnixon1228-dev/solar-system).
+- Assembly opens the camera body and separates the optics. [Exploded Lens](https://github.com/wonjyou/exploded-lens) inspired the exploded view. Objects loads the shared WebGL 2 renderer and one family of mechanical models as needed.
+- Bloom uses a golden-angle spiral of petal surfaces. [Digital Peony](https://github.com/LewisOrton/digital-peony) inspired its interaction. The Nature specimens have individual gestures such as opening wings and unfolding leaves.
+- Forms uses a local WebGL mesh renderer. Drag to rotate or use the arrow keys, then play the motion or adjust its phase. Worlds projects each scene in camera space and draws it on a canvas. Motion can be paused.
+- Terminal renders a knot, a planet and a shell in a 42 × 22 character grid. Chalkboard evaluates small sketches in the browser. Drawings stay on the device.
+
+The artwork uses browser APIs and local assets. GPU-dependent scenes have still images for browsers without the required graphics context.
 
 For pointer parallax, use `var(--motion-x, 0)` and `var(--motion-y, 0)` on decorative layers. Both range from -1 to 1 across the viewport. Use CSS transitions to smooth the motion and respect reduced motion. Enable new themes in `syncParallax` in `assets/app.js`.
 
@@ -258,5 +273,5 @@ html.js.theme-enter[data-theme="pixel"] .block { animation: none; }
 1. Create `assets/themes/<id>.css` following the rules above.
 2. Add its record to `window.HOMEPAGE_THEMES` in `index.html`. Reserve Featured for themes suited to a first visit.
 3. Include any new fonts and their licenses in `assets/fonts/`, declare the family in `assets/fonts.css` and add its key to `window.HOMEPAGE_FONT_FILES`.
-4. Capture `index.html#theme=<id>` at 1280 × 960 with the switcher hidden and reduced motion enabled. Save a 256 × 192 WebP in `images/themes/<id>.webp`.
+4. Capture `index.html#theme=<id>` at 1280 × 960 with the switcher hidden and reduced motion enabled. Save a 368 × 276 WebP in `images/themes/<id>.webp`.
 5. Check the opening theme, switching, contact links and all eight project and publication titles at mobile and desktop widths.

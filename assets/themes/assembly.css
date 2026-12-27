@@ -1,0 +1,237 @@
+/* Assembly · an illustrated product manual on warm, uncoated stock. */
+[data-theme="assembly"] {
+    --bg:#f7f6f0;
+    --fg:#1f2225;
+    --muted:#53585e;
+    --accent:#b73414;
+    --accent-2:#204fc2;
+    --surface:#fffef9;
+    --border:#bcbcb3;
+    --radius:12px;
+    --font-display:"Bricolage Grotesque",sans-serif;
+    --font-body:"Outfit","PingFang SC",sans-serif;
+    --font-mono:"IBM Plex Mono",monospace;
+    --page-width:1380px;
+    --orange:#ee4c22;
+    --gutter:clamp(24px,5.5vw,76px);
+    color-scheme:light;
+}
+html[data-theme="assembly"] .page {padding:0 var(--gutter) 90px;gap:0}
+html[data-theme="assembly"] .section-nav {
+    display:flex;align-items:center;gap:clamp(12px,3.2vw,52px);
+    padding:24px 0;order:-1;border-bottom:2px solid var(--fg);
+}
+html[data-theme="assembly"] .section-nav::before {
+    content:"";width:65px;height:23px;margin-right:auto;
+    background:
+        radial-gradient(circle closest-side,#f04c23 95%,transparent) left / 36% 100% no-repeat,
+        radial-gradient(circle closest-side,#ffc035 95%,transparent) center / 36% 100% no-repeat,
+        radial-gradient(circle closest-side,#2759d3 95%,transparent) right / 36% 100% no-repeat;
+}
+html[data-theme="assembly"] .page a {text-decoration:none;color:inherit}
+html[data-theme="assembly"] .section-nav a {font-size:15px;font-weight:550}
+html[data-theme="assembly"] .section-nav a:is(:hover,:focus-visible),
+html[data-theme="assembly"] .entry-title:hover,
+html[data-theme="assembly"] .page .link:hover {color:var(--accent)}
+html[data-theme="assembly"] .hero {
+    grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);
+    grid-template-rows:1fr auto auto auto 1fr;
+    gap:0 clamp(34px,5.4vw,78px);
+    padding:clamp(30px,3.7vw,60px) 0;
+    border-bottom:2px solid var(--fg);
+}
+html[data-theme="assembly"] .hero-text {display:contents}
+html[data-theme="assembly"] .name {
+    grid-area:2/2;line-height:.9;letter-spacing:-.045em;
+    font-size:clamp(62px,8vw,110px);font-weight:725;font-variation-settings:"wdth" 98,"opsz" 42;
+}
+html[data-theme="assembly"] .surname {display:inline-block;color:var(--orange)}
+html[data-theme="assembly"] .name-cn {
+    display:inline-block;margin:0;padding:.4em .46em;
+    font-size:max(15px,.182em);line-height:1;font-weight:500;
+    vertical-align:.45em;letter-spacing:.06em;color:var(--fg);
+    border:1.5px solid;border-radius:.5em;rotate:-6deg;
+}
+html[data-theme="assembly"] .role {
+    grid-area:1/2;align-self:end;margin:0 0 22px;
+    font:400 13px/1.5 var(--font-mono);color:var(--muted);text-wrap:balance;
+}
+html[data-theme="assembly"] .bio {
+    grid-area:3/2;font-size:clamp(16px,1.34vw,18px);line-height:1.51;
+    color:#44494a;margin-top:28px;max-width:49ch;
+}
+html[data-theme="assembly"] .bio strong {color:var(--fg);font-weight:620}
+html[data-theme="assembly"] .contact {
+    grid-area:4/2;gap:8px clamp(8px,1.52vw,22px);
+    margin-top:21px;font-weight:550;font-size:15px;
+}
+html[data-theme="assembly"] .contact-link {min-height:38px}
+html[data-theme="assembly"] .page .contact-link:hover {color:var(--accent-2)}
+html[data-theme="assembly"] .assembly-art {
+    grid-area:1/1/-1/2;position:relative;display:grid;
+    align-self:stretch;align-content:center;isolation:isolate;
+    background:radial-gradient(ellipse at 53% 29%,#faf9f2,#e6e4de 84%);
+    border:1px solid #dcdad4;border-radius:24px;
+    min-height:clamp(404px,40vw,560px);padding:35px 0 62px;
+}
+html[data-theme="assembly"] .assembly-art::before {
+    content:"MC–01   /   OPTICS" / "";
+    position:absolute;left:24px;top:20px;letter-spacing:.08em;
+    font:400 12px/1.4 var(--font-mono);color:var(--muted);
+}
+html[data-theme="assembly"] .assembly-art::after {
+    content:"";position:absolute;z-index:-1;inset:72% 10% 11%;
+    background:radial-gradient(ellipse closest-side,#44352f52,transparent);
+    rotate:-2deg;
+}
+html[data-theme="assembly"] .assembly-art :is(canvas,img) {
+    width:100%;height:auto;aspect-ratio:1.29;object-fit:contain;min-width:0;display:block;
+}
+html[data-theme="assembly"] .assembly-art canvas {cursor:grab;touch-action:pan-y;outline-offset:-5px}
+html[data-theme="assembly"] .assembly-art canvas:active {cursor:grabbing}
+html[data-theme="assembly"] .assembly-art.is-static {background:url(assembly.webp) center/contain no-repeat}
+html[data-theme="assembly"] .object-tools {
+    position:absolute;bottom:18px;inset-inline:24px;
+    display:flex;align-items:center;gap:8px;
+    color:var(--muted);font:400 12px/1.3 var(--font-mono);
+}
+html[data-theme="assembly"] .object-tools span {margin-right:auto}
+html[data-theme="assembly"] .object-tools button {
+    display:grid;place-items:center;min-height:42px;min-width:42px;
+    background:var(--surface);border:1px solid #1e1f2424;color:var(--fg);cursor:pointer;
+    border-radius:30px;font:530 14px/1 var(--font-body);box-shadow:0 2px 2px #14181915;
+}
+html[data-theme="assembly"] .object-tools .object-action {
+    padding-inline:18px;background:var(--fg);color:#fff;min-width:115px;
+}
+html[data-theme="assembly"] .object-tools .object-home {font-size:18px}
+html[data-theme="assembly"] .object-tools button:hover {background:var(--accent-2);color:white}
+html[data-theme="assembly"] .content {
+    grid-template-columns:minmax(0,2.12fr) minmax(0,1fr);
+    column-gap:6%;padding-top:40px;
+}
+html[data-theme="assembly"] .col {display:flex;flex-direction:column;gap:46px}
+html[data-theme="assembly"] .col-main {order:-1}
+html[data-theme="assembly"] .block {scroll-margin:24px;--ink:var(--orange)}
+html[data-theme="assembly"] #news {--ink:#264fd9}
+html[data-theme="assembly"] #projects {--ink:#e5a526}
+html[data-theme="assembly"] #honors {--ink:#178258}
+html[data-theme="assembly"] .block-title {
+    display:flex;align-items:center;gap:.45em;letter-spacing:-.046em;
+    font-size:clamp(27px,2.65vw,36px);font-weight:740;
+}
+html[data-theme="assembly"] .block-title::before {
+    content:"";width:.49em;height:.49em;border-radius:50%;background:var(--ink);
+    box-shadow:inset 0 2px 3px #fff4,inset 0 -3px 4px #0002;
+}
+html[data-theme="assembly"] .entry-list,
+html[data-theme="assembly"] .news-list {gap:0}
+html[data-theme="assembly"] .entry {
+    padding:23px 0;gap:9px;border-top:1px solid var(--border);
+    grid-template-columns:minmax(0,1fr) auto;
+}
+html[data-theme="assembly"] .entry-badge,
+html[data-theme="assembly"] .news-date {
+    font:400 12px/1.55 var(--font-mono);
+    background:none;color:var(--accent);padding:0;
+}
+html[data-theme="assembly"] .entry-title {
+    font:680 clamp(21px,1.88vw,26px)/1.15 var(--font-display);
+    letter-spacing:-.033em;text-wrap:balance;grid-column:1/-1;
+}
+html[data-theme="assembly"] .entry-authors,
+html[data-theme="assembly"] .entry-desc,
+html[data-theme="assembly"] .entry-links {grid-column:1/-1}
+html[data-theme="assembly"] .entry-links {font-size:14px;font-weight:600}
+html[data-theme="assembly"] .entry-links .link {min-height:30px;color:var(--accent-2)}
+html[data-theme="assembly"] .entry-links .is-disabled {color:var(--muted);font-weight:400}
+html[data-theme="assembly"] .news-item {flex-direction:column;gap:5px}
+html[data-theme="assembly"] .news-date {color:var(--accent-2)}
+html[data-theme="assembly"] .honor-list {padding:0;list-style:none;gap:0}
+html[data-theme="assembly"] :is(.news-item,.honor-list li) {padding:18px 0;border-top:1px solid var(--border);line-height:1.45}
+html[data-theme="assembly"] .site-footer {padding:22px 0;font-size:14px;border-top:2px solid var(--fg);margin-top:30px}
+@media(max-width:1070px) {
+    html[data-theme="assembly"] .contact .icon {display:none}
+    html[data-theme="assembly"] .contact {justify-content:space-between;gap:4px;font-size:14px}
+    html[data-theme="assembly"] .role {font-size:12px}
+    html[data-theme="assembly"] .assembly-art::after {inset:66% 10% 13%}
+}
+@media(max-width:800px) {
+    html[data-theme="assembly"] .hero {grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:0;padding:28px 0}
+    html[data-theme="assembly"] .hero :is(.role,.name,.bio,.contact,.assembly-art) {grid-area:auto}
+    html[data-theme="assembly"] .role {order:-4;margin-bottom:13px}
+    html[data-theme="assembly"] .name {order:-3;font-size:clamp(35px,11.7vw,82px)}
+    html[data-theme="assembly"] .name-cn {font-size:max(13px,.235em);vertical-align:.36em}
+    html[data-theme="assembly"] .assembly-art {order:-2;min-height:0;max-width:620px;border-radius:18px;padding-block:28px 57px;margin-top:22px}
+    html[data-theme="assembly"] .assembly-art::before {left:16px;top:14px}
+    html[data-theme="assembly"] .assembly-art::after {inset:66% 10% 15%}
+    html[data-theme="assembly"] .object-tools {bottom:12px;inset-inline:15px;gap:5px}
+    html[data-theme="assembly"] .object-tools .object-action {min-width:96px;padding-inline:10px}
+    html[data-theme="assembly"] .bio {margin-top:22px;max-width:none;line-height:1.52}
+    html[data-theme="assembly"] .contact {margin-top:12px;max-width:420px}
+    html[data-theme="assembly"] .section-nav {gap:clamp(8px,3vw,24px);padding-block:17px}
+    html[data-theme="assembly"] .section-nav::before {width:45px;height:16px}
+    html[data-theme="assembly"] .section-nav a {font-size:clamp(12px,3.3vw,15px)}
+    html[data-theme="assembly"] .content {grid-template-columns:minmax(0,1fr);row-gap:36px;padding-top:28px}
+    html[data-theme="assembly"] .col {gap:30px}
+}
+@media(max-width:365px) {
+    html[data-theme="assembly"] .page {padding-inline:16px}
+    html[data-theme="assembly"] .section-nav::before {width:32px}
+    html[data-theme="assembly"] .object-tools {inset-inline:10px}
+    html[data-theme="assembly"] .name {font-size:11.2vw}
+}
+
+/* The catalogue uses the same frame marks and coloured pins as the camera. */
+html[data-theme="assembly"] .entry-list {counter-reset:frame}
+html[data-theme="assembly"] .entry {position:relative;counter-increment:frame}
+html[data-theme="assembly"] #publications .entry {padding-left:59px}
+html[data-theme="assembly"] #publications .entry::before {
+    content:counter(frame,decimal-leading-zero) / "";
+    position:absolute;left:0;top:21px;width:40px;height:40px;
+    font:400 15px/40px var(--font-mono);text-align:center;
+    --mark:linear-gradient(var(--fg),var(--fg));
+    background:
+        var(--mark) 0 0/9px 1px,var(--mark) 0 0/1px 9px,
+        var(--mark) 100% 0/9px 1px,var(--mark) 100% 0/1px 9px,
+        var(--mark) 0 100%/9px 1px,var(--mark) 0 100%/1px 9px,
+        var(--mark) 100% 100%/9px 1px,var(--mark) 100% 100%/1px 9px;
+    background-repeat:no-repeat;
+}
+html[data-theme="assembly"] #projects .entry-list {gap:17px}
+html[data-theme="assembly"] #projects .entry {
+    grid-template-rows:auto auto 1fr auto;
+    padding:20px 22px 16px;
+    border:1px solid #d5d5cc;border-radius:15px;
+    background:var(--surface);
+    box-shadow:0 3px 0 #0000000b;
+}
+html[data-theme="assembly"] #projects .entry-badge {padding-right:20px;color:var(--muted)}
+html[data-theme="assembly"] #projects .entry::after {
+    content:"";position:absolute;right:19px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--ink);
+    box-shadow:inset 1px -2px #0002;
+}
+html[data-theme="assembly"] #projects .entry:nth-child(3n+2) {--ink:var(--accent-2)}
+html[data-theme="assembly"] #projects .entry:nth-child(3n+3) {--ink:var(--orange)}
+html[data-theme="assembly"] #news .news-date {
+    display:flex;align-items:center;gap:9px;
+}
+html[data-theme="assembly"] #news .news-date::before {
+    content:"";width:8px;height:8px;border:1px solid currentColor;
+}
+html[data-theme="assembly"] #news .news-item:first-child .news-date::before {background:currentColor}
+@media(min-width:1025px),(min-width:660px) and (max-width:800px) {
+    html[data-theme="assembly"] #projects .entry-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px) {
+    html[data-theme="assembly"] #publications .entry {padding-left:0}
+    html[data-theme="assembly"] #publications .entry::before {top:16px;height:31px;width:32px;line-height:31px;font-size:12px}
+    html[data-theme="assembly"] #publications .entry-badge {margin:0 0 8px 43px}
+}
+@media(prefers-reduced-motion:no-preference) {
+    html[data-theme="assembly"] {--reveal:'.entry'}
+    html[data-theme="assembly"] .entry::before {transition:color .24s,scale .24s}
+    html[data-theme="assembly"] #publications .entry:is(:hover,:focus-within)::before {scale:1.09;color:var(--accent)}
+    html[data-theme="assembly"] #projects .entry {transition:border-color .2s,box-shadow .2s}
+    html[data-theme="assembly"] #projects .entry:is(:hover,:focus-within) {border-color:var(--fg);box-shadow:0 3px 0 var(--ink)}
+}

@@ -427,45 +427,57 @@ html[data-theme="terminal"] .site-footer::before {
     html[data-theme="terminal"] .site-footer::after { content: "$" / ""; }
 }
 
-/* The output at right is a 32-column ASCII trefoil. Every line fits inside
-   the six terminal rows reserved for the drawing, including the descenders. */
+/* The character grid is actual, selectable-by-command terminal output. */
+html[data-theme="terminal"] .terminal-art {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    font-family: var(--font-mono);
+}
+html[data-theme="terminal"] .terminal-art button {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 3px;
+    background: none;
+    font: 600 14px/24px var(--font-mono);
+    cursor: pointer;
+    color: #c9a9fb;
+}
+html[data-theme="terminal"] .terminal-art button:is(:hover,:focus-visible) { color: #fff; }
+html[data-theme="terminal"] .terminal-art .ascii {
+    background: linear-gradient(150deg,#ffe684,#7cedc8 35%,#87caff 60%,#da96ff 81%);
+    background-clip: text;
+    color: transparent;
+    font-size: 8px;
+    line-height: 7px;
+    white-space: pre;
+    text-align: left;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: grab;
+}
+html[data-theme="terminal"] .terminal-art .ascii:active { cursor: grabbing; }
 @media (min-width: 824px) {
-    html[data-theme="terminal"] .hero-text {
+    html[data-theme="terminal"] .hero {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 22ch;
-        grid-template-rows: repeat(7, var(--t-line));
-        column-gap: 4ch;
+        grid-template-columns: minmax(0,1fr) 24ch;
+        column-gap: 3ch;
+        row-gap: 0;
+        align-items: start;
     }
-    html[data-theme="terminal"] .name { grid-column: 1; grid-row: 1 / span 4; }
-    html[data-theme="terminal"] .role { grid-column: 1; grid-row: 5 / span 2; margin-top: 0; }
-    html[data-theme="terminal"] .bio { grid-column: 1 / -1; grid-row: 8; }
-    html[data-theme="terminal"] .contact { grid-column: 1 / -1; grid-row: 9; }
-    html[data-theme="terminal"] .hero-text::before {
-        content: "$ cat knot.ascii" / "";
-        grid-column: 2;
-        grid-row: 1;
-        text-align: center;
-        font-weight: 600;
-        color: #c9a9fb;
-    }
-    html[data-theme="terminal"] .hero-text::after {
-        content: "                                \A            @@@@@@@@#x           \A           @@#%%%#@@@@%          \A          @#%x+.  x#@@#x         \A         #@#%*.    x###x+        \A         @@@%######%%#%x+        \A         @@@##%%%%%%%#%x+        \A      @@@@#%x**+++++#%%*:%%x     \A     @@@#x*:.#*    ##%x+.%##%    \A    @@#x*.#@@@#    #%x*:*%@@@%   \A   ##%x+   #@@@#x##%x*:   @@@#*  \A   %%x+.    #@@@@#*x*:    @@@%*  \A   x**+:+x  @x#@@@@@##  #@@#%x:  \A    *++++*%#@@#x%####@####%x*.   \A      ++++*xx**:.:*xxxxx**+:     \A                                 " / "";
-        grid-column: 2;
-        grid-row: 2 / span 6;
-        justify-self: center;
-        align-self: center;
-        font: 600 10px/9px var(--font-mono);
-        white-space: pre;
-        color: var(--accent);
-        user-select: none;
-    }
-    @supports (background-clip: text) {
-        html[data-theme="terminal"] .hero-text::after {
-            background: linear-gradient(155deg, var(--accent) 14%, #8cd9ff 50%, #dca5ff 84%);
-            background-clip: text;
-            color: transparent;
-        }
-    }
+    html[data-theme="terminal"] .hero-text { display: contents; }
+    html[data-theme="terminal"] .name { grid-area: 1 / 1; }
+    html[data-theme="terminal"] .role { grid-area: 2 / 1; margin-top: 0; }
+    html[data-theme="terminal"] .bio { grid-area: 3 / 1 / 4 / -1; margin-top: .6em; }
+    html[data-theme="terminal"] .contact { grid-area: 4 / 1 / 5 / -1; }
+    html[data-theme="terminal"] .terminal-art { grid-area: 1 / 2 / 3 / 3; }
+}
+@media (max-width: 823px) {
+    html[data-theme="terminal"] .hero { display: grid; row-gap: 0; }
+    html[data-theme="terminal"] .hero-text { display: contents; }
+    html[data-theme="terminal"] .terminal-art { grid-row: 2; margin-top: 10px; }
+    html[data-theme="terminal"] .terminal-art button:first-child { line-height: 36px; }
 }
 
 /* ---- Narrow screens ----------------------------------------------------- */
@@ -548,6 +560,6 @@ html[data-theme="terminal"] .contact-link:where(:hover,:focus-visible)::after { 
     html[data-theme="terminal"] .section-nav a { font-size: 14px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-    html[data-theme="terminal"] .hero-text::after { animation: term-draw .75s .2s steps(16) backwards; }
+    html[data-theme="terminal"] .terminal-art .ascii { animation: term-draw .75s .2s steps(16) backwards; }
 }
 @keyframes term-draw { from { clip-path: inset(0 0 100%); } }

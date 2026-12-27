@@ -241,3 +241,163 @@ html[data-theme="chalkboard"] .site-footer { color: var(--muted); font-size: 22p
     50% { clip-path: polygon(0 0, 100% 0, 0 100%, 0 100%); }
     to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
 }
+
+/* The diagram doubles as the input pad. Retain the little static sketch if
+   the browser cannot create a canvas or the artwork script is unavailable. */
+html[data-theme="chalkboard"] .chalkboard-art:not(.has-chalk),
+html[data-theme="chalkboard"] .hero:has(.has-chalk)::after { display: none; }
+html[data-theme="chalkboard"] .chalkboard-art.has-chalk {
+    width: min(100%, 422px);
+    justify-self: center;
+    align-self: center;
+    display: grid;
+    grid-template-columns: 43% 55%;
+    column-gap: 2%;
+    row-gap: 4px;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+html[data-theme="chalkboard"] .chalkboard-art::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 12% 6% 5%;
+    transform: rotate(-6deg);
+    background: radial-gradient(ellipse at 27% 61%, #ffffee10, transparent 67%);
+}
+html[data-theme="chalkboard"] .chalkboard-art canvas { display: block; width: 100%; height: auto; }
+html[data-theme="chalkboard"] .chalkboard-art svg {
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    width: 27px;
+    height: 27px;
+}
+html[data-theme="chalkboard"] .chalk-prompt {
+    position: relative;
+    color: var(--fg);
+    font-size: clamp(20px, 2.55vw, 28px);
+    font-weight: 600;
+    line-height: 1;
+    transform: rotate(-5deg);
+}
+html[data-theme="chalkboard"] .chalk-prompt svg { position: absolute; left: -6px; top: 118%; color: var(--accent); }
+html[data-theme="chalkboard"] .chalk-examples, html[data-theme="chalkboard"] .chalk-tools {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+html[data-theme="chalkboard"] .chalkboard-art button {
+    appearance: none;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    height: 42px;
+    max-width: 50px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    color: var(--accent-2);
+    background: none;
+    cursor: pointer;
+}
+html[data-theme="chalkboard"] .chalk-examples button:first-child svg { transform: rotate(8deg); }
+html[data-theme="chalkboard"] .chalk-examples button:nth-child(2) { color: var(--accent); }
+html[data-theme="chalkboard"] .chalk-examples button:nth-child(3) { color: #ffb7cc; }
+html[data-theme="chalkboard"] .chalk-examples button:nth-child(2) svg { transform: rotate(-6deg); }
+html[data-theme="chalkboard"] .chalk-examples button:nth-child(3) svg { transform: rotate(5deg); }
+html[data-theme="chalkboard"] .chalkboard-art button:is(:hover,:focus-visible) { filter: drop-shadow(0 0 5px currentColor); }
+html[data-theme="chalkboard"] .chalk-pad {
+    touch-action: none;
+    cursor: crosshair;
+    background: #0a1d1a3a;
+    border: 1.5px dashed #e8efd794;
+    border-radius: 8% 5% 4% 7% / 4% 7% 5% 6%;
+    box-shadow: inset 0 0 19px #06191634;
+    -webkit-user-select: none;
+    user-select: none;
+}
+html[data-theme="chalkboard"] .chalk-tools button {
+    position: relative;
+    color: var(--chalk);
+}
+html[data-theme="chalkboard"] .chalk-tools button::before {
+    content: "";
+    transform: rotate(-10deg);
+    width: 76%;
+    height: 9px;
+    background:
+        linear-gradient(85deg,#0003 6%,transparent 8% 93%,#fff3 94%),
+        linear-gradient(#fff6,transparent 36%, #0002 80%, #0005), var(--chalk);
+    border-radius: 15% 3px 3px 8%;
+    box-shadow: 1px 4px 3px #00140b66;
+}
+html[data-theme="chalkboard"] .chalk-tools button:nth-child(2)::before { transform: rotate(5deg); }
+html[data-theme="chalkboard"] .chalk-tools button:nth-child(3)::before { transform: rotate(-5deg); }
+html[data-theme="chalkboard"] .chalk-tools button:nth-child(4)::before { transform: rotate(7deg); }
+html[data-theme="chalkboard"] .chalk-tools button:last-child { color: #edb383; }
+html[data-theme="chalkboard"] .chalk-tools button:last-child::before {
+    height: 18px;
+    background: linear-gradient(#f9dbaa 4%,#d19c6b 14%,#99532c 54%,#2d2a29 56%,#5d5955 76%,#a79f8a);
+    border-radius: 3px;
+}
+html[data-theme="chalkboard"] .chalk-tools button[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    width: 64%;
+    height: 3px;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+}
+html[data-theme="chalkboard"] .chalkboard-art output {
+    position: relative;
+    justify-self: center;
+    font: 700 29px/1.25 var(--font-body);
+    color: #ffbdd2;
+    transform: rotate(-5deg);
+}
+html[data-theme="chalkboard"] .chalkboard-art output:not(:empty)::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    border-top: 2px solid;
+    border-radius: 50%;
+    transform: rotate(-3deg);
+}
+@media (min-width: 861px) {
+    html[data-theme="chalkboard"] .hero:has(.has-chalk) {
+        grid-template-columns: minmax(0, 1fr) 41%;
+        column-gap: 4%;
+    }
+    html[data-theme="chalkboard"] .hero:has(.has-chalk) .name {
+        font-size: min(6.85vw, 76px);
+    }
+    html[data-theme="chalkboard"] .hero:has(.has-chalk) .role { max-width: none; }
+    html[data-theme="chalkboard"] .hero:has(.has-chalk) .bio { font-size: 26px; }
+    html[data-theme="chalkboard"] .chalkboard-art.has-chalk { grid-area: 1 / 2 / 4 / 3; }
+}
+@media (max-width: 860px) {
+    html[data-theme="chalkboard"] .chalkboard-art.has-chalk { grid-area: 3 / 1; margin: 2px auto 24px; }
+    html[data-theme="chalkboard"] .hero:has(.has-chalk) .role { max-width: none; }
+    html[data-theme="chalkboard"] .chalk-prompt { font-size: clamp(19px,6.3vw,27px); }
+    html[data-theme="chalkboard"] .chalk-prompt svg { top: 118%; width: 19px; height: 19px; }
+}
+@media (max-width: 640px) {
+    html[data-theme="chalkboard"] .hero:has(.has-chalk) .name-cn { display: inline-block; margin: 0 0 0 .23em; font-size: .56em; }
+    html[data-theme="chalkboard"] .hero:has(.has-chalk) .name { font-size: clamp(36px,11.7vw,63px); }
+    html[data-theme="chalkboard"] .chalkboard-art output { font-size: 25px; }
+}
+@media (max-width: 350px) {
+    html[data-theme="chalkboard"] .chalkboard-art.has-chalk { grid-template-columns: 48% 50%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html[data-theme="chalkboard"] .chalk-tools button::before { transition: translate .16s; }
+    html[data-theme="chalkboard"] .chalk-tools button:is(:hover,:focus-visible)::before { translate: 0 -4px; }
+}

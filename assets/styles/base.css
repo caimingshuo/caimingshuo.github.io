@@ -241,20 +241,35 @@ html[data-theme="pixel"] { --signature: "Name Pixel"; }
     touch-action: manipulation;
 }
 .theme-switcher button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.theme-switcher-dock {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--switcher-border);
+    border-radius: 25px;
+    background: var(--switcher-bg);
+    box-shadow: var(--switcher-shadow);
+}
+.theme-switcher .theme-switcher-step {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 44px;
+    border-radius: 22px;
+    font-size: 17px;
+}
+.theme-switcher-step:first-child .icon { transform: rotate(-90deg); }
+.theme-switcher-step:last-child .icon { transform: rotate(90deg); }
+.theme-switcher-step:hover { background: var(--wash); }
 .theme-switcher .theme-switcher-toggle {
     display: flex;
     align-items: center;
     gap: 9px;
     height: 44px;
-    padding: 0 13px 0 15px;
-    border: 1px solid var(--switcher-border);
-    border-radius: 24px;
-    background: var(--switcher-bg);
+    padding: 0 8px;
     font-weight: 600;
-    box-shadow: var(--switcher-shadow);
-    transition: transform 0.2s ease;
+    border-radius: 12px;
 }
-.theme-switcher-toggle:hover { transform: translateY(-2px); }
+.theme-switcher-toggle:hover { background: var(--wash); }
 .theme-switcher-toggle .icon:first-child { font-size: 18px; color: var(--switcher-accent); }
 .theme-switcher-toggle .icon:last-child { opacity: 0.68; transition: transform 0.2s ease; }
 .theme-switcher-toggle[aria-expanded="true"] .icon:last-child { transform: rotate(180deg); }
@@ -267,7 +282,7 @@ html[data-theme="pixel"] { --signature: "Name Pixel"; }
     bottom: calc(100% + 10px);
     display: flex;
     flex-direction: column;
-    width: min(632px, 100vw - 2 * var(--edge));
+    width: min(806px, 100vw - 2 * var(--edge));
     max-height: calc(100vh - 116px);
     max-height: calc(100dvh - 116px - env(safe-area-inset-top));
     border: 1px solid var(--line);
@@ -369,10 +384,11 @@ html[data-theme="pixel"] { --signature: "Name Pixel"; }
     position: relative;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-height: 0;
     align-content: start;
-    gap: 8px 5px;
+    gap: 9px 6px;
     padding: 4px 13px 10px;
-    height: 376px;
+    height: 486px;
     overflow-y: auto;
     overscroll-behavior: contain;
     scroll-padding: 5px;
@@ -381,6 +397,7 @@ html[data-theme="pixel"] { --signature: "Name Pixel"; }
 .theme-switcher .theme-switcher-option {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 7px;
     padding: 5px;
     border-radius: 12px;
@@ -397,6 +414,8 @@ html[data-theme="pixel"] { --signature: "Name Pixel"; }
     display: grid;
     place-items: center;
     position: relative;
+    width: 100%;
+    min-width: 0;
     aspect-ratio: 4 / 3;
     border-radius: 8px;
     overflow: hidden;
@@ -441,7 +460,7 @@ html[data-theme="pixel"] { --signature: "Name Pixel"; }
     place-content: center;
     gap: 10px;
     text-align: center;
-    height: 376px;
+    height: 486px;
 }
 .theme-switcher-empty button { text-decoration: underline; text-underline-offset: 3px; }
 .theme-switcher-foot {
@@ -483,7 +502,17 @@ html[data-theme="pixel"] { --signature: "Name Pixel"; }
 .theme-switcher-remember[aria-checked="true"] span { background: var(--switcher-fg); }
 .theme-switcher-remember[aria-checked="true"] span::before { transform: translateX(14px); }
 
-@media (max-width: 610px) {
+.theme-switcher-name::before {
+    content: attr(data-number);
+    margin-right: .55em;
+    font: 500 10px/1.4 ui-monospace, monospace;
+    opacity: .75;
+}
+@media (max-width: 755px) {
+    .theme-switcher-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .theme-switcher-name::before { display: none; }
+}
+@media (max-width: 640px) {
     .theme-switcher-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 510px) {
@@ -513,14 +542,21 @@ html[data-theme="pixel"] { --signature: "Name Pixel"; }
     .theme-switcher-filters { padding-block: 4px; }
 }
 
-@media (max-height: 370px) and (min-width: 510px) {
+@media (max-height: 475px) and (min-width: 510px) {
     .theme-switcher-panel {
         display: grid;
         grid-template-columns: 1fr 188px;
         grid-template-rows: 46px 40px minmax(100px, 1fr);
     }
     .theme-switcher-search { margin: 6px 12px 0 0; height: 34px; }
-    .theme-switcher-filters { gap: 0; padding-inline: 8px; }
+    .theme-switcher-filters {
+        display: flex;
+        gap: 0;
+        padding-inline: 8px;
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+    .theme-switcher-filters button { min-width: 65px; }
     .theme-switcher-filters button { flex: auto; font-size: 12px; }
     .theme-switcher-foot .theme-switcher-remember { font-size: 12px; }
     .theme-switcher-grid, .theme-switcher-empty { grid-area: 3 / 1 / 4 / 3; height: auto; }
@@ -531,6 +567,16 @@ html[data-theme="pixel"] { --signature: "Name Pixel"; }
         border: 0;
         font-size: 12px;
     }
+}
+
+@media (max-width: 510px) {
+    .theme-switcher-dock { font-size: 13px; }
+    .theme-switcher .theme-switcher-toggle { gap: 6px; padding-inline: 5px; }
+    .theme-switcher-current { max-width: 40vw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
+@media (max-width: 365px) {
+    .theme-switcher .theme-switcher-option { font-size: 11px; }
+    .theme-switcher .theme-switcher-shuffle { padding-inline: 7px; font-size: 12px; }
 }
 
 /* ---- Depth --------------------------------------------------------------- */

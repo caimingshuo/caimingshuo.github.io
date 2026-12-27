@@ -1,0 +1,1003 @@
+html[data-theme="world-alpine"] {
+    color-scheme: light;
+    --bg: #e5f1f6; --fg: #10283a; --accent: #005689; --accent-2: #683827;
+    --font-display: "Archivo Black", system-ui;
+    --font-body: "DM Sans", system-ui, sans-serif;
+    --w: 400; --ls: -0.032em; --size: 6.65vw;
+    --slant: normal;
+}
+html[data-theme="world-marina"] {
+    color-scheme: light;
+    --bg: #fcf4df; --fg: #243d49; --accent: #94432d; --accent-2: #236176;
+    --font-display: "Gloock", system-ui;
+    --font-body: "Hanken Grotesk", system-ui, sans-serif;
+    --w: 400; --ls: -0.045em; --size: 6.8vw;
+    --slant: normal;
+}
+html[data-theme="world-tokyo"] {
+    color-scheme: dark;
+    --bg: #110c20; --fg: #fff0fc; --accent: #ff6cac; --accent-2: #71eaff;
+    --font-display: "Rajdhani", system-ui;
+    --font-body: "Onest", system-ui, sans-serif;
+    --w: 700; --ls: -0.025em; --size: 9.2vw;
+    --slant: normal;
+}
+html[data-theme="world-atelier"] {
+    color-scheme: light;
+    --bg: #f6f3eb; --fg: #161719; --accent: #b9281e; --accent-2: #224895;
+    --font-display: "Syne", system-ui;
+    --font-body: "Instrument Sans", system-ui, sans-serif;
+    --w: 780; --ls: -0.068em; --size: 5.7vw;
+    --slant: normal;
+}
+html[data-theme="world-dunes"] {
+    color-scheme: light;
+    --bg: #f5e1be; --fg: #4f2519; --accent: #933c1f; --accent-2: #7f3b25;
+    --font-display: "DM Serif Display", system-ui;
+    --font-body: "Outfit", system-ui, sans-serif;
+    --w: 400; --ls: -0.055em; --size: 7.3vw;
+    --slant: normal;
+}
+html[data-theme="world-boreal"] {
+    color-scheme: dark;
+    --bg: #061e25; --fg: #e8ffef; --accent: #78f8cf; --accent-2: #f5c690;
+    --font-display: "Lora", system-ui;
+    --font-body: "Manrope", system-ui, sans-serif;
+    --w: 470; --ls: -0.039em; --size: 7.1vw;
+    --slant: italic;
+}
+html[data-theme="world-sakura"] {
+    color-scheme: light;
+    --bg: #fff1eb; --fg: #4e2230; --accent: #aa3050; --accent-2: #7c352e;
+    --font-display: "EB Garamond", system-ui;
+    --font-body: "Source Serif 4", system-ui, sans-serif;
+    --w: 530; --ls: -0.042em; --size: 7.5vw;
+    --slant: normal;
+}
+html[data-theme="world-orbit"] {
+    color-scheme: dark;
+    --bg: #090820; --fg: #eef8ff; --accent: #59edff; --accent-2: #eb8fff;
+    --font-display: "Orbitron", system-ui;
+    --font-body: "Space Grotesk", system-ui, sans-serif;
+    --w: 640; --ls: -0.045em; --size: 5.9vw;
+    --slant: normal;
+}
+html[data-theme="world-volcano"] {
+    color-scheme: dark;
+    --bg: #180f12; --fg: #ffe6cf; --accent: #ff895f; --accent-2: #fbd494;
+    --font-display: "Bebas Neue", system-ui;
+    --font-body: "Archivo", system-ui, sans-serif;
+    --w: 400; --ls: -0.015em; --size: 10vw;
+    --slant: normal;
+}
+html[data-theme="world-fjord"] {
+    color-scheme: light;
+    --bg: #e8f5fa; --fg: #0c3051; --accent: #195997; --accent-2: #82433f;
+    --font-display: "Unbounded", system-ui;
+    --font-body: "Inter", system-ui, sans-serif;
+    --w: 500; --ls: -0.042em; --size: 6.15vw;
+    --slant: normal;
+}
+html[data-theme="world-windmill"] {
+    color-scheme: light;
+    --bg: #f9f5e6; --fg: #293c31; --accent: #954023; --accent-2: #415e2b;
+    --font-display: "Fraunces", system-ui;
+    --font-body: "Public Sans", system-ui, sans-serif;
+    --w: 620; --ls: -0.044em; --size: 7.1vw;
+    --slant: normal;
+}
+html[data-theme="world-vault"] {
+    color-scheme: light;
+    --bg: #f8efdc; --fg: #3d3542; --accent: #904420; --accent-2: #365a71;
+    --font-display: "Cormorant Garamond", system-ui;
+    --font-body: "DM Sans", system-ui, sans-serif;
+    --w: 540; --ls: -0.043em; --size: 7.65vw;
+    --slant: normal;
+}
+html[data-theme="world-galaxy"] {
+    color-scheme: dark;
+    --bg: #100e1c; --fg: #f7f3ff; --accent: #c7a6ff; --accent-2: #90e5fb;
+    --font-display: "Space Grotesk", system-ui;
+    --font-body: "Geist", system-ui, sans-serif;
+    --w: 490; --ls: -0.054em; --size: 7.5vw;
+    --slant: normal;
+}
+html[data-theme="world-parade"] {
+    color-scheme: light;
+    --bg: #fff3e2; --fg: #362347; --accent: #a82641; --accent-2: #264b96;
+    --font-display: "Bricolage Grotesque", system-ui;
+    --font-body: "Outfit", system-ui, sans-serif;
+    --w: 790; --ls: -0.041em; --size: 7.2vw;
+    --slant: normal;
+}
+html[data-theme="world-redwood"] {
+    color-scheme: dark;
+    --bg: #151f18; --fg: #fcf3d9; --accent: #e6cc78; --accent-2: #b5e788;
+    --font-display: "Zilla Slab", system-ui;
+    --font-body: "Hanken Grotesk", system-ui, sans-serif;
+    --w: 700; --ls: -0.035em; --size: 7.35vw;
+    --slant: normal;
+}
+html[data-theme="world-delta"] {
+    color-scheme: light;
+    --bg: #ffedce; --fg: #1a463b; --accent: #a5332c; --accent-2: #105f6a;
+    --font-display: "Abril Fatface", system-ui;
+    --font-body: "Lato", system-ui, sans-serif;
+    --w: 400; --ls: -0.04em; --size: 7.5vw;
+    --slant: normal;
+}
+html[data-theme="world-circuit"] {
+    color-scheme: dark;
+    --bg: #180822; --fg: #fff4ef; --accent: #fca5fe; --accent-2: #66f4ff;
+    --font-display: "Rajdhani", system-ui;
+    --font-body: "Space Grotesk", system-ui, sans-serif;
+    --w: 700; --ls: -0.025em; --size: 7.8vw;
+    --slant: normal;
+}
+html[data-theme="world-fort"] {
+    color-scheme: light;
+    --bg: #eef0ff; --fg: #253260; --accent: #594198; --accent-2: #2c5b85;
+    --font-display: "DM Serif Display", system-ui;
+    --font-body: "Manrope", system-ui, sans-serif;
+    --w: 400; --ls: -0.049em; --size: 7.4vw;
+    --slant: italic;
+}
+html[data-theme="world-abyss"] {
+    color-scheme: dark;
+    --bg: #011929; --fg: #e4fffe; --accent: #69fbe5; --accent-2: #eba6ff;
+    --font-display: "Instrument Serif", system-ui;
+    --font-body: "Onest", system-ui, sans-serif;
+    --w: 400; --ls: -0.025em; --size: 8.0vw;
+    --slant: italic;
+}
+html[data-theme="world-tundra"] {
+    color-scheme: dark;
+    --bg: #101a2c; --fg: #f0f7fd; --accent: #ffbc5b; --accent-2: #a9dcff;
+    --font-display: "Space Mono", system-ui;
+    --font-body: "IBM Plex Sans", system-ui, sans-serif;
+    --w: 700; --ls: -0.055em; --size: 5.8vw;
+    --slant: normal;
+}
+
+/* The world is a live camera view, not a background image. */
+html[data-collection="worlds"] {
+    --muted: color-mix(in srgb, var(--fg) 77%, var(--bg));
+    --surface: color-mix(in srgb, var(--bg) 94%, var(--fg));
+    --border: color-mix(in srgb, var(--fg) 21%, transparent);
+    --radius: 8px;
+    --font-mono: ui-monospace, monospace;
+    --page-width: 1180px;
+    --inset: max(6%, (100% - var(--page-width))/2);
+    --reveal: '.entry';
+}
+html[data-collection="worlds"] .page {
+    max-width: none;
+    padding: 0;
+    gap: 0;
+    grid-template-columns: minmax(0,1fr);
+}
+html[data-collection="worlds"] .hero {
+    position: relative;
+    isolation: isolate;
+    gap: 0;
+    margin: clamp(40px,5vw,76px) var(--inset);
+}
+html[data-collection="worlds"] .worlds-art {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    isolation: isolate;
+}
+html[data-collection="worlds"] .worlds-art canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    touch-action: pan-y;
+}
+html[data-collection="worlds"] .worlds-art canvas:active { cursor: grabbing; }
+html[data-collection="worlds"] .worlds-art:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+html[data-collection="worlds"] .worlds-art button {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    padding: 0;
+    border: 1px solid #fff6;
+    background: #0d1122a3;
+    color: white;
+    font: 15px/1 system-ui;
+    cursor: pointer;
+    z-index: 1;
+}
+html[data-collection="worlds"] .worlds-art button[hidden] { display: none; }
+html[data-collection="worlds"] .name {
+    font: var(--slant) var(--w) min(var(--size),112px)/1.02 var(--font-display);
+    letter-spacing: var(--ls);
+    margin-left: -.025em;
+}
+html[data-collection="worlds"] .name-cn {
+    font: normal 500 clamp(16px,1.55vw,23px)/1.3 var(--signature), sans-serif;
+    letter-spacing: .22em;
+    color: var(--accent);
+}
+html[data-collection="worlds"] .role {
+    font-size: clamp(.96rem, 1.24vw, 1.1rem);
+    line-height: 1.42;
+    letter-spacing: -.01em;
+    margin-top: 18px;
+    color: var(--accent);
+    text-wrap: balance;
+}
+html[data-collection="worlds"] .bio {
+    margin-top: 26px;
+    line-height: 1.57;
+    letter-spacing: -.006em;
+    color: var(--muted);
+    font-size: clamp(1rem,1.31vw,1.15rem);
+}
+html[data-collection="worlds"] strong { color: var(--fg); font-weight: 650; }
+html[data-collection="worlds"] .mark { color: var(--accent-2); font-weight: 600; }
+html[data-collection="worlds"] .contact { gap: 0 clamp(14px,1.68vw,26px); }
+html[data-collection="worlds"] .page a { text-decoration: none; color: inherit; }
+html[data-collection="worlds"] .page a:is(:hover,:focus-visible) { color: var(--accent); }
+html[data-collection="worlds"] :is(.contact-link,.link) {
+    min-height: 44px;
+    font: 550 .94rem/1.4 var(--font-body);
+    gap: .48em;
+}
+html[data-collection="worlds"] :is(.contact-link,.link) .icon { color: var(--accent); stroke-width: 1.75; }
+html[data-collection="worlds"] .content {
+    margin-inline: var(--inset);
+    display: grid;
+    grid-template-columns: minmax(0,1.83fr) minmax(260px,1fr);
+    gap: 6vw;
+    border-top: 1px solid var(--border);
+    padding-top: clamp(32px,3.5vw,54px);
+}
+html[data-collection="worlds"] .col { display: flex; flex-direction: column; gap: 52px; }
+html[data-collection="worlds"] .col-main { order: -1; }
+html[data-collection="worlds"] .block-title {
+    font: var(--slant) var(--w) clamp(1.48rem,2.45vw,2.1rem)/1.16 var(--font-display);
+    letter-spacing: calc(var(--ls)*.69);
+    margin-bottom: 25px;
+}
+html[data-collection="worlds"] .entry-list { gap: 26px; }
+html[data-collection="worlds"] .entry { gap: .47rem; align-content: start; }
+html[data-collection="worlds"] .entry + .entry { border-top: 1px solid var(--border); padding-top: 26px; }
+html[data-collection="worlds"] .entry-title {
+    font-size: clamp(1.2rem,1.76vw,1.45rem);
+    font-weight: 620;
+    letter-spacing: -.021em;
+    line-height: 1.29;
+    text-wrap: pretty;
+}
+html[data-collection="worlds"] :is(.news-list,.honor-list) { color: var(--muted); gap: .92rem; }
+html[data-collection="worlds"] .news-item { display: grid; gap: .26rem; }
+html[data-collection="worlds"] .honor-list li::marker { color: var(--accent); }
+html[data-collection="worlds"] :is(.entry-badge,.news-date) {
+    font-size: .8rem;
+    line-height: 1.4;
+    color: var(--accent);
+    background: none;
+    text-transform: uppercase;
+    font-weight: 650;
+    letter-spacing: .07em;
+    padding: 0;
+}
+html[data-collection="worlds"] .entry-badge.is-highlight { color: var(--accent-2); }
+html[data-collection="worlds"] .entry-links { margin: 0; gap: 0 20px; }
+html[data-collection="worlds"] :is(.link.is-disabled,.link.is-disabled .icon) { color: var(--muted); }
+html[data-collection="worlds"] .site-footer {
+    margin: 56px var(--inset) 0;
+    border-top: 1px solid var(--border);
+    padding: 26px 0 86px;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+/* Horizon: masthead set directly in the sky, with a narrow reading rail. */
+html[data-collection="worlds"][data-layout="horizon"] .hero,
+html[data-collection="worlds"][data-layout="poster"] .hero,
+html[data-collection="worlds"][data-layout="race"] .hero {
+    margin: 0 0 clamp(40px,4vw,60px);
+    grid-template-columns: minmax(0,1fr);
+}
+html[data-collection="worlds"]:is([data-layout="horizon"],[data-layout="poster"],[data-layout="race"],[data-layout="sweep"]) .hero-text { display: contents; }
+html[data-collection="worlds"]:is([data-layout="horizon"],[data-layout="poster"],[data-layout="race"]) .worlds-art {
+    grid-area: 1 / 1 / 3 / 2;
+    height: clamp(390px,36vw,590px);
+    z-index: -1;
+}
+html[data-collection="worlds"]:is([data-layout="horizon"],[data-layout="poster"],[data-layout="race"]) .name {
+    grid-area: 1/1;
+    align-self: start;
+    margin: clamp(32px,3.6vw,60px) 6% 0;
+    text-align: center;
+    pointer-events: none;
+}
+html[data-collection="worlds"]:is([data-layout="horizon"],[data-layout="poster"],[data-layout="race"]) .role {
+    grid-area: 2/1;
+    align-self: start;
+    text-align: center;
+    margin: 12px 6% 0;
+    pointer-events: none;
+}
+html[data-collection="worlds"]:is([data-layout="horizon"],[data-layout="race"]) .hero { grid-template-rows: auto 1fr auto auto; }
+html[data-collection="worlds"]:is([data-layout="horizon"],[data-layout="poster"],[data-layout="race"]) .bio {
+    margin: 32px var(--inset) 0;
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    column-gap: 5vw;
+}
+html[data-collection="worlds"]:is([data-layout="horizon"],[data-layout="poster"],[data-layout="race"]) .bio p + p { margin: 0; }
+html[data-collection="worlds"]:is([data-layout="horizon"],[data-layout="poster"],[data-layout="race"]) .contact {
+    margin: 18px var(--inset) 0;
+    column-gap: clamp(20px,3.3vw,50px);
+}
+html[data-theme="world-alpine"] .name { text-transform: uppercase; }
+html[data-theme="world-alpine"] .name-cn { vertical-align: top; font-size: .22em; }
+html[data-theme="world-windmill"] .name { color: #822d1a; }
+html[data-theme="world-windmill"] .surname { font-style: oblique 12deg; }
+html[data-theme="world-delta"] .name { transform: rotate(-1.6deg); }
+html[data-theme="world-delta"] .name-cn { color: #96301d; }
+html[data-theme="world-delta"] .hero .role { margin-top: 24px; }
+
+/* Night panoramas have the title at the foot, in the foreground. */
+html[data-collection="worlds"][data-layout="poster"] .hero { grid-template-rows: 1fr auto auto auto; }
+html[data-collection="worlds"][data-layout="poster"] .worlds-art::after {
+    content: "";
+    position: absolute;
+    inset: 22% 0 0;
+    background: linear-gradient(transparent, color-mix(in srgb,var(--bg) 65%,transparent) 68%,var(--bg));
+    pointer-events: none;
+}
+html[data-collection="worlds"][data-layout="poster"] .name {
+    align-self: end;
+    margin: 0 var(--inset);
+    text-align: left;
+    text-shadow: 0 3px 38px #0009;
+}
+html[data-collection="worlds"][data-layout="poster"] .role { text-align: left; margin-inline: var(--inset); }
+html[data-theme="world-tokyo"] .name { text-transform: uppercase; text-shadow: 3px 0 #fc357c, -3px 0 #00d5f0; }
+html[data-theme="world-tokyo"] .name-cn { color: #ff93bc; }
+html[data-theme="world-boreal"] .surname { color: #acffeb; }
+html[data-theme="world-boreal"] .name-cn { color: #fcf7e0; }
+html[data-theme="world-redwood"] .name { letter-spacing: -.034em; }
+html[data-theme="world-redwood"] .name-cn { writing-mode: vertical-rl; font-size: 18px; }
+
+/* Two facing pages: one tall arched plate and one text column. */
+html[data-collection="worlds"][data-layout="foil"] .hero {
+    grid-template-columns: minmax(0,42fr) minmax(0,51fr);
+    gap: 7%;
+}
+html[data-collection="worlds"][data-layout="foil"] .worlds-art {
+    grid-area: 1/1;
+    height: clamp(490px,48vw,650px);
+    border-radius: 50% 50% 2px 2px / 40% 40% 2px 2px;
+    outline: 1px solid var(--accent);
+    outline-offset: 8px;
+}
+html[data-collection="worlds"][data-layout="foil"] .name-cn { display: block; margin: 16px 0; }
+html[data-theme="world-sakura"] .hero .worlds-art { border-radius: 48% 48% 48% 48% / 43% 43% 43% 43%; }
+html[data-theme="world-sakura"] .worlds-art button { bottom: 22px; right: calc(50% - 19px); }
+html[data-theme="world-sakura"] .surname { color: var(--accent); }
+html[data-theme="world-sakura"] .name-cn { font-size: 26px; }
+html[data-theme="world-marina"] .surname { display: block; }
+
+/* Freestanding miniature scenes, optionally framed in an optical dial. */
+html[data-collection="worlds"]:is([data-layout="object"],[data-layout="dial"]) .hero {
+    grid-template-columns: minmax(0,47fr) minmax(0,52fr);
+    gap: 1%;
+}
+html[data-collection="worlds"]:is([data-layout="object"],[data-layout="dial"]) .worlds-art {
+    aspect-ratio: 1;
+    width: 100%;
+}
+html[data-collection="worlds"][data-layout="object"] .name-cn { display: inline-block; }
+html[data-theme="world-atelier"] .name { font-size: min(var(--size), 79px); }
+html[data-theme="world-atelier"] .surname { color: var(--accent); }
+html[data-theme="world-atelier"] .contact-link { font-weight: 660; }
+html[data-theme="world-volcano"] .name { line-height: .94; }
+html[data-theme="world-volcano"] .surname { color: var(--accent); }
+html[data-theme="world-volcano"] .hero .name-cn { display: block; margin: 16px 0 0; }
+html[data-theme="world-fort"] .name-cn { color: var(--accent); }
+html[data-collection="worlds"][data-layout="dial"] .worlds-art {
+    border-radius: 50%;
+    outline: 1px solid var(--border);
+    outline-offset: 11px;
+}
+html[data-collection="worlds"][data-layout="dial"] .worlds-art button { bottom: 18px; right: calc(50% - 19px); }
+html[data-collection="worlds"][data-layout="dial"] .name-cn { display: block; margin: 18px 0 4px; }
+html[data-theme="world-orbit"] .surname { color: var(--accent); display: block; }
+html[data-theme="world-orbit"] .block-title { font-size: clamp(1.15rem,2vw,1.55rem); }
+html[data-theme="world-galaxy"][data-layout="dial"] .hero { grid-template-columns: minmax(0,48fr) minmax(0,46fr); gap: 6%; }
+html[data-theme="world-galaxy"] .worlds-art { grid-area: 1/1; }
+
+/* Landscape print with a flush outer margin. */
+html[data-collection="worlds"][data-layout="sweep"] .hero {
+    grid-template-columns: minmax(0,2fr) minmax(0,1fr);
+    gap: 24px 3vw;
+    margin-top: 36px;
+}
+html[data-collection="worlds"][data-layout="sweep"] .role { text-align: right; margin: 0; }
+html[data-collection="worlds"][data-layout="sweep"] .worlds-art {
+    grid-area: 2/1/3/-1;
+    height: clamp(260px,24vw,370px);
+}
+html[data-collection="worlds"][data-layout="sweep"] :is(.bio,.contact) { margin-top: 0; }
+html[data-collection="worlds"][data-layout="sweep"] .contact { display: grid; grid-template-columns: 1fr 1fr; }
+html[data-theme="world-fjord"] .hero { --size: 5.8vw; }
+html[data-theme="world-fjord"] .worlds-art { border-radius: 12px; }
+html[data-theme="world-fjord"] .block-title { font-size: clamp(1.16rem,1.93vw,1.61rem); }
+html[data-theme="world-dunes"] .worlds-art { outline: 1px solid var(--accent); outline-offset: 5px; }
+html[data-theme="world-dunes"] .name-cn { writing-mode: vertical-rl; font-size: 16px; }
+
+/* Architectural sections and an edge-to-edge portrait panel. */
+html[data-collection="worlds"][data-layout="deck"] .hero {
+    margin: 0;
+    grid-template-columns: minmax(0,44fr) minmax(0,56fr);
+    align-items: stretch;
+    border-bottom: 1px solid var(--border);
+}
+html[data-collection="worlds"][data-layout="deck"] .hero-text {
+    padding: clamp(48px,6vw,100px) clamp(30px,5vw,90px);
+    align-self: center;
+}
+html[data-collection="worlds"][data-layout="deck"] .worlds-art { grid-area: 1/1; }
+html[data-collection="worlds"][data-layout="deck"] .content { border-top: none; }
+html[data-theme="world-vault"] .name { text-transform: uppercase; font-size: clamp(40px,6.25vw,90px); }
+html[data-theme="world-vault"] .surname { display: block; }
+html[data-theme="world-vault"] .name-cn { display: block; margin: 18px 0; }
+html[data-theme="world-tundra"] .name { line-height: 1.05; }
+html[data-theme="world-tundra"] .name-cn { display: block; margin: 16px 0 8px; }
+html[data-theme="world-tundra"] .block-title { font-size: clamp(1.18rem,1.9vw,1.6rem); }
+
+/* A picture clipped along a wide, asymmetric arch on the outer edge. */
+html[data-collection="worlds"][data-layout="tops"] .hero {
+    margin: 0 0 48px var(--inset);
+    grid-template-columns: minmax(0,46fr) minmax(0,50fr);
+    gap: 4%;
+    align-items: stretch;
+}
+html[data-collection="worlds"][data-layout="tops"] .hero-text { padding-block: clamp(58px,7.5vw,124px); }
+html[data-collection="worlds"][data-layout="tops"] .worlds-art { border-bottom-left-radius: 48% 35%; }
+html[data-theme="world-parade"] .surname { color: #c33643; }
+html[data-theme="world-parade"] .name-cn { display: block; margin: 16px 0; }
+html[data-theme="world-abyss"] .worlds-art { border-radius: 0; mask-image: linear-gradient(90deg,transparent,black 16%); }
+html[data-theme="world-abyss"] .name { color: #dffff4; }
+html[data-theme="world-abyss"] .surname { color: var(--accent); }
+html[data-theme="world-abyss"] .name-cn { display: block; margin-left: 0; }
+
+/* Lettering on the horizon of a night drive. */
+html[data-collection="worlds"][data-layout="race"] .name {
+    transform: skewX(-11deg);
+    text-transform: uppercase;
+    font-size: min(8.8vw,120px);
+    text-shadow: 0 4px #d23abb, 0 0 32px #e50b8c;
+}
+html[data-collection="worlds"][data-layout="race"] .role { color: #fff1ea; margin-top: 6px; text-shadow: 0 1px 3px #16002c, 0 0 9px #14002f; }
+html[data-collection="worlds"][data-layout="race"] .name-cn { vertical-align: top; color: #60fffe; }
+html[data-collection="worlds"]:is([data-layout="deck"],[data-layout="horizon"],[data-layout="sweep"],[data-layout="race"]) .content {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 44px 5vw;
+}
+html[data-collection="worlds"]:is([data-layout="deck"],[data-layout="horizon"],[data-layout="sweep"],[data-layout="race"]) .col { display: contents; }
+html[data-collection="worlds"]:is([data-layout="deck"],[data-layout="horizon"],[data-layout="sweep"],[data-layout="race"]) :is(#publications,#projects) { grid-column: 1/-1; }
+html[data-collection="worlds"] #publications { order: -1; }
+html[data-collection="worlds"]:is([data-layout="deck"],[data-layout="horizon"],[data-layout="sweep"],[data-layout="race"]) .entry-list {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 26px 5vw;
+}
+html[data-collection="worlds"]:is([data-layout="deck"],[data-layout="horizon"],[data-layout="sweep"],[data-layout="race"]) .entry + .entry { border-top: none; padding-top: 0; }
+@media (min-width: 801px) and (max-width: 1030px) {
+    html[data-collection="worlds"]:is([data-layout="foil"],[data-layout="tops"],[data-layout="object"],[data-layout="dial"],[data-layout="deck"]) .contact {
+        column-gap: 8px;
+        justify-content: space-between;
+    }
+    html[data-collection="worlds"]:is([data-layout="foil"],[data-layout="tops"],[data-layout="object"],[data-layout="dial"],[data-layout="deck"]) .contact-link {
+        font-size: .84rem;
+        flex-direction: column;
+        gap: .27rem;
+        padding-block: 6px;
+    }
+    html[data-collection="worlds"] .contact-link .icon { font-size: 1.25em; }
+    html[data-collection="worlds"][data-layout="sweep"] .contact { column-gap: 13px; }
+}
+@media (max-width: 800px) {
+    html[data-collection="worlds"] .hero:not([hidden]) {
+        margin: 0 0 34px;
+        grid-template-columns: minmax(0,1fr);
+        grid-template-rows: auto auto auto auto auto;
+        gap: 0;
+    }
+    html[data-collection="worlds"] .hero .hero-text { display: contents; }
+    html[data-collection="worlds"] .hero .name {
+        grid-area: 1/1;
+        text-align: center;
+        margin: 30px 5% 0;
+        font-size: min(calc(var(--size)*1.64),82px);
+    }
+    html[data-theme="world-delta"] .hero .role { margin-top: 12px; }
+    html[data-collection="worlds"] .hero .name-cn {
+        display: block;
+        margin: 10px 0 0;
+        writing-mode: horizontal-tb;
+        font-size: 17px;
+        line-height: 1.3;
+    }
+    html[data-collection="worlds"] .hero .surname { display: inline; }
+    html[data-collection="worlds"] .hero .role { text-align: center; margin: 12px 7% 0; grid-area: 2/1; }
+    html[data-collection="worlds"] .hero .worlds-art {
+        grid-area: 3/1;
+        margin: 20px auto 0;
+        width: 88%;
+        height: clamp(234px,69vw,410px);
+        aspect-ratio: auto;
+    }
+    html[data-collection="worlds"] .hero .bio {
+        grid-area: 4/1;
+        margin: 22px 6% 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    html[data-collection="worlds"] .hero .bio p + p { margin: 0; }
+    html[data-collection="worlds"] .hero .contact {
+        grid-area: 5/1;
+        margin: 16px 6% 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 0;
+    }
+    html[data-collection="worlds"] .hero .contact-link { flex-direction: column; padding: 9px 0; font-size: .8rem; min-height: 54px; }
+    html[data-collection="worlds"] .hero .contact-link .icon { font-size: 1.37em; }
+    html[data-collection="worlds"]:is([data-layout="dial"],[data-layout="object"]) .hero .worlds-art {
+        width: min(85vw,360px);
+        height: min(85vw,360px);
+        margin-top: 26px;
+    }
+    html[data-collection="worlds"][data-layout="foil"] .hero .worlds-art { margin-top: 28px; border-radius: 49% 49% 0 0 / 40% 40% 0 0; }
+    html[data-collection="worlds"]:is([data-layout="tops"],[data-layout="deck"]) .hero .worlds-art { width: 100%; }
+    html[data-collection="worlds"][data-layout="tops"] .hero .worlds-art { mask-image: none; }
+    html[data-collection="worlds"]:is([data-layout="horizon"],[data-layout="race"],[data-layout="poster"]) .hero .worlds-art {
+        width: 100%;
+        margin: 0;
+        height: clamp(360px,78vw,510px);
+        grid-area: 1/1/4/2;
+    }
+    html[data-collection="worlds"]:is([data-layout="horizon"],[data-layout="race"]) .hero:not([hidden]) { grid-template-rows: auto auto 1fr auto auto; }
+    html[data-collection="worlds"][data-layout="poster"] .hero:not([hidden]) { grid-template-rows: 1fr auto auto auto auto; }
+    html[data-collection="worlds"][data-layout="poster"] .hero .name { grid-area: 2/1; text-align: left; margin: 0 6%; }
+    html[data-collection="worlds"][data-layout="poster"] .hero .role { grid-area: 3/1; text-align: left; margin: 12px 18% 0 6%; }
+    html[data-theme="world-tokyo"] .hero .name { font-size: min(11vw,80px); }
+    html[data-theme="world-redwood"] .hero .name { font-size: min(10vw,76px); }
+    html[data-collection="worlds"][data-layout="poster"] .hero .name-cn { display: inline-block; margin-left: 10px; }
+    html[data-theme="world-circuit"] .hero .name { font-size: min(11vw,80px); }
+    html[data-collection="worlds"] .hero .worlds-art button { width: 36px; height: 36px; }
+    html[data-collection="worlds"] .page .content { grid-template-columns: minmax(0,1fr); row-gap: 36px; }
+    html[data-collection="worlds"] .page .content .col { display: contents; }
+    html[data-collection="worlds"] .page .content .entry-list { grid-template-columns: 1fr; gap: 22px; }
+    html[data-collection="worlds"] .page .content .entry + .entry { border-top: 1px solid var(--border); padding-top: 22px; }
+    html[data-collection="worlds"] .content #honors { order: 1; }
+}
+@media print {
+    html[data-collection="worlds"] .hero .worlds-art { display: none; }
+}
+/* Past the illustration, the heading marks come from the same landscape.
+   Each family has its own reading order, margins and link treatment. */
+html[data-collection="worlds"] .block-title {
+    display: flex;
+    align-items: center;
+    gap: .52em;
+    text-wrap: balance;
+}
+html[data-collection="worlds"] .block-title::before {
+    content: "";
+    flex: none;
+    width: 1em;
+    height: 1em;
+    background: var(--accent);
+    clip-path: var(--crest);
+}
+html[data-collection="worlds"] .entry-links .link { font-weight: 590; }
+html[data-collection="worlds"] .entry :is(.entry-main,.link) { text-decoration-color: var(--accent); }
+html[data-collection="worlds"] .entry:is(:hover,:focus-within) .entry-title { color: var(--accent); }
+html[data-collection="worlds"] .news-date { font-variant-numeric: tabular-nums; }
+html[data-collection="worlds"] .entry-badge { text-wrap: pretty; }
+html[data-collection="worlds"] .entry-main { hyphens: manual; }
+html[data-collection="worlds"] .entry-title,
+html[data-collection="worlds"] .entry-desc { text-wrap: pretty; }
+html[data-collection="worlds"] .block { scroll-margin-top: 20px; min-width: 0; }
+html[data-collection="worlds"] .entry { min-width: 0; }
+
+/* Panorama: two reports, then a chronological strip and a field of work. */
+html[data-theme="world-alpine"] {
+    --crest: polygon(0 90%,37% 16%,51% 48%,68% 25%,100% 90%,72% 90%,66% 69%,53% 89%,37% 51%,20% 90%);
+}
+html[data-theme="world-windmill"] {
+    --crest: polygon(49% 50%,9% 29%,27% 5%,50% 48%,71% 9%,95% 27%,52% 50%,91% 71%,73% 95%,50% 52%,29% 91%,5% 73%);
+}
+html[data-theme="world-delta"] .block-title::before {
+    width: 1.38em;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 30'%3E%3Cpath d='M0 10q10-10 21-2t21-2M0 20q10-10 21-2t21-2' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+html[data-collection="worlds"][data-layout="horizon"] .content { gap: 42px; }
+html[data-collection="worlds"][data-layout="horizon"] .block { grid-column: 1/-1; }
+html[data-collection="worlds"][data-layout="horizon"] .entry-list { gap: 24px; }
+html[data-collection="worlds"][data-layout="horizon"] .block .entry {
+    padding: clamp(20px,2vw,30px);
+    background: color-mix(in srgb, var(--bg), white 52%);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    grid-template-rows: auto auto;
+}
+html[data-collection="worlds"][data-layout="horizon"] .news-list { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; }
+html[data-collection="worlds"][data-layout="horizon"] .news-item {
+    position: relative;
+    align-content: start;
+    padding: 20px clamp(15px,2vw,28px) 0 0;
+    border-top: 1px solid var(--border);
+}
+html[data-collection="worlds"][data-layout="horizon"] .news-item::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    position: absolute;
+    top: -5px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+html[data-collection="worlds"][data-layout="horizon"] .honor-list { display: flex; flex-wrap: wrap; gap: 10px 42px; }
+html[data-theme="world-alpine"] .page .content .block .entry { border-radius: 0; border-top: 3px solid var(--accent); }
+html[data-theme="world-alpine"] .block-title { text-transform: uppercase; font-size: clamp(1.17rem,2.36vw,2rem); }
+html[data-theme="world-windmill"] .content .block .entry {
+    background: #fffaf2;
+    border-inline: none;
+    border-top: 5px solid transparent;
+    border-radius: 0;
+    border-image: linear-gradient(90deg,#e47143 30%,#eeac49 30% 54%,#c63853 54% 76%,#48804d 76%) 1;
+}
+html[data-theme="world-delta"] .content .block .entry { border: none; border-radius: 30px 4px; }
+
+/* Foil prints: a left-hand news column and ruled publication pages. */
+html[data-collection="worlds"][data-layout="foil"] .content {
+    grid-template-columns: minmax(260px,1fr) minmax(0,2.15fr);
+    border-top: 4px double var(--accent);
+}
+html[data-collection="worlds"][data-layout="foil"] .col-main { order: 0; }
+html[data-collection="worlds"][data-layout="foil"] .block-title { font-size: clamp(1.8rem,3vw,2.85rem); }
+html[data-collection="worlds"][data-layout="foil"] .entry-title {
+    font: var(--w) clamp(1.48rem,2.1vw,2rem)/1.24 var(--font-display);
+    letter-spacing: -.029em;
+}
+html[data-collection="worlds"][data-layout="foil"] .news-list { gap: 1.3rem; }
+html[data-collection="worlds"][data-layout="foil"] .link:not(.is-disabled) span { border-bottom: 1px solid var(--accent); }
+html[data-theme="world-marina"] .block-title::before {
+    width: .7em;
+    height: .88em;
+    border-radius: 100% 100% 0 0 / 67% 67% 0 0;
+    background: linear-gradient(180deg,var(--accent) 27%,transparent 27% 38%,var(--accent) 38% 60%,transparent 60% 71%,var(--accent) 71%);
+}
+html[data-theme="world-sakura"] {
+    --crest: polygon(50% 39%,68% 5%,89% 17%,72% 48%,100% 61%,88% 84%,59% 70%,51% 99%,25% 91%,34% 61%,3% 65%,0 37%,34% 40%,22% 10%,46% 0);
+}
+html[data-theme="world-sakura"] .block-title::before { background: #dc6684; }
+html[data-theme="world-sakura"] .entry-badge { border: 1px solid; padding: 4px 8px; letter-spacing: .035em; }
+
+/* Night scenes: a navigation rail, section titles and a continuous list. */
+html[data-collection="worlds"][data-layout="poster"] .section-nav {
+    display: flex;
+    justify-content: flex-start;
+    gap: clamp(19px,4vw,60px);
+    margin-inline: var(--inset);
+    border-block: 1px solid var(--border);
+}
+html[data-collection="worlds"][data-layout="poster"] .section-nav a {
+    padding-block: 16px 14px;
+    font-size: .95rem;
+    font-weight: 580;
+    border-bottom: 2px solid transparent;
+}
+html[data-collection="worlds"][data-layout="poster"] .section-nav a:is([aria-current],:hover,:focus-visible) {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+html[data-collection="worlds"][data-layout="poster"] .content {
+    grid-template-columns: minmax(0,1fr);
+    row-gap: 42px;
+    border: 0;
+}
+html[data-collection="worlds"][data-layout="poster"] .col { display: contents; }
+html[data-collection="worlds"][data-layout="poster"] .block {
+    display: grid;
+    grid-template-columns: minmax(0, 28fr) minmax(0, 66fr);
+    gap: 6%;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 36px;
+}
+html[data-collection="worlds"][data-layout="poster"] .block-title { align-self: start; margin-bottom: 0; }
+html[data-collection="worlds"][data-layout="poster"] .news-item { grid-template-columns: 104px 1fr; }
+html[data-collection="worlds"][data-layout="poster"] .news-date { padding-top: 3px; }
+html[data-theme="world-tokyo"] .block-title { text-transform: uppercase; font-size: clamp(1.7rem,3.35vw,3rem); line-height: .97; }
+html[data-theme="world-tokyo"] .block-title::before {
+    width: .3em;
+    height: 1.59em;
+    background: linear-gradient(180deg,#ff5a97 49%,transparent 49% 56%,#6be9ff 56%);
+    box-shadow: 0 0 17px #ff4eab75;
+}
+html[data-theme="world-tokyo"] .entry-badge { font-family: var(--font-mono); font-weight: 500; }
+html[data-theme="world-boreal"] .block-title::before {
+    width: .24em;
+    height: 1.42em;
+    background: linear-gradient(0deg,#0b6c7a,#79efc7 60%,#e3ff9e);
+    box-shadow: 0 0 28px #35dc9da1;
+    border-radius: 100%;
+    rotate: 31deg;
+}
+html[data-theme="world-boreal"] .entry-list { padding-inline-start: 24px; border-inline-start: 1px solid var(--border); }
+html[data-theme="world-redwood"] {
+    --crest: polygon(50% 0,78% 42%,63% 42%,94% 72%,64% 72%,100% 95%,0 95%,35% 72%,7% 72%,37% 42%,22% 42%);
+}
+html[data-theme="world-redwood"] .entry-title { font-family: "Zilla Slab",serif; font-size: 1.52rem; }
+
+/* Miniatures: the change in depth is repeated on project cards and links. */
+html[data-collection="worlds"][data-layout="object"] .content { gap: 4vw; border: 0; padding-top: 0; }
+html[data-collection="worlds"][data-layout="object"] .col { gap: 38px; }
+html[data-collection="worlds"][data-layout="object"] .entry-list { counter-reset: entry; }
+html[data-collection="worlds"][data-layout="object"] .entry {
+    position: relative;
+    padding: 22px 26px;
+    counter-increment: entry;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+html[data-collection="worlds"][data-layout="object"] .entry::before {
+    content: counter(entry,decimal-leading-zero);
+    position: absolute;
+    top: 19px;
+    right: 23px;
+    font: 400 .91rem/1.4 var(--font-mono);
+    color: var(--accent);
+}
+html[data-collection="worlds"][data-layout="object"] .entry-badge { margin-inline-end: 42px; }
+html[data-collection="worlds"][data-layout="object"] .news-item {
+    padding: 0 0 14px 18px;
+    border-left: 2px solid var(--accent);
+    position: relative;
+}
+html[data-collection="worlds"][data-layout="object"] .news-list { gap: 0; }
+html[data-theme="world-atelier"] .page .content .entry {
+    background: #fffdf3;
+    border: 2px solid #191b22;
+    box-shadow: 5px 5px #191b22;
+    border-radius: 0;
+}
+html[data-theme="world-atelier"] .block-title { font-size: clamp(1.2rem,2.05vw,1.8rem); }
+html[data-theme="world-atelier"] .block-title::before {
+    width: .78em;
+    height: .78em;
+    background: conic-gradient(#f43120 0 25%,#1f4dbb 25% 50%,#ffd439 50% 75%,#191b22 75%);
+}
+html[data-theme="world-volcano"] {
+    --crest: polygon(52% 0,74% 31%,56% 36%,100% 98%,64% 91%,43% 65%,4% 97%,34% 33%,18% 24%);
+}
+html[data-theme="world-volcano"] .block-title { font-size: clamp(2rem,3.7vw,3.25rem); }
+html[data-theme="world-volcano"] .block-title::before { background: linear-gradient(#ffd26d,#fc4424); width: .67em; }
+html[data-theme="world-volcano"] .page .content .entry { border-left: 3px solid var(--accent); box-shadow: inset 28px 0 45px -35px #ed612486; }
+html[data-theme="world-fort"] {
+    --crest: polygon(0 18%,20% 18%,20% 39%,36% 39%,36% 18%,64% 18%,64% 39%,80% 39%,80% 18%,100% 18%,100% 57%,90% 57%,90% 100%,10% 100%,10% 57%,0 57%);
+}
+html[data-theme="world-fort"] .page .content .entry { border-radius: 12px; box-shadow: 0 8px 0 #cdd2ef; background: #fbfaff; }
+
+/* Dial: a radial mark, illuminated timeline and a sidebar of dated news. */
+html[data-collection="worlds"][data-layout="dial"] .content { grid-template-columns: minmax(250px,1fr) minmax(0,2fr); }
+html[data-collection="worlds"][data-layout="dial"] .col-main { order: 0; }
+html[data-collection="worlds"][data-layout="dial"] .entry-list { gap: 0; }
+html[data-collection="worlds"][data-layout="dial"] .entry {
+    position: relative;
+    padding: 0 0 30px 24px;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+}
+html[data-collection="worlds"][data-layout="dial"] .entry::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: -6px;
+    height: 11px;
+    width: 11px;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+}
+html[data-collection="worlds"][data-layout="dial"] .entry:is(:hover,:focus-within)::before {
+    background: var(--accent);
+    box-shadow: 0 0 17px var(--accent);
+}
+html[data-collection="worlds"][data-layout="dial"] .block-title::before {
+    background: repeating-radial-gradient(circle,transparent 0 17%,var(--accent) 18% 23%);
+    border-radius: 50%;
+}
+html[data-theme="world-orbit"] .content .block-title::before {
+    background: conic-gradient(from 90deg,#ff43a5,#00d4ff,#fc8bff,#ff43a5);
+    clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);
+    border-radius: 0;
+}
+html[data-theme="world-galaxy"] .content .block-title::before { transform: rotate(-26deg) scaleY(.52); }
+html[data-theme="world-orbit"] .entry-badge { color: var(--accent-2); }
+html[data-theme="world-galaxy"] .entry-list { padding-left: 5px; }
+
+/* Landscape prints: align the section names on small registration rules. */
+html[data-collection="worlds"][data-layout="sweep"] .block-title {
+    justify-content: center;
+    text-align: center;
+    font-size: clamp(1.65rem,3.02vw,2.8rem);
+}
+html[data-collection="worlds"][data-layout="sweep"] .block-title::before,
+html[data-collection="worlds"][data-layout="sweep"] .block-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+html[data-collection="worlds"][data-layout="sweep"] .entry-list { gap: 28px 6vw; }
+html[data-collection="worlds"][data-layout="sweep"] .entry { position: relative; }
+html[data-collection="worlds"][data-layout="sweep"] .entry:nth-child(2n+1)::after {
+    position: absolute;
+    content: "";
+    right: -3vw;
+    height: 100%;
+    border-right: 1px solid var(--border);
+}
+html[data-theme="world-fjord"] .content .block-title { font-size: clamp(1.13rem,2.06vw,1.64rem); }
+html[data-theme="world-fjord"] .entry-badge {
+    background: #c9ecf6;
+    padding: 5px 15px;
+    clip-path: polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);
+}
+html[data-theme="world-dunes"] .entry-title {
+    font: 400 clamp(1.49rem,2.3vw,1.88rem)/1.22 var(--font-display);
+    letter-spacing: -.024em;
+}
+html[data-theme="world-dunes"] .content .block-title::before,
+html[data-theme="world-dunes"] .content .block-title::after {
+    height: 3px;
+    border-block: 1px solid var(--accent);
+    background: none;
+}
+
+/* Architecture: one measured grid, with an independent margin for metadata. */
+html[data-collection="worlds"][data-layout="deck"] .content { padding-top: 0; gap: 0; }
+html[data-collection="worlds"][data-layout="deck"] .block { padding: 36px 0; border-bottom: 1px solid var(--border); }
+html[data-collection="worlds"][data-layout="deck"] .entry-list { grid-template-columns: 1fr; }
+html[data-collection="worlds"][data-layout="deck"] .entry {
+    grid-template-columns: minmax(140px,.85fr) minmax(0,3fr) minmax(150px,1fr);
+    gap: 6px 3vw;
+}
+html[data-collection="worlds"][data-layout="deck"] .entry + .entry { border-top: 1px solid var(--border); padding-top: 26px; }
+html[data-collection="worlds"][data-layout="deck"] .entry-badge { grid-area: 1/1; padding-top: .32em; }
+html[data-collection="worlds"][data-layout="deck"] .entry :is(.entry-title,.entry-desc,.entry-authors) { grid-column: 2; }
+html[data-collection="worlds"][data-layout="deck"] .entry-links { grid-area: 1/3/5; align-self: start; justify-content: flex-end; margin: -8px 0 0; }
+html[data-collection="worlds"][data-layout="deck"] #news { padding-right: 5vw; }
+html[data-theme="world-vault"] .block-title { font-size: clamp(1.95rem,3.4vw,3rem); }
+html[data-theme="world-vault"] .block-title::before {
+    width: .62em;
+    height: .83em;
+    border: 3px double var(--accent);
+    border-bottom: 0;
+    border-radius: 100px 100px 0 0;
+    background: none;
+}
+html[data-theme="world-tundra"] .block-title::before {
+    border-radius: 50%;
+    background: conic-gradient(from 21deg,#ffbc55,transparent 25%),repeating-radial-gradient(#ffbc5554 0 8%,transparent 9% 18%);
+    border: 1px solid var(--accent);
+}
+html[data-theme="world-tundra"] .entry-badge { font-family: var(--font-mono); font-weight: 400; letter-spacing: .03em; }
+
+/* Air and water: spacious columns and floating action links. */
+html[data-collection="worlds"][data-layout="tops"] .content {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    border: 0;
+    padding-top: 0;
+    gap: 38px 6vw;
+}
+html[data-collection="worlds"][data-layout="tops"] .col { display: contents; }
+html[data-collection="worlds"][data-layout="tops"] :is(#news,#honors) { order: 1; }
+html[data-collection="worlds"][data-layout="tops"] .block-title { border-top: 1px solid var(--border); padding-top: 28px; }
+html[data-collection="worlds"][data-layout="tops"] .block-title::before {
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 33% 24%,white,var(--accent) 26%,var(--accent-2));
+    height: .83em;
+    width: .83em;
+}
+html[data-collection="worlds"][data-layout="tops"] :is(#publications,#projects) { grid-column: 1/-1; }
+html[data-collection="worlds"][data-layout="tops"] .entry-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 6vw; }
+html[data-collection="worlds"][data-layout="tops"] .entry + .entry { border: 0; padding: 0; }
+html[data-collection="worlds"][data-layout="tops"] .entry-links { gap: 8px; }
+html[data-collection="worlds"][data-layout="tops"] .link {
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 0 15px;
+    min-height: 38px;
+    font-size: .85rem;
+}
+html[data-collection="worlds"][data-layout="tops"] a.link:is(:hover,:focus-visible) { border-color: var(--accent); }
+html[data-theme="world-abyss"] .block-title { font-size: clamp(2rem,3.5vw,3.2rem); }
+html[data-theme="world-abyss"] .block-title::before { box-shadow: 0 0 21px #23eeda66; width: .55em; height: .55em; }
+html[data-theme="world-parade"] .block-title::before { background: repeating-conic-gradient(#fe6545 0 35deg,#ffc253 36deg 74deg); }
+html[data-theme="world-parade"] .entry-title { font-family: var(--font-display); font-weight: 670; }
+
+/* Outrun: diagonal edges and light trails. */
+html[data-collection="worlds"][data-layout="race"] .block-title {
+    font-size: clamp(1.7rem,3vw,2.7rem);
+    text-transform: uppercase;
+    transform: skewX(-9deg);
+}
+html[data-collection="worlds"][data-layout="race"] .block-title::before {
+    background: repeating-linear-gradient(90deg,#ff5ece 0 18%,transparent 18% 33%);
+    transform: skewX(-22deg);
+    height: .63em;
+}
+html[data-collection="worlds"][data-layout="race"] .block-title::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg,#ec47bd,transparent);
+    box-shadow: 0 0 12px #df2b886a;
+}
+html[data-collection="worlds"][data-layout="race"] .entry-badge { color: var(--accent-2); }
+html[data-collection="worlds"][data-layout="race"] .entry { border-left: 2px solid #64348d; padding-left: 20px; }
+html[data-collection="worlds"][data-layout="race"] .entry:is(:hover,:focus-within) { border-left-color: var(--accent-2); }
+
+@media (min-width: 1040px) {
+    html[data-collection="worlds"][data-layout="horizon"] #projects .entry-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    html[data-collection="worlds"][data-layout="tops"] #projects .entry-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    html[data-collection="worlds"][data-layout="poster"] .block-title { position: sticky; top: 22px; }
+}
+@media (max-width: 800px) {
+    html[data-collection="worlds"] .page .content { grid-template-columns: minmax(0,1fr); gap: 36px; }
+    html[data-collection="worlds"][data-layout="horizon"] .news-list { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+    html[data-collection="worlds"][data-layout="poster"] .content .block { display: block; padding-bottom: 28px; }
+    html[data-collection="worlds"][data-layout="poster"] .block-title { margin-bottom: 24px; }
+    html[data-collection="worlds"][data-layout="poster"] .section-nav { justify-content: space-between; gap: 4px; }
+    html[data-collection="worlds"][data-layout="poster"] .section-nav a { font-size: .81rem; }
+    html[data-collection="worlds"][data-layout="poster"] .news-item { grid-template-columns: 1fr; }
+    html[data-collection="worlds"][data-layout="deck"] .page .content .block { padding: 0; border: none; }
+    html[data-collection="worlds"][data-layout="deck"] .page .content { padding-top: 32px; }
+    html[data-collection="worlds"][data-layout="deck"] .entry { display: flex; flex-direction: column; }
+    html[data-collection="worlds"][data-layout="deck"] .entry-links { margin-top: 0; justify-content: flex-start; }
+    html[data-collection="worlds"][data-layout="sweep"] .entry:nth-child(2n+1)::after { display: none; }
+    html[data-collection="worlds"][data-layout="tops"] .content .block-title { margin-bottom: 18px; }
+    html[data-collection="worlds"][data-layout="dial"] .page .content .entry + .entry { border-top: none; padding-top: 0; }
+    html[data-collection="worlds"][data-layout="dial"] .page .content .entry-list { gap: 0; }
+    html[data-collection="worlds"] .content .block-title::before { max-width: 1em; }
+    html[data-collection="worlds"] .page .content .entry-links { gap: 0 12px; }
+    html[data-collection="worlds"][data-layout="tops"] .page .content .entry-links { gap: 8px; }
+}
+@media (max-width: 490px) {
+    html[data-collection="worlds"][data-layout="horizon"] .news-list { grid-template-columns: 1fr; }
+    html[data-collection="worlds"][data-layout="object"] .page .content .entry { padding-inline: 15px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html[data-collection="worlds"] .content :is(.link,.entry-title,.entry) {
+        transition: color .2s ease, border-color .24s ease, translate .3s ease, box-shadow .3s ease;
+    }
+    html[data-collection="worlds"] .block-title::before { transition: rotate .5s ease; }
+    html[data-collection="worlds"] .entry a.link:is(:hover,:focus-visible) { translate: 0 -2px; }
+    html[data-collection="worlds"]:is([data-layout="horizon"],[data-layout="object"]) .entry:is(:hover,:focus-within) {
+        translate: 0 -4px;
+        box-shadow: 0 10px 18px color-mix(in srgb,var(--fg) 10%,transparent);
+    }
+    html[data-collection="worlds"]:is([data-layout="poster"],[data-layout="foil"],[data-layout="race"]) .entry:is(:hover,:focus-within) { translate: 4px 0; }
+    html[data-collection="worlds"]:is([data-layout="dial"],[data-theme="world-sakura"],[data-theme="world-windmill"],[data-theme="world-tundra"],[data-theme="world-parade"]) .block:hover .block-title::before { rotate: 110deg; }
+}

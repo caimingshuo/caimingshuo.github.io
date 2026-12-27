@@ -1,0 +1,228 @@
+/* Orrery · planetarium */
+[data-theme="orrery"] {
+    --bg: #0b0b11;
+    --fg: #fff7ed;
+    --muted: #bebac0;
+    --accent: #ffbe82;
+    --accent-2: #c7bbff;
+    --surface: #1b1922;
+    --border: #ecd5c235;
+    --radius: 4px;
+    --font-body: "Outfit", system-ui, "PingFang SC", sans-serif;
+    --font-display: "Orbitron", system-ui, sans-serif;
+    --font-mono: "Space Mono", monospace;
+    --page-width: 1150px;
+    --edge: max(6%, (100% - var(--page-width))/2);
+    --reveal: '.entry';
+    color-scheme: dark;
+}
+html[data-theme="orrery"] .page {
+    max-width: none;
+    gap: 0;
+    padding: 0;
+    grid-template-columns: minmax(0,1fr);
+}
+html[data-theme="orrery"] .hero {
+    grid-template-columns: minmax(0,1fr);
+    gap: 0;
+    padding: 32px 0 48px;
+    position: relative;
+    isolation: isolate;
+}
+html[data-theme="orrery"] .hero-text { display: contents; }
+html[data-theme="orrery"] .name {
+    font: 580 clamp(24px, 6.85vw, 110px)/1.12 var(--font-display);
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: .107em;
+    padding-left: .107em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: .46em;
+    color: #fff2db;
+}
+html[data-theme="orrery"] .name-cn {
+    order: -1;
+    margin: 0 0 14px;
+    flex-basis: 100%;
+    font-size: 17px;
+    line-height: 1.45;
+    letter-spacing: .55em;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+html[data-theme="orrery"] .name-cn::before,
+html[data-theme="orrery"] .name-cn::after {
+    content: "";
+    height: 1px;
+    width: 84px;
+    background: linear-gradient(90deg, transparent, #ffbe82a3);
+}
+html[data-theme="orrery"] .name-cn::after { rotate: 180deg; }
+html[data-theme="orrery"] .role {
+    text-align: center;
+    margin: 16px 6% 0;
+    font: 400 clamp(.82rem, 1.18vw, 1.03rem)/1.6 var(--font-mono);
+    color: #f6e0cd;
+    letter-spacing: .07em;
+    text-wrap: balance;
+}
+html[data-theme="orrery"] .orrery-art {
+    grid-row: 3;
+    height: clamp(350px, 31vw, 520px);
+    width: 100%;
+}
+html[data-theme="orrery"] .orbit-sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: -1;
+    pointer-events: none;
+    mask-image: linear-gradient(black 76%, transparent);
+}
+html[data-theme="orrery"] .orbit-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100%;
+}
+html[data-theme="orrery"] .orbit-world {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    display: block;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    outline-offset: -3px;
+}
+html[data-theme="orrery"] .orbit-world:active { cursor: grabbing; }
+html[data-theme="orrery"] .orbit-world:focus-visible { outline: 2px solid var(--accent); }
+html[data-theme="orrery"] .orbit-controls,
+html[data-theme="orrery"] .orbit-guide {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: absolute;
+    bottom: 16px;
+    font: 400 .78rem/1.4 var(--font-mono);
+    color: #e5cfbf;
+    text-shadow: 0 1px 4px var(--bg);
+}
+html[data-theme="orrery"] .orbit-controls { right: var(--edge); }
+html[data-theme="orrery"] .orbit-guide { left: var(--edge); pointer-events: none; min-height: 44px; }
+html[data-theme="orrery"] .orbit-controls button {
+    color: var(--fg);
+    border: none;
+    background: none;
+    font: inherit;
+    text-shadow: inherit;
+    padding: 0;
+    min-height: 44px;
+    cursor: pointer;
+}
+html[data-theme="orrery"] .orbit-controls button:is(:hover,:focus-visible) { color: var(--accent); }
+html[data-theme="orrery"] .contact {
+    grid-row: 4;
+    margin: 0 var(--edge) 32px;
+    padding: 8px 0;
+    justify-content: center;
+    gap: 0 clamp(22px, 3.7vw, 60px);
+    border-block: 1px solid var(--border);
+}
+html[data-theme="orrery"] .page a { text-decoration: none; color: inherit; }
+html[data-theme="orrery"] .page a:is(:hover,:focus-visible) { color: var(--accent); }
+html[data-theme="orrery"] :is(.contact-link, .link) {
+    font: 450 .96rem/1.4 var(--font-body);
+    min-height: 44px;
+    gap: .55em;
+}
+html[data-theme="orrery"] :is(.contact-link, .link) .icon { color: var(--accent); font-size: 1.09em; stroke-width: 1.7; }
+html[data-theme="orrery"] .bio {
+    margin: 0 var(--edge);
+    grid-row: 5;
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    column-gap: clamp(32px, 5vw, 84px);
+    color: #d1cbd0;
+    font: 350 clamp(1.04rem, 1.37vw, 1.2rem)/1.56 var(--font-body);
+}
+html[data-theme="orrery"] .bio p + p { margin: 0; }
+html[data-theme="orrery"] .page strong { font-weight: 540; color: var(--fg); }
+html[data-theme="orrery"] .mark { color: var(--accent); }
+html[data-theme="orrery"] .content {
+    margin: 0 var(--edge);
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 52px 5vw;
+}
+html[data-theme="orrery"] .block { border-top: 1px solid var(--border); padding-top: 28px; }
+html[data-theme="orrery"] .block-title {
+    margin-bottom: 28px;
+    font: 560 clamp(1.09rem, 1.65vw, 1.5rem)/1.4 var(--font-display);
+    letter-spacing: .045em;
+    text-transform: uppercase;
+}
+html[data-theme="orrery"] :is(#publications, #projects) { grid-column: 1/-1; }
+html[data-theme="orrery"] #publications { order: -1; }
+html[data-theme="orrery"] .entry-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px 5vw; }
+html[data-theme="orrery"] .entry { align-content: start; gap: .5rem; }
+html[data-theme="orrery"] :is(.entry-badge, .news-date) {
+    font: 400 .82rem/1.5 var(--font-mono);
+    color: var(--accent);
+    background: none;
+    padding: 0;
+}
+html[data-theme="orrery"] .entry-badge.is-highlight { color: var(--accent-2); }
+html[data-theme="orrery"] .entry-title {
+    font-size: clamp(1.3rem, 1.72vw, 1.58rem);
+    font-weight: 510;
+    line-height: 1.23;
+    letter-spacing: -.018em;
+    text-wrap: pretty;
+}
+html[data-theme="orrery"] .entry-links { gap: 0 1.34rem; margin: 0; }
+html[data-theme="orrery"] :is(.link.is-disabled, .link.is-disabled .icon) { color: #a09aa7; }
+html[data-theme="orrery"] :is(.news-list, .honor-list) { color: #d1cbd0; gap: .85rem; }
+html[data-theme="orrery"] .news-date { padding-top: .18rem; }
+html[data-theme="orrery"] .news-item { gap: 1rem; }
+html[data-theme="orrery"] .honor-list li::marker { color: var(--accent); }
+html[data-theme="orrery"] .site-footer {
+    margin: 56px var(--edge) 0;
+    padding: 32px 0 90px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .94rem;
+}
+@media (max-width: 1080px) {
+    html[data-theme="orrery"] .orbit-guide,
+    html[data-theme="orrery"] .orbit-controls { bottom: 3px; gap: 14px; font-size: .75rem; }
+}
+@media (max-width: 800px) {
+    html[data-theme="orrery"] .hero { padding: 24px 0 36px; }
+    html[data-theme="orrery"] .name { font-size: 8.1vw; letter-spacing: .056em; padding-left: .056em; }
+    html[data-theme="orrery"] .name-cn { font-size: 15px; }
+    html[data-theme="orrery"] .role { font-size: .8rem; letter-spacing: .02em; margin-top: 13px; }
+    html[data-theme="orrery"] .orrery-art { height: clamp(240px, 55vw, 380px); }
+    html[data-theme="orrery"] .contact { justify-content: space-between; gap: 0; margin-bottom: 22px; }
+    html[data-theme="orrery"] .bio { grid-template-columns: 1fr; gap: 14px; }
+    html[data-theme="orrery"] .content { grid-template-columns: minmax(0,1fr); row-gap: 34px; }
+    html[data-theme="orrery"] .entry-list { grid-template-columns: minmax(0,1fr); gap: 23px; }
+    html[data-theme="orrery"] .block { padding-top: 22px; }
+    html[data-theme="orrery"] .block-title { margin-bottom: 22px; }
+}
+@media (max-width: 540px) {
+    html[data-theme="orrery"] .contact-link { font-size: .8rem; flex-direction: column; gap: .38em; min-height: 54px; justify-content: center; }
+    html[data-theme="orrery"] .contact-link .icon { font-size: 1.45em; }
+    html[data-theme="orrery"] .entry-links { gap: 0 1rem; }
+}
+@media print {
+    html[data-theme="orrery"] .orrery-art { display: none; }
+}

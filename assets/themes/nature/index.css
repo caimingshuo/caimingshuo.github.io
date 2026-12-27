@@ -1,0 +1,1077 @@
+/* A collection of natural history plates. Palette, type and engraved labels. */
+html[data-collection="nature"][data-theme="nat-morpho"] {
+    --bg: #08172b; --fg: #e9f9fc; --accent: #81dfff; --wash: #164288;
+    --font-display: "DM Serif Display", Georgia, serif; --font-body: "Manrope", "PingFang SC", sans-serif;
+    --heading: italic 400; --scale: 6.78vw; --specimen: "Blue morpho"; --plate: "01";
+    --still: url("morpho.webp"); color-scheme: dark;
+}
+html[data-collection="nature"][data-theme="nat-koi"] {
+    --bg: #fffcf4; --fg: #28282c; --accent: #a7341c; --wash: #ffd2ba;
+    --font-display: "Newsreader", Georgia, serif; --font-body: "Onest", "PingFang SC", sans-serif;
+    --heading: 470; --scale: 7.25vw; --specimen: "Koi"; --plate: "02";
+    --still: url("koi.webp"); color-scheme: light;
+}
+html[data-collection="nature"][data-theme="nat-nautilus"] {
+    --bg: #f2eada; --fg: #382522; --accent: #8a3c25; --wash: #f8e3bb;
+    --font-display: "EB Garamond", Georgia, serif; --font-body: "Hanken Grotesk", "PingFang SC", sans-serif;
+    --heading: 500; --scale: 7.7vw; --specimen: "Nautilus"; --plate: "03";
+    --still: url("nautilus.webp"); color-scheme: light;
+}
+html[data-collection="nature"][data-theme="nat-jelly"] {
+    --bg: #090d2a; --fg: #f4f5ff; --accent: #f4bcf7; --wash: #224485;
+    --font-display: "Space Grotesk", sans-serif; --font-body: "Inter", "PingFang SC", sans-serif;
+    --heading: 540; --scale: 6.4vw; --specimen: "Moon jelly"; --plate: "04";
+    --still: url("jelly.webp"); color-scheme: dark;
+}
+html[data-collection="nature"][data-theme="nat-crane"] {
+    --bg: #fff7df; --fg: #4b201a; --accent: #b02d0c; --wash: #ffd368;
+    --font-display: "Bebas Neue", sans-serif; --font-body: "Geist", "PingFang SC", sans-serif;
+    --heading: 400; --scale: 10vw; --specimen: "Paper crane"; --plate: "05";
+    --still: url("crane.webp"); color-scheme: light;
+}
+html[data-collection="nature"][data-theme="nat-fern"] {
+    --bg: #f3f1d9; --fg: #174537; --accent: #45601d; --wash: #dce8b8;
+    --font-display: "Cormorant Garamond", Georgia, serif; --font-body: "Instrument Sans", "PingFang SC", sans-serif;
+    --heading: italic 580; --scale: 7.1vw; --specimen: "Fern"; --plate: "06";
+    --still: url("fern.webp"); color-scheme: light;
+}
+html[data-collection="nature"][data-theme="nat-hummer"] {
+    --bg: #ffe6d1; --fg: #351c30; --accent: #8e2347; --wash: #ffd197;
+    --font-display: "Fraunces", Georgia, serif; --font-body: "DM Sans", "PingFang SC", sans-serif;
+    --heading: 540; --scale: 6.65vw; --specimen: "Hummingbird"; --plate: "07";
+    --still: url("hummer.webp"); color-scheme: light;
+}
+html[data-collection="nature"][data-theme="nat-fungi"] {
+    --bg: #faf2db; --fg: #3e281e; --accent: #9c321a; --wash: #e6d393;
+    --font-display: "Abril Fatface", Georgia, serif; --font-body: "Lato", "PingFang SC", sans-serif;
+    --heading: 400; --scale: 5.8vw; --specimen: "Fly agaric"; --plate: "08";
+    --still: url("fungi.webp"); color-scheme: light;
+}
+html[data-collection="nature"][data-theme="nat-coral"] {
+    --bg: #fff4ef; --fg: #472b32; --accent: #a62b21; --wash: #ffccbc;
+    --font-display: "Instrument Serif", Georgia, serif; --font-body: "Geist", "PingFang SC", sans-serif;
+    --heading: 400; --scale: 8.8vw; --specimen: "Sea fan"; --plate: "09";
+    --still: url("coral.webp"); color-scheme: light;
+}
+html[data-collection="nature"][data-theme="nat-beetle"] {
+    --bg: #102725; --fg: #eef7dc; --accent: #f9cd83; --wash: #256248;
+    --font-display: "Syne", sans-serif; --font-body: "Public Sans", "PingFang SC", sans-serif;
+    --heading: 610; --scale: 5.7vw; --specimen: "Jewel beetle"; --plate: "10";
+    --still: url("beetle.webp"); color-scheme: dark;
+}
+html[data-collection="nature"][data-theme="nat-feather"] {
+    --bg: #062b2a; --fg: #f2efcf; --accent: #d4d78a; --wash: #1c6d62;
+    --font-display: "Gloock", Georgia, serif; --font-body: "DM Sans", "PingFang SC", sans-serif;
+    --heading: 400; --scale: 6.55vw; --specimen: "Peacock"; --plate: "11";
+    --still: url("feather.webp"); color-scheme: dark;
+}
+html[data-collection="nature"][data-theme="nat-prism"] {
+    --bg: #271836; --fg: #f7ecff; --accent: #e8c8ff; --wash: #653892;
+    --font-display: "Sora", sans-serif; --font-body: "Outfit", "PingFang SC", sans-serif;
+    --heading: 480; --scale: 6.25vw; --specimen: "Amethyst"; --plate: "12";
+    --still: url("prism.webp"); color-scheme: dark;
+}
+html[data-collection="nature"][data-theme="nat-ginkgo"] {
+    --bg: #fff6db; --fg: #4a2810; --accent: #924611; --wash: #f5d983;
+    --font-display: "Lora", Georgia, serif; --font-body: "Manrope", "PingFang SC", sans-serif;
+    --heading: italic 490; --scale: 7.5vw; --specimen: "Ginkgo"; --plate: "13";
+    --still: url("ginkgo.webp"); color-scheme: light;
+}
+html[data-collection="nature"][data-theme="nat-reef"] {
+    --bg: #b4ede6; --fg: #093748; --accent: #075d64; --wash: #48c4c8;
+    --font-display: "Archivo Black", sans-serif; --font-body: "Hanken Grotesk", "PingFang SC", sans-serif;
+    --heading: 400; --scale: 5.72vw; --specimen: "Manta ray"; --plate: "14";
+    --still: url("reef.webp"); color-scheme: light;
+}
+html[data-collection="nature"][data-theme="nat-bonsai"] {
+    --bg: #e9ece0; --fg: #163626; --accent: #765424; --wash: #c6d4c0;
+    --font-display: "Source Serif 4", Georgia, serif; --font-body: "Instrument Sans", "PingFang SC", sans-serif;
+    --heading: 540; --scale: 6.25vw; --specimen: "Bonsai"; --plate: "15";
+    --still: url("bonsai.webp"); color-scheme: light;
+}
+html[data-collection="nature"][data-theme="nat-shell"] {
+    --bg: #fff0ef; --fg: #5c2f42; --accent: #963957; --wash: #f4cfdd;
+    --font-display: "Instrument Serif", Georgia, serif; --font-body: "DM Sans", "PingFang SC", sans-serif;
+    --heading: italic 400; --scale: 9.5vw; --specimen: "Pearl"; --plate: "16";
+    --still: url("shell.webp"); color-scheme: light;
+}
+html[data-collection="nature"][data-theme="nat-dragonfly"] {
+    --bg: #0b2331; --fg: #e7fff9; --accent: #a2e9d8; --wash: #116074;
+    --font-display: "Bricolage Grotesque", sans-serif; --font-body: "Onest", "PingFang SC", sans-serif;
+    --heading: 540; --scale: 6.8vw; --specimen: "Dragonfly"; --plate: "17";
+    --still: url("dragonfly.webp"); color-scheme: dark;
+}
+html[data-collection="nature"][data-theme="nat-agave"] {
+    --bg: #dfebe4; --fg: #1c3c38; --accent: #376245; --wash: #b9d2c3;
+    --font-display: "Archivo", sans-serif; --font-body: "Inter", "PingFang SC", sans-serif;
+    --heading: 620; --scale: 6.3vw; --specimen: "Agave"; --plate: "18";
+    --still: url("agave.webp"); color-scheme: light;
+}
+html[data-collection="nature"][data-theme="nat-achene"] {
+    --bg: #242744; --fg: #fdf5dd; --accent: #f7d59c; --wash: #646084;
+    --font-display: "Newsreader", Georgia, serif; --font-body: "Instrument Sans", "PingFang SC", sans-serif;
+    --heading: italic 420; --scale: 7.3vw; --specimen: "Dandelion"; --plate: "19";
+    --still: url("achene.webp"); color-scheme: dark;
+}
+html[data-collection="nature"][data-theme="nat-urchin"] {
+    --bg: #180d13; --fg: #fff2d1; --accent: #f5bd6e; --wash: #553022;
+    --font-display: "Rajdhani", sans-serif; --font-body: "Space Grotesk", "PingFang SC", sans-serif;
+    --heading: 700; --scale: 6.1vw; --specimen: "Radiolaria"; --plate: "20";
+    --still: url("urchin.webp"); color-scheme: dark;
+}
+
+html[data-collection="nature"] {
+    --surface: color-mix(in srgb, var(--bg) 95%, var(--fg));
+    --accent-2: var(--accent);
+    --muted: color-mix(in srgb, var(--fg) 76%, var(--bg));
+    --border: color-mix(in srgb, var(--fg) 23%, var(--bg));
+    --soft: color-mix(in srgb, var(--accent) 13%, transparent);
+    --font-mono: var(--font-body);
+    --radius: 4px;
+    --page-width: 1260px;
+    --edge: clamp(24px, 5vw, 70px);
+    --measure: min(var(--scale),94px);
+    --scene: min(41vw, 490px);
+}
+html[data-collection="nature"] .page { padding: 0 var(--edge) 84px; gap: 0; }
+html[data-collection="nature"] .page a { color: inherit; text-decoration: none; }
+html[data-collection="nature"] .page a:is(:hover,:focus-visible) { color: var(--accent); }
+html[data-collection="nature"] .hero {
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: minmax(0,1fr) var(--scene);
+    align-items: center;
+    gap: clamp(20px,4vw,60px);
+    padding-block: clamp(44px,5vw,76px);
+}
+html[data-collection="nature"] .hero-text { min-width: 0; }
+html[data-collection="nature"] .name {
+    color: var(--fg);
+    font: var(--heading) var(--measure)/1.02 var(--font-display);
+    letter-spacing: -.047em;
+}
+html[data-collection="nature"] .surname { color: var(--accent); }
+html[data-collection="nature"] .name-cn {
+    display: block;
+    font-weight: 500;
+    margin: 20px 0 0;
+    color: var(--accent);
+    letter-spacing: .32em;
+    font-size: clamp(17px,1.6vw,22px);
+    line-height: 1.3;
+}
+html[data-collection="nature"] .role {
+    margin: 22px 0 0;
+    font-size: clamp(16px,1.36vw,19px);
+    color: var(--accent);
+    line-height: 1.4;
+    font-weight: 600;
+    text-wrap: balance;
+}
+html[data-collection="nature"] .bio {
+    font-size: clamp(16px,1.36vw,18px);
+    color: var(--muted);
+    line-height: 1.58;
+    letter-spacing: -.008em;
+    max-width: 58ch;
+    margin-top: 20px;
+}
+html[data-collection="nature"] .bio strong { color: var(--fg); font-weight: 640; }
+html[data-collection="nature"] .mark { color: var(--accent); }
+html[data-collection="nature"] .contact { gap: 0 clamp(12px,1.55vw,24px); margin-top: 23px; }
+html[data-collection="nature"] :is(.contact-link,.link) {
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: -.01em;
+    min-height: 42px;
+    font-weight: 580;
+}
+html[data-collection="nature"] :is(.contact-link,.link) .icon {
+    color: var(--accent);
+    font-size: 1.1em;
+    stroke-width: 1.65;
+}
+html[data-collection="nature"] .nature-art {
+    position: relative;
+    width: var(--scene);
+    padding-top: 25px;
+    min-height: calc(var(--scene) + 68px);
+    display: grid;
+    place-items: center;
+    align-self: center;
+    justify-self: center;
+    isolation: isolate;
+}
+html[data-collection="nature"] .nature-art::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 25px;
+    width: 100%;
+    aspect-ratio: 1;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--wash), transparent);
+}
+html[data-collection="nature"] .nature-art::after {
+    content: "Fig. " var(--plate) "   /   " var(--specimen) / "";
+    position: absolute;
+    top: 0;
+    font: 560 12px/20px var(--font-body);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: .17em;
+    white-space: pre;
+}
+html[data-collection="nature"] .nature-art canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    filter: drop-shadow(0 15px 12px #2516051c);
+}
+html[data-collection="nature"] .nature-art canvas:active { cursor: grabbing; }
+html[data-collection="nature"] .nature-art canvas:focus-visible { outline: 1px dashed var(--accent); }
+html[data-collection="nature"] .nature-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+html[data-collection="nature"] .nature-controls button {
+    height: 42px;
+    min-width: 42px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--accent);
+    border-radius: 50%;
+    padding: 0;
+    font: 400 19px/1 var(--font-body);
+    cursor: pointer;
+}
+html[data-collection="nature"] .nature-controls button:nth-child(2) {
+    border-radius: 0;
+    border-color: transparent;
+    min-width: 7em;
+    color: var(--fg);
+    font-size: 14px;
+    font-weight: 570;
+    letter-spacing: .025em;
+}
+html[data-collection="nature"] .nature-controls button:is(:focus-visible,:hover) {
+    background: var(--soft);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Nocturne · light against a velvety field. */
+html[data-collection="nature"][data-layout="nocturne"] body {
+    background: radial-gradient(ellipse 55% 620px at 75% 12%,var(--wash),transparent),var(--bg);
+}
+html[data-collection="nature"][data-layout="nocturne"] .hero { --scene: min(43vw,505px); }
+html[data-collection="nature"][data-layout="nocturne"] .name-cn {
+    display: inline-block;
+    margin: 0 0 0 .5em;
+    letter-spacing: .1em;
+}
+html[data-collection="nature"][data-layout="nocturne"] .nature-art::before {
+    background: radial-gradient(circle,transparent 43%,var(--soft) 43.3%,transparent 43.6%,transparent 58%,var(--soft) 58.3%,transparent 58.6%);
+    border: 1px dotted var(--border);
+}
+html[data-collection="nature"][data-theme="nat-morpho"] .nature-art canvas { filter: drop-shadow(0 14px 32px #39bbff3d); }
+html[data-collection="nature"][data-theme="nat-morpho"] .name { position: relative; letter-spacing: -.03em; }
+html[data-collection="nature"][data-theme="nat-morpho"] .surname { display: block; margin-left: 1em; }
+html[data-collection="nature"][data-theme="nat-morpho"] .name-cn { position: absolute; bottom: .32em; left: 0; writing-mode: vertical-rl; line-height: 1.4; }
+html[data-collection="nature"][data-theme="nat-dragonfly"] .hero-text { order: 2; }
+html[data-collection="nature"][data-theme="nat-dragonfly"] .hero { grid-template-columns: var(--scene) minmax(0,1fr); }
+html[data-collection="nature"][data-theme="nat-dragonfly"] .nature-art::before {
+    border: 0;
+    border-radius: 0;
+    background: repeating-radial-gradient(ellipse 73% 35% at 60% 62%,transparent 0 10%,var(--soft) 10.3% 10.55%,transparent 10.8% 13%);
+    mask-image: radial-gradient(ellipse,black 40%,transparent 75%);
+}
+
+/* Scroll · a circular print and a vertical signature. */
+html[data-collection="nature"][data-layout="scroll"] .hero {
+    grid-template-columns: var(--scene) minmax(0,1fr);
+    gap: clamp(42px,6vw,98px);
+}
+html[data-collection="nature"][data-layout="scroll"] .hero-text { order: 2; }
+html[data-collection="nature"][data-layout="scroll"] .name { position: relative; padding-right: 48px; }
+html[data-collection="nature"][data-layout="scroll"] .name-cn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    padding: 7px 5px 3px;
+    border: 1px solid currentColor;
+    writing-mode: vertical-rl;
+    letter-spacing: .22em;
+    line-height: 1.4;
+}
+html[data-collection="nature"][data-theme="nat-koi"] .nature-art::before {
+    background: repeating-radial-gradient(ellipse at 47% 48%,transparent 0 11%, #bf54301b 11.3% 11.6%,transparent 11.9% 15%),
+       radial-gradient(circle at 49% 44%, #ffe7ce, #f5a98a);
+    scale: .89;
+    outline: 1px solid var(--border);
+    outline-offset: 12px;
+}
+html[data-collection="nature"][data-theme="nat-koi"] .name { font-weight: 430; letter-spacing: -.06em; }
+html[data-collection="nature"][data-theme="nat-koi"] .name-cn { background: var(--accent); color: var(--bg); outline: 1px solid var(--accent); }
+html[data-collection="nature"][data-theme="nat-feather"] body { background: linear-gradient(105deg,var(--wash),transparent 40%) no-repeat top / 100% 970px,var(--bg); }
+html[data-collection="nature"][data-theme="nat-feather"] .nature-art::before { inset: 12% auto auto; width: 65%; aspect-ratio: .82; border: 1px solid var(--border); border-radius: 55% 55% 4px 4px; }
+html[data-collection="nature"][data-theme="nat-feather"] .name { font-size: min(6.25vw,82px); letter-spacing: -.03em; }
+html[data-collection="nature"][data-theme="nat-feather"] .surname { display: block; text-align: center; }
+
+/* Cabinet · title page, central specimen, biography and correspondence. */
+html[data-collection="nature"][data-layout="cabinet"] .hero {
+    --scene: min(37vw,430px);
+    grid-template-columns: 1fr var(--scene) minmax(132px,.65fr);
+    gap: 0 5%;
+    padding-top: 25px;
+    padding-bottom: 32px;
+}
+html[data-collection="nature"][data-layout="cabinet"] .hero-text { display: contents; }
+html[data-collection="nature"][data-layout="cabinet"] .name {
+    grid-area: 1 / 1 / 2 / -1;
+    text-align: center;
+    margin-bottom: 18px;
+}
+html[data-collection="nature"][data-layout="cabinet"] .name-cn {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 0 0 .6em;
+}
+html[data-collection="nature"][data-layout="cabinet"] .role {
+    grid-area: 2 / 1 / 3 / -1;
+    margin: 0 0 21px;
+    padding-block: 12px;
+    border-block: 1px solid var(--border);
+    text-align: center;
+    font-size: 15px;
+    letter-spacing: .025em;
+}
+html[data-collection="nature"][data-layout="cabinet"] .nature-art { grid-area: 3/2; }
+html[data-collection="nature"][data-layout="cabinet"] .contact { display: grid; gap: 8px; margin:0; }
+html[data-collection="nature"][data-layout="cabinet"] .contact-link {
+    display:flex;
+    width:100%;
+    border-bottom: 1px solid var(--border);
+}
+html[data-collection="nature"][data-layout="cabinet"] .contact-link::after { content: "↗" / ""; margin-left:auto; color:var(--accent); }
+html[data-collection="nature"][data-theme="nat-nautilus"] .nature-art::before {
+    background: radial-gradient(circle, transparent 67%, var(--bg) 68%), repeating-conic-gradient(from 1deg,var(--border) 0deg .25deg, transparent .4deg 3deg);
+    mask-image: radial-gradient(circle,transparent 64%,black 64.5%);
+}
+html[data-collection="nature"][data-theme="nat-nautilus"] .name { font-variant: small-caps; letter-spacing: .01em; }
+html[data-collection="nature"][data-theme="nat-nautilus"] .nature-controls button { border-radius: 0; }
+html[data-collection="nature"][data-theme="nat-shell"] body { background: radial-gradient(ellipse 100% 670px at 48% 8%, #fffdf9 6%, #f4cfdd80 63%, transparent 99%),var(--bg); }
+html[data-collection="nature"][data-theme="nat-shell"] .name { font-size: min(9vw, 116px); font-style: italic; }
+html[data-collection="nature"][data-theme="nat-shell"] .nature-art::before { border: 1px solid #fff9; box-shadow: 0 0 0 14px #fff4, 0 0 0 30px #fff2; }
+html[data-collection="nature"][data-theme="nat-shell"] .contact { text-align: right; }
+
+/* Abyss · asymmetric illumination. */
+html[data-collection="nature"][data-layout="abyss"] body {
+    background: radial-gradient(ellipse 64% 610px at 77% 4%,var(--wash),transparent 90%),var(--bg);
+}
+html[data-collection="nature"][data-layout="abyss"] .hero {
+    --scene:min(43vw,540px);
+    gap: 2vw;
+    padding-top: 36px;
+}
+html[data-collection="nature"][data-layout="abyss"] .name { font-weight: 410; letter-spacing:-.064em; }
+html[data-collection="nature"][data-layout="abyss"] .surname { display:block; }
+html[data-collection="nature"][data-layout="abyss"] .name-cn { position:absolute; top: 42px; margin: 0; }
+html[data-collection="nature"][data-layout="abyss"] .hero-text { padding-top: 40px; }
+html[data-collection="nature"][data-theme="nat-jelly"] .nature-art::before {
+    background-image: radial-gradient(circle at 16% 46%, #fff7 0 1.2px,transparent 1.8px),radial-gradient(circle at 81% 15%, #98caff80 0 1px, transparent 1.6px);
+    background-size: 89px 106px, 132px 105px;
+}
+html[data-collection="nature"][data-theme="nat-jelly"] .nature-art canvas { filter: drop-shadow(0 0 22px #8bd6ff45); }
+html[data-collection="nature"][data-theme="nat-jelly"] .name { background:linear-gradient(165deg,#f9f4ff,#93e0ff); background-clip:text;color:transparent; }
+html[data-collection="nature"][data-theme="nat-prism"] .hero { grid-template-columns: var(--scene) minmax(0,1fr); gap: 4%; }
+html[data-collection="nature"][data-theme="nat-prism"] .hero-text { order: 2; }
+html[data-collection="nature"][data-theme="nat-prism"] .nature-art::before { border-radius:0;clip-path:polygon(50% 0,94% 23%,94% 76%,50% 100%,6% 76%,6% 23%); background:conic-gradient(from 30deg,#ca9ff64a,#69327530,#cba8fe80,#3d153430,#ca9ff64a); }
+html[data-collection="nature"][data-theme="nat-prism"] .contact-link { font-size:14px; }
+html[data-collection="nature"][data-theme="nat-prism"] .nature-controls button { border-radius:6px; }
+
+/* Paper · headline across the fold. */
+html[data-collection="nature"][data-layout="paper"] .hero {
+    --scene:min(35vw,445px);
+    grid-template-columns:minmax(0,1fr) var(--scene);
+    grid-template-rows:auto auto auto auto;
+    gap:0 6%;
+    padding-block:30px;
+}
+html[data-collection="nature"][data-layout="paper"] .hero-text { display: contents; }
+html[data-collection="nature"][data-layout="paper"] .name { grid-area:1/1/2/-1; padding-bottom:16px; border-bottom:2px solid var(--fg); margin-bottom:24px; }
+html[data-collection="nature"][data-layout="paper"] .name-cn { float:right; margin: .8em 0 0; }
+html[data-collection="nature"][data-layout="paper"] .role { grid-row:2; align-self:end; }
+html[data-collection="nature"][data-layout="paper"] .contact { grid-row:4; align-self:start; }
+html[data-collection="nature"][data-layout="paper"] .nature-art { grid-area:2/2/5/3; }
+html[data-collection="nature"][data-theme="nat-crane"] .name { font-size:min(11.5vw,147px); letter-spacing:-.017em; }
+html[data-collection="nature"][data-theme="nat-crane"] .name-cn { padding:12px 10px 12px 16px; border:2px solid currentColor; }
+html[data-collection="nature"][data-theme="nat-crane"] .nature-art::before { background:var(--wash); border-radius:0; rotate:45deg; scale:.65; }
+html[data-collection="nature"][data-theme="nat-crane"] .nature-controls button { border-radius:0; }
+html[data-collection="nature"][data-theme="nat-ginkgo"] .nature-art::before { background:#ffd4716b; scale:.83; outline:1px solid #b8732280; outline-offset:12px; }
+html[data-collection="nature"][data-theme="nat-ginkgo"] .name { text-align:center; border-bottom:1px solid var(--border); }
+html[data-collection="nature"][data-theme="nat-ginkgo"] .name-cn { float:none; display:inline-block; margin:0 0 0 .8em; }
+
+/* Field notes · mounted specimens opposite the heading. */
+html[data-collection="nature"][data-layout="field"] .hero {
+    --scene:min(38vw,438px);
+    grid-template-columns:var(--scene) minmax(0,1fr);
+    gap:clamp(40px,7vw,94px);
+    padding-block:68px;
+}
+html[data-collection="nature"][data-layout="field"] .hero-text { order: 2; }
+html[data-collection="nature"][data-layout="field"] .nature-art {
+    background: color-mix(in srgb,var(--bg) 45%,white);
+    outline: 1px solid var(--border);
+    outline-offset: 9px;
+    box-shadow: 0 9px 28px #2b260d12;
+    padding-block:34px 12px;
+}
+html[data-collection="nature"][data-layout="field"] .nature-art::after { top:17px; }
+html[data-collection="nature"][data-layout="field"] .name { padding-bottom:18px; border-bottom:1px solid var(--border); }
+html[data-collection="nature"][data-layout="field"] .name-cn { display:inline-block; }
+html[data-collection="nature"][data-theme="nat-fern"] .nature-art {
+    rotate:-2.8deg;
+    background-image:repeating-linear-gradient(transparent 0 25px,#2c41230a 25px 26px);
+}
+html[data-collection="nature"][data-theme="nat-fern"] .nature-art::before {
+    top:-21px;left:32%;width:36%;height:36px;aspect-ratio:auto;border-radius:0;background:#c8a7646b;rotate:5deg;
+}
+html[data-collection="nature"][data-theme="nat-fern"] .name { font-size: min(7.75vw, 100px); }
+html[data-collection="nature"][data-theme="nat-agave"] .hero { grid-template-columns:minmax(0,1fr) var(--scene); }
+html[data-collection="nature"][data-theme="nat-agave"] .hero-text { order:0; }
+html[data-collection="nature"][data-theme="nat-agave"] .nature-art {
+    background-image:linear-gradient(#55756917 1px,transparent 1px),linear-gradient(90deg,#55756917 1px,transparent 1px);
+    background-size:29px 29px;
+}
+html[data-collection="nature"][data-theme="nat-agave"] .name { text-transform:uppercase; }
+html[data-collection="nature"][data-theme="nat-agave"] .name-cn { margin-left:0; }
+
+/* Garden · a tailored frame, alternating portrait and circular apertures. */
+html[data-collection="nature"][data-layout="garden"] .hero { gap:5%; padding-block:46px; }
+html[data-collection="nature"][data-layout="garden"] .name { line-height:1.04; }
+html[data-collection="nature"][data-layout="garden"] .name-cn { display:inline-block; margin:0 0 0 .4em; }
+html[data-collection="nature"][data-layout="garden"] .nature-art::before {
+    background:linear-gradient(180deg,var(--wash),transparent);
+    border-radius:50% 50% 8px 8px;
+    border:1px solid var(--border);
+    width:86%;
+    height:var(--scene);
+}
+html[data-collection="nature"][data-theme="nat-hummer"] .nature-art::before {
+    border-radius:49% 49% 50% 50% / 37% 37% 63% 63%;
+    rotate:13deg;
+    scale:.92;
+    background: radial-gradient(circle at 40% 14%,#ffe99f,#ffd1975c 60%,#f9938366);
+}
+html[data-collection="nature"][data-theme="nat-hummer"] .surname { font-weight:760; }
+html[data-collection="nature"][data-theme="nat-achene"] .hero { grid-template-columns:var(--scene) minmax(0,1fr); }
+html[data-collection="nature"][data-theme="nat-achene"] .hero-text { order:2; }
+html[data-collection="nature"][data-theme="nat-achene"] body { background:radial-gradient(ellipse at 18% 620px,#464e6f,transparent 65%),var(--bg); }
+html[data-collection="nature"][data-theme="nat-achene"] .nature-art canvas { filter:drop-shadow(0 0 9px #ffe8ab46); }
+html[data-collection="nature"][data-theme="nat-achene"] .name { letter-spacing:-.025em; }
+
+/* Diorama · the object crowns a centred one-column title page. */
+html[data-collection="nature"][data-layout="diorama"] .hero {
+    --scene: min(29vw,344px);
+    grid-template-columns:minmax(0,1fr);
+    text-align:center;
+    gap:22px;
+    padding-block:26px 32px;
+}
+html[data-collection="nature"][data-layout="diorama"] .nature-art { grid-row:1; }
+html[data-collection="nature"][data-layout="diorama"] .nature-art::before {
+    background:var(--wash);
+    border-radius:50%;
+    width:94%;
+    outline:1px solid var(--border);
+    outline-offset:8px;
+}
+html[data-collection="nature"][data-layout="diorama"] .name-cn {
+    display:inline-block;
+    writing-mode: vertical-rl;
+    margin:0 0 0 1em;
+    line-height:1.4;
+    font-size:clamp(14px,1.45vw,19px);
+    letter-spacing:.12em;
+}
+html[data-collection="nature"][data-layout="diorama"] .bio { margin:14px auto 0; max-width:80ch; }
+html[data-collection="nature"][data-layout="diorama"] .role { margin-top:10px; }
+html[data-collection="nature"][data-layout="diorama"] .contact { justify-content:center; margin-top:15px; }
+html[data-collection="nature"][data-theme="nat-fungi"] body { background: radial-gradient(circle at 50% 160px,#f9dfa1,transparent 520px), var(--bg); }
+html[data-collection="nature"][data-theme="nat-fungi"] .nature-art::before { background:linear-gradient(185deg, #fff3d7,#ffe6b4); outline:2px dotted var(--accent); }
+html[data-collection="nature"][data-theme="nat-fungi"] .name { letter-spacing:-.024em; }
+html[data-collection="nature"][data-theme="nat-bonsai"] .nature-art::before { background:#d27b57b0; outline:none; width:86%; }
+html[data-collection="nature"][data-theme="nat-bonsai"] .nature-controls button { border-radius:0; }
+html[data-collection="nature"][data-theme="nat-bonsai"] .name-cn { color: #983725; }
+html[data-collection="nature"][data-theme="nat-bonsai"] .name { letter-spacing:-.045em; }
+
+/* Sea fan · a wide illustration paired with a short column of text. */
+html[data-collection="nature"][data-layout="fan"] .hero {
+    --scene:min(45vw,560px);
+    grid-template-columns:var(--scene) minmax(0,1fr);
+    gap:3%;
+    padding-block:32px;
+}
+html[data-collection="nature"][data-layout="fan"] .hero-text { order:2; }
+html[data-collection="nature"][data-layout="fan"] .name { line-height:.97; }
+html[data-collection="nature"][data-layout="fan"] .name-cn { display:inline-block; letter-spacing:.2em; }
+html[data-collection="nature"][data-layout="fan"] .role { padding-top:18px; border-top:1px solid var(--border); }
+html[data-collection="nature"][data-layout="fan"] .contact-link .icon { display:none; }
+html[data-collection="nature"][data-layout="fan"] .contact-link::after { content:"↗" / ""; color:var(--accent); }
+html[data-collection="nature"][data-theme="nat-coral"] .name { font-size:min(9vw,112px); }
+html[data-collection="nature"][data-theme="nat-coral"] .nature-art::before {
+    border-radius:50% 50% 2% 2%;
+    width:82%;
+    border:1px solid var(--border);
+    background:linear-gradient(180deg,transparent,#ffccb6aa);
+}
+html[data-collection="nature"][data-theme="nat-reef"] body { background:linear-gradient(155deg,#a7f6e7,#85dce2 30%, #e6fff6 55%,var(--bg)) no-repeat 0 0 / 100% 1180px,var(--bg); }
+html[data-collection="nature"][data-theme="nat-reef"] .hero { grid-template-columns:minmax(0,1fr) var(--scene); }
+html[data-collection="nature"][data-theme="nat-reef"] .hero-text { order:0; }
+html[data-collection="nature"][data-theme="nat-reef"] .nature-art::before {
+    background:repeating-radial-gradient(ellipse at 45% 50%,transparent 0 9%,#ffffff54 9.3% 9.6%,transparent 9.9% 13%);
+    rotate:-24deg; scale:.75 .62;
+}
+html[data-collection="nature"][data-theme="nat-reef"] .nature-art canvas { filter:drop-shadow(14px 24px 16px #0e698759); }
+html[data-collection="nature"][data-theme="nat-reef"] .name { letter-spacing:-.065em; }
+
+/* Badge · a central object framed by two editorial sidebars. */
+html[data-collection="nature"][data-layout="badge"] .hero {
+    --scene:min(34vw,390px);
+    grid-template-columns:minmax(0,1fr) var(--scene) minmax(0,1fr);
+    gap:0 4%;
+    padding-block:68px 42px;
+}
+html[data-collection="nature"][data-layout="badge"] .hero-text { display:contents; }
+html[data-collection="nature"][data-layout="badge"] .name { grid-area:1/1; align-self:end; font-size:min(4.45vw,58px); line-height:1.05; }
+html[data-collection="nature"][data-layout="badge"] .surname { display:block; }
+html[data-collection="nature"][data-layout="badge"] .role { grid-area:2/1; align-self:start; }
+html[data-collection="nature"][data-layout="badge"] .bio { grid-area:1/3/3/4; margin-top:0; }
+html[data-collection="nature"][data-layout="badge"] .contact { grid-area:3/1/4/-1; justify-content:center; border-top:1px solid var(--border); padding-top:13px; margin-top:35px; gap:0 46px; }
+html[data-collection="nature"][data-layout="badge"] .nature-art { grid-area:1/2/3/3; }
+html[data-collection="nature"][data-layout="badge"] .nature-art::before {
+    border:1px solid var(--border);
+    box-shadow:0 0 0 10px var(--soft);
+    background:radial-gradient(circle,var(--wash),transparent 73%);
+}
+html[data-collection="nature"][data-theme="nat-beetle"] .nature-art::before { width:77%; aspect-ratio:.8; border-radius:48% 48% 44% 44%; }
+html[data-collection="nature"][data-theme="nat-beetle"] .name { font-size:min(4.1vw,53px); }
+html[data-collection="nature"][data-theme="nat-urchin"] .name { text-transform:uppercase; letter-spacing:0; }
+html[data-collection="nature"][data-theme="nat-urchin"] .nature-art::before { border-style:dashed; box-shadow:0 0 0 17px #e7ae560c; }
+html[data-collection="nature"][data-theme="nat-urchin"] .nature-art canvas { filter:drop-shadow(0 0 12px #ffb44450); }
+html[data-collection="nature"][data-theme="nat-urchin"] .nature-controls button {border-radius:3px;}
+
+/* Research index. Printed plates use a two-page spread for longer entries. */
+html[data-collection="nature"] .content {
+    display:grid;
+    grid-template-columns:minmax(0,1.8fr) minmax(275px,1fr);
+    gap:clamp(38px,6vw,88px);
+    padding-top:38px;
+    border-top:1px solid var(--border);
+}
+html[data-collection="nature"] .col { display:flex; flex-direction:column; gap:48px; }
+html[data-collection="nature"] .col-main { order:-1; }
+html[data-collection="nature"] .block-title {
+    font:var(--heading) clamp(26px,2.8vw,36px)/1.19 var(--font-display);
+    letter-spacing:-.032em;
+    margin-bottom:24px;
+    text-wrap:balance;
+}
+html[data-collection="nature"] .block-title::before {
+    content:"";
+    display:inline-block;
+    vertical-align:.12em;
+    width:.44em;
+    aspect-ratio:1;
+    margin-right:.46em;
+    border-radius:74% 8%;
+    background:var(--accent);
+}
+html[data-collection="nature"] .entry-list { gap:24px; }
+html[data-collection="nature"] .entry + .entry { border-top:1px solid var(--border); padding-top:24px; }
+html[data-collection="nature"] .entry { gap:8px; }
+html[data-collection="nature"] .entry-title {
+    font:590 clamp(20px,1.76vw,24px)/1.28 var(--font-body);
+    letter-spacing:-.022em;
+    text-wrap:pretty;
+}
+html[data-collection="nature"] .entry-title:has(a:is(:focus-visible,:hover)) { color:var(--accent); }
+html[data-collection="nature"] :is(.entry-badge,.news-date) {
+    padding:0;
+    background:none;
+    color:var(--accent);
+    font:630 13px/1.48 var(--font-body);
+    text-transform:uppercase;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.075em;
+}
+html[data-collection="nature"] .entry-links { gap:0 23px; margin:0; }
+html[data-collection="nature"] .link.is-disabled { color:var(--muted); }
+html[data-collection="nature"] .news-list { gap:18px; }
+html[data-collection="nature"] .news-item { display:grid; gap:4px; }
+html[data-collection="nature"] .honor-list { gap:10px; list-style:circle; }
+html[data-collection="nature"] .honor-list li::marker { color:var(--accent); }
+html[data-collection="nature"] .site-footer {
+    text-align:center;
+    color:var(--muted);
+    font-size:15px;
+    padding-top:20px;
+    border-top:1px solid var(--border);
+    margin-top:48px;
+}
+html[data-collection="nature"]:is([data-layout="paper"],[data-layout="badge"],[data-layout="cabinet"],[data-layout="diorama"]) .content {
+    grid-template-columns:minmax(0,1fr);
+    gap:46px;
+}
+html[data-collection="nature"]:is([data-layout="paper"],[data-layout="badge"],[data-layout="cabinet"],[data-layout="diorama"]) .col-main .entry-list {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:36px 54px;
+}
+html[data-collection="nature"]:is([data-layout="paper"],[data-layout="badge"],[data-layout="cabinet"],[data-layout="diorama"]) .col-main .entry {
+    border-top:1px solid var(--border);
+    padding-top:19px;
+    align-content:start;
+}
+html[data-collection="nature"]:is([data-layout="paper"],[data-layout="badge"],[data-layout="cabinet"],[data-layout="diorama"]) .col-side { display:grid;grid-template-columns:1.5fr 1fr; }
+html[data-collection="nature"]:is([data-layout="paper"],[data-layout="badge"],[data-layout="cabinet"],[data-layout="diorama"]) .news-item { grid-template-columns:74px 1fr; align-items:baseline; }
+html[data-collection="nature"][data-layout] .nature-art.is-static { background:var(--still) no-repeat center 25px / 100% auto; }
+html[data-collection="nature"] .nature-art.is-static::before { display:none; }
+
+@media (max-width:960px) {
+    html[data-collection="nature"][data-layout][data-theme] .hero {
+        grid-template-columns:minmax(0,1fr);
+        grid-template-rows:auto;
+        gap:0;
+        padding:30px 0;
+        text-align:center;
+        --scene:min(75vw,366px);
+    }
+    html[data-collection="nature"][data-layout][data-theme] .hero-text { display:contents; }
+    html[data-collection="nature"][data-layout][data-theme] .name {
+        grid-area:1/1;
+        text-align:center;
+        margin:0;
+        padding:0;
+        border:none;
+        font-size:min(11.3vw,78px);
+        line-height:1.06;
+    }
+    html[data-collection="nature"][data-layout][data-theme] .surname { display:inline; margin:0; }
+    html[data-collection="nature"][data-layout][data-theme] .name-cn {
+        position:static;
+        display:inline-block;
+        vertical-align:middle;
+        float:none;
+        font-size:clamp(14px,2.6vw,19px);
+        letter-spacing:.13em;
+        margin:0 0 0 .5em;
+        writing-mode:vertical-rl;
+        line-height:1.3;
+        padding:0;
+        border:0;
+        outline:none;
+        background:transparent;
+        color:var(--accent);
+    }
+    html[data-collection="nature"][data-layout][data-theme] .role {
+        grid-area:2/1;
+        border:none;
+        padding:0;
+        margin:14px 0 18px;
+        font-size:15px;
+        text-wrap:balance;
+    }
+    html[data-collection="nature"][data-layout][data-theme] .nature-art { grid-area:3/1; margin-block:0 16px; }
+    html[data-collection="nature"][data-layout][data-theme] .bio { grid-area:4/1; max-width:52ch; margin:6px auto 0; }
+    html[data-collection="nature"][data-layout][data-theme] .contact {
+        grid-area:5/1;
+        display:flex;
+        flex-wrap:wrap;
+        gap:0 22px;
+        justify-content:center;
+        border:none;
+        margin:15px auto 0;
+        padding:0;
+    }
+    html[data-collection="nature"][data-layout][data-theme] .contact-link { border:none; }
+    html[data-collection="nature"][data-layout][data-theme] .contact-link::after { display:none; }
+    html[data-collection="nature"][data-layout][data-theme] .contact-link .icon { display:block; }
+    html[data-collection="nature"][data-layout][data-theme] .content { grid-template-columns:minmax(0,1fr); padding-top:30px; gap:34px; }
+    html[data-collection="nature"][data-layout][data-theme] .col { gap:32px; }
+    html[data-collection="nature"][data-layout="field"][data-theme] .nature-art { margin-block:25px 37px; }
+    html[data-collection="nature"][data-layout="field"][data-theme] .name { text-transform:none; }
+    html[data-collection="nature"][data-layout="diorama"][data-theme] .nature-art { grid-row:1; --scene:clamp(220px,62vw,290px); }
+    html[data-collection="nature"][data-layout="diorama"][data-theme] .name { grid-row:2; }
+    html[data-collection="nature"][data-layout="diorama"][data-theme] .role { grid-row:3; }
+    html[data-collection="nature"][data-layout="paper"][data-theme] .name { font-size:min(14vw,96px); }
+    html[data-collection="nature"][data-layout="badge"][data-theme] .name { font-size:min(9.6vw,66px); }
+    html[data-collection="nature"][data-theme="nat-reef"][data-layout] .name { font-size:min(9vw,66px); }
+    html[data-collection="nature"]:is([data-layout="abyss"],[data-layout="fan"],[data-layout="field"])[data-theme] :is(.name,.role,.bio) {
+        text-align:left;
+        justify-self:stretch;
+        position:relative;
+        margin-inline:0;
+    }
+    html[data-collection="nature"]:is([data-layout="abyss"],[data-layout="field"])[data-theme] .name-cn {
+        position:absolute;
+        top:0;
+        right:4px;
+    }
+    html[data-collection="nature"][data-layout="cabinet"][data-theme] .role {
+        border-block:1px solid var(--border);
+        padding-block:9px;
+    }
+    html[data-collection="nature"][data-layout="nocturne"][data-theme] .nature-art { grid-row:2; margin:18px auto 2px; }
+    html[data-collection="nature"][data-layout="nocturne"][data-theme] .role { grid-row:3; }
+    html[data-collection="nature"][data-layout="paper"][data-theme] .name { border-bottom:1px solid var(--border); padding-bottom:10px; }
+    html[data-collection="nature"][data-layout="badge"][data-theme] .nature-art { grid-row:2; margin-block:18px 0; }
+    html[data-collection="nature"][data-layout="badge"][data-theme] .role { grid-row:3; }
+    html[data-collection="nature"][data-layout="scroll"][data-theme] .name-cn { border:1px solid var(--accent);padding:4px 2px; }
+    html[data-collection="nature"][data-theme="nat-koi"][data-layout] .name-cn { color:var(--surface);background:var(--accent); }
+    html[data-collection="nature"][data-theme="nat-shell"][data-layout] .name { font-size:min(14.3vw,98px); }
+    html[data-collection="nature"][data-theme="nat-beetle"][data-layout] .nature-art::before { top:35px; width:71%; }
+    html[data-collection="nature"][data-theme="nat-urchin"][data-layout] .nature-art::before { top:31px; width:94%; }
+    html[data-collection="nature"][data-theme="nat-fungi"][data-layout] .nature-art::before { top:32px; width:89%; }
+    html[data-collection="nature"][data-theme="nat-morpho"][data-layout] .name-cn { margin-bottom:0; }
+
+    html[data-collection="nature"][data-theme="nat-ginkgo"][data-layout] .name { font-size:min(10.5vw,74px); }
+}
+@media (max-width:640px) {
+    html[data-collection="nature"] .page { padding-inline:18px; }
+    html[data-collection="nature"][data-layout][data-theme] .contact { max-width:310px; }
+    html[data-collection="nature"][data-layout][data-theme] .col-main .entry-list,
+    html[data-collection="nature"][data-layout][data-theme] .col-side { grid-template-columns:minmax(0,1fr); gap:26px; }
+    html[data-collection="nature"][data-layout][data-theme] .news-item { grid-template-columns:minmax(0,1fr); }
+    html[data-collection="nature"] .block-title { font-size:26px; margin-bottom:18px; }
+    html[data-collection="nature"] .entry-links { gap:0 16px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+    html[data-collection="nature"] :is(.nature-controls button,.contact-link,.link) { transition:background-color .2s,color .2s,translate .2s; }
+    html[data-collection="nature"] :is(.contact-link,.link):is(:hover,:focus-visible) { translate:0 -2px; }
+}
+@media print {
+    html[data-collection="nature"][data-layout][data-theme] .nature-art { display:none; }
+}
+
+/* A pond drawn from above. The headline and lettering sit on opposite banks. */
+@media (min-width:961px) {
+    html[data-collection="nature"][data-theme="nat-dragonfly"] body {
+        background:radial-gradient(ellipse 48% 550px at 28% 355px, #146263, transparent), var(--bg);
+    }
+    html[data-collection="nature"][data-theme="nat-dragonfly"] .hero {
+        --scene:min(44vw,535px);
+        grid-template-columns:var(--scene) minmax(0,1fr);
+        gap:0 5%;
+        padding-block:40px;
+    }
+    html[data-collection="nature"][data-theme="nat-dragonfly"] .hero-text { display:contents; }
+    html[data-collection="nature"][data-theme="nat-dragonfly"] .nature-art { grid-area:1 / 1 / 5 / 2; }
+    html[data-collection="nature"][data-theme="nat-dragonfly"] .nature-art::before {
+        background:repeating-radial-gradient(ellipse 50% 33% at 50% 49%,transparent 0 6%,#a1f9e635 6.2% 6.35%,transparent 6.6% 9%);
+    }
+    html[data-collection="nature"][data-theme="nat-dragonfly"] .name {
+        position:relative;
+        font-size:min(8.2vw,104px);
+        font-weight:660;
+        line-height:.89;
+        letter-spacing:-.018em;
+        padding-bottom:.12em;
+        align-self:end;
+    }
+    html[data-collection="nature"][data-theme="nat-dragonfly"] .surname {
+        display:block;
+        margin-left:.62em;
+        font-size:1.33em;
+        font-weight:370;
+        letter-spacing:-.047em;
+    }
+    html[data-collection="nature"][data-theme="nat-dragonfly"] .name-cn {
+        position:absolute;
+        bottom:1em;
+        left:0;
+        line-height:1.36;
+        letter-spacing:.22em;
+        writing-mode:vertical-rl;
+    }
+    html[data-collection="nature"][data-theme="nat-dragonfly"] .role {
+        margin-top:19px;
+        padding-block:11px;
+        border-block:1px solid var(--border);
+    }
+    html[data-collection="nature"][data-theme="nat-dragonfly"] .contact { align-self:start; }
+}
+
+/* Nocturne · specimen lights and a second wing in the section markers. */
+html[data-collection="nature"][data-layout="nocturne"] .block-title::before {
+    border-radius:90% 8%;
+    box-shadow:.16em .15em 0 color-mix(in srgb,var(--accent) 55%, transparent), 0 0 18px var(--accent);
+    rotate:-18deg;
+}
+html[data-collection="nature"][data-layout="nocturne"] .entry {
+    padding:clamp(18px,2.1vw,30px);
+    border:1px solid var(--border);
+    background:linear-gradient(122deg,color-mix(in srgb,var(--wash) 45%,transparent), transparent 82%);
+    border-radius:2px 42px 2px 2px;
+}
+html[data-collection="nature"][data-layout="nocturne"] .entry:focus-within { border-color:var(--accent); }
+html[data-collection="nature"][data-theme="nat-morpho"] .entry-title {
+    font:italic 400 clamp(24px,2.15vw,31px)/1.2 var(--font-display);
+    letter-spacing:-.01em;
+}
+html[data-collection="nature"][data-theme="nat-dragonfly"] .entry {
+    border-radius:4px;
+    border-inline:none;
+    background:radial-gradient(ellipse 60% 100% at 0 50%,var(--soft),transparent);
+}
+html[data-collection="nature"][data-theme="nat-dragonfly"] .news-date::before { content:"◌" / ""; margin-right:.5em; }
+
+/* Scroll · vertical seals mark each work on an unbroken ledger. */
+html[data-collection="nature"][data-layout="scroll"] .block-title::before { display:none; }
+html[data-collection="nature"][data-layout="scroll"] .block-title {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+html[data-collection="nature"][data-layout="scroll"] .block-title::after {
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg,var(--border),transparent);
+}
+html[data-collection="nature"][data-layout="scroll"] .entry-list { counter-reset:slip; }
+html[data-collection="nature"][data-layout="scroll"] .entry {
+    position:relative;
+    counter-increment:slip;
+    padding-inline-start:42px;
+}
+html[data-collection="nature"][data-layout="scroll"] .entry::before {
+    content:counter(slip,decimal-leading-zero) / "";
+    position:absolute;
+    inset:auto auto auto 0;
+    top:0;
+    padding:5px;
+    border:1px solid currentColor;
+    font:var(--heading) 16px/1 var(--font-display);
+    color:var(--accent);
+    writing-mode:vertical-rl;
+    text-orientation:upright;
+}
+html[data-collection="nature"][data-layout="scroll"] .entry + .entry::before { top:24px; }
+html[data-collection="nature"][data-layout="scroll"] .entry-title { font:var(--heading) clamp(22px,2.1vw,30px)/1.2 var(--font-display); }
+html[data-collection="nature"][data-theme="nat-feather"] .entry::before { border-radius:50%; writing-mode:horizontal-tb; }
+html[data-collection="nature"][data-theme="nat-koi"] .news-date { border-left:3px solid currentColor; padding-left:10px; }
+@media (min-width:961px) {
+    html[data-collection="nature"][data-layout="scroll"] .content { grid-template-columns:minmax(255px,1fr) minmax(0,2fr); }
+    html[data-collection="nature"][data-layout="scroll"] .col-main { order:1; }
+}
+
+/* Cabinet · paper insets, with one plate number per object. */
+html[data-collection="nature"][data-layout="cabinet"] .block-title { text-align:center; letter-spacing:.015em; }
+html[data-collection="nature"][data-layout="cabinet"] .block-title::before { display:none; }
+html[data-collection="nature"][data-layout="cabinet"] .entry-list { counter-reset:plate; }
+html[data-collection="nature"][data-layout="cabinet"] .col-main .entry {
+    counter-increment:plate;
+    padding:26px;
+    background:color-mix(in srgb,var(--bg) 35%,white);
+    border:1px solid var(--border);
+    box-shadow:0 8px 18px #79502a0b;
+}
+html[data-collection="nature"][data-layout="cabinet"] .entry::before {
+    content:counter(plate,upper-roman) / "";
+    color:var(--muted);
+    font:var(--heading) 20px/1 var(--font-display);
+    margin-bottom:4px;
+}
+html[data-collection="nature"][data-layout="cabinet"] .entry-title { font:var(--heading) clamp(26px,2.35vw,33px)/1.17 var(--font-display); }
+html[data-collection="nature"][data-theme="nat-nautilus"] .entry { outline:1px solid var(--soft); outline-offset:-7px; }
+html[data-collection="nature"][data-theme="nat-shell"] .col-main .entry { border-radius:42px; text-align:center; }
+html[data-collection="nature"][data-theme="nat-shell"] .entry-badge { justify-self:center; }
+html[data-collection="nature"][data-theme="nat-shell"] .entry-links { justify-content:center; }
+
+/* Abyss · illuminated dots descend along an unbroken depth line. */
+html[data-collection="nature"][data-layout="abyss"] .content {
+    background:radial-gradient(ellipse 63% 38% at 23% 27%,color-mix(in srgb,var(--wash) 49%, transparent),transparent);
+}
+html[data-collection="nature"][data-layout="abyss"] .block-title::before {
+    border-radius:50%;
+    width:.31em;
+    margin-right:.5em;
+    box-shadow:0 0 .5em var(--accent), 0 0 0 .13em var(--soft);
+}
+html[data-collection="nature"][data-layout="abyss"] .entry-list {
+    border-left:1px solid var(--border);
+    margin-left:5px;
+    gap:36px;
+}
+html[data-collection="nature"][data-layout="abyss"] .entry {
+    position:relative;
+    border:0;
+    padding:0 0 0 clamp(19px,2.7vw,36px);
+}
+html[data-collection="nature"][data-layout="abyss"] .entry::before {
+    content:"";
+    position:absolute;
+    width:9px;
+    height:9px;
+    left:-5px;
+    top:6px;
+    border-radius:50%;
+    border:1px solid var(--accent);
+    background:var(--bg);
+    box-shadow:0 0 11px var(--accent);
+}
+html[data-collection="nature"][data-layout="abyss"] .entry:focus-within::before { background:var(--accent); }
+html[data-collection="nature"][data-layout="abyss"] .entry-title { color:var(--fg); font-family:var(--font-display); font-weight:500; }
+html[data-collection="nature"][data-theme="nat-prism"] :is(.entry,.block-title)::before { border-radius:0; rotate:45deg; box-shadow:0 0 13px #cf8eff80; }
+html[data-collection="nature"][data-theme="nat-prism"] .block-title { letter-spacing:-.045em; }
+html[data-collection="nature"][data-theme="nat-jelly"] .block-title { color:#a5ddfe; }
+html[data-collection="nature"][data-theme="nat-jelly"] .news-date { color:#9edff5; }
+
+/* Paper · side headings on a wide folded sheet. */
+html[data-collection="nature"][data-layout="paper"] .block-title::before { display:none; }
+html[data-collection="nature"][data-layout="paper"] .block-title { color:var(--accent); }
+html[data-collection="nature"][data-theme="nat-crane"] .block-title { font-size:clamp(35px,4vw,54px); letter-spacing:0; }
+html[data-collection="nature"][data-theme="nat-crane"] .entry-badge { background:var(--accent);color:var(--bg);padding:3px 8px;border-radius:0; }
+html[data-collection="nature"][data-theme="nat-crane"] .entry-title { font-weight:670; letter-spacing:-.032em; }
+html[data-collection="nature"][data-theme="nat-ginkgo"] .entry-title { font:var(--heading) clamp(21px,2vw,27px)/1.32 var(--font-display); }
+@media (min-width:961px) {
+    html[data-collection="nature"][data-layout="paper"] .col-main .block {
+        display:grid;
+        grid-template-columns:minmax(0,.42fr) minmax(0,1fr);
+        gap:40px;
+    }
+    html[data-collection="nature"][data-layout="paper"] .col-main .entry-list { grid-template-columns:minmax(0,1fr); gap:20px; }
+    html[data-collection="nature"][data-layout="paper"] .col-main .entry:first-child { border:0; padding-top:0; }
+    html[data-collection="nature"][data-layout="paper"] .col-main .block + .block { border-top:1px solid var(--fg); padding-top:32px; }
+}
+
+/* Field · long labels and type set on ruled specimen records. */
+html[data-collection="nature"][data-layout="field"] .block-title {
+    border-bottom:1px solid var(--border);
+    padding-bottom:12px;
+}
+html[data-collection="nature"][data-layout="field"] .entry-list { gap:20px; }
+html[data-collection="nature"][data-layout="field"] .entry {
+    border-top:none;
+    background:color-mix(in srgb, var(--bg) 44%, white);
+    padding:clamp(18px,2.4vw,32px);
+    border-left:3px solid var(--accent);
+    box-shadow:0 6px 17px #2e48200a;
+}
+html[data-collection="nature"][data-layout="field"] .entry-badge { border-bottom:1px solid var(--border); padding-bottom:6px; }
+html[data-collection="nature"][data-theme="nat-fern"] .entry-title { font:var(--heading) clamp(26px,2.3vw,32px)/1.18 var(--font-display); }
+html[data-collection="nature"][data-theme="nat-agave"] .block-title::before { border-radius:0; clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%); }
+html[data-collection="nature"][data-theme="nat-agave"] .entry { border-left:0; outline:1px solid var(--border); outline-offset:-6px; }
+html[data-collection="nature"][data-theme="nat-agave"] .entry-badge { justify-self:stretch; }
+
+/* Garden · two bookends around the selected publications. */
+html[data-collection="nature"][data-layout="garden"] .block-title::before {
+    border-radius:50%;
+    width:.23em;
+    box-shadow:.18em 0 var(--accent),.09em .13em var(--accent),.09em -.13em var(--accent);
+    margin-right:.66em;
+}
+html[data-collection="nature"][data-layout="garden"] #publications .entry {
+    padding:clamp(21px,2.6vw,36px);
+    background:linear-gradient(130deg, color-mix(in srgb,var(--wash) 50%, transparent),transparent);
+    border:1px solid var(--border);
+    border-radius:50px 5px;
+}
+html[data-collection="nature"][data-layout="garden"] #publications .entry + .entry { border-radius:5px 50px; }
+html[data-collection="nature"][data-layout="garden"] .entry-title { font:var(--heading) clamp(23px,2vw,28px)/1.24 var(--font-display); }
+html[data-collection="nature"][data-theme="nat-achene"] .entry-title { color:var(--fg); letter-spacing:.005em; }
+html[data-collection="nature"][data-theme="nat-achene"] .block-title::before { border:1px dotted var(--accent); width:.58em; background:none; box-shadow:none; }
+
+/* Diorama · the red cap and the bonsai stamp. */
+html[data-collection="nature"][data-theme="nat-fungi"] .block-title::before {
+    border-radius:50% 50% 20% 20%;
+    background:radial-gradient(circle at 55% 30%,var(--bg) 0 8%,transparent 11%),var(--accent);
+}
+html[data-collection="nature"][data-theme="nat-fungi"] .col-main .entry {
+    padding:24px;
+    border-radius:22px;
+    background:#fff9e7;
+    border:1px solid var(--border);
+}
+html[data-collection="nature"][data-theme="nat-fungi"] .entry-badge { color:#754015; text-transform:none; font-size:15px; letter-spacing:0; }
+html[data-collection="nature"][data-theme="nat-bonsai"] .block-title::before { background:#a34532; border-radius:1px; outline:1px solid #a34532; outline-offset:2px; }
+html[data-collection="nature"][data-theme="nat-bonsai"] .entry-title { font:var(--heading) clamp(22px,2vw,26px)/1.24 var(--font-display); }
+html[data-collection="nature"][data-theme="nat-bonsai"] .entry-badge { color:#9a3524; }
+
+/* Reefs · a cresting wave follows each title and becomes a rule at the edge. */
+html[data-collection="nature"][data-layout="fan"] .block-title {
+    display:flex;
+    gap:16px;
+    align-items:center;
+    font-size:clamp(32px,3.3vw,47px);
+}
+html[data-collection="nature"][data-layout="fan"] .block-title::before { display:none; }
+html[data-collection="nature"][data-layout="fan"] .block-title::after {
+    content:"";
+    flex:1;
+    height:11px;
+    background:var(--accent);
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 11'%3E%3Cpath d='M0 6q7-8 14 0t14 0' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") 0 center / 28px 11px repeat-x;
+}
+html[data-collection="nature"][data-theme="nat-coral"] .entry-title { font:400 clamp(26px,2.7vw,36px)/1.1 var(--font-display); }
+html[data-collection="nature"][data-theme="nat-reef"] .block-title { font-size:clamp(23px,2.4vw,31px); }
+html[data-collection="nature"][data-theme="nat-reef"] .entry { border:0; border-radius:24px; padding:22px; background:#f5fffc8c; }
+@media (min-width:961px) {
+    html[data-collection="nature"][data-layout="fan"] .content { grid-template-columns:minmax(265px,1fr) minmax(0,2fr); }
+    html[data-collection="nature"][data-layout="fan"] .col-main { order:1; }
+}
+
+/* Badge · precision rules and punched numbers on a dark metal base. */
+html[data-collection="nature"][data-layout="badge"] .block-title {
+    display:flex;
+    gap:14px;
+    align-items:center;
+    letter-spacing:0;
+    color:var(--accent);
+}
+html[data-collection="nature"][data-layout="badge"] .block-title::before {
+    border-radius:50%;
+    border:1px solid var(--accent);
+    background:transparent;
+    outline:1px dashed var(--accent);
+    outline-offset:3px;
+}
+html[data-collection="nature"][data-layout="badge"] .entry-list { counter-reset:medal; }
+html[data-collection="nature"][data-layout="badge"] .col-main .entry {
+    counter-increment:medal;
+    grid-template-columns:38px minmax(0,1fr);
+    column-gap:18px;
+    padding-top:23px;
+    border-top:3px double var(--border);
+}
+html[data-collection="nature"][data-layout="badge"] .entry > * { grid-column:2; }
+html[data-collection="nature"][data-layout="badge"] .entry::before {
+    content:counter(medal,decimal-leading-zero) / "";
+    grid-column:1;
+    grid-row:1 / span 2;
+    width:38px;
+    aspect-ratio:1;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--border);
+    border-radius:50%;
+    color:var(--accent);
+    font:var(--heading) 17px/1 var(--font-display);
+}
+html[data-collection="nature"][data-theme="nat-urchin"] .entry::before { border-radius:2px; }
+html[data-collection="nature"][data-theme="nat-urchin"] .block-title { text-transform:uppercase; letter-spacing:.06em; }
+@media (max-width:680px) {
+    html[data-collection="nature"][data-layout="badge"] .col-main .entry { grid-template-columns:32px minmax(0,1fr);column-gap:12px; }
+    html[data-collection="nature"][data-layout="badge"] .entry::before { width:32px; }
+    html[data-collection="nature"][data-layout="badge"] .entry > :is(.entry-links,.entry-desc,.entry-authors) { grid-column:1/-1; }
+}

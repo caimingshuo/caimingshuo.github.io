@@ -1,6 +1,6 @@
 /* Theme switching for the homepage.
  *
- * index.html holds the theme catalog (window.HOMEPAGE_THEMES) and picks the
+ * index.html and assets/catalog.js hold the theme catalog (window.HOMEPAGE_THEMES) and pick the
  * opening theme before the page paints. This script adds the switcher, loads
  * the other themes as they are needed and animates every change.
  */
@@ -56,7 +56,7 @@
     }
 
     function themeSheet(id) {
-        return document.querySelector('link[rel="stylesheet"][data-theme="' + id + '"]');
+        return document.querySelector('link[rel="stylesheet"][data-theme="' + window.homepageThemePath(theme(id)) + '"]');
     }
 
     function loadSheet(id) {
@@ -69,8 +69,8 @@
             }
             link = document.createElement('link');
             link.rel = 'stylesheet';
-            link.href = 'assets/themes/' + id + '.css';
-            link.setAttribute('data-theme', id);
+            link.href = window.homepageThemeSheet(theme(id));
+            link.setAttribute('data-theme', window.homepageThemePath(theme(id)));
             link.onload = resolve;
             link.onerror = function () { link.remove(); resolve(); };
             document.head.appendChild(link);
@@ -93,37 +93,40 @@
     var removeArtwork;
 
     function loadArtwork(spec) {
-        if (!artworkScripts[spec.id]) {
-            artworkScripts[spec.id] = new Promise(function (resolve) {
+        if (!artworkScripts[spec.art]) {
+            artworkScripts[spec.art] = new Promise(function (resolve) {
                 var script = document.createElement('script');
-                script.src = 'assets/themes/' + spec.id + '.js';
+                script.src = 'assets/themes/' + window.homepageThemePath(spec) + '.js';
                 script.onload = function () { resolve(window[spec.art]); };
                 script.onerror = function () {
-                    delete artworkScripts[spec.id];
+                    delete artworkScripts[spec.art];
                     resolve(null);
                 };
                 document.head.appendChild(script);
             });
         }
-        return artworkScripts[spec.id];
+        return artworkScripts[spec.art];
     }
 
     function showArtwork(spec) {
         if (removeArtwork) removeArtwork();
         if (!spec.art) return;
         var host = document.createElement('div');
-        host.className = spec.id + '-art';
-        host.setAttribute('aria-hidden', 'true');
+        host.className = (spec.collection || spec.id) + '-art';
+        if (spec.label || spec.collection) {
+            host.setAttribute('role', 'group');
+            host.setAttribute('aria-label', spec.label || spec.note);
+        } else host.setAttribute('aria-hidden', 'true');
         document.querySelector('.hero').appendChild(host);
         var stop;
         removeArtwork = function () {
-            if (stop) stop();
+            if (typeof stop === 'function') stop();
             host.remove();
             removeArtwork = null;
         };
         loadArtwork(spec).then(function (mount) {
             if (!host.isConnected) return;
-            if (mount) stop = mount(host);
+            if (mount) stop = mount(host, spec);
             else host.classList.add('is-static');
         });
     }
@@ -133,7 +136,7 @@
     function applyTheme(id) {
         var spec = theme(id);
         if (!spec) return;
-        root.setAttribute('data-theme', id);
+        window.setHomepageStyle(spec);
         showArtwork(spec);
         updateSwitcher(id);
         syncFeatures();
@@ -148,6 +151,11 @@
             root.classList.remove('theme-settled');
             applyTheme(id);
             if (remember && remember.getAttribute('aria-checked') === 'true') saveTheme(id);
+            else if (!remember) {
+                // The next/previous controls also work before opening the gallery.
+                try { if (theme(localStorage.getItem(preference))) localStorage.setItem(preference, id); }
+                catch (e) { /* Storage is optional. */ }
+            }
             syncUrl(id);
         };
         var settle = function () {
@@ -364,7 +372,7 @@
         document.removeEventListener('pointermove', followPointer);
         if (heroObserver) heroObserver.disconnect();
         if (reduceMotion.matches || !finePointer.matches || savingData()) return;
-        if (['riso', 'linear', 'archify', 'contour', 'scrollworld', 'swiss', 'chalkboard', 'promax'].indexOf(current()) < 0) return;
+        if (['riso', 'linear', 'contour', 'scrollworld', 'swiss', 'chalkboard', 'promax'].indexOf(current()) < 0) return;
         heroVisible = true;
         if ('IntersectionObserver' in window) {
             if (!heroObserver) heroObserver = new IntersectionObserver(function (entries) {
@@ -492,6 +500,27 @@
     var preference = 'homepage.theme';
     var peekTimer;
 
+    function stepTheme(direction) {
+        var index = THEMES.indexOf(theme(current()));
+        var next = (index + direction + THEMES.length) % THEMES.length;
+        if (isOpen()) close();
+        switchTheme(THEMES[next].id);
+    }
+
+    function stepButton(direction) {
+        var button = document.createElement('button');
+        var label = direction < 0 ? 'Previous theme' : 'Next theme';
+        var key = direction < 0 ? '[' : ']';
+        button.className = 'theme-switcher-step';
+        button.type = 'button';
+        button.setAttribute('aria-label', label);
+        button.setAttribute('aria-keyshortcuts', key);
+        button.title = label + '  ' + key;
+        button.innerHTML = icon('i-theme-up');
+        button.addEventListener('click', function () { stepTheme(direction); });
+        return button;
+    }
+
     function buildSwitcher() {
         switcher = document.createElement('div');
         switcher.className = 'theme-switcher';
@@ -525,7 +554,18 @@
         root.addEventListener('pointerleave', clearParallax);
         window.addEventListener('blur', clearParallax);
 
-        switcher.appendChild(toggle);
+        document.addEventListener('keydown', function (event) {
+            if (isOpen() || switching || event.defaultPrevented || event.isComposing || event.repeat ||
+                event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
+                !['[', ']'].includes(event.key) || document.querySelector('dialog[open]') ||
+                event.target.isContentEditable || event.target.closest('input,textarea,select')) return;
+            event.preventDefault();
+            stepTheme(event.key === '[' ? -1 : 1);
+        });
+        var dock = document.createElement('div');
+        dock.className = 'theme-switcher-dock';
+        dock.append(stepButton(-1), toggle, stepButton(1));
+        switcher.appendChild(dock);
         switcher.appendChild(panel);
         document.body.appendChild(switcher);
     }
@@ -539,7 +579,7 @@
                 '<button type="button" class="theme-switcher-close" aria-label="Close themes">' + icon('i-theme-close') + '</button>' +
             '</div>' +
             '<label class="theme-switcher-search">' + icon('i-theme-search') +
-                '<input type="search" autocomplete="off" spellcheck="false" aria-label="Search themes" placeholder="Search themes or fonts" enterkeyhint="search">' +
+                '<input type="search" autocomplete="off" spellcheck="false" aria-label="Search themes" placeholder="Search name, number or font" enterkeyhint="search">' +
             '</label>' +
             '<div class="theme-switcher-filters" role="group" aria-label="Filter themes"></div>' +
             '<div class="theme-switcher-grid" role="listbox" aria-label="Themes"></div>' +
@@ -595,7 +635,16 @@
         });
 
         grid = panel.querySelector('.theme-switcher-grid');
-        THEMES.forEach(function (item) {
+        // Only warm the next row or two. A hidden result should not fetch a preview.
+        var previews = window.IntersectionObserver && new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var shot = entry.target;
+                shot.src = shot.dataset.src;
+                previews.unobserve(shot);
+            });
+        }, { root: grid, rootMargin: '125px 0px' });
+        THEMES.forEach(function (item, index) {
             var option = document.createElement('button');
             option.type = 'button';
             option.className = 'theme-switcher-option';
@@ -615,10 +664,16 @@
                 shot.loading = 'lazy';
                 shot.decoding = 'async';
                 shot.addEventListener('error', function () { shot.remove(); });
-                shot.src = 'images/themes/' + item.id + '.webp';
+                shot.dataset.src = 'images/themes/' + item.id + '.webp?v=100';
                 swatch.appendChild(shot);
+                if (previews) previews.observe(shot);
+                else shot.src = shot.dataset.src;
             }
+            var number = String(index + 1).padStart(2, '0');
             option.querySelector('.theme-switcher-name').textContent = item.name;
+            option.querySelector('.theme-switcher-name').dataset.number = number;
+            option.setAttribute('aria-label', item.name + ', ' + number + ' of ' + THEMES.length);
+            option.setAttribute('aria-description', item.note);
             option.addEventListener('click', function (event) {
                 var box = option.getBoundingClientRect();
                 var origin = event.clientX || event.clientY ? { x: event.clientX, y: event.clientY }
@@ -666,10 +721,13 @@
             button.setAttribute('aria-pressed', String(button.textContent === group));
         });
         visible = [];
-        THEMES.forEach(function (item) {
+        THEMES.forEach(function (item, index) {
             var text = [item.name, item.group, item.note, item.id, (item.fonts || []).join(' ')].join(' ').toLowerCase();
             var match = (group === 'All' || group === item.group) &&
-                words.every(function (word) { return text.indexOf(word) !== -1; });
+                words.every(function (word) {
+                    if (/^#?\d{1,3}$/.test(word)) return index + 1 === Number(word.replace('#', ''));
+                    return text.indexOf(word) !== -1;
+                });
             var option = options[item.id];
             option.hidden = !match;
             if (match) visible.push(option);
@@ -705,6 +763,7 @@
     }
 
     function close() {
+        if (location.hash === '#themes') syncUrl(current());
         clearTimeout(peekTimer);
         switcher.classList.remove('is-open');
         panel.setAttribute('inert', '');
@@ -717,7 +776,10 @@
     }
 
     function shuffle() {
-        var others = THEMES.filter(function (item) { return item.id !== current(); });
+        var candidates = visible.length > 1 ? visible.map(function (option) {
+            return theme(option.dataset.themeId);
+        }) : THEMES;
+        var others = candidates.filter(function (item) { return item.id !== current(); });
         dismiss();
         switchTheme(others[Math.floor(Math.random() * others.length)].id);
     }
@@ -759,6 +821,7 @@
         var spec = theme(id);
         switcher.querySelector('.theme-switcher-current').textContent = spec.name;
         toggle.setAttribute('aria-label', 'Theme: ' + spec.name + '. Change theme.');
+        toggle.title = 'Browse ' + THEMES.length + ' themes';
         if (copy) {
             copy.title = 'Copy a link to ' + spec.name;
             copy.querySelector('span').textContent = 'Copy link';
@@ -808,12 +871,14 @@
         if (!THEMES.length) return;
         buildSwitcher();
         applyTheme(current());
+        if (location.hash === '#themes') open();
         updateDates();
         updateClock();
         document.addEventListener('visibilitychange', updateClock);
         window.addEventListener('hashchange', function () {
             var asked = (location.hash.match(/(?:^#|&)theme=([a-z0-9-]+)/) || [])[1];
-            if (asked) switchTheme(asked);
+            if (location.hash === '#themes') open();
+            else if (asked) switchTheme(asked);
         });
         if (document.readyState === 'complete') afterLoad();
         else window.addEventListener('load', afterLoad);

@@ -1,0 +1,279 @@
+/* Bloom · a double-page botanical plate, with the peony set into the name. */
+[data-theme="bloom"] {
+    --bg: #fff8f2;
+    --fg: #451c29;
+    --muted: #74515a;
+    --accent: #9e2947;
+    --accent-2: #665a27;
+    --surface: #fffdf9;
+    --border: #dfc5bb;
+    --radius: 3px;
+    --font-body: "Instrument Sans", "PingFang SC", sans-serif;
+    --font-display: "Gloock", "Songti SC", Georgia, serif;
+    --font-mono: var(--font-body);
+    --italic: "Lora", Georgia, serif;
+    --page-width: 1310px;
+    --signature: "Name Serif";
+    --flower: min(38vw, 490px);
+    color-scheme: light;
+}
+html[data-theme="bloom"] body {
+    background: radial-gradient(ellipse 64% 580px at 53% 80px, #fbd9d4, transparent 88%),
+        linear-gradient(150deg,#fff5e9,transparent 760px), var(--bg);
+}
+html[data-theme="bloom"] .page {
+    padding: 30px clamp(24px, 4vw, 54px) 84px;
+    gap: 0;
+}
+html[data-theme="bloom"] .page a { color: inherit; text-decoration: none; }
+html[data-theme="bloom"] .page a:is(:hover,:focus-visible) { color: var(--accent); }
+html[data-theme="bloom"] .hero {
+    grid-template-columns: minmax(0,1fr);
+    gap: 0;
+    align-items: center;
+}
+html[data-theme="bloom"] .hero-text { display: contents; }
+html[data-theme="bloom"] .role {
+    grid-row: 1;
+    grid-column: 1;
+    display: flex;
+    justify-content: center;
+    gap: .32em;
+    align-items: center;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 590;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+}
+html[data-theme="bloom"] .role::before,
+html[data-theme="bloom"] .role::after {
+    content: "";
+    height: 1px;
+    background: var(--border);
+    flex: 1;
+}
+html[data-theme="bloom"] .role::before { margin-right: 20px; }
+html[data-theme="bloom"] .role::after { margin-left: 20px; }
+html[data-theme="bloom"] .name {
+    grid-area: 2 / 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+    font: 400 min(6.9vw, 90px)/1.12 var(--font-display);
+    letter-spacing: -.028em;
+    color: #551826;
+    pointer-events: none;
+}
+html[data-theme="bloom"] .surname {
+    margin-left: auto;
+    font: italic 460 min(10vw, 130px)/1 var(--italic);
+    letter-spacing: -.06em;
+}
+html[data-theme="bloom"] .name-cn {
+    margin-left: min(2.5vw, 36px);
+    font-size: min(2.1vw, 28px);
+    font-weight: 600;
+    writing-mode: vertical-rl;
+    line-height: 1.4;
+    letter-spacing: .18em;
+    color: var(--accent);
+}
+html[data-theme="bloom"] .bloom-art {
+    position: relative;
+    grid-area: 2 / 1;
+    width: var(--flower);
+    min-height: calc(var(--flower) + 24px);
+    margin: -7px auto 12px 35.5%;
+    isolation: isolate;
+}
+html[data-theme="bloom"] .bloom-art::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 44% 12% 11% 16%;
+    border-radius: 50%;
+    background: #a9374938;
+    scale: var(--blossom-size, 1);
+    transform-origin: center top;
+    filter: blur(33px);
+}
+html[data-theme="bloom"] .bloom-art canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: pan-y;
+}
+html[data-theme="bloom"] .bloom-art canvas:active { cursor: grabbing; }
+html[data-theme="bloom"] .bloom-art canvas:focus-visible { outline: 1px dashed var(--accent); }
+html[data-theme="bloom"] .bloom-art.is-static {
+    background: url("bloom.webp") no-repeat center top / 100% auto;
+}
+html[data-theme="bloom"] .bloom-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: -12px 0 0;
+    color: var(--accent);
+    font: italic 510 15px/1 var(--italic);
+}
+html[data-theme="bloom"] .bloom-controls input {
+    width: min(26vw, 118px);
+    height: 40px;
+    margin: 0;
+    appearance: none;
+    background: linear-gradient(var(--accent),var(--accent)) no-repeat center / 100% 1px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+html[data-theme="bloom"] .bloom-controls input::-webkit-slider-thumb {
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border: 2px solid var(--bg);
+    outline: 1px solid var(--accent);
+    border-radius: 50%;
+    background: var(--accent);
+}
+html[data-theme="bloom"] .bloom-controls button {
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    font: 22px/1 var(--font-body);
+    color: inherit;
+    width: 39px;
+    height: 39px;
+    cursor: pointer;
+}
+html[data-theme="bloom"] .bloom-controls button:hover { color: var(--surface); background: var(--accent); }
+html[data-theme="bloom"] .bio {
+    margin: 8px auto 0;
+    width: min(820px,100%);
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--muted);
+}
+html[data-theme="bloom"] .bio p:first-child {
+    font: italic 430 clamp(20px,1.84vw,25px)/1.43 var(--italic);
+    letter-spacing: -.025em;
+    color: var(--fg);
+    text-wrap: balance;
+}
+html[data-theme="bloom"] .bio strong { font-weight: 620; color: var(--accent); }
+html[data-theme="bloom"] .contact {
+    justify-content: center;
+    gap: 0 clamp(20px, 3vw, 48px);
+    margin: 20px 0 34px;
+}
+html[data-theme="bloom"] :is(.contact-link,.link) {
+    min-height: 42px;
+    font-weight: 570;
+    font-size: 15px;
+    gap: .55em;
+}
+html[data-theme="bloom"] :is(.contact-link,.link) .icon {
+    color: var(--accent);
+    stroke-width: 1.6;
+    font-size: 1.12em;
+}
+
+/* Plate index. The side notes and main titles use different measures. */
+html[data-theme="bloom"] .content {
+    border-top: 1px solid var(--border);
+    padding-top: 42px;
+    grid-template-columns: minmax(0,1.9fr) minmax(280px,1fr);
+    gap: clamp(28px, 6vw, 98px);
+}
+html[data-theme="bloom"] .col { display: flex; flex-direction: column; gap: 54px; }
+html[data-theme="bloom"] .col-main { order: -1; }
+html[data-theme="bloom"] .block-title {
+    display: flex;
+    align-items: center;
+    gap: .52em;
+    margin-bottom: 24px;
+    font: 400 clamp(28px, 2.95vw, 40px)/1.2 var(--font-display);
+    letter-spacing: -.045em;
+}
+html[data-theme="bloom"] .block-title::before {
+    content: "";
+    width: .67em;
+    aspect-ratio: 1;
+    background: var(--accent);
+    mask: radial-gradient(ellipse 17% 31% at 50% 20%, #000 97%, transparent),
+        radial-gradient(ellipse 17% 31% at 50% 80%, #000 97%, transparent),
+        radial-gradient(ellipse 31% 17% at 20% 50%, #000 97%, transparent),
+        radial-gradient(ellipse 31% 17% at 80% 50%, #000 97%, transparent);
+    rotate: 32deg;
+}
+html[data-theme="bloom"] .entry-list { gap: 23px; }
+html[data-theme="bloom"] .entry { gap: 8px; }
+html[data-theme="bloom"] .entry + .entry { border-top: 1px solid var(--border); padding-top: 24px; }
+html[data-theme="bloom"] :is(.news-date,.entry-badge) {
+    background: none;
+    padding: 0;
+    font: 630 13px/1.6 var(--font-body);
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
+    letter-spacing: .082em;
+}
+html[data-theme="bloom"] .entry-title {
+    font: italic 540 clamp(21px,2vw,28px)/1.27 var(--italic);
+    letter-spacing: -.025em;
+    text-wrap: pretty;
+}
+html[data-theme="bloom"] .entry-title:has(a:hover, a:focus-visible) { color: var(--accent); }
+html[data-theme="bloom"] .entry-links { margin-top: 0; gap: 0 22px; }
+html[data-theme="bloom"] .is-disabled { color: var(--muted); }
+html[data-theme="bloom"] .news-item { display: grid; gap: 3px; }
+html[data-theme="bloom"] .news-item + .news-item { padding-top: 12px; }
+html[data-theme="bloom"] .honor-list { list-style: circle; gap: 8px; }
+html[data-theme="bloom"] .honor-list li::marker { color: var(--accent); }
+html[data-theme="bloom"] .site-footer { text-align: center; border-top: 1px solid var(--border); margin-top: 54px; padding-top: 24px; color: var(--muted); }
+@media (max-width: 830px) {
+    html[data-theme="bloom"] .page { padding: 22px 6vw 70px; }
+    html[data-theme="bloom"] .content { grid-template-columns: minmax(0,1fr); }
+    html[data-theme="bloom"] .col { gap: 32px; }
+    html[data-theme="bloom"] .role { display: block; padding-inline: 6px; font-size: 12px; letter-spacing: .065em; text-wrap: balance; }
+    html[data-theme="bloom"] .name {
+        grid-row: 2;
+        align-items: center;
+        justify-content: center;
+        margin: 15px 0 0;
+        font-size: min(10.8vw, 72px);
+    }
+    html[data-theme="bloom"] .surname { margin-left: .22em; font-size: 1.17em; }
+    html[data-theme="bloom"] .name-cn { font-size: clamp(12px, 3vw, 19px); }
+    html[data-theme="bloom"] .bloom-art {
+        --flower: min(72vw, 337px);
+        grid-row: 3;
+        margin: 0 auto 12px;
+    }
+    html[data-theme="bloom"] .bio { font-size: 16px; }
+    html[data-theme="bloom"] .contact { margin-bottom: 22px; }
+    html[data-theme="bloom"] .content { padding-top: 30px; }
+}
+@media (max-width: 540px) {
+    html[data-theme="bloom"] .bio p:first-child { font-size: 18px; }
+    html[data-theme="bloom"] .contact { gap: 0 1.55rem; max-width: 305px; margin-inline: auto; }
+    html[data-theme="bloom"] .entry-links { gap: 0 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html[data-theme="bloom"] .contact-link .icon { transition: scale .3s, rotate .3s; }
+    html[data-theme="bloom"] .contact-link:hover .icon { scale: 1.12; rotate: -9deg; }
+    html[data-theme="bloom"] .block-title::before { transition: rotate .7s; }
+    html[data-theme="bloom"] .block-title:hover::before { rotate: 122deg; }
+}
+@media print {
+    html[data-theme="bloom"] .bloom-art { display: none; }
+}
